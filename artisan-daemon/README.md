@@ -6,10 +6,11 @@ Local Node.js CLI application for processing AetherLearn Artisan uploads.
 
 The Artisan Daemon runs on the founder's local machine and:
 
-1. **Listens** for new file uploads via Supabase Realtime
-2. **Downloads** files from Supabase Storage to local workspace
-3. **Purges** files from Supabase Storage (keeps cloud storage at 0 bytes)
-4. **Delivers** processed decks back to users
+1. **Listens** for new file uploads via Supabase Realtime (with polling as a safety net)
+2. **Claims** each queue job atomically so it can never be processed twice
+3. **Downloads** files from Supabase Storage to the local workspace
+4. **Verifies** the download (size check) and then **purges** the file from Supabase Storage (keeps cloud storage at ~0 bytes)
+5. **Delivers** processed decks back to users via `npm run deliver`
 
 ## Setup
 
@@ -17,7 +18,7 @@ The Artisan Daemon runs on the founder's local machine and:
 
 - Node.js 18+
 - Supabase project with:
-  - `artisan_queue` table
+  - `artisan_queue` table (see `supabase/migrations/038_fix_artisan_queue_schema.sql`)
   - `artisan-inbox` storage bucket
   - Service role key
 
@@ -41,15 +42,24 @@ Required environment variables:
 - `SUPABASE_URL`: Your Supabase project URL
 - `SUPABASE_SERVICE_ROLE_KEY`: Service role key (keep secret!)
 
+Optional:
+
+- `WORKSPACE_INBOX` / `WORKSPACE_OUTBOX` / `WORKSPACE_ARCHIVE`: override workspace dirs
+- `MAX_CONCURRENT_DOWNLOADS` (default 10)
+- `POLLING_INTERVAL_MS` (default 60000)
+- `ENABLE_NOTIFICATIONS` (default false)
+
 ## Usage
 
 ### Start the Daemon (Listener Mode)
 
 ```bash
-npm run start
+npm start          # ts-node, good for everyday use
+npm run dev        # auto-restart on file changes
+node dist/index.js start   # after `npm run build`
 ```
 
-This starts the Realtime listener and downloads new files automatically.
+Leave it running while you want uploads to be pulled down automatically.
 
 ### Check Queue Status
 
@@ -66,7 +76,7 @@ After manually processing a downloaded file, create a JSON file with the deck da
 ```json
 {
   "deck_title": "Geschiedenis Hoofdstuk 3",
-  "subject_id": "uuid-of-subject",
+  "subject_id": "uuid-of-subject (optional)",
   "user_id": "uuid-of-user",
   "queue_item_id": "uuid-of-queue-item",
   "cards": [
@@ -85,51 +95,65 @@ npm run deliver path/to/result.json
 ```
 
 This will:
-- Validate the JSON structure
-- Create the study set in Supabase
-- Insert all flashcards
-- Update the queue status to 'completed'
-- Move the original file to archive
+
+- Validate the JSON structure (Zod)
+- Create the study set in Supabase (generates a unique slug)
+- Insert all flashcards (`question`/`answer`/`number`/`order_index`)
+- Update the queue status to `completed` with `result_deck_id` and `card_count`
+- Move the local source file from `inbox/` to `archive/{user_id}/`
 - Send a notification
 
 ## Workspace Structure
 
 ```
 workspace/
-├── inbox/      # Downloaded files land here (organized by user_id)
-├── outbox/     # Drop processed JSON files here (future automation)
-└── archive/    # Completed files moved here
+├── inbox/{user_id}/     # Downloaded files land here, named "{uuid}_{original_name}"
+├── outbox/              # Reserved for future automation
+└── archive/{user_id}/   # Source files moved here after delivery
 ```
+
+## How job claiming works
+
+Both the Realtime listener and the polling loop can see the same `pending` row.
+Before downloading, the daemon runs an atomic UPDATE on `artisan_queue`:
+
+```sql
+UPDATE artisan_queue
+SET claimed_at = now(), claimed_by = '<host>#<pid>'
+WHERE id = <job> AND status = 'pending'
+  AND (claimed_at IS NULL OR claimed_at < now() - interval '30 minutes')
+RETURNING id;
+```
+
+Only the caller that gets a row back proceeds — so Realtime + polling, or two daemon instances, can never double-download the same file. If the daemon crashes mid-job, the claim goes stale after 30 minutes and the job becomes claimable again.
 
 ## Features
 
 ### Realtime Listener
-- WebSocket connection via Supabase Realtime
-- Automatic fallback to polling if WebSocket fails
-- Configurable polling interval (default: 60 seconds)
+- WebSocket connection via Supabase Realtime on `artisan_queue` INSERTs (`status=pending`)
+- Polling runs continuously as a safety net (every `POLLING_INTERVAL_MS`)
 
 ### Download & Purge
-- Downloads files to `workspace/inbox/{user_id}/`
-- Immediately deletes from Supabase Storage
-- Retry logic with exponential backoff (3 attempts)
-- Background retry for failed deletions
+- Downloads files to `workspace/inbox/{user_id}/{uuid}_{file_name}`
+- Verifies byte size against `file_size_bytes` before touching the cloud copy
+- Deletes from Supabase Storage with up to 5 purge attempts (5s/10s/15s/20s backoff)
+- Download retries 3 times with exponential backoff (2s/4s/8s)
+- The cloud object is only deleted **after** a verified local copy exists — no data loss
 
 ### Rate Limiting
-- Maximum 10 concurrent downloads (configurable)
-- No polling when WebSocket is active
-- Exponential backoff on all API calls
+- Maximum `MAX_CONCURRENT_DOWNLOADS` concurrent downloads (default 10)
 
 ### Notifications
-- OS-level notifications for new downloads
-- Notifications for completed deliveries
+- OS-level notifications for new downloads and completed deliveries
 - Configurable via `ENABLE_NOTIFICATIONS` env var
 
 ## Error Handling
 
-- Failed downloads: Retried 3 times with exponential backoff
-- Failed deletions: Logged as CRITICAL, retried in background
-- Failed deliveries: Error logged, queue status updated
-- Validation errors: Clear error messages with Zod schema details
+- Failed downloads: retried 3 times with exponential backoff, then queue row → `failed` with `error_message`
+- Failed purges: retried 5 times; if still failing the job is marked `failed` (cloud copy retained — nothing is lost)
+- Size mismatch: treated as a failed download; cloud copy is NOT deleted
+- Failed deliveries: error logged, queue status left unchanged for retry
+- Validation errors: clear Zod schema messages
 
 ## Development
 
@@ -149,7 +173,7 @@ node dist/index.js start
 ⚠️ **Never commit `.env` file!**
 
 The service role key has full access to your Supabase project. Keep it secure:
-- Add `.env` to `.gitignore`
+- `.env` is gitignored
 - Use environment-specific configs
 - Rotate keys periodically
 
@@ -157,8 +181,12 @@ The service role key has full access to your Supabase project. Keep it secure:
 
 ### Realtime not connecting
 - Check that Realtime is enabled in your Supabase project
-- Verify the `artisan_queue` table is published
-- Check firewall/proxy settings
+- Verify `artisan_queue` is in the `supabase_realtime` publication (migration 038 does this)
+- Polling keeps working regardless — check the console for `Polling query error`
+
+### Uploads never reach the daemon
+- The web upload (`app/artisan/page.tsx`) posts to `artisan-inbox` with the user's session token — make sure the user is logged in and `NEXT_PUBLIC_SUPABASE_ANON_KEY` is set
+- The queue row is only inserted **after** the storage upload succeeds
 
 ### Downloads failing
 - Verify storage bucket `artisan-inbox` exists
@@ -166,6 +194,5 @@ The service role key has full access to your Supabase project. Keep it secure:
 - Ensure workspace directories are writable
 
 ### Notifications not showing
-- Install system notification daemon (Linux)
-- Check `ENABLE_NOTIFICATIONS=true` in `.env`
-- Verify `node-notifier` has system permissions
+- Set `ENABLE_NOTIFICATIONS=true` in `.env`
+- On Windows, `node-notifier` uses toast notifications; on Linux a notification daemon is required

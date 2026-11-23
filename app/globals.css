@@ -593,3 +593,116 @@
 .dark .katex .mainit {
   color: #f9fafb;
 }
+
+/* Cursor-tracking hover glow for card-style links/buttons.
+   Pair with components/GlowLink — it sets --mx/--my on mouse move.
+   The mask confines the frosted-glass blur to the lit spot only,
+   so the rest of the card is never affected. */
+.glow-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Keep card content above the cursor glow overlay */
+.glow-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Full-bleed background layers inside glow cards stay absolute, below the glow */
+.glow-card > .glow-bg {
+  position: absolute;
+  z-index: 0;
+}
+
+.glow-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    180px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.08) 45%,
+    transparent 70%
+  );
+  -webkit-backdrop-filter: blur(10px) saturate(1.3);
+  backdrop-filter: blur(10px) saturate(1.3);
+  -webkit-mask-image: radial-gradient(
+    180px circle at var(--mx, 50%) var(--my, 50%),
+    black 25%,
+    transparent 68%
+  );
+  mask-image: radial-gradient(
+    180px circle at var(--mx, 50%) var(--my, 50%),
+    black 25%,
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.glow-card:hover::after {
+  opacity: 1;
+}
+
+/* Smaller cursor-glow radius variant */
+.glow-card.glow-card-sm::after {
+  background: radial-gradient(
+    110px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.08) 45%,
+    transparent 70%
+  );
+  -webkit-mask-image: radial-gradient(
+    110px circle at var(--mx, 50%) var(--my, 50%),
+    black 25%,
+    transparent 68%
+  );
+  mask-image: radial-gradient(
+    110px circle at var(--mx, 50%) var(--my, 50%),
+    black 25%,
+    transparent 68%
+  );
+}
+
+/* Diagonal white sheen sweeping bottom-left -> top-right (toetsweek2 button) */
+.tw2-shimmer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.tw2-shimmer::before {
+  content: '';
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 35%,
+    rgba(255, 255, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0.12) 65%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-16deg);
+  animation: tw2-shimmer-sweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes tw2-shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-16deg);
+  }
+  55% {
+    transform: translateX(340%) skewX(-16deg);
+  }
+  100% {
+    transform: translateX(340%) skewX(-16deg);
+  }
+}

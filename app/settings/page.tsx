@@ -33,9 +33,6 @@ import {
   Layout,
   BarChart3,
   Shield,
-  Sparkles,
-  Key,
-  Zap,
   Accessibility,
   Loader2,
   Globe,
@@ -43,7 +40,7 @@ import {
 
 const supabase = browserClient as any;
 
-type SettingsSection = 'profile' | 'appearance' | 'navigation' | 'statistics' | 'account' | 'ai' | 'accessibility' | 'language';
+type SettingsSection = 'profile' | 'appearance' | 'navigation' | 'statistics' | 'account' | 'accessibility' | 'language';
 
 function ActivityGraph() {
   const { t } = useTranslation();
@@ -226,17 +223,6 @@ export default function InstellingenPage() {
     confirmPassword: '',
   });
 
-  // AI Settings State
-  const [useBYOK, setUseBYOK] = useState(false);
-  const [openrouterKey, setOpenrouterKey] = useState('');
-  const [deepseekKey, setDeepseekKey] = useState('');
-  const [preferredProvider, setPreferredProvider] = useState<'qwen' | 'deepseek' | 'openrouter-free'>('qwen');
-  const [usageSummary, setUsageSummary] = useState<any>(null);
-  const [aiSaving, setAiSaving] = useState(false);
-  const [aiTestResult, setAiTestResult] = useState<{ success: boolean; message: string } | null>(null);
-  const [aiTesting, setAiTesting] = useState(false);
-  const [aiLoading, setAiLoading] = useState(true);
-
   // Language and Educational Level State
   const [languageCode, setLanguageCode] = useState('nl');
   const [educationalLevel, setEducationalLevel] = useState('middle-school');
@@ -245,7 +231,6 @@ export default function InstellingenPage() {
 
   useEffect(() => {
     fetchUserProfile();
-    loadAISettings();
   }, []);
 
   const fetchUserProfile = async () => {
@@ -423,123 +408,6 @@ export default function InstellingenPage() {
     }
   };
 
-  // AI Settings Functions
-  const loadAISettings = async () => {
-    const {
-      data: { user: authUser },
-    } = await supabase.auth.getUser();
-    if (!authUser) return;
-
-    try {
-      const { data, error } = await supabase
-        .from('user_settings')
-        .select('settings')
-        .eq('user_id', authUser.id)
-        .single();
-
-      if (data?.settings) {
-        const settings = data.settings as any;
-        setUseBYOK(settings.useBYOK || false);
-        setOpenrouterKey(settings.openrouterApiKey || '');
-        setDeepseekKey(settings.deepseekApiKey || '');
-        setPreferredProvider(settings.preferredProvider || 'qwen');
-      }
-
-      const { getUsageSummary } = await import('@/lib/ai/rate-limiter');
-      const summary = await getUsageSummary(authUser.id, supabase);
-      setUsageSummary(summary);
-    } catch (error) {
-      console.error('Error loading AI settings:', error);
-    } finally {
-      setAiLoading(false);
-    }
-  };
-
-  const handleAISave = async () => {
-    const {
-      data: { user: authUser },
-    } = await supabase.auth.getUser();
-    if (!authUser) return;
-
-    setAiSaving(true);
-    setAiTestResult(null);
-
-    try {
-      const settings = {
-        useBYOK,
-        openrouterApiKey: useBYOK ? openrouterKey : '',
-        deepseekApiKey: useBYOK ? deepseekKey : '',
-        preferredProvider,
-      };
-
-      const { error } = await supabase
-        .from('user_settings')
-        .upsert({
-          user_id: authUser.id,
-          settings,
-        });
-
-      if (error) throw error;
-
-      setAiTestResult({ success: true, message: t('settings_saved_success') });
-
-      const { getUsageSummary } = await import('@/lib/ai/rate-limiter');
-      const summary = await getUsageSummary(authUser.id, supabase);
-      setUsageSummary(summary);
-    } catch (error: any) {
-      setAiTestResult({ success: false, message: error.message });
-    } finally {
-      setAiSaving(false);
-    }
-  };
-
-  const handleAITestConnection = async () => {
-    if (!openrouterKey) {
-      setAiTestResult({ success: false, message: t('settings_api_key_required') });
-      return;
-    }
-
-    setAiTesting(true);
-    setAiTestResult(null);
-
-    try {
-      const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${openrouterKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: 'meta-llama/llama-3.1-8b-instruct:free',
-          messages: [{ role: 'user', content: 'Reply with exactly: Connection successful' }],
-          max_tokens: 50,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error(t('settings_api_error', undefined, { status: response.status }));
-      }
-
-      const data = await response.json();
-
-      if (data.choices && data.choices.length > 0) {
-        setAiTestResult({
-          success: true,
-          message: t('settings_connection_success'),
-        });
-      } else {
-        throw new Error(t('settings_invalid_api_response'));
-      }
-    } catch (error: any) {
-      setAiTestResult({
-        success: false,
-        message: t('settings_connection_failed', undefined, { message: error.message }),
-      });
-    } finally {
-      setAiTesting(false);
-    }
-  };
-
   const handlePreferencesSave = async () => {
     if (!user) return;
 
@@ -685,17 +553,6 @@ export default function InstellingenPage() {
             >
               <Shield className="h-4 w-4" />
               {t('settings_account')}
-            </button>
-            <button
-              onClick={() => setActiveSection('ai')}
-              className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg transition-colors ${
-                activeSection === 'ai'
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
-              }`}
-            >
-              <Sparkles className="h-4 w-4" />
-              AI
             </button>
             <button
               onClick={() => setActiveSection('accessibility')}
@@ -962,181 +819,6 @@ export default function InstellingenPage() {
                 <Button variant="outline" size="sm" onClick={() => setShowPasswordDialog(true)}>
                   {t('settings_change_password')}
                 </Button>
-              </div>
-            </Panel>
-          )}
-
-          {activeSection === 'ai' && (
-            <Panel title={t('settings_ai_title')}>
-              <div className="space-y-4">
-                {aiLoading ? (
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Loader2 className="h-4 w-4 animate-spin" /> {t('settings_loading')}
-                  </div>
-                ) : (
-                  <>
-                    {/* Usage Summary */}
-                    {usageSummary && !usageSummary.isBYOK && (
-                      <div className="p-4 bg-secondary rounded-lg border border-border">
-                        <h3 className="font-semibold mb-3">{t('settings_used_today')}</h3>
-                        <div className="space-y-2">
-                          <div className="flex justify-between text-sm">
-                            <span className="text-muted-foreground">{t('settings_ai_actions')}</span>
-                            <span className="font-medium">
-                              {usageSummary.actions.used}/{usageSummary.actions.limit}
-                            </span>
-                          </div>
-                          <div className="w-full bg-muted rounded-full h-2">
-                            <div
-                              className="bg-primary h-2 rounded-full transition-all"
-                              style={{ width: `${(usageSummary.actions.used / usageSummary.actions.limit) * 100}%` }}
-                            />
-                          </div>
-                          <div className="flex justify-between text-sm mt-3">
-                            <span className="text-muted-foreground">{t('settings_chat_messages')}</span>
-                            <span className="font-medium">
-                              {usageSummary.chat.used}/{usageSummary.chat.limit}
-                            </span>
-                          </div>
-                          <div className="w-full bg-muted rounded-full h-2">
-                            <div
-                              className="bg-primary h-2 rounded-full transition-all"
-                              style={{ width: `${(usageSummary.chat.used / usageSummary.chat.limit) * 100}%` }}
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Provider Toggle */}
-                    <Field label="AI Provider">
-                      <div className="flex items-center gap-3">
-                        <input
-                          type="checkbox"
-                          id="byok-toggle"
-                          checked={useBYOK}
-                          onChange={(e) => setUseBYOK(e.target.checked)}
-                          className="h-4 w-4 rounded border-border bg-background text-primary focus:ring-primary"
-                        />
-                        <div>
-                          <label htmlFor="byok-toggle" className="font-medium cursor-pointer">
-                            {t('settings_use_own_key')}
-                          </label>
-                          <p className="text-xs text-muted-foreground">
-                            {useBYOK
-                              ? t('settings_byok_unlimited')
-                              : t('settings_aether_ai_limited')}
-                          </p>
-                        </div>
-                      </div>
-                    </Field>
-
-                    {/* BYOK Settings */}
-                    {useBYOK && (
-                      <div className="space-y-4 pt-2">
-                        <Field label="OpenRouter API Key">
-                          <div className="relative">
-                            <Key className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                            <Input
-                              type="password"
-                              value={openrouterKey}
-                              onChange={(e) => setOpenrouterKey(e.target.value)}
-                              placeholder="sk-or-v1-..."
-                              className="pl-10"
-                            />
-                          </div>
-                          <p className="text-xs text-muted-foreground mt-1">
-                            {t('settings_get_key_at')}{' '}
-                            <a
-                              href="https://openrouter.ai/keys"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-primary hover:underline"
-                            >
-                              openrouter.ai/keys
-                            </a>
-                          </p>
-                        </Field>
-
-                        <Field label={t('settings_deepseek_key')}>
-                          <div className="relative">
-                            <Key className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                            <Input
-                              type="password"
-                              value={deepseekKey}
-                              onChange={(e) => setDeepseekKey(e.target.value)}
-                              placeholder="sk-..."
-                              className="pl-10"
-                            />
-                          </div>
-                        </Field>
-
-                        <Field label={t('settings_preferred_provider')}>
-                          <select
-                            value={preferredProvider}
-                            onChange={(e) => setPreferredProvider(e.target.value as any)}
-                            className={inputClass}
-                          >
-                            <option value="qwen">{t('settings_provider_qwen')}</option>
-                            <option value="deepseek">DeepSeek V3</option>
-                            <option value="openrouter-free">{t('settings_provider_llama_free')}</option>
-                          </select>
-                        </Field>
-
-                        <Button
-                          variant="outline"
-                          onClick={handleAITestConnection}
-                          disabled={aiTesting || !openrouterKey}
-                          className="w-full"
-                        >
-                          {aiTesting ? (
-                            <>
-                              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                              {t('settings_testing_connection')}
-                            </>
-                          ) : (
-                            <>
-                              <Zap className="mr-2 h-4 w-4" />
-                              {t('settings_test_connection')}
-                            </>
-                          )}
-                        </Button>
-                      </div>
-                    )}
-
-                    {/* Test Result */}
-                    {aiTestResult && (
-                      <div
-                        className={`p-4 rounded-lg flex items-start gap-3 ${
-                          aiTestResult.success
-                            ? 'bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800'
-                            : 'bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800'
-                        }`}
-                      >
-                        {aiTestResult.success ? (
-                          <Check className="h-5 w-5 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
-                        ) : (
-                          <X className="h-5 w-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
-                        )}
-                        <p className="text-sm">{aiTestResult.message}</p>
-                      </div>
-                    )}
-
-                    <Button onClick={handleAISave} disabled={aiSaving} className="w-full">
-                      {aiSaving ? (
-                        <>
-                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          {t('settings_saving')}
-                        </>
-                      ) : (
-                        <>
-                          <Check className="mr-2 h-4 w-4" />
-                          {t('settings_save_settings')}
-                        </>
-                      )}
-                    </Button>
-                  </>
-                )}
               </div>
             </Panel>
           )}

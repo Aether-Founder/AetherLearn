@@ -40,10 +40,5 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     }
   }, [mounted, i18nReady, i18nInstance]);
 
-  // Don't render children until mounted on client and i18n is ready
-  if (!mounted || !i18nReady) {
-    return null;
-  }
-
   return <>{children}</>;
 }

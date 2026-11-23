@@ -10,12 +10,16 @@ export default defineConfig({
     setupFiles: ['./test-utils/setup.ts'],
     include: ['**/*.{test,spec}.{ts,tsx}'],
     exclude: [
+      '**/node_modules/**',
       'node_modules/**',
       '.next/**',
       'out/**',
       'UI-REFERENCE/**',
       'UI-REFERENCE-2/**',
       '_archive/**',
+      '_archive_legacy_code/**',
+      'old-tw-page/**',
+      'tmp_i18n/**',
       'magister-extension-project/**',
     ],
     coverage: {

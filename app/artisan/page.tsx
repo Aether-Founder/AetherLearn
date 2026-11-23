@@ -156,10 +156,19 @@ export default function ArtisanPage() {
     const storagePath = `${user.id}/${fileUuid}_${file.name}`;
 
     try {
+      // Get the user's session token for the Storage REST call
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (!session) throw new Error(t('artisan_error_auth'));
+
+      const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+      if (!anonKey) throw new Error(t('artisan_error_config'));
+
       // Upload to Supabase Storage with progress tracking
       const uploadResult = await new Promise<any>((resolve, reject) => {
         const xhr = new XMLHttpRequest();
-        
+
         xhr.upload.addEventListener('progress', (e) => {
           if (e.lengthComputable) {
             const progress = Math.round((e.loaded / e.total) * 90); // Cap at 90% until complete
@@ -183,10 +192,15 @@ export default function ArtisanPage() {
           reject(new Error(t('artisan_error_cancelled')));
         });
 
-        xhr.open('POST', `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/${storagePath}`);
+        xhr.open(
+          'POST',
+          `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/artisan-inbox/${storagePath}`
+        );
+        xhr.setRequestHeader('apikey', anonKey);
+        xhr.setRequestHeader('Authorization', `Bearer ${session.access_token}`);
         xhr.setRequestHeader('Content-Type', file.type);
         xhr.setRequestHeader('x-upsert', 'false');
-        
+
         xhr.send(file);
       });
 

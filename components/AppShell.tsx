@@ -331,6 +331,8 @@ export function AppShell({
   hideFooter?: boolean;
 }) {
   const pathname = usePathname();
+  const isMetalBg = pathname?.startsWith('/toetsweek2');
+  const chromeBg = isMetalBg ? 'bg-transparent' : 'bg-background';
   const { user } = useUser();
   const { profile } = useUserProfile();
   const { t } = useTranslation();
@@ -385,8 +387,8 @@ export function AppShell({
 
   if (!mounted) {
     return (
-      <div className="min-h-screen bg-background">
-        <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
+      <div className={`min-h-screen ${chromeBg}`}>
+        <header className={`sticky top-0 z-30 border-b border-border ${chromeBg}`}>
           <div className="flex h-16 justify-center px-6">
             <div className="flex h-full max-w-[1920px] w-full items-center gap-3">
               <div className="flex items-center gap-2.5">
@@ -408,7 +410,7 @@ export function AppShell({
   const visibleNav = allNav.filter((item) => !overflowItems.some((oi) => oi.href === item.href) && item.href !== '/');
 
   return (
-    <div className="flex flex-col min-h-screen bg-background">
+    <div className={`flex flex-col min-h-screen ${chromeBg}`}>
       <style jsx global>{`
         .mask-linear-fade {
           mask-image: linear-gradient(to right, black 90%, transparent 100%);
@@ -422,7 +424,7 @@ export function AppShell({
           -ms-overflow-style: none;
         }
       `}</style>
-      <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
+      <header className={`sticky top-0 z-30 border-b border-border ${chromeBg}`}>
         <div className="flex h-16 justify-center px-6">
           <div className="flex h-full max-w-[1920px] w-full items-center justify-center gap-3">
             <div className="flex items-center gap-2.5">
@@ -463,6 +465,7 @@ export function AppShell({
                 <div className="group">
                   <BijhoudenMenu
                     items={[
+                      { href: '/daily-quiz', label: t('comp_daily_quiz') },
                       { href: PAGE_HREFS.inbox, label: PAGE_LABELS.inbox },
                       { href: PAGE_HREFS.foutenlogboek, label: PAGE_LABELS.foutenlogboek },
                       { href: PAGE_HREFS.planner, label: PAGE_LABELS.planner },
@@ -497,7 +500,7 @@ export function AppShell({
       <MobileBottomNav />
 
       {!hideFooter && (
-        <footer className="border-t border-border hidden md:block">
+        <footer className={`border-t border-border hidden md:block${isMetalBg ? ' relative z-10' : ''}`}>
           <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-8 text-xs text-muted-foreground w-full max-w-[1920px] mx-auto">
             <Link href="/" className="flex items-center gap-1">
               <Image

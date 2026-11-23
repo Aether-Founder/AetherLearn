@@ -11,6 +11,7 @@ import { type EducationalLevel } from '@/lib/education-levels';
 import { supabase } from '@/lib/supabase/client';
 import { detectLocationAndLanguage, inferCountryFromLanguage } from '@/lib/country-detection';
 import { getSubjectsForCountryAndLevel, type Subject } from '@/lib/curriculum-mapping';
+import { openThemePicker } from '@/components/ThemeSelectionModal';
 
 interface OnboardingPreferencesProps {
   onComplete?: () => void;
@@ -134,6 +135,10 @@ export function OnboardingPreferences({
       if (typeof window !== 'undefined') {
         localStorage.setItem('aether_language', language);
       }
+
+      // Theme picker is part of the one-time signup setup — show it once
+      // here, then never again (it does not auto-open anywhere else).
+      openThemePicker();
 
       if (onComplete) {
         onComplete();

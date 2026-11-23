@@ -23,11 +23,9 @@ export async function middleware(req: NextRequest) {
 
   if (req.nextUrl.pathname.startsWith('/api/') && req.nextUrl.pathname !== '/api/health' && rateLimits) {
     const key = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'anonymous';
-    const limiter = req.nextUrl.pathname.startsWith('/api/ai/')
-      ? rateLimits.ai
-      : req.nextUrl.pathname.startsWith('/api/admin/auth')
-        ? rateLimits.auth
-        : rateLimits.general;
+    const limiter = req.nextUrl.pathname.startsWith('/api/admin/auth')
+      ? rateLimits.auth
+      : rateLimits.general;
     const result = await limiter.limit(key);
     if (!result.success) {
       return NextResponse.json({ success: false, error: 'Te veel verzoeken. Probeer het later opnieuw.' }, {
@@ -86,28 +84,16 @@ export async function middleware(req: NextRequest) {
     req.nextUrl.pathname.startsWith('/register') ||
     req.nextUrl.pathname.startsWith('/reset-password');
 
-  const isProtectedRoute =
-    req.nextUrl.pathname === '/dashboard' ||
-    req.nextUrl.pathname.startsWith('/dashboard') ||
-    req.nextUrl.pathname.startsWith('/subjects') ||
-    req.nextUrl.pathname.startsWith('/agenda') ||
-    req.nextUrl.pathname.startsWith('/calendar') ||
-    req.nextUrl.pathname.startsWith('/lessons') ||
-    req.nextUrl.pathname.startsWith('/study-sets') ||
-    req.nextUrl.pathname.startsWith('/planner') ||
-    req.nextUrl.pathname.startsWith('/statistics') ||
-    req.nextUrl.pathname.startsWith('/groups') ||
-    req.nextUrl.pathname.startsWith('/notes') ||
-    req.nextUrl.pathname.startsWith('/settings') ||
-    req.nextUrl.pathname.startsWith('/admin');
+  // All pages are publicly viewable — logged-out users see a bottom banner
+  // with login/signup instead of being redirected.
 
-  // If user is not logged in and trying to access protected route
-  if (!session && isProtectedRoute) {
-    const redirectUrl = new URL('/login', req.url);
-    if (req.nextUrl.pathname !== '/') {
-      redirectUrl.searchParams.set('redirectTo', req.nextUrl.pathname);
-    }
-    return NextResponse.redirect(redirectUrl);
+  // Admin subpages require the admin session cookie (validated by the APIs);
+  // redirect guests to the admin login page.
+  const isAdminSubpage =
+    req.nextUrl.pathname.startsWith('/admin/') ||
+    (req.nextUrl.pathname.startsWith('/admin') && req.nextUrl.pathname !== '/admin');
+  if (isAdminSubpage && !req.cookies.get('aether_admin_session')?.value) {
+    return NextResponse.redirect(new URL('/admin', req.url));
   }
 
   // If user is logged in and trying to access auth pages

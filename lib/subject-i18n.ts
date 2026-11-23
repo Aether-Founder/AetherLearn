@@ -96,6 +96,17 @@ for (const [slug, nlName] of Object.entries(SUBJECT_NAMES_NL)) {
 }
 // Also map the English slugs' own names (e.g. name "Physics" stays "Physics")
 
+/** Always returns the Dutch display name, regardless of UI language. */
+export function getSubjectDutchName(subject: {
+  name?: string | null;
+  slug?: string | null;
+  id?: string | null;
+}): string {
+  const key = subject.slug || subject.id || '';
+  if (SUBJECT_NAMES_NL[key]) return SUBJECT_NAMES_NL[key];
+  return subject.name || '';
+}
+
 export function getSubjectDisplayName(
   subject: { name?: string | null; slug?: string | null; id?: string | null },
   language: Language | string

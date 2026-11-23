@@ -730,11 +730,6 @@ function EditorPanel() {
   const [fontSize, setFontSize] = useState(16);
   const [showFontSize, setShowFontSize] = useState(false);
   const [isEditing, setIsEditing] = useState(true);
-  const [showQuestionDialog, setShowQuestionDialog] = useState(false);
-  const [generatedQuestions, setGeneratedQuestions] = useState<
-    Array<{ question: string; answer: string }>
-  >([]);
-  const [isGenerating, setIsGenerating] = useState(false);
   const [diagrams, setDiagrams] = useState<Diagram[]>([]);
   const [mindMaps, setMindMaps] = useState<MindMap[]>([]);
   const [drawings, setDrawings] = useState<Drawing[]>([]);
@@ -963,49 +958,6 @@ function EditorPanel() {
     }, 350);
   };
 
-  const generateQuestions = async () => {
-    if (!item || !editorRef.current) return;
-
-    const content = editorRef.current.innerText || '';
-    if (content.length < 100) {
-      alert(t('notes_questions_min_content'));
-      return;
-    }
-
-    setIsGenerating(true);
-    try {
-      const response = await fetch('/api/ai/generate-questions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content, subject: item.name }),
-      });
-
-      if (!response.ok) throw new Error('Failed to generate questions');
-
-      const data = await response.json();
-      setGeneratedQuestions(data.questions || []);
-      setShowQuestionDialog(true);
-    } catch (error) {
-      console.error('Error generating questions:', error);
-      alert(t('notes_questions_error'));
-    } finally {
-      setIsGenerating(false);
-    }
-  };
-
-  const insertQuestion = (question: { question: string; answer: string }) => {
-    if (!editorRef.current) return;
-
-    const questionHtml = `
-      <div class="generated-question" style="margin: 16px 0; padding: 12px; border-left: 3px solid #3b82f6; background: #f1f5f9;">
-        <p style="font-weight: 600; margin: 0 0 8px 0;">${t('notes_question')}: ${question.question}</p>
-        <p style="margin: 0; color: #64748b;">${t('notes_answer')}: ${question.answer}</p>
-      </div>
-    `;
-
-    editorRef.current.innerHTML += questionHtml;
-    save(editorRef.current.innerHTML);
-  };
   const transformMarkdown = () => {
     const selection = window.getSelection();
     const block = selection?.anchorNode?.parentElement?.closest('h1,h2,h3,p,div,li,pre');
@@ -1114,15 +1066,6 @@ function EditorPanel() {
           </button>
           <button
             type="button"
-            onClick={generateQuestions}
-            disabled={isGenerating}
-            className="flex items-center gap-1.5 rounded px-2 py-1 text-xs text-muted-foreground hover:bg-secondary hover:text-foreground disabled:opacity-50"
-            title={t('notes_generate_questions_title')}
-          >
-            {isGenerating ? '...' : t('notes_generate_questions')}
-          </button>
-          <button
-            type="button"
             onClick={() => {
               const enabled = !showSpelling;
               setShowSpelling(enabled);
@@ -1211,45 +1154,6 @@ function EditorPanel() {
         ))}
       </div>
 
-      {showQuestionDialog && (
-        <div
-          className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4"
-          onMouseDown={() => setShowQuestionDialog(false)}
-        >
-          <div
-            className="w-full max-w-2xl rounded-xl border border-border bg-background p-6 shadow-2xl"
-            onMouseDown={(event) => event.stopPropagation()}
-          >
-            <h2 className="font-display text-xl font-semibold mb-4">{t('notes_generated_questions')}</h2>
-            <div className="max-h-96 overflow-y-auto space-y-3 mb-4">
-              {generatedQuestions.length === 0 ? (
-                <p className="text-sm text-muted-foreground">{t('notes_no_questions')}</p>
-              ) : (
-                generatedQuestions.map((q, i) => (
-                  <div key={i} className="p-4 rounded-lg border border-border bg-secondary/30">
-                    <p className="font-medium text-sm mb-2">{q.question}</p>
-                    <p className="text-sm text-muted-foreground">{q.answer}</p>
-                    <button
-                      onClick={() => insertQuestion(q)}
-                      className="mt-2 text-xs text-primary hover:underline"
-                    >
-                      {t('notes_insert')}
-                    </button>
-                  </div>
-                ))
-              )}
-            </div>
-            <div className="flex justify-end gap-2">
-              <button
-                onClick={() => setShowQuestionDialog(false)}
-                className="rounded-md border border-border px-4 py-2 text-sm hover:bg-secondary"
-              >
-                {t('close')}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </main>
   );
 }

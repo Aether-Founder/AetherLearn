@@ -6,8 +6,11 @@ INSERT INTO storage.buckets (id, name, public)
 VALUES ('artisan-inbox', 'artisan-inbox', false)
 ON CONFLICT (id) DO NOTHING;
 
--- Enable RLS for storage
-ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
+-- NOTE: RLS on storage.objects is already enabled by Supabase on hosted
+-- projects, and the table is owned by supabase_storage_admin — running
+-- ALTER TABLE ... ENABLE ROW LEVEL SECURITY here fails with
+-- "must be owner of table objects" (SQLSTATE 42501). It is intentionally
+-- omitted. Only the policies below are needed.
 
 -- Users can upload to artisan-inbox
 CREATE POLICY "Users can upload to artisan-inbox"

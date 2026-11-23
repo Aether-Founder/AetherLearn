@@ -8,6 +8,7 @@ import { useTranslation } from '@/lib/useTranslation';
 
 export function MobileBottomNav() {
   const pathname = usePathname();
+  const isMetalBg = pathname?.startsWith('/toetsweek2');
   const { t } = useTranslation();
 
   const navItems = [
@@ -19,7 +20,7 @@ export function MobileBottomNav() {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-lg border-t border-border md:hidden">
+    <nav className={cn('fixed bottom-0 left-0 right-0 z-50 border-t border-border md:hidden', isMetalBg ? 'bg-transparent' : 'bg-background/90 backdrop-blur-lg')}>
       <div className="flex items-center justify-around h-16 px-2">
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -43,7 +44,7 @@ export function MobileBottomNav() {
         })}
       </div>
       {/* Safe area for iPhone home indicator */}
-      <div className="h-[env(safe-area-inset-bottom)] bg-background" />
+      <div className={cn('h-[env(safe-area-inset-bottom)]', !isMetalBg && 'bg-background')} />
     </nav>
   );
 }

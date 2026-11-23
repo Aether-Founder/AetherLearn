@@ -12,6 +12,8 @@ import { supabase } from "@/lib/supabase/client";
 import { useActivityTracking } from "@/hooks/useActivityTracking";
 import { useTranslation } from "@/lib/useTranslation";
 import { getSubjectDisplayName } from "@/lib/subject-i18n";
+import MoltenMetal from "@/components/MoltenMetal";
+import { GlowLink } from "@/components/GlowLink";
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
@@ -59,7 +61,7 @@ export default function Home() {
   const { profile, loading: profileLoading } = useUserProfile();
   const { user, loading: userLoading } = useUser();
   const router = useRouter();
-  const { t, currentLanguage } = useTranslation();
+  const { t, currentLanguage, translationsReady } = useTranslation();
 
   useEffect(() => {
     setMounted(true);
@@ -128,28 +130,23 @@ export default function Home() {
   };
   const currentSchoolYear = getCurrentSchoolYear();
 
-  // Function to get a random greeting
-  const getGreeting = () => {
-    const now = new Date();
-    const hour = now.getHours();
-
-    // Time-based greetings
-    if (hour >= 6 && hour < 12) {
-      return t('lp_greeting_morning');
-    } else if (hour >= 12 && hour < 18) {
-      return t('lp_greeting_afternoon');
-    } else {
-      return t('lp_greeting_evening');
-    }
-  };
-
-  const greeting = useMemo(() => {
-    const timeGreeting = getGreeting();
+  // Greeting is rolled once per page load, after translations are ready,
+  // so it never changes on re-renders.
+  const [greeting, setGreeting] = useState<string | null>(null);
+  useEffect(() => {
+    if (greeting !== null || !translationsReady) return;
+    const hour = new Date().getHours();
+    const timeGreeting =
+      hour >= 6 && hour < 12
+        ? t('lp_greeting_morning')
+        : hour >= 12 && hour < 18
+          ? t('lp_greeting_afternoon')
+          : t('lp_greeting_evening');
     const options = [t('home_greeting_hello'), t('home_greeting_hi')];
     const randomOption = options[Math.floor(Math.random() * options.length)];
     // 70% chance for time-based greeting, 30% for Hallo/Hoi
-    return Math.random() < 0.7 ? timeGreeting : randomOption;
-  }, [t]);
+    setGreeting(Math.random() < 0.7 ? timeGreeting : randomOption);
+  }, [greeting, translationsReady, t]);
   const showName = true; // Always show name
 
   // Track if interactive greeting was shown today
@@ -400,10 +397,10 @@ export default function Home() {
         </>
       ) : (
         <>
-          <section className="grid gap-8 border-b border-border py-12 md:grid-cols-[1.4fr_1fr] md:items-end">
+          <section className="py-12">
             <div>
               <h1 className="font-display text-5xl font-semibold leading-[1.05]">
-                {showName ? `${greeting}, ${profile?.full_name?.split(' ')[0]}` : greeting}
+                {greeting ? (showName ? `${greeting}, ${profile?.full_name?.split(' ')[0]}` : greeting) : '\u00A0'}
               </h1>
               {showInteractive && (
                 <div className="mt-4 flex gap-4">
@@ -447,22 +444,56 @@ export default function Home() {
                   ? t('home_due_cards', undefined, { count: totalDue })
                   : t('home_no_due_cards')}
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href="/daily-quiz"
-                  className="inline-flex h-10 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-                >
-                  Daily quiz
-                </Link>
-              </div>
             </div>
-
-            <dl className="grid grid-cols-3 gap-6 md:border-l md:border-border md:pl-8">
-              <Stat value={String(totalSets)} label="Sets" />
-              <Stat value={String(visibleSubjectCount)} label={t('home_stat_subjects')} />
-              <Stat value={String(totalDue)} label={t('home_stat_due')} />
-            </dl>
           </section>
+
+          <div className="relative -mx-6 overflow-hidden">
+            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+              <MoltenMetal
+                colors={['#0A1633', '#1D4ED8', '#38BDF8']}
+                coreColor="#DBEAFE"
+                backgroundColor="transparent"
+                speed={0.35}
+                scale={4}
+                detail={3}
+                glow={1.6}
+                thickness={1}
+                haze={0.75}
+                mouseInteraction={false}
+                flareOnClick={false}
+                lightMode={false}
+                swirl={1}
+                turbulence={0.2}
+                brightness={1.3}
+                colorMode="molten"
+                rotation={0}
+                offsetX={0}
+                offsetY={0}
+                drift={0}
+                grain={0.05}
+                opacity={1}
+                intro
+                mouseStrength={0}
+                paused={false}
+                dpr={2}
+              />
+            </div>
+            <div className="relative flex justify-center px-6 py-12">
+              <GlowLink
+                href="/toetsweek2"
+                className="glow-card-sm relative inline-flex h-20 items-center overflow-hidden rounded-2xl border border-white/20 bg-gradient-to-b from-white/[0.08] to-white/[0.02] px-14 text-xl font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),inset_0_-1px_0_rgba(255,255,255,0.06),0_12px_40px_-12px_rgba(0,0,0,0.45)] backdrop-blur-sm transition-transform hover:scale-[1.03]"
+              >
+                <span className="tw2-shimmer" aria-hidden="true" />
+                <span className="relative z-10">{t('testweek2_btn')}</span>
+              </GlowLink>
+            </div>
+          </div>
+
+          <dl className="mt-10 grid grid-cols-3 gap-6 md:ml-auto md:max-w-md md:border-l md:border-border md:pl-8">
+            <Stat value={String(totalSets)} label="Sets" />
+            <Stat value={String(visibleSubjectCount)} label={t('home_stat_subjects')} />
+            <Stat value={String(totalDue)} label={t('home_stat_due')} />
+          </dl>
 
           <div className="flex flex-wrap items-center gap-2 py-6">
             <Chip active={subject === "All subjects"} onClick={() => setSubject("All subjects")}>

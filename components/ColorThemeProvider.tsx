@@ -132,10 +132,6 @@ export function ColorThemeProvider({ children }: { children: ReactNode }) {
     }
   }, [selectedTheme, mounted]);
 
-  if (!mounted) {
-    return null;
-  }
-
   return (
     <ColorThemeContext.Provider
       value={{

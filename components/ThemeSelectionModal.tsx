@@ -26,16 +26,9 @@ export function ThemeSelectionModal() {
   const [neverShowAgain, setNeverShowAgain] = useState(false);
 
   useEffect(() => {
-    // Check if user has already completed theme selection
-    const completed = localStorage.getItem(THEME_SELECTION_COMPLETED_KEY);
-    const skipped = localStorage.getItem(THEME_SELECTION_SKIPPED_KEY);
-
-    // Only show if neither completed nor explicitly skipped
-    if (!completed && !skipped) {
-      setIsOpen(true);
-    }
-
-    // Allow opening the picker on demand (e.g. from the instellingen page)
+    // The picker never auto-opens — it is only shown once during the
+    // signup/onboarding flow (via openThemePicker) or on demand from
+    // settings. Closing or skipping it means it never appears again.
     const handleOpenRequest = () => setIsOpen(true);
     window.addEventListener(OPEN_THEME_PICKER_EVENT, handleOpenRequest);
     return () => window.removeEventListener(OPEN_THEME_PICKER_EVENT, handleOpenRequest);
@@ -65,8 +58,7 @@ export function ThemeSelectionModal() {
   };
 
   const handleClose = () => {
-    // Just close the dialog without marking as skipped
-    // It will appear again on next visit
+    // Just close the dialog — it never auto-opens again anyway
     setIsOpen(false);
   };
 

@@ -9,7 +9,7 @@ import config from './config';
 // Zod schema for validation
 const DeckSchema = z.object({
   deck_title: z.string().min(1),
-  subject_id: z.string().uuid(),
+  subject_id: z.string().uuid().optional(),
   user_id: z.string().uuid(),
   queue_item_id: z.string().uuid(),
   cards: z.array(
@@ -21,6 +21,14 @@ const DeckSchema = z.object({
 });
 
 type DeckData = z.infer<typeof DeckSchema>;
+
+function slugify(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60);
+}
 
 export async function deliverDeck(filePath: string): Promise<void> {
   const spinner = ora('Delivering deck...').start();
@@ -47,17 +55,25 @@ export async function deliverDeck(filePath: string): Promise<void> {
       },
     });
 
-    // Insert into study_sets
+    // Insert into study_sets (slug is required and unique per user)
     spinner.text = 'Creating study set...';
+    const slug = `${slugify(deckData.deck_title) || 'artisan-deck'}-${deckData.queue_item_id.slice(0, 8)}`;
+
+    const studySetInsert: Record<string, unknown> = {
+      user_id: deckData.user_id,
+      title: deckData.deck_title,
+      description: `Gemaakt via Artisan Werkplaats`,
+      slug,
+      content_json: {},
+      is_public: false,
+    };
+    if (deckData.subject_id) {
+      studySetInsert.subject_id = deckData.subject_id;
+    }
+
     const { data: studySet, error: studySetError } = await supabase
       .from('study_sets')
-      .insert({
-        user_id: deckData.user_id,
-        subject_id: deckData.subject_id,
-        title: deckData.deck_title,
-        description: `Gemaakt via Artisan Werkplaats`,
-        is_public: false,
-      })
+      .insert(studySetInsert as any)
       .select()
       .single();
 
@@ -66,12 +82,15 @@ export async function deliverDeck(filePath: string): Promise<void> {
 
     spinner.text = 'Creating flashcards...';
 
-    // Bulk insert flashcards
+    // Bulk insert flashcards using the real schema:
+    // question / answer / number / order_index (see app/decks/page.tsx)
     const flashcards = deckData.cards.map((card, index) => ({
       study_set_id: studySet.id,
-      front: card.front,
-      back: card.back,
-      position: index,
+      question: card.front,
+      answer: card.back,
+      number: String(index + 1),
+      order_index: index,
+      metadata: {},
     }));
 
     const { error: flashcardsError } = await supabase
@@ -88,28 +107,40 @@ export async function deliverDeck(filePath: string): Promise<void> {
       .update({
         status: 'completed',
         result_deck_id: studySet.id,
+        card_count: deckData.cards.length,
       })
       .eq('id', deckData.queue_item_id);
 
     if (queueError) throw queueError;
 
-    // Move original file to archive
-    const originalJob = await supabase
-      .from('artisan_queue')
-      .select('user_id, file_name')
-      .eq('id', deckData.queue_item_id)
-      .single();
+    // Move the local source file to archive (non-fatal if missing)
+    try {
+      const { data: originalJob } = await supabase
+        .from('artisan_queue')
+        .select('user_id, file_name, storage_path')
+        .eq('id', deckData.queue_item_id)
+        .single();
 
-    if (originalJob.data) {
-      const originalPath = path.join(
-        config.workspace.inbox,
-        originalJob.data.user_id,
-        originalJob.data.file_name
-      );
+      if (originalJob?.storage_path) {
+        // Daemon saves files as inbox/{user_id}/{basename(storage_path)}
+        const localFileName = path.basename(originalJob.storage_path);
+        const originalPath = path.join(
+          config.workspace.inbox,
+          originalJob.user_id,
+          localFileName
+        );
+        const archivePath = path.join(
+          config.workspace.archive,
+          originalJob.user_id,
+          localFileName
+        );
 
-      const archivePath = path.join(config.workspace.archive, originalJob.data.file_name);
-      await fs.mkdir(path.dirname(archivePath), { recursive: true });
-      await fs.rename(originalPath, archivePath);
+        await fs.mkdir(path.dirname(archivePath), { recursive: true });
+        await fs.rename(originalPath, archivePath);
+        console.log(chalk.gray(`   Archived: ${archivePath}`));
+      }
+    } catch (archiveError: any) {
+      console.log(chalk.yellow(`   ⚠ Could not archive source file: ${archiveError.message}`));
     }
 
     spinner.succeed('Deck delivered successfully!');
@@ -132,12 +163,12 @@ export async function deliverDeck(filePath: string): Promise<void> {
   } catch (error: any) {
     spinner.fail('Failed to deliver deck');
     console.error(chalk.red('\n❌ Error:', error.message));
-    
+
     if (error.stack) {
       console.error(chalk.gray('\nStack trace:'));
       console.error(chalk.gray(error.stack));
     }
-    
+
     process.exit(1);
   }
 }
@@ -195,7 +226,7 @@ export async function getStatus(): Promise<void> {
     const typedItems = items as any[];
     const fileNames = typedItems.slice(0, 3).map(i => i.file_name).join(', ');
     const more = typedItems.length > 3 ? ` +${typedItems.length - 3} more` : '';
-    
+
     table.push([
       statusLabels[status] || status,
       typedItems.length.toString(),

@@ -1903,7 +1903,7 @@ export function StandaloneLearningPlatform({
 
       {/* ── Navbar ── */}
       {!hideNavbarHeader && (
-      <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-border bg-background">
         <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-8 px-8">
           {/* Logo */}
           <button
