@@ -1,8 +1,6 @@
 import { promises as fs } from 'fs';
-import path from 'path';
+import { resolveContentJsonPath } from '@/lib/content-page';
 import { getServerT } from '@/lib/i18n-server';
-
-const CONTENT_DIR = path.join(process.cwd(), 'content');
 
 export async function generateMetadata({ params }: { params: { page: string } }) {
   const t = await getServerT();
@@ -48,8 +46,15 @@ export default async function AIContentPage({ params }: { params: { page: string
   const { page } = params;
   const t = await getServerT();
 
-  // Construct the file path
-  const filePath = path.join(CONTENT_DIR, `${page}.json`);
+  // Strict allowlist: only '<slug>.json' inside content/ — no traversal.
+  const filePath = resolveContentJsonPath(page);
+  if (!filePath) {
+    return (
+      <div>
+        <h1>{t('content_not_found', "Content not found")}</h1>
+      </div>
+    );
+  }
 
   // Check if file exists
   try {

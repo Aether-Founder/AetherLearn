@@ -2,7 +2,8 @@
 .env
 .env.local
 .env.*
-!.env_for_vercel
+.env_for_vercel
+.env*.local
 
 # Dependencies
 node_modules/
@@ -42,3 +43,8 @@ htmlcov/
 # The deployable, lossless page chunks live in public/binas/ and *are* tracked.
 binas/binas.pdf
 tmp_i18n/
+
+# Local tool/junk artifacts
+.claude/
+nul
+%TEMP%*

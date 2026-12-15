@@ -284,13 +284,22 @@ export default function DailyQuizPage() {
     if (!user) return;
 
     try {
-      await supabase.from('foutenlogboek').insert({
+      // Canonical error-log table (migration 018, renamed to English columns
+      // by migration 036). The legacy 'foutenlogboek' table never existed in
+      // migrations, so writes silently failed.
+      const correctAnswer =
+        typeof question.correct_answer === 'string'
+          ? question.correct_answer
+          : JSON.stringify(question.correct_answer);
+      await supabase.from('error_log').insert({
         user_id: user.id,
+        subject: question.subject || 'general',
+        topic: question.topic || 'general',
         question: question.question,
-        topic: question.topic,
-        subject: question.subject,
-        status: 'new',
-        created_at: new Date().toISOString(),
+        my_answer: userAnswer,
+        correct_answer: correctAnswer || '',
+        error_type: 'daily-quiz',
+        review_status: 'new',
       });
     } catch (error) {
       console.error('Failed to log error:', error);

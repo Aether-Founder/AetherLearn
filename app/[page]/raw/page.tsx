@@ -1,8 +1,6 @@
 import { promises as fs } from 'fs';
-import path from 'path';
+import { resolveContentJsonPath } from '@/lib/content-page';
 import { getServerT } from '@/lib/i18n-server';
-
-const CONTENT_DIR = path.join(process.cwd(), 'content');
 
 export async function generateMetadata({ params }: { params: { page: string } }) {
   const t = await getServerT();
@@ -15,25 +13,29 @@ export default async function RawContentPage({ params }: { params: { page: strin
   const { page } = params;
   const t = await getServerT();
 
-  // Construct the file path
-  const filePath = path.join(CONTENT_DIR, `${page}.json`);
+  // Strict allowlist: only '<slug>.json' inside content/ — no traversal.
+  const filePath = resolveContentJsonPath(page);
+
+  const notFound = (
+    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <div className="text-center">
+        <h1 className="text-2xl font-bold text-foreground mb-2">
+          {t('content_not_found', "Content not found")}
+        </h1>
+        <p className="text-muted-foreground">
+          {t('content_file_missing', 'The content file "{page}.json" does not exist.', { page })}
+        </p>
+      </div>
+    </div>
+  );
+
+  if (!filePath) return notFound;
 
   // Check if file exists
   try {
     await fs.access(filePath);
   } catch {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-foreground mb-2">
-            {t('content_not_found', "Content not found")}
-          </h1>
-          <p className="text-muted-foreground">
-            {t('content_file_missing', 'The content file "{page}.json" does not exist.', { page })}
-          </p>
-        </div>
-      </div>
-    );
+    return notFound;
   }
 
   // Read the JSON file

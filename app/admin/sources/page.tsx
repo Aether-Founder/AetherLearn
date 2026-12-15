@@ -64,16 +64,23 @@ export default function AdminBronnenPage() {
     }
     setUploading(true);
     setMessage(null);
-    const safeName = file.name.replace(/[^\w.\-() ]+/g, '_');
-    const path = `${sid}/${Date.now()}_${safeName}`;
-    const { error } = await supabase.storage.from('bronnen').upload(path, file, {
-      upsert: false,
-      contentType: file.type || undefined,
-    });
-    setUploading(false);
-    if (error) {
-      setMessage(t('admin_upload_failed', undefined, { error: error.message }));
+    // Writes go through the admin API (service role) — the bronnen bucket no
+    // longer accepts direct client uploads (migration 040).
+    const form = new FormData();
+    form.append('subjectId', sid);
+    form.append('file', file);
+    try {
+      const res = await fetch('/api/admin/bronnen', { method: 'POST', body: form });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setMessage(t('admin_upload_failed', undefined, { error: body.error ?? `HTTP ${res.status}` }));
+        return;
+      }
+    } catch {
+      setMessage(t('admin_upload_failed', undefined, { error: 'network' }));
       return;
+    } finally {
+      setUploading(false);
     }
     setMessage(t('admin_uploaded_to', undefined, { name: file.name, path: `${sid}/` }));
     if (fileInputRef.current) fileInputRef.current.value = '';
@@ -82,9 +89,15 @@ export default function AdminBronnenPage() {
 
   const handleDelete = async (path: string) => {
     if (!confirm(t('admin_delete_confirm_file', undefined, { name: path.split('/').pop() ?? path }))) return;
-    const { error } = await supabase.storage.from('bronnen').remove([path]);
-    if (error) {
-      setMessage(t('admin_delete_failed_detail', undefined, { error: error.message }));
+    try {
+      const res = await fetch(`/api/admin/bronnen?path=${encodeURIComponent(path)}`, { method: 'DELETE' });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        setMessage(t('admin_delete_failed_detail', undefined, { error: body.error ?? `HTTP ${res.status}` }));
+        return;
+      }
+    } catch {
+      setMessage(t('admin_delete_failed_detail', undefined, { error: 'network' }));
       return;
     }
     void loadFiles(subjectId.trim());

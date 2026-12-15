@@ -2,42 +2,24 @@
 const fs = require('fs');
 const path = require('path');
 
-// Fallback Supabase config from the committed .env_for_vercel file.
-// Real env vars (e.g. Vercel project settings) always take precedence;
-// these fallbacks only apply when the vars are missing at build time.
+// Env vars are read ONLY from the process environment (Vercel project
+// settings locally via .env.local, which Next.js loads automatically).
+// A previous version fell back to parsing a committed .env_for_vercel file;
+// that file contained a plaintext admin password and has been removed from
+// the repo. Do NOT reintroduce file-based fallbacks for secrets.
 // NEXT_PUBLIC_* values are inlined into the client bundle during
 // `next build`, so a missing var cannot be fixed at runtime.
-function loadEnvFileFallback(file) {
-  try {
-    const content = fs.readFileSync(path.join(__dirname, file), 'utf8');
-    const vars = {};
-    for (const line of content.split(/\r?\n/)) {
-      const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
-      if (m) vars[m[1]] = m[2].replace(/^["']|["']$/g, '');
-    }
-    return vars;
-  } catch {
-    return {};
-  }
-}
-const envFileFallback = loadEnvFileFallback('.env_for_vercel');
 
-const resolvedSupabaseUrl =
-  process.env.NEXT_PUBLIC_SUPABASE_URL || envFileFallback.NEXT_PUBLIC_SUPABASE_URL || '';
-const resolvedSupabaseAnonKey =
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  envFileFallback.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  '';
+const resolvedSupabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+const resolvedSupabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 
 // Build-time env diagnostics — visible in the Vercel build log.
 console.log('[env-check] NEXT_PUBLIC_SUPABASE_URL:', resolvedSupabaseUrl || 'MISSING');
 console.log(
   '[env-check] NEXT_PUBLIC_SUPABASE_ANON_KEY:',
   resolvedSupabaseAnonKey
-    ? `set (length ${resolvedSupabaseAnonKey.length}, source: ${
-        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ? 'env' : 'env-file-fallback'
-      })`
-    : 'MISSING'
+    ? `set (length ${resolvedSupabaseAnonKey.length}, source: process.env)`
+    : 'MISSING — set it in Vercel project env vars or .env.local'
 );
 console.log(
   '[env-check] SUPABASE_SERVICE_ROLE_KEY:',

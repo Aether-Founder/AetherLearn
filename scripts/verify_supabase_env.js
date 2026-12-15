@@ -2,7 +2,7 @@
  * verify_supabase_env.js
  *
  * Verifies the Supabase env vars used by the app:
- *  1. Presence in .env.local / .env_for_vercel
+ *  1. Presence in the process env / .env.local (gitignored)
  *  2. URL format
  *  3. JWT structure of the anon key (project ref, role, expiry)
  *  4. LIVE check: calls the Supabase Auth API with the anon key to prove
@@ -28,8 +28,9 @@ function loadEnvFile(file) {
 }
 
 const local = loadEnvFile('.env.local');
-const forVercel = loadEnvFile('.env_for_vercel');
-const merged = { ...forVercel, ...local }; // .env.local wins (what `next dev` uses)
+// .env_for_vercel was removed from the repo (it contained a plaintext admin
+// password). Only gitignored local env files and real env vars are trusted.
+const merged = { ...process.env, ...local }; // .env.local wins over process.env for `next dev` parity
 
 let failures = 0;
 function check(name, ok, detail) {
@@ -54,7 +55,7 @@ async function main() {
   const anonKey = merged.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const serviceKey = merged.SUPABASE_SERVICE_ROLE_KEY;
 
-  check('NEXT_PUBLIC_SUPABASE_URL present', Boolean(url), url || 'missing in .env.local and .env_for_vercel');
+  check('NEXT_PUBLIC_SUPABASE_URL present', Boolean(url), url || 'missing in process env and .env.local');
   check('NEXT_PUBLIC_SUPABASE_ANON_KEY present', Boolean(anonKey), anonKey ? `length ${anonKey.length}` : 'missing');
   check('SUPABASE_SERVICE_ROLE_KEY present', Boolean(serviceKey && !serviceKey.includes('your_')), serviceKey ? 'set' : 'missing/placeholder');
 

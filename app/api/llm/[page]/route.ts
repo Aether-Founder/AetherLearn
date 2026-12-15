@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { promises as fs } from 'fs';
-import path from 'path';
-
-const CONTENT_DIR = path.join(process.cwd(), 'content');
+import { resolveContentJsonPath } from '@/lib/content-page';
 
 function jsonToPlainText(data: any, indent = 0): string {
   if (typeof data === 'string') {
@@ -38,8 +36,11 @@ export async function GET(request: NextRequest, { params }: { params: { page: st
   try {
     const { page } = params;
 
-    // Construct the file path
-    const filePath = path.join(CONTENT_DIR, `${page}.json`);
+    // Strict allowlist: only '<slug>.json' inside content/ — no traversal.
+    const filePath = resolveContentJsonPath(page);
+    if (!filePath) {
+      return NextResponse.json({ error: 'Invalid page' }, { status: 400 });
+    }
 
     // Check if file exists
     try {

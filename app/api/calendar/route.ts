@@ -37,7 +37,6 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   let requestBody: any = {};
-  let userId = 'local-user';
 
   try {
     requestBody = await request.json();
@@ -47,71 +46,27 @@ export async function POST(request: NextRequest) {
 
   try {
     const { client, user, error: authError } = await getRequestUser(request);
-    if (user) {
-      userId = user.id;
-    }
 
     if (authError || !user) {
-      // Fallback for guest mode / local session
-      const mockId = 'cal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
-      return NextResponse.json({
-        event: {
-          id: mockId,
-          userId,
-          title: requestBody.title || 'New appointment',
-          description: requestBody.description || '',
-          startDate: requestBody.startDate || new Date().toISOString(),
-          endDate: requestBody.endDate || new Date(Date.now() + 3600000).toISOString(),
-          allDay: requestBody.allDay === true,
-          location: requestBody.location || '',
-          eventType: requestBody.eventType || 'other',
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-        },
-      });
+      // Guests cannot persist events server-side. Return an explicit error
+      // instead of a fabricated event that looks saved but is silently dropped.
+      return NextResponse.json(
+        { error: 'Authentication required to create calendar events', guest: true },
+        { status: 401 }
+      );
     }
 
     const insert = createCalendarEventInsert(user.id, requestBody);
     const { data, error } = await client.from('calendar_events').insert(insert).select().single();
 
     if (error || !data) {
-      console.warn('Calendar DB insert warning (returning local event object):', error);
-      const mockId = 'cal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
-      return NextResponse.json({
-        event: {
-          id: mockId,
-          userId: user.id,
-          title: insert.title,
-          description: insert.description || '',
-          startDate: requestBody.startDate || new Date().toISOString(),
-          endDate: requestBody.endDate || new Date(Date.now() + 3600000).toISOString(),
-          allDay: insert.event_time === null,
-          location: insert.location || '',
-          eventType: insert.event_type || 'other',
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-        },
-      });
+      console.error('Calendar DB insert error:', error);
+      return NextResponse.json({ error: 'Failed to create calendar event' }, { status: 500 });
     }
 
     return NextResponse.json({ event: serializeCalendarEvent(data) });
   } catch (error) {
-    console.warn('POST calendar event error fallback:', error);
-    const mockId = 'cal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
-    return NextResponse.json({
-      event: {
-        id: mockId,
-        userId,
-        title: requestBody.title || 'New appointment',
-        description: requestBody.description || '',
-        startDate: requestBody.startDate || new Date().toISOString(),
-        endDate: requestBody.endDate || new Date(Date.now() + 3600000).toISOString(),
-        allDay: requestBody.allDay === true,
-        location: requestBody.location || '',
-        eventType: requestBody.eventType || 'other',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      },
-    });
+    console.error('POST calendar event error:', error);
+    return NextResponse.json({ error: 'Failed to create calendar event' }, { status: 500 });
   }
 }
