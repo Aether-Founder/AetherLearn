@@ -1,0 +1,377 @@
+{
+  "id": "engels-irregular-verbs-na-r",
+  "title": "Irregular verbs - Irregular verbs na r",
+  "description": "73 kaarten",
+  "subject": "engels",
+  "subjectName": "Engels",
+  "chapterId": "irregular-verbs",
+  "chapterTitle": "Irregular verbs",
+  "paragraphId": "na-r",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "scheuren",
+      "definition": "tear tore torn"
+    },
+    {
+      "id": "c-2",
+      "term": "schieten",
+      "definition": "shoot shot shot"
+    },
+    {
+      "id": "c-3",
+      "term": "schijnen",
+      "definition": "shine shone shone"
+    },
+    {
+      "id": "c-4",
+      "term": "schrijven",
+      "definition": "write wrote written"
+    },
+    {
+      "id": "c-5",
+      "term": "schudden",
+      "definition": "shake shook shaken"
+    },
+    {
+      "id": "c-6",
+      "term": "slaan",
+      "definition": "strike struck struck"
+    },
+    {
+      "id": "c-7",
+      "term": "slaan",
+      "definition": "beat beat beaten"
+    },
+    {
+      "id": "c-8",
+      "term": "slaan",
+      "definition": "hit hit hit"
+    },
+    {
+      "id": "c-9",
+      "term": "slapen",
+      "definition": "sleep slept slept"
+    },
+    {
+      "id": "c-10",
+      "term": "sluiten",
+      "definition": "shut shut shut"
+    },
+    {
+      "id": "c-11",
+      "term": "snijden",
+      "definition": "cut cut cut"
+    },
+    {
+      "id": "c-12",
+      "term": "spellen",
+      "definition": "spell spelt, spelled spelt, spelled"
+    },
+    {
+      "id": "c-13",
+      "term": "splijten",
+      "definition": "split split split"
+    },
+    {
+      "id": "c-14",
+      "term": "spreken",
+      "definition": "speak spoke spoken"
+    },
+    {
+      "id": "c-15",
+      "term": "springen",
+      "definition": "leap leapt, leaped leapt, leaped"
+    },
+    {
+      "id": "c-16",
+      "term": "staan",
+      "definition": "stand stood stood"
+    },
+    {
+      "id": "c-17",
+      "term": "steken",
+      "definition": "sting stung stung"
+    },
+    {
+      "id": "c-18",
+      "term": "stelen",
+      "definition": "steal stole stolen"
+    },
+    {
+      "id": "c-19",
+      "term": "stijgen",
+      "definition": "rise rose risen"
+    },
+    {
+      "id": "c-20",
+      "term": "stinken",
+      "definition": "stink stank stunk"
+    },
+    {
+      "id": "c-21",
+      "term": "sturen",
+      "definition": "drive drove driven"
+    },
+    {
+      "id": "c-22",
+      "term": "tekenen",
+      "definition": "draw drew drawn"
+    },
+    {
+      "id": "c-23",
+      "term": "terugtrekken",
+      "definition": "withdraw withdrew withdrawn"
+    },
+    {
+      "id": "c-24",
+      "term": "tonen",
+      "definition": "show showed shown"
+    },
+    {
+      "id": "c-25",
+      "term": "uitgeven",
+      "definition": "spend spent spent"
+    },
+    {
+      "id": "c-26",
+      "term": "uitzenden",
+      "definition": "broadcast broadcast broadcast"
+    },
+    {
+      "id": "c-27",
+      "term": "vallen",
+      "definition": "fall fell fallen"
+    },
+    {
+      "id": "c-28",
+      "term": "vangen",
+      "definition": "catch caught caught"
+    },
+    {
+      "id": "c-29",
+      "term": "vasthouden",
+      "definition": "hold held held"
+    },
+    {
+      "id": "c-30",
+      "term": "vastklampen",
+      "definition": "cling clung clung"
+    },
+    {
+      "id": "c-31",
+      "term": "vechten",
+      "definition": "fight fought fought"
+    },
+    {
+      "id": "c-32",
+      "term": "vegen",
+      "definition": "sweep swept swept"
+    },
+    {
+      "id": "c-33",
+      "term": "verbergen",
+      "definition": "hide hid hidden"
+    },
+    {
+      "id": "c-34",
+      "term": "verbieden",
+      "definition": "forbid forbade forbidden"
+    },
+    {
+      "id": "c-35",
+      "term": "verbouwen",
+      "definition": "grow grew grown"
+    },
+    {
+      "id": "c-36",
+      "term": "verdragen",
+      "definition": "bear bore borne"
+    },
+    {
+      "id": "c-37",
+      "term": "vergeten",
+      "definition": "forget forgot forgotten"
+    },
+    {
+      "id": "c-38",
+      "term": "vergeven",
+      "definition": "forgive forgave forgiven"
+    },
+    {
+      "id": "c-39",
+      "term": "verhuren",
+      "definition": "let let let"
+    },
+    {
+      "id": "c-40",
+      "term": "verkopen",
+      "definition": "sell sold sold"
+    },
+    {
+      "id": "c-41",
+      "term": "verlaten",
+      "definition": "leave left left"
+    },
+    {
+      "id": "c-42",
+      "term": "verliezen",
+      "definition": "lose lost lost"
+    },
+    {
+      "id": "c-43",
+      "term": "verslaan",
+      "definition": "beat beat beaten"
+    },
+    {
+      "id": "c-44",
+      "term": "verstaan",
+      "definition": "understand understood understood"
+    },
+    {
+      "id": "c-45",
+      "term": "vertellen",
+      "definition": "tell told told"
+    },
+    {
+      "id": "c-46",
+      "term": "verwennen",
+      "definition": "spoil spoilt, spoiled spoilt, spoiled"
+    },
+    {
+      "id": "c-47",
+      "term": "vinden",
+      "definition": "find found found"
+    },
+    {
+      "id": "c-48",
+      "term": "vliegen",
+      "definition": "fly flew flown"
+    },
+    {
+      "id": "c-49",
+      "term": "vloeken",
+      "definition": "swear swore sworn"
+    },
+    {
+      "id": "c-50",
+      "term": "voeden",
+      "definition": "feed fed fed"
+    },
+    {
+      "id": "c-51",
+      "term": "voelen",
+      "definition": "feel felt felt"
+    },
+    {
+      "id": "c-52",
+      "term": "voorspellen",
+      "definition": "forecast forecast forecast"
+    },
+    {
+      "id": "c-53",
+      "term": "waaien",
+      "definition": "blow blew blown"
+    },
+    {
+      "id": "c-54",
+      "term": "wakker worden",
+      "definition": "awake awoke awoken"
+    },
+    {
+      "id": "c-55",
+      "term": "wakker worden",
+      "definition": "wake up woke up woken up"
+    },
+    {
+      "id": "c-56",
+      "term": "wedden",
+      "definition": "bet bet bet"
+    },
+    {
+      "id": "c-57",
+      "term": "werpen",
+      "definition": "cast cast cast"
+    },
+    {
+      "id": "c-58",
+      "term": "werpen",
+      "definition": "throw threw thrown"
+    },
+    {
+      "id": "c-59",
+      "term": "weten",
+      "definition": "know knew known"
+    },
+    {
+      "id": "c-60",
+      "term": "winnen",
+      "definition": "win won won"
+    },
+    {
+      "id": "c-61",
+      "term": "worden",
+      "definition": "become became become"
+    },
+    {
+      "id": "c-62",
+      "term": "zeggen",
+      "definition": "say said said"
+    },
+    {
+      "id": "c-63",
+      "term": "zenden",
+      "definition": "send sent sent"
+    },
+    {
+      "id": "c-64",
+      "term": "zetten",
+      "definition": "put put put"
+    },
+    {
+      "id": "c-65",
+      "term": "zetten",
+      "definition": "set set set"
+    },
+    {
+      "id": "c-66",
+      "term": "zien",
+      "definition": "see saw seen"
+    },
+    {
+      "id": "c-67",
+      "term": "zijn",
+      "definition": "be was, were been"
+    },
+    {
+      "id": "c-68",
+      "term": "zingen",
+      "definition": "sing sang sung"
+    },
+    {
+      "id": "c-69",
+      "term": "zinken",
+      "definition": "sink sank sunk"
+    },
+    {
+      "id": "c-70",
+      "term": "zitten",
+      "definition": "sit sat sat"
+    },
+    {
+      "id": "c-71",
+      "term": "zoeken",
+      "definition": "seek sought sought"
+    },
+    {
+      "id": "c-72",
+      "term": "zwemmen",
+      "definition": "swim swam swum"
+    },
+    {
+      "id": "c-73",
+      "term": "zweren",
+      "definition": "swear swore sworn"
+    }
+  ]
+}

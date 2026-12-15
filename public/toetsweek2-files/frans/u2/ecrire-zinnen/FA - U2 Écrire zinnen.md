@@ -1,0 +1,10 @@
+Het gaat om een vrouw van 30 jaar. = Il s'agit d'une femme de 30 ans.
+Zij is 1,75 m lang. = Elle mesure environ 1m75.
+Zij heeft blond / bruin / grijs / kort / lang haar. = Elle a les cheveux blonds / bruns / blancs / courts / longs.
+De man is heel mager en kaal. = L'homme est très maigre et chauve.
+Hij heeft zijn bril verloren. = Il a perdu ses lunettes.
+Hij droeg ook een donkerblauw jack en witte sportschoenen. = Il portait aussi un blouson bleu marine et des baskets blanches.
+Hij droeg een groene pet met de letters NY. = Il portait une casquette verte avec les lettres NY.
+Het gebeurde gisteravond, maandag 13 oktober, tegen 22.00 uur. = Ça s'est passé hier soir, lundi 13 octobre, vers 22h00.
+Iemand heeft een zwarte fiets in de fietsenstalling van het station gestolen. = Quelqu'un a volé un vélo noir dans le garage à vélos de la gare.
+De politie vraagt u contact op te nemen. = La police vous demande de la contacter.

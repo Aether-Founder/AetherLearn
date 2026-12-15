@@ -1,0 +1,287 @@
+{
+  "sourceDir": "Engels",
+  "chapters": [
+    {
+      "id": "irregular-verbs",
+      "title": "Irregular verbs",
+      "order": 1,
+      "paragraphs": [
+        {
+          "id": "na-r",
+          "title": "Irregular verbs na r",
+          "files": [
+            "Irregular Verbs/Irregular Verbs na r.md"
+          ]
+        },
+        {
+          "id": "t-m-r",
+          "title": "Irregular verbs t-m-r",
+          "files": [
+            "Irregular Verbs/Irregular Verbs t-m r.md"
+          ]
+        },
+        {
+          "id": "geheel",
+          "title": "Irregular verbs (geheel)",
+          "files": [
+            "Irregular Verbs/Irregular verbs geheel.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leiden-lijst-tw2",
+      "title": "Leiden lijst (TW2)",
+      "order": 2,
+      "paragraphs": [
+        {
+          "id": "bladzijde-12",
+          "number": "12",
+          "title": "Bladzijde 12",
+          "files": [
+            "Leiden Lijst/Leiden Lijst TW2/EN - Bladzijde 12 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-13",
+          "number": "13",
+          "title": "Bladzijde 13",
+          "files": [
+            "Leiden Lijst/Leiden Lijst TW2/EN - Bladzijde 13 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-14",
+          "number": "14",
+          "title": "Bladzijde 14",
+          "files": [
+            "Leiden Lijst/Leiden Lijst TW2/EN - Bladzijde 14 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-15",
+          "number": "15",
+          "title": "Bladzijde 15",
+          "files": [
+            "Leiden Lijst/Leiden Lijst TW2/EN - Bladzijde 15 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-16",
+          "number": "16",
+          "title": "Bladzijde 16",
+          "files": [
+            "Leiden Lijst/Leiden Lijst TW2/EN - Bladzijde 16 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-17",
+          "number": "17",
+          "title": "Bladzijde 17",
+          "files": [
+            "Leiden Lijst/Leiden Lijst TW2/EN - Bladzijde 17 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-18",
+          "number": "18",
+          "title": "Bladzijde 18",
+          "files": [
+            "Leiden Lijst/Leiden Lijst TW2/EN - Bladzijde 18 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-19",
+          "number": "19",
+          "title": "Bladzijde 19",
+          "files": [
+            "Leiden Lijst/Leiden Lijst TW2/EN - Bladzijde 19 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-20",
+          "number": "20",
+          "title": "Bladzijde 20",
+          "files": [
+            "Leiden Lijst/Leiden Lijst TW2/EN - Bladzijde 20 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-21",
+          "number": "21",
+          "title": "Bladzijde 21",
+          "files": [
+            "Leiden Lijst/Leiden Lijst TW2/EN - Bladzijde 21 Leiden lijst.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leiden-lijst-geheel",
+      "title": "Leiden lijst (geheel)",
+      "order": 3,
+      "paragraphs": [
+        {
+          "id": "bladzijde-2",
+          "number": "2",
+          "title": "Bladzijde 2",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 2 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-3",
+          "number": "3",
+          "title": "Bladzijde 3",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 3 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-4",
+          "number": "4",
+          "title": "Bladzijde 4",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 4 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-5",
+          "number": "5",
+          "title": "Bladzijde 5",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 5 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-6",
+          "number": "6",
+          "title": "Bladzijde 6",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 6 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-7",
+          "number": "7",
+          "title": "Bladzijde 7",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 7 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-8",
+          "number": "8",
+          "title": "Bladzijde 8",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 8 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-9",
+          "number": "9",
+          "title": "Bladzijde 9",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 9 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-10",
+          "number": "10",
+          "title": "Bladzijde 10",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 10 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-11",
+          "number": "11",
+          "title": "Bladzijde 11",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 11 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-12",
+          "number": "12",
+          "title": "Bladzijde 12",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 12 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-13",
+          "number": "13",
+          "title": "Bladzijde 13",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 13 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-14",
+          "number": "14",
+          "title": "Bladzijde 14",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 14 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-15",
+          "number": "15",
+          "title": "Bladzijde 15",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 15 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-16",
+          "number": "16",
+          "title": "Bladzijde 16",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 16 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-17",
+          "number": "17",
+          "title": "Bladzijde 17",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 17 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-18",
+          "number": "18",
+          "title": "Bladzijde 18",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 18 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-19",
+          "number": "19",
+          "title": "Bladzijde 19",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 19 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-20",
+          "number": "20",
+          "title": "Bladzijde 20",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 20 Leiden lijst.md"
+          ]
+        },
+        {
+          "id": "bladzijde-21",
+          "number": "21",
+          "title": "Bladzijde 21",
+          "files": [
+            "Leiden Lijst/Leiden Lijst geheel/EN - Bladzijde 21 Leiden lijst.md"
+          ]
+        }
+      ]
+    }
+  ]
+}

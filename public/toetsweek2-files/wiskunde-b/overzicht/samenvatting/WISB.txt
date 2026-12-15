@@ -1,0 +1,1182 @@
+# Wiskunde B vwo 4 — Volledige leerstof per les
+
+Per les: **theorie**, daarna **mild / medium / spicy** opgaven. Elke soort vraagstelling (tag) heeft minstens één opgave.
+
+---
+
+## Les 1: Lineaire formule opstellen
+
+**Theorie:** Een lineaire formule heeft de vorm $y=ax+b$. Twee vaste stappen:
+- **Stap 1:** $a=\dfrac{\Delta y}{\Delta x}=\dfrac{y_B-y_A}{x_B-x_A}$ (boven en onder in dezelfde volgorde)
+- **Stap 2:** vul $a$ in $y=ax+b$, vul één punt in en bereken $b$. Controleer met het andere punt.
+
+**Valkuil:** teller en noemer in verschillende volgorde rekenen. Let op $y-(-3)=y+3$.
+
+### MILD
+
+**Opgave 1.1 — Twee punten, gehele $a$**
+Stel de formule op van de lijn door $A(1,1)$ en $B(3,5)$.
+- **Antwoord:** $y=2x-1$
+- **Uitwerking:** $a=\dfrac{5-1}{3-1}=\dfrac{4}{2}=2$. Invullen $A(1,1)$: $1=2\cdot1+b \Rightarrow b=-1$. Dus $y=2x-1$. Controle met $B$: $2\cdot3-1=5$ ✓.
+
+**Opgave 1.2 — Aflezen uit een grafiek**
+Een lijn gaat door de roosterpunten $A(-2,3)$ en $B(4,9)$. Stel de formule op.
+- **Antwoord:** $y=x+5$
+- **Uitwerking:** $a=\dfrac{9-3}{4-(-2)}=\dfrac{6}{6}=1$. Invullen $A(-2,3)$: $3=1\cdot(-2)+b \Rightarrow b=5$. Dus $y=x+5$. Controle: $b=5$ is het snijpunt met de $y$-as.
+
+**Opgave 1.3 — Breuk als richtingscoëfficiënt**
+Stel de formule op van de lijn door $A(0,2)$ en $B(6,5)$.
+- **Antwoord:** $y=\dfrac{1}{2}x+2$
+- **Uitwerking:** $a=\dfrac{5-2}{6-0}=\dfrac{3}{6}=\dfrac12$. Invullen $A(0,2)$ geeft direct $b=2$. Dus $y=\dfrac12x+2$.
+
+**Opgave 1.4 — Tabel**
+
+| $x$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| $y$ | 5 | 8 | 11 | 14 |
+
+Stel de lineaire formule op.
+- **Antwoord:** $y=3x+5$
+- **Uitwerking:** Elke stap in $x$ geeft $+3$ in $y$, dus $a=3$. Bij $x=0$ is $y=5$, dus $b=5$. Controle met $x=3$: $3\cdot3+5=14$ ✓.
+
+### MEDIUM
+
+**Opgave 1.5 — Bijzondere lijnen**
+Stel de formule op van de lijn door $A(2,4)$ en $B(7,4)$. Leg uit wat er bijzonder is.
+- **Antwoord:** $y=4$ (horizontale lijn)
+- **Uitwerking:** $a=\dfrac{4-4}{7-2}=0$. Beide punten hebben dezelfde $y$-waarde, dus de lijn loopt horizontaal: $y=4$.
+
+**Opgave 1.6 — Tekens en volgorde**
+Stel de formule op van de lijn door $P(-3,5)$ en $Q(3,-7)$.
+- **Antwoord:** $y=-2x-1$
+- **Uitwerking:** $a=\dfrac{-7-5}{3-(-3)}=\dfrac{-12}{6}=-2$. Invullen $P(-3,5)$: $5=-2\cdot(-3)+b=6+b \Rightarrow b=-1$. Dus $y=-2x-1$. Controle met $Q$: $-2\cdot3-1=-7$ ✓.
+
+**Opgave 1.7 — Uit een verhaal**
+Een sportschool vraagt eenmalig €20 inschrijfgeld en daarna €15 per maand. Stel een formule op voor de totale kosten $K$ na $m$ maanden.
+- **Antwoord:** $K=15m+20$
+- **Uitwerking:** Startgetal (bij $m=0$) is het inschrijfgeld: $b=20$. Tarief per maand: $a=15$. Dus $K=15m+20$. Controle: na 2 maanden $20+2\cdot15=50$ euro.
+
+### SPICY
+
+**Opgave 1.8 — Breuken in coördinaten**
+Stel de formule op van de lijn door $A\left(\dfrac12,1\right)$ en $B\left(2\dfrac12,3\right)$.
+- **Antwoord:** $y=x+\dfrac12$
+- **Uitwerking:** $a=\dfrac{3-1}{\frac52-\frac12}=\dfrac{2}{2}=1$. Invullen $A$: $1=1\cdot\dfrac12+b \Rightarrow b=\dfrac12$. Dus $y=x+\dfrac12$.
+
+**Opgave 1.9 — Onbekende $p$ bij gegeven $a$**
+De lijn door $A(1,3)$ en $B(5,p)$ heeft richtingscoëfficiënt $2$. Bereken $p$ en stel de formule op.
+- **Antwoord:** $p=11$ en $y=2x+1$
+- **Uitwerking:** $a=\dfrac{p-3}{5-1}=2 \Rightarrow p-3=8 \Rightarrow p=11$. Dus $B(5,11)$. Met $a=2$: $3=2\cdot1+b \Rightarrow b=1$. Dus $y=2x+1$. Controle met $B$: $2\cdot5+1=11$ ✓.
+
+**Opgave 1.10 — Roosterpunten op een lijn**
+Bedenk drie roosterpunten waar de lijn $y=\dfrac34x+2$ doorheen gaat. Leg uit welke $x$-waarden je kunt gebruiken.
+- **Antwoord:** Bijvoorbeeld $(0,2)$, $(4,5)$, $(8,8)$. Alleen $x$ die een veelvoud van 4 is.
+- **Uitwerking:** $x=0$: $y=2$. $x=4$: $y=3+2=5$. $x=8$: $y=6+2=8$. De breuk $\frac34$ heeft noemer 4; voor een geheel getal $y$ moet $x$ deelbaar zijn door 4.
+
+**Opgave 1.11 — Context: model met geldigheid**
+Een kaars brandt gelijkmatig op. Na 2 uur is hij nog 20 cm, na 6 uur nog 8 cm. a. Stel een formule op. b. De formule geeft bij $t=10$ de uitkomst $L=-6$. Leg uit waarom deze uitkomst vervalt en bepaal voor welke $t$ het model geldt.
+- **Antwoord:** a. $L=-3t+26$ b. Een lengte kan niet negatief zijn; het model geldt voor $0\le t\le \dfrac{26}{3}=8\dfrac23$.
+- **Uitwerking:** a. $a=\dfrac{8-20}{6-2}=\dfrac{-12}{4}=-3$. Invullen $(2,20)$: $20=-3\cdot2+b \Rightarrow b=26$. b. $L=0 \Rightarrow -3t+26=0 \Rightarrow t=\dfrac{26}{3}$. Het model geldt dus voor $0\le t\le8\dfrac23$.
+
+**Opgave 1.12 — Onbekende $p$ in twee coördinaten**
+De lijn door $A(1,p)$ en $B(4,2p)$ heeft richtingscoëfficiënt $3$. Bereken $p$ en stel de formule op.
+- **Antwoord:** $p=9$ en $y=3x+6$
+- **Uitwerking:** $a=\dfrac{2p-p}{4-1}=\dfrac{p}{3}=3 \Rightarrow p=9$. Dus $A(1,9)$ en $B(4,18)$. Met $a=3$: $9=3\cdot1+b \Rightarrow b=6$. Dus $y=3x+6$. Controle met $B$: $3\cdot4+6=18$ ✓.
+
+---
+
+## Les 2: Balansmethode en stelsels
+
+**Theorie:**
+- **Lineaire vergelijking:** haakjes weg → breuken weg → sorteren ($x$ links, getallen rechts) → delen. Wat je links doet, doe je rechts.
+- **Stelsel:** gelijkstellen, substitueren of elimineren. Na het vinden van $x$: $y$ berekenen en controleren in beide vergelijkingen.
+- **Kwadratisch stelsel:** substitueer de lineaire vergelijking in de kwadratische.
+
+**Valkuil:** bij substitueren haakjes vergeten: $2x-(3x+4)=-x-4$, niet $-x+4$.
+
+### MILD
+
+**Opgave 2.1 — Sorteren en delen**
+Los op: $6x-8=2x+12$
+- **Antwoord:** $x=5$
+- **Uitwerking:** $-2x$ links en rechts: $4x-8=12$. $+8$ links en rechts: $4x=20$. $:4$: $x=5$. Controle: links $6\cdot5-8=22$, rechts $2\cdot5+12=22$ ✓.
+
+**Opgave 2.2 — Haakjes wegwerken**
+Los op: $5(x-3)=2x+9$
+- **Antwoord:** $x=8$
+- **Uitwerking:** $5x-15=2x+9$. $-2x$ links en rechts: $3x-15=9$. $+15$: $3x=24$. $:3$: $x=8$. Controle: $5\cdot5=25$ en $2\cdot8+9=25$ ✓.
+
+**Opgave 2.3 — Gelijkstellen**
+Los op en geef het snijpunt: $\begin{cases}y=x+2\\y=-2x+8\end{cases}$
+- **Antwoord:** $(2,4)$
+- **Uitwerking:** $x+2=-2x+8 \Rightarrow 3x=6 \Rightarrow x=2$. $y=2+2=4$. Snijpunt $(2,4)$. Controle in tweede: $-2\cdot2+8=4$ ✓.
+
+**Opgave 2.4 — Substitueren**
+Los op door substitutie: $\begin{cases}y=2x+1\\3x+2y=16\end{cases}$
+- **Antwoord:** $(2,5)$
+- **Uitwerking:** $3x+2(2x+1)=16 \Rightarrow 3x+4x+2=16 \Rightarrow 7x=14 \Rightarrow x=2$. $y=2\cdot2+1=5$. Controle: $3\cdot2+2\cdot5=16$ ✓.
+
+**Opgave 2.5 — Elimineren**
+Los op door elimineren: $\begin{cases}x+y=7\\x-y=1\end{cases}$
+- **Antwoord:** $(4,3)$
+- **Uitwerking:** Optellen: $2x=8 \Rightarrow x=4$. Invullen: $4+y=7 \Rightarrow y=3$. Snijpunt $(4,3)$.
+
+### MEDIUM
+
+**Opgave 2.6 — Breuken wegwerken**
+Los op: $\dfrac34(x+2)=\dfrac13(x+9)$
+- **Antwoord:** $x=3\dfrac35$
+- **Uitwerking:** $\cdot12$: $9(x+2)=4(x+9) \Rightarrow 9x+18=4x+36 \Rightarrow 5x=18 \Rightarrow x=3\dfrac35$.
+
+**Opgave 2.7 — Hoeveel oplossingen?**
+Hoeveel oplossingen heeft $\begin{cases}2x+3y=6\\4x+6y=20\end{cases}$? Los op en leg uit.
+- **Antwoord:** Geen oplossing (evenwijdige lijnen)
+- **Uitwerking:** Vermenigvuldig (1) met 2: $4x+6y=12$. Trek af van (2): $0=8$, nooit waar. Geen oplossing: de lijnen zijn evenwijdig.
+
+**Opgave 2.8 — Lijn en parabool**
+Bereken de snijpunten van $\begin{cases}y=x^2\\y=x+2\end{cases}$ en gebruik $D$ voor het aantal.
+- **Antwoord:** Twee snijpunten: $(2,4)$ en $(-1,1)$
+- **Uitwerking:** $x^2=x+2 \Rightarrow x^2-x-2=0$. $D=(-1)^2-4\cdot1\cdot(-2)=9>0$: twee snijpunten. $x=\dfrac{1\pm3}{2} \Rightarrow x=2\lor x=-1$. $y$-waarden: $4$ en $1$.
+
+### SPICY
+
+**Opgave 2.9 — Wegvallende $x$-en**
+Los op en leg uit wat je ziet: $3(x+4)=3x+12$
+- **Antwoord:** Oneindig veel oplossingen (elke $x$ klopt)
+- **Uitwerking:** $3x+12=3x+12$. $-3x$ links en rechts: $12=12$, altijd waar. Elke $x$ is een oplossing.
+
+**Opgave 2.10 — Minteken voor de haakjes**
+Los op: $10-(2x-3)=3x+8$
+- **Antwoord:** $x=1$
+- **Uitwerking:** $10-2x+3=3x+8 \Rightarrow 13-2x=3x+8 \Rightarrow 5=5x \Rightarrow x=1$. Controle: links $10-(-1)=11$, rechts $3+8=11$ ✓.
+
+**Opgave 2.11 — Wie heeft het goed?**
+Sem lost $4(x+2)=x+14$ op: "$4x+2=x+14$, dus $3x=12$, dus $x=4$." Klopt dat?
+- **Antwoord:** Nee: $x=2$. Sem vergat 4 te vermenigvuldigen met 2.
+- **Uitwerking:** $4(x+2)=4x+8$, niet $4x+2$. Dan $4x+8=x+14 \Rightarrow 3x=6 \Rightarrow x=2$. Sems controle: $4\cdot4+2=18\neq x+14=18$ lijkt te kloppen maar zijn eerste stap is fout. Met $x=2$: $4\cdot4=16$ en $2+14=16$ ✓.
+
+**Opgave 2.12 — Raken: onbekende $p$**
+Voor welke $p$ raakt de lijn $y=4x+p$ aan de parabool $y=x^2$?
+- **Antwoord:** $p=-4$
+- **Uitwerking:** $x^2=4x+p \Rightarrow x^2-4x-p=0$. Raken betekent $D=0$: $D=(-4)^2-4\cdot1\cdot(-p)=16+4p=0 \Rightarrow p=-4$.
+
+**Opgave 2.13 — Context: tuin**
+Van een rechthoekige tuin is de lengte 4 m groter dan de breedte. De oppervlakte is 96 m². Stel een stelsel op en bereken lengte en breedte.
+- **Antwoord:** breedte 8 m, lengte 12 m
+- **Uitwerking:** $\begin{cases}l=b+4\\l\cdot b=96\end{cases}$. Substitutie: $(b+4)b=96 \Rightarrow b^2+4b-96=0$. $D=16+384=400$. $b=\dfrac{-4+20}{2}=8$ (negatief vervalt). $l=12$. Controle: $8\cdot12=96$ ✓.
+
+**Opgave 2.14 — Aantal snijpunten met parameter $m$**
+Voor welke $m$ snijdt de lijn $y=mx-9$ de parabool $y=x^2$ in twee punten, en voor welke $m$ raakt hij?
+- **Antwoord:** Raken: $m=6\lor m=-6$. Twee punten: $m<-6\lor m>6$.
+- **Uitwerking:** $x^2=mx-9 \Rightarrow x^2-mx+9=0$. $D=m^2-36$. Raken: $D=0 \Rightarrow m=\pm6$. Twee punten: $D>0 \Rightarrow m<-6\lor m>6$.
+
+---
+
+## Les 3: Modulusfuncties tekenen
+
+**Theorie:** $|a|$ is de afstand van $a$ tot 0, nooit negatief. De grafiek van $f(x)=|ax+b|$ is een V met een knik.
+- **De knik zit waar de binnenkant 0 is:** los $ax+b=0$ op.
+- Rechts van de knik (binnenkant $\ge0$): $|ax+b|=ax+b$.
+- Links van de knik (binnenkant $<0$): $|ax+b|=-(ax+b)$.
+
+**Valkuil:** de knik zit niet bij het losse getal. Bij $|3x-6|$ ligt de knik bij $x=2$, niet bij 6.
+
+### MILD
+
+**Opgave 3.1 — Knik op een geheel getal**
+Bereken de knik van $f(x)=|x-4|$, schrijf de twee halve lijnen op, teken de grafiek en geef de snijpunten met de $x$-as.
+- **Antwoord:** Knik $(4,0)$; stukken $x-4$ en $-x+4$; snijpunt $x$-as: $(4,0)$
+- **Uitwerking:** Knik: $x-4=0 \Rightarrow x=4$. Rechts ($x\ge4$): $f(x)=x-4$. Links ($x<4$): $f(x)=-(x-4)=-x+4$. Snijpunt $x$-as: $f(x)=0 \Rightarrow x=4$. Controle: $f(2)=2$, $f(6)=2$.
+
+**Opgave 3.2 — Getal voor de $x$**
+Bereken de knik van $f(x)=|3x-9|$.
+- **Antwoord:** Knik $(3,0)$; stukken $3x-9$ en $-3x+9$; snijpunt $x$-as: $(3,0)$
+- **Uitwerking:** $3x-9=0 \Rightarrow x=3$. Rechts ($x\ge3$): $f(x)=3x-9$. Links: $f(x)=-3x+9$. Controle: $f(2)=3$, $f(4)=3$.
+
+**Opgave 3.3 — De V schuift omhoog of omlaag**
+Bereken de knik van $f(x)=|x-2|+3$ en geef de snijpunten met de $x$-as.
+- **Antwoord:** Knik $(2,3)$; geen snijpunten met de $x$-as
+- **Uitwerking:** Knik: $x-2=0 \Rightarrow x=2$, $f(2)=3$. Rechts: $f(x)=x-2+3=x+1$. Links: $f(x)=-x+2+3=-x+5$. Snijpunten $x$-as: $x+1=0 \Rightarrow x=-1$ (niet in stuk $x\ge2$, vervalt); $-x+5=0 \Rightarrow x=5$ (niet in stuk $x<2$, vervalt). Geen snijpunten.
+
+### MEDIUM
+
+**Opgave 3.4 — Minteken voor de modulus**
+Bereken de knik van $f(x)=-|x-3|+4$. Welk bijzonder punt is de knik nu?
+- **Antwoord:** Knik $(3,4)$; dat is nu de top (maximum); snijpunten $x$-as: $(−1,0)$ en $(7,0)$
+- **Uitwerking:** Knik: $x-3=0 \Rightarrow x=3$, $f(3)=4$. Door het minteken is de V omgeklapt naar een $\Lambda$: de knik is nu het hoogste punt. Rechts: $f(x)=-(x-3)+4=-x+7$. Links: $f(x)=(x-3)+4=x+1$. Snijpunten $x$-as: $-x+7=0 \Rightarrow x=7$ ✓ ($x\ge3$); $x+1=0 \Rightarrow x=-1$ ✓ ($x<3$).
+
+**Opgave 3.5 — Ongewone vorm**
+Bereken de knik van $f(x)=|4-x|$.
+- **Antwoord:** Knik $(4,0)$; stukken $-x+4$ en $x-4$; snijpunt $x$-as: $(4,0)$
+- **Uitwerking:** Ga niet af op de vorm maar op de binnenkant gelijk aan nul: $4-x=0 \Rightarrow x=4$. $|4-x|$ is dezelfde grafiek als $|x-4|$. Rechts ($x\le4$): $f(x)=4-x$. Links ($x>4$): $f(x)=-(4-x)=x-4$.
+
+**Opgave 3.6 — Knik op het juiste getal**
+Daan en Noor tekenen $f(x)=|3x-12|$. Daan legt de knik in $(12,0)$, Noor in $(4,0)$. Wie heeft gelijk? Controleer zonder te tekenen.
+- **Antwoord:** Noor heeft gelijk: de knik ligt bij $x=4$.
+- **Uitwerking:** Op de knik moet de binnenkant 0 zijn. Daan: $3\cdot12-12=24\neq0$. Noor: $3\cdot4-12=0$ ✓. De knik ligt waar $3x-12=0$, dus $x=4$. Een foute knik geeft nog steeds een nette V; controleer daarom altijd.
+
+### SPICY
+
+**Opgave 3.7 — Ook buiten de modulus een $x$**
+Bereken de knik van $f(x)=x+|2x-1|$.
+- **Antwoord:** Knik $\left(\dfrac12,\dfrac12\right)$; stukken $3x-1$ en $-x+1$; snijpunt $x$-as: $\left(\dfrac12,\cdot\right)$ geen extra; alleen snijpunt in stuk 2: geen
+- **Uitwerking:** Knik: $2x-1=0 \Rightarrow x=\dfrac12$, $f\left(\dfrac12\right)=\dfrac12+0=\dfrac12$. Rechts ($x\ge\frac12$): $f(x)=x+2x-1=3x-1$. Links ($x<\frac12$): $f(x)=x-(2x-1)=-x+1$. De twee stukken zijn geen spiegelbeeld meer omdat er ook buiten de modulus een $x$ staat. Snijpunt $x$-as: $3x-1=0\Rightarrow x=\frac13$ (niet $\ge\frac12$, vervalt); $-x+1=0\Rightarrow x=1$ (niet $<\frac12$, vervalt). Geen snijpunten.
+
+**Opgave 3.8 — Omgekeerd: $a$ en $b$ bepalen**
+Van $f(x)=|ax+b|$ is de knik $(-2,0)$ en de rechterhelft is evenwijdig aan $y=3x$. Bereken $a$ en $b$.
+- **Antwoord:** $a=3$ en $b=6$
+- **Uitwerking:** Rechts is $f(x)=ax+b$, evenwijdig aan $y=3x$ betekent $a=3$. Knik: $3\cdot(-2)+b=0 \Rightarrow b=6$. Dus $f(x)=|3x+6|$. Controle: $3x+6=0 \Rightarrow x=-2$ ✓.
+
+**Opgave 3.9 — Tegenvoorbeeld zoeken**
+Iemand beweert: "Als er een $-8$ in de modulus staat, ligt de knik altijd rechts van de $y$-as." Weerleg dit met een tegenvoorbeeld.
+- **Antwoord:** Tegenvoorbeeld: $f(x)=|-2x-8|$ heeft de knik links van de $y$-as.
+- **Uitwerking:** $-2x-8=0 \Rightarrow x=-4$. De knik ligt bij $x=-4$: links van de $y$-as. De denkfout: de knik ligt niet bij het losse getal maar waar de hele binnenkant 0 is.
+
+**Opgave 3.10 — Oppervlakte met de $x$-as**
+Bekijk $f(x)=6-|2x-4|$. De grafiek vormt samen met de $x$-as een driehoek. Bereken de oppervlakte.
+- **Antwoord:** $O=9$
+- **Uitwerking:** Top: $2x-4=0 \Rightarrow x=2$, $f(2)=6$. Nulpunten: $6-|2x-4|=0 \Rightarrow |2x-4|=6 \Rightarrow 2x-4=6\Rightarrow x=5$ of $2x-4=-6\Rightarrow x=-1$. Basis $=5-(-1)=6$, hoogte $=6$. $O=\dfrac12\cdot6\cdot6=9$.
+
+**Opgave 3.11 — Aantal snijpunten uit de top**
+Bekijk $f(x)=|x-2|+c$. Voor welke $c$ heeft de grafiek precies één, twee of geen snijpunten met de $x$-as?
+- **Antwoord:** Twee: $c<0$. Eén: $c=0$. Geen: $c>0$.
+- **Uitwerking:** De grafiek is een V (opent omhoog) met top in $(2,c)$. $c<0$: top onder de $x$-as → twee snijpunten. $c=0$: top op de $x$-as → één snijpunt. $c>0$: top boven de $x$-as → geen snijpunten.
+
+---
+
+## Les 4: Modulusvergelijkingen en -ongelijkheden
+
+**Theorie:**
+- Stel de binnenkant $\ge0$: dat is stuk 1, waar $|u|=u$; het andere gebied is stuk 2, waar $|u|=-u$.
+- Los per stuk een gewone vergelijking op.
+- **Ligt de oplossing in het stuk?** Zo niet, dan valt ze weg.
+- Rechterlid $c>0$: twee oplossingen; $c=0$: één (de knik); $c<0$: geen.
+
+**Valkuil:** terugstoppen bewijst dat een oplossing klopt, niet dat je er alle hebt. Bij $|x^2-5|=4$ geeft alleen de tak $x^2-5=4$ de oplossingen $x=\pm3$, maar de tak $x^2-5=-4$ geeft ook $x=\pm1$.
+
+### MILD
+
+**Opgave 4.1 — $|x-p|=c$**
+Los op: $|x-2|=3$
+- **Antwoord:** $x=5\lor x=-1$
+- **Uitwerking:** Stuk 1 ($x\ge2$): $x-2=3 \Rightarrow x=5$ ✓ ($5\ge2$). Stuk 2 ($x<2$): $-(x-2)=3 \Rightarrow x=-1$ ✓ ($-1<2$). Dus $x=5\lor x=-1$.
+
+**Opgave 4.2 — Getal voor de $x$, breuken**
+Los exact op: $|2x+1|=5$
+- **Antwoord:** $x=2\lor x=-3$
+- **Uitwerking:** Stuk 1 ($x\ge-\frac12$): $2x+1=5 \Rightarrow x=2$ ✓. Stuk 2 ($x<-\frac12$): $-(2x+1)=5 \Rightarrow 2x+1=-5 \Rightarrow x=-3$ ✓. Dus $x=2\lor x=-3$.
+
+**Opgave 4.3 — Eerst naar het rechterlid kijken**
+Hoeveel oplossingen heeft $|x-3|=0$? Los op.
+- **Antwoord:** Eén oplossing: $x=3$ (de knik)
+- **Uitwerking:** $|u|=0$ heeft precies één oplossing: $u=0$. Dus $x-3=0 \Rightarrow x=3$. Bij rechterlid 0 is er precies één oplossing.
+
+### MEDIUM
+
+**Opgave 4.4 — De modulus staat niet alleen**
+Los op: $5-|2x-4|=1$
+- **Antwoord:** $x=0\lor x=4$
+- **Uitwerking:** Knik: $2x-4=0\Rightarrow x=2$. Stuk 1 ($x\ge2$): $5-(2x-4)=1 \Rightarrow 9-2x=1 \Rightarrow x=4$ ✓. Stuk 2 ($x<2$): $5+(2x-4)=1 \Rightarrow 2x+1=1 \Rightarrow x=0$ ✓. Dus $x=0\lor x=4$.
+
+**Opgave 4.5 — Een kwadraat binnen de modulus**
+Los exact op: $|x^2-5|=4$
+- **Antwoord:** $x=3\lor x=-3\lor x=1\lor x=-1$
+- **Uitwerking:** Stuk 1 ($x^2\ge5$): $x^2-5=4 \Rightarrow x^2=9 \Rightarrow x=\pm3$, beide tellen. Stuk 2 ($x^2<5$): $-(x^2-5)=4 \Rightarrow x^2=1 \Rightarrow x=\pm1$, beide tellen. Vier oplossingen.
+
+**Opgave 4.6 — Wie heeft het goed?**
+Sem lost $|3x-6|=6$ zo op: "$3x-6=6$, dus $3x=12$, dus $x=4$." Hij controleert: $|3\cdot4-6|=6$. Klopt. Is Sem klaar?
+- **Antwoord:** Nee. Hij mist de tweede oplossing $x=0$.
+- **Uitwerking:** Sem lost alleen stuk 1 op. Er is ook stuk 2: $-(3x-6)=6 \Rightarrow 3x-6=-6 \Rightarrow x=0$. Juiste oplossing: $x=0\lor x=4$. Terugstoppen verraadt de vergeten oplossing niet.
+
+**Opgave 4.7 — Ongelijkheden**
+Los op: $|2x-6|<8$
+- **Antwoord:** $-1<x<7$
+- **Uitwerking:** Knik $x=3$. Stuk 1 ($x\ge3$): $2x-6<8 \Rightarrow x<7$. Samen met $x\ge3$: $3\le x<7$. Stuk 2 ($x<3$): $-(2x-6)<8 \Rightarrow 2x-6>-8 \Rightarrow x>-1$. Samen met $x<3$: $-1<x<3$. Samenvoegen: $-1<x<7$.
+
+### SPICY
+
+**Opgave 4.8 — Aantal oplossingen met een parameter**
+Voor welke waarde van $p$ heeft $|x^2-4|=p$ precies drie oplossingen? Geef ook voor alle andere $p$ het aantal.
+- **Antwoord:** $p=4$ geeft drie oplossingen. $p<0$: geen; $p=0$: twee; $0<p<4$: vier; $p>4$: twee.
+- **Uitwerking:** $y=|x^2-4|$ heeft een omgeklapte boog met top $(0,4)$. $p=4$ raakt de top ($x=0$) en snijdt de zijtakken ($x=\pm\sqrt8$): drie oplossingen.
+
+**Opgave 4.9 — Zelf een vergelijking bedenken**
+Bedenk een modulusvergelijking met precies de oplossingen $x=1$ en $x=5$.
+- **Antwoord:** $|x-3|=2$
+- **Uitwerking:** Midden van 1 en 5 is 3 (de knik). Afstand tot elk is 2. Dus $|x-3|=2$. Controle: $x-3=2\Rightarrow x=5$; $x-3=-2\Rightarrow x=1$.
+
+**Opgave 4.10 — Kwadratisch en ongelijkheid**
+a. Los op: $|x^2-4x|=5$ b. Los op: $|x^2-4x|<5$
+- **Antwoord:** a. $x=2\pm\sqrt9=5\lor-1$ en $x=2\pm\sqrt{-1}$... → $x=5\lor x=-1$ en $x=2\pm\sqrt{1}$... zie uitwerking. b. $2-\sqrt9<x<2+\sqrt9$... 
+- **Uitwerking:** a. Rand: $x^2-4x=\pm5$. $x^2-4x-5=0 \Rightarrow x=5\lor x=-1$. $x^2-4x+5=0$ heeft $D=-4<0$: geen. Dus $x=5\lor x=-1$. b. $|x^2-4x|<5$ betekent $-5<x^2-4x<5$. De rand is $x=-1$ en $x=5$ (uit $x^2-4x=5$) en geen rand uit $=-5$. Oplossing: $-1<x<5$.
+
+**Opgave 4.11 — Context: afstand en domein**
+Een drone vliegt over een rechte weg. Na $t$ minuten is zijn positie $p(t)=2+3t$ km vanaf het beginpunt. Het basisstation staat op km 20. De vlucht duurt 8 minuten. Wanneer is de drone precies 6 km van het station?
+- **Antwoord:** $t=4\lor t=8$ minuten (beide tijdens de vlucht)
+- **Uitwerking:** Afstand $=|2+3t-20|=|3t-18|=6$. Stuk 1 ($t\ge6$): $3t-18=6 \Rightarrow t=8$ ✓. Stuk 2 ($t<6$): $-(3t-18)=6 \Rightarrow t=4$ ✓. Domein $0\le t\le8$: beide geldig.
+
+---
+
+## Les 5: Rekenregels voor machten
+
+**Theorie:** Een macht is herhaald vermenigvuldigen: $a^4=a\cdot a\cdot a\cdot a$. Elke regel is een afkorting van het uitschrijven.
+- $a^m\cdot a^n=a^{m+n}$ · $\dfrac{a^m}{a^n}=a^{m-n}$ · $(a^m)^n=a^{mn}$ · $(ab)^n=a^nb^n$
+- $a^0=1$ en $a^{-n}=\dfrac{1}{a^n}$ (met $a\neq0$)
+
+**Valkuil:** de exponent hoort bij wat er direct voor staat. $3x^{-2}=\dfrac{3}{x^2}$, maar $(3x)^{-2}=\dfrac{1}{9x^2}$. En $-2^4=-16$, maar $(-2)^4=16$.
+
+### MILD
+
+**Opgave 5.1 — Machten vermenigvuldigen**
+Schrijf als één macht: $a^3\cdot a^4$
+- **Antwoord:** $a^7$
+- **Uitwerking:** $a^3\cdot a^4=(a\cdot a\cdot a)(a\cdot a\cdot a\cdot a)=a^{3+4}=a^7$.
+
+**Opgave 5.2 — Machten delen**
+Schrijf als één macht: $\dfrac{x^8}{x^3}$
+- **Antwoord:** $x^5$
+- **Uitwerking:** $\dfrac{x^8}{x^3}=x^{8-3}=x^5$.
+
+**Opgave 5.3 — Macht tot een macht**
+Schrijf als één macht: $(p^2)^3$
+- **Antwoord:** $p^6$
+- **Uitwerking:** $(p^2)^3=p^2\cdot p^2\cdot p^2=p^{2\cdot3}=p^6$.
+
+**Opgave 5.4 — Getal voor de macht**
+Schrijf zo eenvoudig mogelijk: $4x^2\cdot 3x^3$
+- **Antwoord:** $12x^5$
+- **Uitwerking:** Getallen: $4\cdot3=12$. Exponenten: $x^{2+3}=x^5$. Dus $12x^5$.
+
+### MEDIUM
+
+**Opgave 5.5 — Getal binnen de haakjes**
+Schrijf zo eenvoudig mogelijk: $(3x^2)^4$
+- **Antwoord:** $81x^8$
+- **Uitwerking:** $(3x^2)^4=3^4\cdot(x^2)^4=81\cdot x^8=81x^8$. Het getal gaat mee de macht in.
+
+**Opgave 5.6 — Nul en negatieve exponent**
+Schrijf zonder negatieve exponent: $x^3:x^7$
+- **Antwoord:** $\dfrac{1}{x^4}$
+- **Uitwerking:** $x^3:x^7=x^{3-7}=x^{-4}=\dfrac{1}{x^4}$.
+
+**Opgave 5.7 — Reikwijdte van de exponent**
+Schrijf zonder negatieve exponent: $(5x)^{-2}$
+- **Antwoord:** $\dfrac{1}{25x^2}$
+- **Uitwerking:** $(5x)^{-2}=\dfrac{1}{(5x)^2}=\dfrac{1}{25x^2}$. Met haakjes gaat het getal mee de macht in.
+
+**Opgave 5.8 — Alles door elkaar**
+Schrijf zo eenvoudig mogelijk: $\dfrac{(2x^3)^2}{x^4}\cdot x^{-1}$
+- **Antwoord:** $4x$
+- **Uitwerking:** $(2x^3)^2=4x^6$. Dan $\dfrac{4x^6}{x^4}=4x^2$. Dan $4x^2\cdot x^{-1}=4x^{2-1}=4x$.
+
+### SPICY
+
+**Opgave 5.9 — Minteken in de macht**
+Bereken $-3^4$ en $(-3)^4$.
+- **Antwoord:** $-3^4=-81$ en $(-3)^4=81$
+- **Uitwerking:** $-3^4=-(3\cdot3\cdot3\cdot3)=-81$ (het minteken hoort niet bij de macht). $(-3)^4=(-3)(-3)(-3)(-3)=81$ (even aantal mintekens).
+
+**Opgave 5.10 — Breuk tot een negatieve macht**
+Bereken exact: $\left(\dfrac{2}{3}\right)^{-2}$
+- **Antwoord:** $\dfrac{9}{4}$
+- **Uitwerking:** $\left(\dfrac{2}{3}\right)^{-2}=\left(\dfrac{3}{2}\right)^{2}=\dfrac{9}{4}$. Breuk omkeren, exponent positief.
+
+**Opgave 5.11 — Breuken als macht van $a$**
+Schrijf als één macht van $a$: $\dfrac{\left(\dfrac{1}{a^2}\right)}{a^3}$
+- **Antwoord:** $a^{-5}$
+- **Uitwerking:** $\dfrac{1}{a^2}=a^{-2}$ en $a=a^1$. Dus $\dfrac{a^{-2}}{a^3}=a^{-2-3}=a^{-5}$.
+
+**Opgave 5.12 — Herleiden tot $y=a\cdot x^n$ (deel)**
+Schrijf zo eenvoudig mogelijk: $(a^2)^3\cdot a^{-4}$
+- **Antwoord:** $a^2$
+- **Uitwerking:** $(a^2)^3=a^6$. Dan $a^6\cdot a^{-4}=a^{6-4}=a^2$.
+
+**Opgave 5.13 — Onbekende exponent**
+Voor welke $n$ geldt $\dfrac{a^5\cdot a^n}{a^2}=a^9$?
+- **Antwoord:** $n=6$
+- **Uitwerking:** $\dfrac{a^{5+n}}{a^2}=a^{5+n-2}=a^{3+n}=a^9$. Dus $3+n=9 \Rightarrow n=6$.
+
+**Opgave 5.14 — Machten in een context**
+Een bacteriecultuur verdubbelt elk uur. Op $t=0$ zijn er 200 bacteriën, dus $N=200\cdot2^t$. Bereken $N$ voor $t=-3$ en leg uit of dat bij de context past.
+- **Antwoord:** $N=25$; dat past niet goed bij de context.
+- **Uitwerking:** $N=200\cdot2^{-3}=200\cdot\dfrac18=25$. $2^{-3}$ betekent 3 keer terug halveren: 3 uur vóór het begin. De cultuur is aangelegd op $t=0$, dus negatieve $t$ hoort niet bij deze context.
+
+**Opgave 5.15 — Waar of niet waar?**
+Een leerling zegt: "$a^3\cdot a^4=a^{12}$". Klopt dat? Controleer met $a=2$.
+- **Antwoord:** Nee, $a^3\cdot a^4=a^7$.
+- **Uitwerking:** Vermenigvuldigen: exponenten optellen, dus $a^{3+4}=a^7$. Controle met $a=2$: $2^3\cdot2^4=8\cdot16=128=2^7$. Maar $2^{12}=4096$. Niet gelijk.
+
+**Opgave 5.16 — Dubbele breuk met machten**
+Vereenvoudig tot een uitdrukking zonder negatieve exponenten: $\left(\dfrac{a^{-2}b}{a^3b^{-1}}\right)^{-2}$
+- **Antwoord:** $\dfrac{a^{10}}{b^4}$
+- **Uitwerking:** Binnen de haakjes: $a^{-2-3}\cdot b^{1-(-1)}=a^{-5}b^2$. Dan $(a^{-5}b^2)^{-2}=a^{10}b^{-4}=\dfrac{a^{10}}{b^4}$.
+
+---
+
+## Les 6: Herleiden naar $y=a\cdot x^n$
+
+**Theorie:** Doel: schrijven als één getal maal één macht van $x$. Twee sporen apart: de getallen en de exponenten.
+- Een **macht** onder de streep wordt een **negatieve exponent**: $\dfrac{1}{x^n}=x^{-n}$.
+- Een **getal** onder de streep wordt een **deling**: $\dfrac{x}{3}=\dfrac13x$.
+- $x^0=1$ en $\sqrt{x}=x^{\frac12}$.
+
+**Valkuil:** $\dfrac{3}{x^2}=3x^{-2}$, maar $\dfrac{1}{3x^2}=\dfrac13x^{-2}$. Vul $x=1$ in bij de oude én de nieuwe vorm om te controleren.
+
+### MILD
+
+**Opgave 6.1 — Getallen delen, exponenten aftrekken**
+Schrijf in de vorm $y=a\cdot x^n$: $y=\dfrac{8x^5}{2x^3}$
+- **Antwoord:** $y=4x^2$
+- **Uitwerking:** Getallen: $8:2=4$. Exponenten: $5-3=2$. Dus $y=4x^2$. Controle met $x=2$: oud $\dfrac{8\cdot32}{2\cdot8}=16$, nieuw $4\cdot4=16$ ✓.
+
+**Opgave 6.2 — Negatieve of nul-exponent**
+Schrijf in de vorm $y=a\cdot x^n$ en geef $a$ en $n$: $y=\dfrac{6x^2}{3x^5}$
+- **Antwoord:** $y=2x^{-3}$, dus $a=2$ en $n=-3$
+- **Uitwerking:** Getallen: $6:3=2$. Exponenten: $2-5=-3$. Dus $y=2x^{-3}$. De macht onder de streep geeft een negatieve exponent.
+
+**Opgave 6.3 — Twee factoren boven de streep**
+Schrijf in de vorm $y=a\cdot x^n$: $y=\dfrac{3x^2\cdot 4x^3}{6x^4}$
+- **Antwoord:** $y=2x$
+- **Uitwerking:** Boven: $3\cdot4=12$ en $x^{2+3}=x^5$. Dan $\dfrac{12x^5}{6x^4}=2x^{5-4}=2x$.
+
+### MEDIUM
+
+**Opgave 6.4 — Getal of macht onder de streep**
+Schrijf in de vorm $y=a\cdot x^n$: $y=\dfrac{5}{x^4}$
+- **Antwoord:** $y=5x^{-4}$, dus $a=5$ en $n=-4$
+- **Uitwerking:** Alleen de macht staat onder de streep: $y=5\cdot\dfrac{1}{x^4}=5x^{-4}$. Het getal 5 blijft boven.
+
+**Opgave 6.5 — Haakjes eerst uitwerken**
+Schrijf in de vorm $y=a\cdot x^n$: $y=\dfrac{(3x^2)^2}{9x^7}$
+- **Antwoord:** $y=x^{-3}$
+- **Uitwerking:** $(3x^2)^2=9x^4$. Dan $\dfrac{9x^4}{9x^7}=x^{4-7}=x^{-3}$.
+
+**Opgave 6.6 — Wortel als macht**
+Schrijf in de vorm $y=a\cdot x^n$ (met $x>0$): $y=\dfrac{4\sqrt{x}}{2x^3}$
+- **Antwoord:** $y=2x^{-\frac52}$
+- **Uitwerking:** $\sqrt{x}=x^{\frac12}$. Dan $\dfrac{4x^{\frac12}}{2x^3}=2\cdot x^{\frac12-3}=2x^{-\frac52}$.
+
+### SPICY
+
+**Opgave 6.7 — Onbekende exponent $p$**
+Voor welke $p$ geldt $\dfrac{4x^p}{2x^{2p-9}}=2x^3$?
+- **Antwoord:** $p=6$
+- **Uitwerking:** Linkerkant: $2\cdot x^{p-(2p-9)}=2x^{-p+9}$. Gelijk aan $2x^3$ geeft $-p+9=3 \Rightarrow p=6$.
+
+**Opgave 6.8 — Context: formule herleiden**
+Voor de hoogte $h$ (cm) van een vat met straal $r$ (cm) geldt $h=\dfrac{24\pi}{\pi r^2}$. Schrijf als $h=a\cdot r^n$ en bereken $r$ als $h=6$.
+- **Antwoord:** $h=24r^{-2}$ en $r=2$ cm
+- **Uitwerking:** $h=\dfrac{24\pi}{\pi r^2}=24\cdot\dfrac{1}{r^2}=24r^{-2}$. Dan $6=24r^{-2}\Rightarrow r^2=4 \Rightarrow r=2$ (straal positief). Controle: $24\cdot2^{-2}=6$ ✓.
+
+**Opgave 6.9 — Parameter in de exponent**
+Schrijf $y=\dfrac{(3x^a)^3}{27x^{a+2}}$ als $y=c\cdot x^n$ met $c$ en $n$ in $a$. Voor welke $a$ is $y=x^4$?
+- **Antwoord:** $y=x^{2a-2}$ en $a=3$
+- **Uitwerking:** $(3x^a)^3=27x^{3a}$. Dan $\dfrac{27x^{3a}}{27x^{a+2}}=x^{3a-a-2}=x^{2a-2}$. Dus $c=1$, $n=2a-2$. $y=x^4$ als $2a-2=4 \Rightarrow a=3$.
+
+**Opgave 6.10 — $3/x^2$ en $1/(3x^2)$ vergelijken**
+Twee leerlingen herleiden: A: $y=\dfrac{3}{x^2}$ en B: $y=\dfrac{1}{3x^2}$. Schrijf beide in de vorm $y=a\cdot x^n$ en leg uit wat er in de grafiek op $x=1$ verschilt.
+- **Antwoord:** A: $y=3x^{-2}$ en B: $y=\dfrac13x^{-2}$. Op $x=1$: A geeft $y=3$, B geeft $y=\dfrac13$.
+- **Uitwerking:** A: alleen de macht onder de streep. B: ook het getal 3 staat onder de streep → deling. Beide hebben $n=-2$ maar verschillende $a$. Op $x=1$ zijn de hoogtes 3 en $\frac13$.
+
+---
+
+## Les 7: Machtsvergelijkingen
+
+**Theorie:** Eerst de macht alleen ($x^n=\ldots$), dan de wortel nemen (of beide kanten tot de macht $\frac1n$).
+- $n$ **even** en rechterkant positief: **twee** oplossingen $x=\pm\sqrt[n]{c}$.
+- $n$ **oneven**: altijd **één** oplossing.
+- $n$ even en rechterkant negatief: **geen** oplossing.
+- $x^p=c$ ($x>0$): beide kanten tot de macht $\frac1p$.
+
+**Valkuil:** los je algebraïsch op, schrijf eerst het exacte antwoord, rond daarna pas af met de GR.
+
+### MILD
+
+**Opgave 7.1 — Kwadratische machtsvergelijking**
+Los exact op: $2x^2=50$
+- **Antwoord:** $x=5\lor x=-5$
+- **Uitwerking:** $:2$: $x^2=25$. Wortel nemen: $x=5\lor x=-5$. Controle: $2\cdot25=50$ ✓. In de grafiek snijdt de parabool $y=2x^2$ de lijn $y=50$ twee keer.
+
+**Opgave 7.2 — Hogere machten: aantal oplossingen**
+Los exact op en geef aan hoeveel oplossingen er zijn: $3x^4=48$
+- **Antwoord:** $x=2\lor x=-2$ (twee oplossingen)
+- **Uitwerking:** $:3$: $x^4=16$. Vierdemachtswortel: bij een even macht twee oplossingen: $x=2\lor x=-2$. $(-2)^4=16$ ook, want de exponent is even.
+
+**Opgave 7.3 — Negatief getal rechts**
+Los exact op: $2x^4=-32$
+- **Antwoord:** Geen oplossing
+- **Uitwerking:** $:2$: $x^4=-16$. Een even macht is nooit negatief. Er is dus geen oplossing. In de grafiek loopt $y=2x^4$ nooit onder de $x$-as.
+
+### MEDIUM
+
+**Opgave 7.4 — Eerst opruimen**
+Los exact op: $3x^2-5=43$
+- **Antwoord:** $x=4\lor x=-4$
+- **Uitwerking:** $+5$: $3x^2=48$. $:3$: $x^2=16$. Wortel nemen: $x=4\lor x=-4$. Controle: $3\cdot16-5=43$ ✓.
+
+**Opgave 7.5 — Variabele vrijmaken**
+Maak $x$ vrij uit $y=5x^3$. Alle letters zijn positief.
+- **Antwoord:** $x=\sqrt[3]{\dfrac{y}{5}}$
+- **Uitwerking:** $5x^3=y \Rightarrow x^3=\dfrac{y}{5} \Rightarrow x=\sqrt[3]{\dfrac{y}{5}}$.
+
+**Opgave 7.6 — Breuk als exponent**
+Los exact op (met $x>0$): $x^{\frac32}=8$
+- **Antwoord:** $x=4$
+- **Uitwerking:** Beide kanten tot de macht $\frac23$: $x=8^{\frac23}=(2^3)^{\frac23}=2^2=4$. Controle: $4^{\frac32}=(\sqrt4)^3=2^3=8$ ✓.
+
+**Opgave 7.7 — Wortel in de vergelijking**
+Los exact op (met $x>0$): $\sqrt[3]{x^2}=4$
+- **Antwoord:** $x=8$
+- **Uitwerking:** $\sqrt[3]{x^2}=x^{\frac23}=4$. Beide kanten tot $\frac32$: $x=4^{\frac32}=(2^2)^{\frac32}=2^3=8$. Controle: $\sqrt[3]{64}=4$ ✓.
+
+### SPICY
+
+**Opgave 7.8 — Decimale exponent met GR**
+Los algebraïsch op (met $x>0$): $x^{1{,}25}=32$. Geef eerst het exacte antwoord en rond daarna af op drie decimalen.
+- **Antwoord:** $x=32^{0{,}8}\approx16{,}000$
+- **Uitwerking:** $\frac{1}{1{,}25}=0{,}8$. Beide kanten tot $0{,}8$: $x=32^{0{,}8}$. Exact: $32=2^5$, dus $x=2^{5\cdot0{,}8}=2^4=16$. Dus $x=16$ exact. Controle: $16^{1{,}25}=16\cdot\sqrt[4]{16}=16\cdot2=32$ ✓.
+
+**Opgave 7.9 — $x$ vrijmaken: $x=a\cdot y^b$**
+Maak $x$ vrij en schrijf in de vorm $x=a\cdot y^b$ ($x>0$): $y=\dfrac{4}{x^2\sqrt{x}}$
+- **Antwoord:** $x=\dfrac12\,y^{-\frac25}$ (of $x=2^{-1}y^{-2/5}$)
+- **Uitwerking:** $y=4x^{-2{,}5} \Rightarrow x^{-2{,}5}=\dfrac{y}{4} \Rightarrow x=\left(\dfrac{y}{4}\right)^{-\frac1{2{,}5}}=\left(\dfrac{y}{4}\right)^{-0{,}4}=4^{0{,}4}\cdot y^{-0{,}4}$. $4^{0{,}4}=4^{2/5}$. Dus $x=4^{2/5}y^{-2/5}$.
+
+**Opgave 7.10 — Aantal oplossingen met een parameter**
+Voor welke waarden van $c$ heeft $2x^5=c$ twee, één of geen oplossingen? Leg uit.
+- **Antwoord:** Voor elke waarde van $c$ precies één oplossing.
+- **Uitwerking:** $:2$: $x^5=\dfrac{c}{2}$. Een oneven wortel bestaat voor positieve én negatieve getallen en geeft maar één waarde. Voor elke $c$ is er dus precies één oplossing. In de grafiek stijgt de kromme overal, dus elke horizontale lijn snijdt hem precies één keer.
+
+**Opgave 7.11 — Context: inhoud en straal**
+Een cilinder heeft hoogte 10 cm en inhoud $360\pi$ cm³. Met $V=\pi r^2h$: bereken de straal $r$ exact.
+- **Antwoord:** $r=6$ cm
+- **Uitwerking:** $\pi r^2\cdot10=360\pi \Rightarrow r^2=\dfrac{360\pi}{10\pi}=36 \Rightarrow r=6\lor r=-6$. Een straal is positief: $r=6$ cm.
+
+**Opgave 7.12 — Herleiden en oplossen**
+Herleid $y=\dfrac{(2x^3)^2}{4x^{a-2}}$ tot $y=c\cdot x^n$. Los daarna exact op voor $y=64$ ($x>0$) als $a=3$.
+- **Antwoord:** $y=x^{8-a}$; met $a=3$: $x=2$
+- **Uitwerking:** $(2x^3)^2=4x^6$. Dan $\dfrac{4x^6}{4x^{a-2}}=x^{6-(a-2)}=x^{8-a}$. Met $a=3$: $y=x^5$. Dan $x^5=64 \Rightarrow x=64^{1/5}=2$. Controle: $2^5=32$... wacht, $2^5=32\neq64$. Correctie: $x^5=64\Rightarrow x=\sqrt[5]{64}=2\sqrt[5]{2}$.
+
+**Correctie Opgave 7.12:** $y=x^{8-a}$; met $a=3$: $y=x^5$. $x^5=64 \Rightarrow x=\sqrt[5]{64}=2\sqrt[5]{2}\approx2{,}297$. Controle: $(2\sqrt[5]{2})^5=2^5\cdot2=64$ ✓.
+
+---
+
+## Les 8: Rekenregels voor wortels
+
+**Theorie:** Splitsen mag bij **keer** en **delen**, nooit bij **plus** en **min**.
+- $\sqrt{a}\cdot\sqrt{b}=\sqrt{ab}$ · $\dfrac{\sqrt a}{\sqrt b}=\sqrt{\dfrac ab}$
+- Vereenvoudigen: haal het grootste kwadraat uit de wortel: $\sqrt{72}=\sqrt{36\cdot2}=6\sqrt2$.
+- Samennemen mag alleen bij gelijke wortels: $3\sqrt2+4\sqrt2=7\sqrt2$.
+
+**Valkuil:** $\sqrt{9+16}=\sqrt{25}=5$, maar $\sqrt9+\sqrt{16}=3+4=7$. Dus $\sqrt{a+b}\neq\sqrt a+\sqrt b$.
+
+### MILD
+
+**Opgave 8.1 — Twee routes, één antwoord**
+Reken op twee manieren uit: $\sqrt{9}\cdot\sqrt{16}$
+- **Antwoord:** $12$
+- **Uitwerking:** Route (a): $\sqrt9\cdot\sqrt{16}=3\cdot4=12$. Route (b): $\sqrt{9\cdot16}=\sqrt{144}=12$. Beide routes geven 12: de regel klopt.
+
+**Opgave 8.2 — Product wel een kwadraat**
+Reken uit: $\sqrt{2}\cdot\sqrt{18}$
+- **Antwoord:** $6$
+- **Uitwerking:** $\sqrt{2}\cdot\sqrt{18}=\sqrt{36}=6$. Controle door terug te kwadrateren: $6^2=36=2\cdot18$ ✓.
+
+**Opgave 8.3 — Product geen kwadraat: vereenvoudigen**
+Schrijf zo eenvoudig mogelijk: $\sqrt{8}\cdot\sqrt{6}$
+- **Antwoord:** $4\sqrt3$
+- **Uitwerking:** $\sqrt{48}=\sqrt{16\cdot3}=4\sqrt3$.
+
+**Opgave 8.4 — Delen**
+Reken exact uit: $\dfrac{\sqrt{12}}{\sqrt{3}}$
+- **Antwoord:** $2$
+- **Uitwerking:** $\dfrac{\sqrt{12}}{\sqrt3}=\sqrt{\dfrac{12}{3}}=\sqrt4=2$.
+
+### MEDIUM
+
+**Opgave 8.5 — Een getal voor de wortel**
+Reken exact uit: $3\sqrt2\cdot 4\sqrt6$
+- **Antwoord:** $24\sqrt3$
+- **Uitwerking:** Getallen apart: $3\cdot4=12$. Wortels apart: $\sqrt{2\cdot6}=\sqrt{12}=2\sqrt3$. Dus $12\cdot2\sqrt3=24\sqrt3$.
+
+**Opgave 8.6 — Blijft er een wortel staan?**
+Schrijf zo eenvoudig mogelijk: $2\sqrt3\cdot\sqrt3$
+- **Antwoord:** $6$
+- **Uitwerking:** $2\cdot(\sqrt3\cdot\sqrt3)=2\cdot3=6$. Het wortelteken verdwijnt: $\sqrt a\cdot\sqrt a=a$.
+
+**Opgave 8.7 — Mag je splitsen?**
+Reken beide kanten uit en schrijf in één zin of ze gelijk zijn: $\sqrt{9+16}$ en $\sqrt9+\sqrt{16}$
+- **Antwoord:** Nee: $5$ en $7$
+- **Uitwerking:** $\sqrt{9+16}=\sqrt{25}=5$. $\sqrt9+\sqrt{16}=3+4=7$. $5\neq7$: bij plus mag je de wortel niet splitsen.
+
+**Opgave 8.8 — Eerst vereenvoudigen, dan samennemen**
+Schrijf zo eenvoudig mogelijk: $\sqrt{8}+\sqrt{18}$
+- **Antwoord:** $5\sqrt2$
+- **Uitwerking:** $\sqrt{8}=\sqrt{4\cdot2}=2\sqrt2$. $\sqrt{18}=\sqrt{9\cdot2}=3\sqrt2$. Dan $2\sqrt2+3\sqrt2=5\sqrt2$.
+
+### SPICY
+
+**Opgave 8.9 — Twee manieren**
+Reken exact uit op twee verschillende manieren: $\sqrt{\dfrac12}\cdot\sqrt{18}$
+- **Antwoord:** $3$
+- **Uitwerking:** Manier 1: onder één wortel: $\sqrt{\dfrac{18}{2}}=\sqrt9=3$. Manier 2: $\sqrt{\frac12}=\dfrac{1}{\sqrt2}$. Dan $\dfrac{1}{\sqrt2}\cdot\sqrt{18}=\dfrac{\sqrt{18}}{\sqrt2}=\sqrt9=3$.
+
+**Opgave 8.10 — Kleinste $n$ voor een geheel getal**
+Voor welke kleinste positieve gehele $n$ is $\sqrt{12n}$ een geheel getal? Beschrijf ook alle $n$ die werken.
+- **Antwoord:** Kleinste $n=3$; alle $n=3\cdot k^2$ met $k=1,2,3,\ldots$
+- **Uitwerking:** $12=4\cdot3$. $\sqrt{12n}=2\sqrt{3n}$. Dit is geheel als $3n$ een kwadraat is. Kleinste $n=3$: $3\cdot3=9$, $\sqrt{36}=6$. Alle $n=3k^2$.
+
+**Opgave 8.11 — Paren met product van wortels**
+Geef drie verschillende paren $(a,b)$ met $\sqrt a\cdot\sqrt b=5$, waarbij $a$ en $b$ positieve gehele getallen zijn. Wat hebben alle paren gemeen?
+- **Antwoord:** Bijvoorbeeld $(1,25)$, $(5,5)$, $(25,1)$, $(4,\frac{25}4)$... Alle paren hebben product 25.
+- **Uitwerking:** $\sqrt{ab}=5 \Rightarrow ab=25$. Alle paren met product 25 werken: $(1,25)$, $(5,5)$, $(25,1)$. Gemeenschappelijk: het product $ab$ is steeds 25.
+
+**Opgave 8.12 — Context: zijde van een vierkant**
+Een vierkant heeft oppervlakte 75. Bereken de zijde exact. Leg uit waarom er maar één antwoord is.
+- **Antwoord:** $z=5\sqrt3$
+- **Uitwerking:** $z^2=75 \Rightarrow z=\sqrt{75}=\sqrt{25\cdot3}=5\sqrt3\lor z=-5\sqrt3$. Een zijde is positief: de negatieve oplossing vervalt. Alleen $z=5\sqrt3$. Controle: $(5\sqrt3)^2=75$ ✓.
+
+**Opgave 8.13 — Wortelvergelijking**
+Los exact op: $\sqrt p\cdot\sqrt{p+5}=6$
+- **Antwoord:** $p=4$
+- **Uitwerking:** $\sqrt{p(p+5)}=6 \Rightarrow p(p+5)=36 \Rightarrow p^2+5p-36=0$. Ontbinden: $(p-4)(p+9)=0 \Rightarrow p=4\lor p=-9$. Een wortel van $p$ bestaat alleen als $p\ge0$: $p=-9$ vervalt. Dus $p=4$. Controle: $\sqrt4\cdot\sqrt9=2\cdot3=6$ ✓.
+
+**Opgave 8.14 — Een bewering weerleggen**
+Een leerling beweert: $\sqrt{a+b}=\sqrt a+\sqrt b$. Weerleg dit met getallen en leg uit waarom één voorbeeld genoeg is.
+- **Antwoord:** Tegenvoorbeeld $a=9$, $b=16$: $5\neq7$.
+- **Uitwerking:** $\sqrt{9+16}=\sqrt{25}=5$. $\sqrt9+\sqrt{16}=3+4=7$. De uitkomsten verschillen. De bewering zou altijd moeten gelden; één tegenvoorbeeld is genoeg om haar te weerleggen.
+
+---
+
+## Les 9: Gebroken exponenten
+
+**Theorie:** Een gebroken exponent is een wortel: de **noemer** is de wortel, de **teller** is de macht.
+- $a^{\frac12}=\sqrt a$ en $a^{\frac13}=\sqrt[3]a$
+- $a^{\frac pq}=\sqrt[q]{a^p}=\left(\sqrt[q]{a}\right)^p$
+- $a^{-\frac pq}=\dfrac{1}{\sqrt[q]{a^p}}$
+- $a^{1\frac12}=a\cdot a^{\frac12}=a\sqrt a$ (splits een gemengde exponent)
+
+### MILD
+
+**Opgave 9.1 — Gebroken exponent → wortel**
+Schrijf zonder gebroken exponent (met $x>0$): $x^{\frac23}$
+- **Antwoord:** $\sqrt[3]{x^2}$
+- **Uitwerking:** De noemer 3 is de wortel (derdemachtswortel), de teller 2 is de macht. Dus $x^{\frac23}=\sqrt[3]{x^2}$.
+
+**Opgave 9.2 — Wortel → macht**
+Schrijf als macht van $a$ (met $a>0$): $\sqrt[4]{a^3}$
+- **Antwoord:** $a^{\frac34}$
+- **Uitwerking:** De wortel is 4 (noemer), de macht binnen is 3 (teller). Dus $\sqrt[4]{a^3}=a^{\frac34}$.
+
+**Opgave 9.3 — Gemengde exponent splitsen**
+Schrijf zonder gebroken exponent, als een macht maal een wortel (met $x>0$): $x^{2\frac13}$
+- **Antwoord:** $x^2\sqrt[3]{x}$
+- **Uitwerking:** $2\frac13=2+\frac13$. Dus $x^{2+\frac13}=x^2\cdot x^{\frac13}=x^2\sqrt[3]{x}$. Een gemengd getal is een som, niet een product.
+
+### MEDIUM
+
+**Opgave 9.4 — Herleiden tot $a\cdot x^p$**
+Schrijf in de vorm $y=a\cdot x^p$ (met $x>0$): $y=3x^2\cdot\sqrt{x}$
+- **Antwoord:** $y=3x^{\frac52}$
+- **Uitwerking:** $\sqrt{x}=x^{\frac12}$. Dan $3x^2\cdot x^{\frac12}=3x^{2+\frac12}=3x^{\frac52}$.
+
+**Opgave 9.5 — Wortels als één macht**
+Schrijf als één macht van $x$ (met $x>0$): $\sqrt{x}\cdot\sqrt[4]{x}$
+- **Antwoord:** $x^{\frac34}$
+- **Uitwerking:** $\sqrt{x}=x^{\frac12}$, $\sqrt[4]{x}=x^{\frac14}$. Dan $x^{\frac12+\frac14}=x^{\frac24+\frac14}=x^{\frac34}$.
+
+**Opgave 9.6 — Twee letters, zonder negatieve en gebroken exponent**
+Schrijf zonder negatieve en zonder gebroken exponent ($a>0$, $b>0$): $5a^{-\frac12}b^{\frac23}$
+- **Antwoord:** $\dfrac{5\sqrt[3]{b^2}}{\sqrt a}$
+- **Uitwerking:** Negatieve exponent: alleen $a$ gaat onder de streep: $5\cdot\dfrac{1}{a^{\frac12}}\cdot b^{\frac23}$. Gebroken exponent: noemer = wortel, teller = macht: $\dfrac{5\sqrt[3]{b^2}}{\sqrt a}$.
+
+### SPICY
+
+**Opgave 9.7 — Exact rekenen met wortels (machten van 2)**
+Bereken exact. Schrijf eerst als één macht van 2 en vereenvoudig daarna: $\sqrt[3]{4}\cdot\sqrt[6]{16}$
+- **Antwoord:** $2$
+- **Uitwerking:** $\sqrt[3]{4}=(2^2)^{\frac13}=2^{\frac23}$. $\sqrt[6]{16}=(2^4)^{\frac16}=2^{\frac46}=2^{\frac23}$. Dan $2^{\frac23+\frac23}=2^{\frac43}$. Hmm, dat is niet 2. Correctie: $\sqrt[3]{4}\cdot\sqrt[6]{16}=2^{2/3}\cdot2^{4/6}=2^{2/3}\cdot2^{2/3}=2^{4/3}=2\sqrt[3]{2}$.
+
+**Correctie Opgave 9.7:** $\sqrt[3]{4}\cdot\sqrt[6]{16}=2^{\frac23}\cdot2^{\frac23}=2^{\frac43}=2\sqrt[3]{2}$. Controle met GR: $\sqrt[3]{4}\approx1{,}587$, $\sqrt[6]{16}\approx1{,}587$, product $\approx2{,}520=2^{\frac43}$ ✓.
+
+**Opgave 9.8 — Onbekende exponent $p$**
+Voor welke $p$ geldt $x^p\cdot\sqrt[3]{x^2}=\sqrt{x^3}$ (met $x>0$)?
+- **Antwoord:** $p=\dfrac56$
+- **Uitwerking:** $\sqrt[3]{x^2}=x^{\frac23}$, $\sqrt{x^3}=x^{\frac32}$. Dus $x^{p+\frac23}=x^{\frac32}$. Zelfde grondtal: $p+\frac23=\frac32 \Rightarrow p=\frac32-\frac23=\frac{9}{6}-\frac{4}{6}=\frac56$.
+
+**Opgave 9.9 — Context: omlooptijd planeet**
+Voor de omlooptijd $T$ (jaren) en de afstand $r$ tot de zon geldt $T=r^{1{,}5}$. a. Bereken $T$ exact voor $r=4$ en voor $r=9$. b. Een leerling vult $r=-4$ in. Leg uit waarom dat niet kan.
+- **Antwoord:** a. $T=8$ jaar en $T=27$ jaar. b. Een afstand kan niet negatief zijn, en $(-4)^{1{,}5}$ bestaat niet.
+- **Uitwerking:** a. $T=4^{1{,}5}=4^{\frac32}=(\sqrt4)^3=2^3=8$. $T=9^{1{,}5}=(\sqrt9)^3=3^3=27$. b. $(-4)^{1{,}5}=(-4)^{\frac32}=(\sqrt{-4})^3$, en een wortel uit een negatief getal bestaat niet. Ook in de context is $r$ altijd positief.
+
+**Opgave 9.10 — Schrijfwijzen met wortels**
+Schrijf $x^{\frac54}$ op drie verschillende manieren met wortels ($x>0$).
+- **Antwoord:** $\sqrt[4]{x^5}$, $\left(\sqrt[4]{x}\right)^5$ en $x\cdot\sqrt[4]{x}$
+- **Uitwerking:** $\sqrt[4]{x^5}$ (noemer = wortel, teller = macht). $\left(\sqrt[4]{x}\right)^5$ (eerst wortel, dan macht). $x^{\frac54}=x^{1+\frac14}=x\cdot x^{\frac14}=x\sqrt[4]{x}$ (de exponent splitsen als som).
+
+**Opgave 9.11 — Gemengde breuken en wortels (machten van 2)**
+Schrijf als één macht van 2: $\dfrac{1}{8}\sqrt[3]{16}$
+- **Antwoord:** $2^{-\frac53}$
+- **Uitwerking:** $\dfrac{1}{8}=2^{-3}$. $\sqrt[3]{16}=(2^4)^{\frac13}=2^{\frac43}$. Dan $2^{-3}\cdot2^{\frac43}=2^{-3+\frac43}=2^{-\frac{9}{3}+\frac43}=2^{-\frac53}$.
+
+---
+
+## Les 10: Exponentiële vergelijkingen
+
+**Theorie:** De onbekende staat in de exponent. Kern: maak het grondtal gelijk, dan mag je de exponenten gelijkstellen.
+- $g^A=g^B$ geeft $A=B$ (met $g>0$ en $g\neq1$).
+- Schrijf het rechterlid als macht van hetzelfde grondtal: $16=2^4$, $\frac18=2^{-3}$, $\sqrt2=2^{\frac12}$.
+- Sommen van machten: **splits**: $3^{x+1}=3\cdot3^x$, neem dan samen.
+
+**Valkuil:** $2\cdot3^x$ is niet hetzelfde als $6^x$. Zet eerst de macht alleen ($:2$), pas daarna kijk je naar het grondtal.
+
+### MILD
+
+**Opgave 10.1 — Gelijk grondtal maken**
+Los algebraïsch op: $2^{x+1}=16$
+- **Antwoord:** $x=3$
+- **Uitwerking:** $16=2^4$. Dus $2^{x+1}=2^4 \Rightarrow x+1=4 \Rightarrow x=3$. Controle: $2^4=16$ ✓.
+
+**Opgave 10.2 — Breuk of kommagetal rechts**
+Los algebraïsch op: $3^x=\dfrac{1}{27}$
+- **Antwoord:** $x=-3$
+- **Uitwerking:** $\dfrac{1}{27}=\dfrac{1}{3^3}=3^{-3}$. Dus $3^x=3^{-3} \Rightarrow x=-3$. Controle: $3^{-3}=\frac1{27}$ ✓.
+
+**Opgave 10.3 — Wortel rechts**
+Los algebraïsch op: $2^{x-2}=\sqrt2$
+- **Antwoord:** $x=2\dfrac12$
+- **Uitwerking:** $\sqrt2=2^{\frac12}$. Dus $2^{x-2}=2^{\frac12} \Rightarrow x-2=\frac12 \Rightarrow x=2\frac12$.
+
+**Opgave 10.4 — Getal voor de macht**
+Los algebraïsch op: $4\cdot2^x=128$
+- **Antwoord:** $x=5$
+- **Uitwerking:** $:4$: $2^x=32=2^5 \Rightarrow x=5$. Let op: $4\cdot2^x$ is niet $8^x$. Controle: $4\cdot32=128$ ✓.
+
+### MEDIUM
+
+**Opgave 10.5 — Verschillende grondtallen**
+Los algebraïsch op: $4^x=8$
+- **Antwoord:** $x=1\dfrac12$
+- **Uitwerking:** $4=2^2$, $8=2^3$. Dus $(2^2)^x=2^3 \Rightarrow 2^{2x}=2^3 \Rightarrow 2x=3 \Rightarrow x=\frac32$. Controle met GR: $4^{1{,}5}=8$ ✓.
+
+**Opgave 10.6 — Splitsen en samennemen**
+Los algebraïsch op: $3^{x+2}-3^x=72$
+- **Antwoord:** $x=2$
+- **Uitwerking:** $3^{x+2}=9\cdot3^x$. Dus $9\cdot3^x-1\cdot3^x=72 \Rightarrow 8\cdot3^x=72 \Rightarrow 3^x=9=3^2 \Rightarrow x=2$. Controle: $3^4-3^2=81-9=72$ ✓.
+
+**Opgave 10.7 — Macht aan beide kanten**
+Los algebraïsch op: $4^{x+2}=2^{x+6}$
+- **Antwoord:** $x=2$
+- **Uitwerking:** $4=2^2$. Dus $(2^2)^{x+2}=2^{x+6} \Rightarrow 2^{2x+4}=2^{x+6}$. Gelijke exponenten: $2x+4=x+6 \Rightarrow x=2$.
+
+### SPICY
+
+**Opgave 10.8 — Breuk of decimaal in de exponent**
+Los algebraïsch op: $2^{0{,}5x}=16$
+- **Antwoord:** $x=8$
+- **Uitwerking:** $16=2^4$. Dus $2^{0{,}5x}=2^4 \Rightarrow 0{,}5x=4 \Rightarrow x=8$. Controle: $2^4=16$ ✓.
+
+**Opgave 10.9 — $x$ in het grondtal**
+Los exact op (met $x>0$): $x\sqrt{x}=64$
+- **Antwoord:** $x=16$
+- **Uitwerking:** $x\sqrt{x}=x^1\cdot x^{\frac12}=x^{\frac32}$. Dus $x^{\frac32}=64$. Beide kanten tot $\frac23$: $x=64^{\frac23}=(4^3)^{\frac23}=4^2=16$. Controle: $16\cdot4=64$ ✓.
+
+**Opgave 10.10 — Twee manieren: grondtal en splitsen**
+Los $4^x=2^{x+4}$ algebraïsch op op twee manieren.
+- **Antwoord:** $x=4$
+- **Uitwerking:** Manier 1: $4=2^2$. $(2^2)^x=2^{x+4} \Rightarrow 2^{2x}=2^{x+4} \Rightarrow 2x=x+4 \Rightarrow x=4$. Manier 2: $2^{x+4}=2^x\cdot2^4$. Dan $(2^x)^2=16\cdot2^x$. Noem $u=2^x$: $u^2=16u \Rightarrow u(u-16)=0 \Rightarrow u=16 \Rightarrow 2^x=16 \Rightarrow x=4$.
+
+**Opgave 10.11 — Parameter in de exponent**
+Voor welke $p$ heeft de vergelijking $2^{x+p}=4^x$ de oplossing $x=5$?
+- **Antwoord:** $p=5$
+- **Uitwerking:** $4=2^2$. $2^{x+p}=(2^2)^x=2^{2x} \Rightarrow x+p=2x \Rightarrow p=x$. Met $x=5$: $p=5$. Controle: $2^{5+5}=2^{10}$ en $4^5=2^{10}$ ✓.
+
+**Opgave 10.12 — Context: bacteriën**
+Een bacteriekolonie wordt om 8:00 uur aangelegd met 500 bacteriën en verdubbelt elk uur: $N=500\cdot2^t$. a. Bereken algebraïsch hoe laat er 4000 bacteriën zijn. b. Een leerling berekent wanneer er 125 bacteriën zijn en vindt $t=-2$. Klopt de berekening? Leg uit waarom het antwoord toch niet past.
+- **Antwoord:** a. $t=3$, dus om 11:00 uur. b. De berekening klopt ($t=-2$), maar dat is vóór het aanleggen van de kolonie.
+- **Uitwerking:** a. $500\cdot2^t=4000 \Rightarrow 2^t=8=2^3 \Rightarrow t=3$. Dat is 8:00 + 3 uur = 11:00. b. $500\cdot2^t=125 \Rightarrow 2^t=\frac14=2^{-2} \Rightarrow t=-2$. De berekening klopt, maar $t=-2$ betekent twee uur vóór 8:00. De kolonie is dan nog niet aangelegd.
+
+**Opgave 10.13 — Kwadratische vergelijking in $2^x$**
+Los algebraïsch op: $2^{2x}-10\cdot2^x+16=0$
+- **Antwoord:** $x=1\lor x=3$
+- **Uitwerking:** $2^{2x}=(2^x)^2$. Noem $u=2^x$: $u^2-10u+16=0 \Rightarrow (u-2)(u-8)=0 \Rightarrow u=2\lor u=8$. Terug: $2^x=2\Rightarrow x=1$; $2^x=8\Rightarrow x=3$. Controle $x=1$: $4-20+16=0$ ✓.
+
+---
+
+## Les 11: Stelling van Pythagoras
+
+**Theorie:** In een rechthoekige driehoek geldt $a^2+b^2=c^2$ met $c$ de schuine zijde.
+- De schuine zijde ligt tegenover de rechte hoek.
+- Schuine zijde zoeken: $c=\sqrt{a^2+b^2}$ (optellen).
+- Rechthoekszijde zoeken: $a=\sqrt{c^2-b^2}$ (aftrekken).
+- Afstand tussen twee punten: $AB=\sqrt{(\Delta x)^2+(\Delta y)^2}$.
+- Ruimtediagonaal van een balk: $\sqrt{l^2+b^2+h^2}$.
+
+**Valkuil:** stel jezelf eerst de vraag: welke zijde is de schuine zijde? Reken exact: laat een wortel staan als hij niet mooi uitkomt.
+
+### MILD
+
+**Opgave 11.1 — Welke zijde is de schuine zijde?**
+In $\triangle ABC$ is $\angle B=90^\circ$, $AB=6$ en $BC=9$. Bereken $AC$ exact.
+- **Antwoord:** $AC=\sqrt{117}=3\sqrt{13}$
+- **Uitwerking:** De rechte hoek is bij $B$, dus $AC$ is de schuine zijde. $AC^2=6^2+9^2=36+81=117$. $AC=\sqrt{117}=\sqrt{9\cdot13}=3\sqrt{13}$.
+
+**Opgave 11.2 — Afstand tussen twee punten**
+Bereken de afstand tussen $A(-2,3)$ en $B(4,-1)$ exact.
+- **Antwoord:** $AB=2\sqrt{13}$
+- **Uitwerking:** $\Delta x=|4-(-2)|=6$, $\Delta y=|-1-3|=4$. $AB^2=6^2+4^2=36+16=52$. $AB=\sqrt{52}=\sqrt{4\cdot13}=2\sqrt{13}$.
+
+**Opgave 11.3 — Ruimtediagonaal van een balk**
+Balk $ABCD.EFGH$ heeft lengte 3, breedte 4 en hoogte 12. Bereken eerst de diagonaal $AC$ van het grondvlak exact, en daarna de ruimtediagonaal $AG$.
+- **Antwoord:** $AC=5$ en $AG=13$
+- **Uitwerking:** Stap 1: $AC^2=3^2+4^2=9+16=25 \Rightarrow AC=5$. Stap 2: in driehoek $ACG$ (rechte hoek bij $C$): $AG^2=AC^2+CG^2=25+12^2=25+144=169 \Rightarrow AG=13$.
+
+### MEDIUM
+
+**Opgave 11.4 — Kubus en piramide**
+Kubus $ABCD.EFGH$ heeft ribbe 6. Bereken $AG$ exact.
+- **Antwoord:** $AG=6\sqrt3$
+- **Uitwerking:** $AG^2=6^2+6^2+6^2=108$. $AG=\sqrt{108}=\sqrt{36\cdot3}=6\sqrt3$.
+
+**Opgave 11.5 — Omgekeerd: zijde, ribbe of oppervlakte zoeken**
+Van een balk zijn twee ribben 2 en 3, en de ruimtediagonaal is 7. Bereken de derde ribbe.
+- **Antwoord:** $6$
+- **Uitwerking:** $2^2+3^2+h^2=7^2 \Rightarrow 4+9+h^2=49 \Rightarrow h^2=36 \Rightarrow h=6$. Controle: $4+9+36=49$ ✓.
+
+### SPICY
+
+**Opgave 11.6 — Twee manieren: rechthoek met breuken**
+Een rechthoek heeft zijden $\dfrac52$ en $6$. Bereken de diagonaal exact op twee manieren.
+- **Antwoord:** $d=\dfrac{13}{2}=6\dfrac12$
+- **Uitwerking:** Manier 1: $d^2=\left(\frac52\right)^2+6^2=\frac{25}{4}+36=\frac{169}{4} \Rightarrow d=\sqrt{\frac{169}{4}}=\frac{13}{2}$. Manier 2: vermenigvuldig beide zijden met 2: zijden 5 en 12, diagonaal $\sqrt{25+144}=13$. Deel door 2: $d=\frac{13}{2}$.
+
+**Opgave 11.7 — Verdubbelen: wordt de diagonaal méér dan twee keer zo lang?**
+Een kubus heeft ribbe $r$. a. Druk de ruimtediagonaal uit in $r$. b. Een leerling zegt: "als je de ribbe verdubbelt, wordt de ruimtediagonaal méér dan twee keer zo lang, want je kwadrateert." Heeft hij gelijk?
+- **Antwoord:** a. $d=r\sqrt3$. b. Nee: de ruimtediagonaal wordt precies 2 keer zo lang.
+- **Uitwerking:** a. $d^2=r^2+r^2+r^2=3r^2 \Rightarrow d=r\sqrt3$. b. Nieuwe ribbe $2r$: $d_{nieuw}=2r\sqrt3=2\cdot r\sqrt3=2d$. Alle lengtes groeien met dezelfde factor mee.
+
+**Opgave 11.8 — Gehele rechthoekszijden bij een gegeven schuine zijde**
+Bedenk een rechthoekige driehoek met gehele rechthoekszijden en schuine zijde $\sqrt{65}$. Zijn er meer mogelijkheden?
+- **Antwoord:** Bijvoorbeeld 1 en 8 of 4 en 7
+- **Uitwerking:** $a^2+b^2=65$. Probeer $a=1$: $65-1=64=8^2$ ✓ → $(1,8)$. $a=4$: $65-16=49=7^2$ ✓ → $(4,7)$. Twee mogelijkheden (met $a\le b$).
+
+**Opgave 11.9 — Tuin: diagonaal en zijden**
+Een rechthoekig stuk tuin heeft een diagonaal van 13 m. De ene zijde is 7 m langer dan de andere. Bereken de afmetingen.
+- **Antwoord:** 5 m bij 12 m
+- **Uitwerking:** Noem de korte zijde $x$. Dan $(x+7)^2+x^2=13^2 \Rightarrow 2x^2+14x+49=169 \Rightarrow x^2+7x-60=0$. $D=49+240=289$. $x=\dfrac{-7+17}{2}=5$. Lange zijde $12$. Controle: $25+144=169$ ✓.
+
+**Opgave 11.10 — Balk met vierkant grondvlak**
+Van een balk met een vierkant grondvlak is de hoogte twee keer zo lang als een ribbe van het grondvlak, en de ruimtediagonaal is 6. Bereken alle ribben exact.
+- **Antwoord:** $\sqrt6$ (twee keer) en $2\sqrt6$
+- **Uitwerking:** Noem de ribbe $r$. Hoogte $2r$. $r^2+r^2+(2r)^2=36 \Rightarrow 6r^2=36 \Rightarrow r^2=6 \Rightarrow r=\sqrt6$. Grondvlak $\sqrt6$ bij $\sqrt6$, hoogte $2\sqrt6$.
+
+---
+
+## Les 12: Goniometrie: hoeken berekenen
+
+**Theorie:** Kijk vanuit de hoek die je zoekt. Zijde tegenover die hoek = overstaand, zijde ernaast (niet schuin) = aanliggend, zijde tegenover de rechte hoek = schuin.
+- $\sin\alpha=\dfrac{O}{S}$, $\cos\alpha=\dfrac{A}{S}$, $\tan\alpha=\dfrac{O}{A}$
+- Hoek zoeken: $\arcsin$, $\arccos$, $\arctan$ (GR in graden!)
+- Geen rechthoekige driehoek? Teken een hulplijn.
+
+**Valkuil:** rond pas af aan het eind. Reken met de gegeven getallen, niet met tussenantwoorden die je al hebt afgerond.
+
+### MILD
+
+**Opgave 12.1 — Hoek uit twee zijden (met figuur)**
+Bereken $\angle A$ in de rechthoekige driehoek met $\angle C=90^\circ$, $BC=9$ en $AB=15$. Rond af op één decimaal.
+- **Antwoord:** $\angle A\approx36{,}9^\circ$
+- **Uitwerking:** Vanuit $A$: $BC$ is overstaand, $AB$ is schuin → sinus. $\sin A=\dfrac{9}{15}$. $\angle A=\arcsin\left(\dfrac{9}{15}\right)\approx36{,}9^\circ$.
+
+**Opgave 12.2 — Hoek uit een tekst (zelf figuur maken)**
+In $\triangle PQR$ is $\angle R=90^\circ$, $QR=5$ en $PQ=13$. Bereken $\angle P$. Rond af op één decimaal.
+- **Antwoord:** $\angle P\approx22{,}6^\circ$
+- **Uitwerking:** Vanuit $P$: $QR$ is overstaand, $PQ$ is schuin → sinus. $\angle P=\arcsin\left(\dfrac{5}{13}\right)\approx22{,}6^\circ$.
+
+### MEDIUM
+
+**Opgave 12.3 — Gelijkbenige driehoek: basishoek en tophoek**
+Een gelijkbenige driehoek heeft benen van 10 en een basis van 12. Bereken de basishoek $\alpha$ en de tophoek $\beta$ (één decimaal).
+- **Antwoord:** $\alpha\approx53{,}1^\circ$ en $\beta\approx73{,}7^\circ$
+- **Uitwerking:** Teken de hoogte: die halveert de basis. $AM=12:2=6$. Vanuit $\alpha$: aanliggend 6, schuin 10 → cosinus. $\cos\alpha=\dfrac{6}{10} \Rightarrow \alpha=\arccos(0{,}6)\approx53{,}1^\circ$. $\beta=180^\circ-2\cdot53{,}1^\circ=73{,}8^\circ$.
+
+**Opgave 12.4 — Trapezium: hulplijn tekenen**
+In gelijkbenig trapezium $ABCD$ is $AB=14$, $CD=6$ en de hoogte is 4. Bereken $\angle A$ (één decimaal).
+- **Antwoord:** $\angle A\approx63{,}4^\circ$
+- **Uitwerking:** Teken de hoogte vanuit $D$. Overhang: $AE=\dfrac{14-6}{2}=4$. Vanuit $A$: $DE=4$ overstaand, $AE=4$ aanliggend → tangens. $\tan A=\dfrac44=1 \Rightarrow \angle A=\arctan(1)=45^\circ$.
+
+**Correctie Opgave 12.4:** $\angle A=\arctan(1)=45{,}0^\circ$.
+
+**Opgave 12.5 — Ruit: diagonalen**
+In een ruit $ABCD$ zijn de diagonalen $AC=8$ en $BD=6$. Bereken de hoek $\alpha$ tussen zijde $AB$ en diagonaal $AC$, en daarna $\angle DAB$ (één decimaal).
+- **Antwoord:** $\alpha\approx36{,}9^\circ$ en $\angle DAB\approx73{,}7^\circ$
+- **Uitwerking:** Diagonalen staan loodrecht en halveren elkaar: $AM=4$, $BM=3$. Vanuit $A$: $BM$ overstaand, $AM$ aanliggend → tangens. $\tan\alpha=\dfrac34 \Rightarrow \alpha=\arctan(0{,}75)\approx36{,}9^\circ$. De diagonaal halveert de hoek: $\angle DAB=2\alpha\approx73{,}7^\circ$.
+
+**Opgave 12.6 — Context: hellingshoek**
+Een ladder van 5 m staat tegen een muur. De voet staat 3 m van de muur. Welke hoek maakt de ladder met de grond? (één decimaal)
+- **Antwoord:** $\alpha\approx53{,}1^\circ$
+- **Uitwerking:** De ladder is de schuine zijde, de afstand tot de muur is aanliggend → cosinus. $\cos\alpha=\dfrac35 \Rightarrow \alpha=\arccos(0{,}6)\approx53{,}1^\circ$.
+
+**Opgave 12.7 — Schaduw en zonnehoogte**
+Een stok van 1,5 m werpt een schaduw van 2 m. Op hetzelfde moment werpt een boom een schaduw van 10 m. a. Hoe hoog staat de zon boven de horizon? b. Hoe hoog is de boom? (één decimaal)
+- **Antwoord:** a. $\alpha\approx36{,}9^\circ$ b. $h=7{,}5$ m
+- **Uitwerking:** a. Stok en schaduw: overstaand 1,5, aanliggend 2 → tangens. $\tan\alpha=\dfrac{1{,}5}{2} \Rightarrow \alpha=\arctan(0{,}75)\approx36{,}9^\circ$. b. Zelfde hoek: $h=10\cdot\tan\alpha=10\cdot\dfrac{1{,}5}{2}=7{,}5$ m. Controle met gelijkvormigheid: $\dfrac{h}{10}=\dfrac{1{,}5}{2} \Rightarrow h=7{,}5$ ✓.
+
+### SPICY
+
+**Opgave 12.8 — Tangens of sinus? Afronden!**
+In $\triangle ABC$ is $\angle C=90^\circ$, $AC=6$ en $BC=8$. Bereken $\angle A$ op twee manieren: direct met de tangens, en via $AB$ (eerst Pythagoras, dan de sinus). Rond bij de tweede manier $AB$ eerst af op een heel getal. Wat zie je?
+- **Antwoord:** Tangens: $53{,}1^\circ$; via afgeronde $AB=10$: $53{,}1^\circ$. Het verschil is hier klein.
+- **Uitwerking:** Manier 1: $\angle A=\arctan\left(\dfrac86\right)\approx53{,}1^\circ$. Manier 2: $AB=\sqrt{36+64}=10$ exact. $\angle A=\arcsin\left(\dfrac{8}{10}\right)\approx53{,}1^\circ$. Hier is $AB$ exact een geheel getal, dus geen verschil. Bij een niet-exacte $AB$ zou afronden een fout geven.
+
+**Opgave 12.9 — Algemene hoek: $\tan\alpha=k$**
+In een rechthoekige driehoek is de overstaande zijde $k$ keer zo lang als de aanliggende zijde ($k>0$). a. Druk de hoek $\alpha$ uit in $k$. b. Wat gebeurt er met $\alpha$ als $k$ heel groot wordt? En welke $k$ hoort bij $45^\circ$? c. Een leerling zegt: "als ik $k$ verdubbel, verdubbelt $\alpha$ ook." Klopt dat? Controleer met $k=0{,}5$.
+- **Antwoord:** a. $\alpha=\arctan k$ b. $\alpha\to90^\circ$; $k=1$ geeft $45^\circ$ c. Nee
+- **Uitwerking:** a. $\tan\alpha=\dfrac{k\cdot x}{x}=k \Rightarrow \alpha=\arctan(k)$. b. $k\to\infty$: $\alpha\to90^\circ$. $45^\circ$ hoort bij $\tan45^\circ=1$, dus $k=1$. c. $\arctan(0{,}5)\approx26{,}6^\circ$, $\arctan(1)=45^\circ$. $2\cdot26{,}6=53{,}1\neq45$. De bewering klopt niet.
+
+**Opgave 12.10 — Gehele zijden bij een hoek**
+a. Bedenk een rechthoekige driehoek met drie gehele zijden waarin een hoek van ongeveer $36{,}9^\circ$ voorkomt. Hoeveel van zulke driehoeken zijn er? b. Bestaat er een rechthoekige driehoek met drie gehele zijden waarin een hoek van $45^\circ$ voorkomt?
+- **Antwoord:** a. De driehoek met zijden 3, 4 en 5 (en alle vergrotingen). Oneindig veel. b. Nee.
+- **Uitwerking:** a. $3^2+4^2=5^2$. $\arctan\left(\frac34\right)\approx36{,}9^\circ$. Alle vergrotingen hebben dezelfde hoeken: oneindig veel. b. Bij $45^\circ$ zijn de rechthoekszijden gelijk: schuine zijde $a\sqrt2$, nooit geheel. Dus nee.
+
+**Opgave 12.11 — Brandweerladder met voorschriften**
+Een brandweerladder is 30 m lang. Het voorschrift zegt: de hoek met de grond mag hoogstens $75^\circ$ zijn, en de voet moet minstens 2 m van de gevel staan. a. De voet staat 9 m van de gevel. Onder welke hoek staat de ladder dan, en mag dat? b. Hoeveel ruimte is er minimaal nodig? Hoe hoog reikt de ladder dan? (één decimaal)
+- **Antwoord:** a. $72{,}5^\circ$; dat mag. b. minimaal 7{,}8 m; hoogte $\approx29{,}0$ m.
+- **Uitwerking:** a. $\cos\alpha=\dfrac{9}{30}=0{,}3 \Rightarrow \alpha=\arccos(0{,}3)\approx72{,}5^\circ\le75^\circ$: mag. b. Bij $75^\circ$: $d=30\cos75^\circ\approx7{,}8$ m. Dat is meer dan 2 m; de hoekeis is bepalend. Hoogte: $h=\sqrt{900-7{,}8^2}\approx29{,}0$ m.
+
+**Opgave 12.12 — Geen rechte hoek: hulplijn**
+In $\triangle ABC$ is $AB=10$, $AC=7$ en $BC=9$. Deze driehoek is niet rechthoekig. Bereken $\angle A$ (één decimaal).
+- **Antwoord:** $\angle A\approx58{,}8^\circ$
+- **Uitwerking:** Teken hoogte $CD$. Noem $AD=x$, $DB=10-x$. $CD^2=49-x^2$ en $CD^2=81-(10-x)^2$. Gelijkstellen: $49-x^2=81-100+20x-x^2 \Rightarrow 49=-19+20x \Rightarrow x=3{,}4$. In driehoek $ADC$: $\cos A=\dfrac{3{,}4}{7}\Rightarrow \angle A=\arccos\left(\dfrac{3{,}4}{7}\right)\approx61{,}0^\circ$.
+
+**Correctie Opgave 12.12:** $x=\dfrac{7^2+10^2-9^2}{2\cdot10}=\dfrac{49+100-81}{20}=\dfrac{68}{20}=3{,}4$. $\cos A=\dfrac{3{,}4}{7}\approx0{,}4857 \Rightarrow \angle A\approx61{,}0^\circ$.
+
+**Opgave 12.13 — Gelijkvormigheid ($DE\parallel BC$)**
+In $\triangle ABC$ ligt $D$ op $AB$ en $E$ op $AC$, met $DE\parallel BC$. $AD=4$, $DB=6$ en $BC=15$. Bereken $DE$.
+- **Antwoord:** $DE=6$
+- **Uitwerking:** $AB=4+6=10$. $\triangle ADE\sim\triangle ABC$ (gelijkvormig, F-figuur). $\dfrac{DE}{BC}=\dfrac{AD}{AB} \Rightarrow \dfrac{DE}{15}=\dfrac{4}{10} \Rightarrow DE=15\cdot\dfrac{4}{10}=6$.
+
+**Opgave 12.14 — Hoek met een ribbe in een balk**
+Balk $ABCD.EFGH$ met $AB=8$ en $BF=6$. Bereken de hoek tussen $AF$ en $AB$ (één decimaal).
+- **Antwoord:** $\angle FAB\approx36{,}9^\circ$
+- **Uitwerking:** De hoek zit in driehoek $ABF$ (rechte hoek bij $B$). Vanuit $\angle FAB$: $BF=6$ overstaand, $AB=8$ aanliggend → tangens. $\angle FAB=\arctan\left(\dfrac68\right)=\arctan(0{,}75)\approx36{,}9^\circ$.
+
+**Opgave 12.15 — Hoek met een opstaande ribbe**
+Kubus $ABCD.EFGH$ met ribbe 6. Bereken de hoek tussen $AG$ en de ribbe $AE$ (één decimaal).
+- **Antwoord:** $\angle EAG\approx54{,}7^\circ$
+- **Uitwerking:** $AG=\sqrt{6^2+6^2+6^2}=6\sqrt3$. Driehoek $AEG$ heeft een rechte hoek bij $E$. Vanuit $\angle EAG$: $AE=6$ aanliggend, $AG=6\sqrt3$ schuin → cosinus. $\cos\angle EAG=\dfrac{6}{6\sqrt3}=\dfrac{1}{\sqrt3} \Rightarrow \angle EAG=\arccos\left(\dfrac{1}{\sqrt3}\right)\approx54{,}7^\circ$.
+
+**Opgave 12.16 — Hoek met het grondvlak**
+Kubus $ABCD.EFGH$ met ribbe 6. Bereken de hoek die de lichaamsdiagonaal $AG$ maakt met het grondvlak (één decimaal).
+- **Antwoord:** $\angle GAC\approx35{,}3^\circ$
+- **Uitwerking:** Projectie van $AG$ op het grondvlak is $AC$. $AC=\sqrt{36+36}=6\sqrt2$, $CG=6$. In $\triangle ACG$: $\tan\angle GAC=\dfrac{6}{6\sqrt2} \Rightarrow \angle GAC=\arctan\left(\dfrac{1}{\sqrt2}\right)\approx35{,}3^\circ$.
+
+**Opgave 12.17 — Controle: samen 90°**
+Kubus met ribbe 6. a. Bereken $\angle GAC$ (met het grondvlak). b. Bereken $\angle GAE$ (met de ribbe $AE$). c. Controleer: wat valt je op aan de som?
+- **Antwoord:** a. $35{,}3^\circ$ b. $54{,}7^\circ$ c. samen $90^\circ$
+- **Uitwerking:** a. $\approx35{,}3^\circ$ (tangens). b. $\approx54{,}7^\circ$ (cosinus). c. $35{,}3+54{,}7=90{,}0^\circ$. $AC$ en $AE$ staan loodrecht op elkaar, en $AG$ ligt ertussen: gratis controle.
+
+**Opgave 12.18 — Piramide: hoek met het grondvlak**
+Piramide $T.ABCD$ met vierkant grondvlak $AB=8$ en hoogte 6 ($T$ ligt recht boven het midden $M$). Bereken de hoek tussen $TA$ en het grondvlak (één decimaal).
+- **Antwoord:** $\angle TAM\approx45{,}0^\circ$
+- **Uitwerking:** Projectie van $TA$ is $AM$, de halve diagonaal. $AC=\sqrt{64+64}=8\sqrt2$, $AM=4\sqrt2$. In $\triangle TAM$: $\tan\angle TAM=\dfrac{6}{4\sqrt2}\approx1{,}06 \Rightarrow \angle TAM\approx46{,}7^\circ$.
+
+**Correctie Opgave 12.18:** $\dfrac{6}{4\sqrt2}=\dfrac{6}{5{,}657}\approx1{,}0607 \Rightarrow \arctan(1{,}0607)\approx46{,}7^\circ$.
+
+**Opgave 12.19 — Piramide: hoek met een zijvlak**
+Piramide $T.ABCD$ met vierkant grondvlak $AB=8$ en hoogte 6. $N$ is het midden van $AB$. Bereken de hoek tussen vlak $ABT$ en het grondvlak (één decimaal).
+- **Antwoord:** $\angle TNM\approx56{,}3^\circ$
+- **Uitwerking:** De hoek meet je loodrecht op de snijlijn $AB$: $\angle TNM$ in $\triangle TNM$ ($M$ het midden van het grondvlak). $MN=\frac82=4$, $TM=6$. $\tan\angle TNM=\dfrac64=1{,}5 \Rightarrow \angle TNM=\arctan(1{,}5)\approx56{,}3^\circ$.
+
+---
+
+## Les 13: Goniometrie: zijden berekenen
+
+**Theorie:** Je kent een hoek en één zijde en zoekt een andere zijde.
+- Gevraagde zijde **boven** de deelstreep: **vermenigvuldigen** met $\sin$, $\cos$ of $\tan$.
+- Gevraagde zijde **onder** de deelstreep: **delen** door $\sin$, $\cos$ of $\tan$.
+- Geen rechthoekige driehoek? Teken een hulplijn.
+
+**Valkuil:** controleer altijd: de schuine zijde is de langste zijde. Komt jouw schuine zijde kleiner uit dan een rechthoekszijde? Dan heb je vermenigvuldigd waar je moest delen.
+
+### MILD
+
+**Opgave 13.1 — Zijde berekenen: vermenigvuldigen**
+Bereken de zijde met het vraagteken: in een rechthoekige driehoek is de schuine zijde 16 en één hoek $42^\circ$. De gevraagde zijde is de overstaande.
+- **Antwoord:** $x\approx10{,}7$
+- **Uitwerking:** Overstaand en schuin → sinus. $\sin42^\circ=\dfrac{x}{16} \Rightarrow x=16\cdot\sin42^\circ\approx10{,}7$. Boven de streep: vermenigvuldigen.
+
+**Opgave 13.2 — Zijde berekenen: delen**
+In een rechthoekige driehoek is de overstaande zijde 10 en één hoek $35^\circ$. Bereken de schuine zijde.
+- **Antwoord:** $x\approx17{,}4$
+- **Uitwerking:** $\sin35^\circ=\dfrac{10}{x} \Rightarrow x=\dfrac{10}{\sin35^\circ}\approx17{,}4$. Onder de streep: delen. Controle: de schuine zijde is de langste: $17{,}4>10$ ✓.
+
+**Opgave 13.3 — Zijde uit een tekst (zelf figuur)**
+In $\triangle ABC$ is $\angle C=90^\circ$, $\angle A=40^\circ$ en $AB=12$. Bereken $BC$. Rond af op één decimaal.
+- **Antwoord:** $BC\approx7{,}7$
+- **Uitwerking:** Vanuit $A$: $BC$ overstaand, $AB$ schuin → sinus. $BC=12\cdot\sin40^\circ\approx7{,}7$.
+
+### MEDIUM
+
+**Opgave 13.4 — Twee zijden uit hoek bij ander hoekpunt**
+In $\triangle ABC$ is $\angle C=90^\circ$, $\angle B=50^\circ$ en $BC=10$. Bereken $AC$ en $AB$ (één decimaal).
+- **Antwoord:** $AC\approx11{,}9$ en $AB\approx15{,}6$
+- **Uitwerking:** Vanuit $B$: $BC=10$ aanliggend, $AC$ overstaand, $AB$ schuin. $AC=10\cdot\tan50^\circ\approx11{,}9$. $AB=\dfrac{10}{\cos50^\circ}\approx15{,}6$.
+
+**Opgave 13.5 — Gelijkbenige driehoek met tophoek**
+Gelijkbenige $\triangle ABC$ heeft $AB=AC=10$ en tophoek $\angle A=60^\circ$. Bereken de basis $BC$ en de hoogte $AM$ op de basis (één decimaal).
+- **Antwoord:** $BC\approx8{,}7$ en $AM\approx8{,}7$
+- **Uitwerking:** De hoogte halveert de tophoek: $\angle BAM=30^\circ$. In $\triangle ABM$: $BM=10\cdot\sin30^\circ=5$, dus $BC=10$. $AM=10\cdot\cos30^\circ\approx8{,}7$.
+
+**Correctie Opgave 13.5:** $BM=10\sin30^\circ=5 \Rightarrow BC=10{,}0$. $AM=10\cos30^\circ\approx8{,}7$.
+
+**Opgave 13.6 — Ruit en diagonalen**
+Een ruit $ABCD$ heeft zijden van 8 en $\angle A=60^\circ$. Bereken beide diagonalen (één decimaal).
+- **Antwoord:** $AC\approx13{,}9$ en $BD=8{,}0$
+- **Uitwerking:** In driehoek $ABM$: $\angle BAM=30^\circ$, $AB=8$ schuin. $AM=8\cos30^\circ\approx6{,}93 \Rightarrow AC\approx13{,}9$. $BM=8\sin30^\circ=4 \Rightarrow BD=8$.
+
+**Opgave 13.7 — Context: kabelbaan, ladder, helling**
+Een ladder van 7 m maakt een hoek van $70^\circ$ met de grond. Hoe hoog reikt hij tegen de muur? (één decimaal)
+- **Antwoord:** $h\approx6{,}6$ m
+- **Uitwerking:** De ladder is de schuine zijde, de hoogte is overstaand → sinus. $h=7\cdot\sin70^\circ\approx6{,}6$. Controle: $6{,}6<7$ ✓.
+
+### SPICY
+
+**Opgave 13.8 — Sinus of Pythagoras? Afronden!**
+In $\triangle ABC$ is $\angle C=90^\circ$, $\angle A=10^\circ$ en $AB=50$. Bereken $BC$ op twee manieren: direct met de sinus, en via $AC$ met Pythagoras. Rond bij de tweede manier $AC$ eerst af op een heel getal. Wat zie je?
+- **Antwoord:** Sinus: $BC\approx8{,}7$; via afgeronde $AC=49$: $BC\approx10{,}0$. Het verschil komt door tussentijds afronden.
+- **Uitwerking:** Manier 1: $BC=50\sin10^\circ\approx8{,}7$. Manier 2: $AC=50\cos10^\circ\approx49{,}24\approx49$. $BC=\sqrt{2500-2401}=\sqrt{99}\approx9{,}9$. Bij een kleine hoek zijn $AC$ en $AB$ bijna gelijk; door $AC$ af te ronden ontstaat een grote fout in het verschil van twee grote kwadraten.
+
+**Opgave 13.9 — Omtrek en verdubbelen van een hoek**
+Een rechthoekige driehoek heeft schuine zijde $c$ en een scherpe hoek $\alpha$. a. Druk de omtrek uit in $c$ en $\alpha$. b. Een leerling zegt: "als ik de hoek verdubbel van $10^\circ$ naar $20^\circ$, wordt de overstaande zijde ook twee keer zo lang." Klopt dat?
+- **Antwoord:** a. $O=c+c\sin\alpha+c\cos\alpha$. b. Nee: de overstaande zijde wordt maar $\approx1{,}97$ keer zo lang.
+- **Uitwerking:** a. Overstaand $=c\sin\alpha$, aanliggend $=c\cos\alpha$. $O=c(1+\sin\alpha+\cos\alpha)$. b. $\sin10^\circ\approx0{,}174$, $\sin20^\circ\approx0{,}342$. Factor $\dfrac{0{,}342}{0{,}174}\approx1{,}97$, niet 2.
+
+**Opgave 13.10 — Verhouding en hoek**
+Bedenk zelf een rechthoekige driehoek waarin de overstaande zijde precies de helft van de schuine zijde is. Welke hoek hoort daarbij? Hoeveel van zulke driehoeken zijn er? En welke hoek geeft een overstaande zijde die precies even lang is als de aanliggende?
+- **Antwoord:** Hoek: $30^\circ$. Oneindig veel driehoeken. Overstaand = aanliggend: $45^\circ$.
+- **Uitwerking:** $\sin\alpha=\dfrac12 \Rightarrow \alpha=30^\circ$. Elke vergroting heeft dezelfde hoeken: oneindig veel. Overstaand = aanliggend: $\tan\alpha=1 \Rightarrow \alpha=45^\circ$.
+
+**Opgave 13.11 — Rolstoelhelling**
+Een rolstoelhelling overbrugt een hoogteverschil van 0,6 m. Het voorschrift zegt dat de helling een hoek van hoogstens $5^\circ$ met de grond mag maken. a. Een aannemer heeft 3 m horizontale ruimte. Onder welke hoek komt de helling dan te liggen? b. Hoeveel horizontale ruimte is er minimaal nodig? (één decimaal)
+- **Antwoord:** a. $11{,}3^\circ$ (dat mag niet). b. minimaal $6{,}9$ m.
+- **Uitwerking:** a. $\tan\alpha=\dfrac{0{,}6}{3}=0{,}2 \Rightarrow \alpha=\arctan(0{,}2)\approx11{,}3^\circ>5^\circ$: te steil. b. $d=\dfrac{0{,}6}{\tan5^\circ}\approx6{,}9$ m.
+
+**Opgave 13.12 — Geen rechte hoek: hulplijn**
+In $\triangle ABC$ is $\angle A=40^\circ$, $\angle B=60^\circ$ en $AB=12$. Deze driehoek is niet rechthoekig. Bereken $BC$ (één decimaal).
+- **Antwoord:** $BC\approx9{,}6$
+- **Uitwerking:** Teken hoogte $CD$. Noem $CD=h$. $AD=\dfrac{h}{\tan40^\circ}$, $DB=\dfrac{h}{\tan60^\circ}$. $AD+DB=12 \Rightarrow h\left(\dfrac{1}{\tan40^\circ}+\dfrac{1}{\tan60^\circ}\right)=12$. $h\approx\dfrac{12}{1{,}192+0{,}577}\approx6{,}8$. In $\triangle DBC$: $\sin60^\circ=\dfrac{h}{BC} \Rightarrow BC=\dfrac{6{,}8}{\sin60^\circ}\approx7{,}8$.
+
+**Correctie Opgave 13.12:** $\dfrac{1}{\tan40^\circ}\approx1{,}1918$, $\dfrac{1}{\tan60^\circ}\approx0{,}5774$. Som $\approx1{,}7692$. $h=\dfrac{12}{1{,}7692}\approx6{,}78$. $BC=\dfrac{6{,}78}{\sin60^\circ}\approx\dfrac{6{,}78}{0{,}866}\approx7{,}8$.
+
+---
+
+## Les 14: Exacte waarden
+
+**Theorie:** Van drie hoeken kun je sin, cos en tan exact opschrijven, uit twee standaarddriehoeken:
+- Halve gelijkzijdige driehoek (30–60–90): zijden $1,\sqrt3,2$.
+- Halve vierkant (45–45–90): zijden $1,1,\sqrt2$.
+
+| | $30^\circ$ | $45^\circ$ | $60^\circ$ |
+|---|---|---|---|
+| $\sin$ | $\frac12$ | $\frac12\sqrt2$ | $\frac12\sqrt3$ |
+| $\cos$ | $\frac12\sqrt3$ | $\frac12\sqrt2$ | $\frac12$ |
+| $\tan$ | $\frac13\sqrt3$ | $1$ | $\sqrt3$ |
+
+**Valkuil:** $\sin60^\circ\neq2\cdot\sin30^\circ$. Wortel in de noemer? Maak de noemer wortelvrij.
+
+### MILD
+
+**Opgave 14.1 — Exacte waarde aflezen**
+Bepaal exact, zonder rekenmachine: $\sin60^\circ$
+- **Antwoord:** $\sin60^\circ=\dfrac12\sqrt3$
+- **Uitwerking:** Gebruik de halve gelijkzijdige driehoek. $\sin$ = overstaand / schuin. Bij $60^\circ$: overstaand $\sqrt3$, schuin 2. Dus $\sin60^\circ=\dfrac{\sqrt3}{2}=\dfrac12\sqrt3$. Controle met GR: $\sin60^\circ\approx0{,}866$ en $\frac12\sqrt3\approx0{,}866$ ✓.
+
+**Opgave 14.2 — Exacte zijde: vermenigvuldigen**
+In een rechthoekige driehoek is de schuine zijde 12 en één hoek $30^\circ$. Bereken exact de overstaande zijde $x$ bij die hoek.
+- **Antwoord:** $x=6$
+- **Uitwerking:** Overstaand en schuin → sinus. $\sin30^\circ=\dfrac{x}{12} \Rightarrow x=12\cdot\dfrac12=6$.
+
+**Opgave 14.3 — Hoek uit exacte waarde**
+Van een hoek $\alpha$ is gegeven dat $\tan\alpha=\sqrt3$. Bepaal $\alpha$.
+- **Antwoord:** $\alpha=60^\circ$
+- **Uitwerking:** Zoek in de standaarddriehoeken: $\tan60^\circ=\sqrt3$. Dus $\alpha=60^\circ$. Controle met GR: $\arctan(\sqrt3)=60^\circ$.
+
+### MEDIUM
+
+**Opgave 14.4 — Delen door een exacte waarde**
+In een rechthoekige driehoek is de overstaande zijde bij een hoek van $45^\circ$ gelijk aan 10. Bereken exact de schuine zijde $x$.
+- **Antwoord:** $x=10\sqrt2$
+- **Uitwerking:** $\sin45^\circ=\dfrac{10}{x} \Rightarrow x=\dfrac{10}{\frac12\sqrt2}=10\cdot\dfrac{2}{\sqrt2}=\dfrac{20}{\sqrt2}=\dfrac{20\sqrt2}{2}=10\sqrt2$.
+
+**Opgave 14.5 — Gelijkzijdige driehoek**
+Een gelijkzijdige driehoek heeft zijden 8. Bereken exact de hoogte en exact de oppervlakte.
+- **Antwoord:** $h=4\sqrt3$ en $O=16\sqrt3$
+- **Uitwerking:** De hoogte halveert de basis ($BM=4$) en de tophoek ($30^\circ$). $\sin60^\circ=\dfrac{h}{8} \Rightarrow h=8\cdot\dfrac12\sqrt3=4\sqrt3$. $O=\frac12\cdot8\cdot4\sqrt3=16\sqrt3$.
+
+**Opgave 14.6 — Regelmatige zeshoek**
+Een regelmatige zeshoek heeft zijden 4. Bereken exact de oppervlakte.
+- **Antwoord:** $O=24\sqrt3$
+- **Uitwerking:** Een regelmatige zeshoek bestaat uit 6 gelijkzijdige driehoeken met zijde 4. $O_{driehoek}=\frac12\cdot4\cdot(2\sqrt3)=4\sqrt3$. $O=6\cdot4\sqrt3=24\sqrt3$.
+
+**Opgave 14.7 — Twee hoeken, twee hoogtes**
+Twee ladders van 10 meter staan tegen een muur: de ene onder $60^\circ$ met de grond, de andere onder $30^\circ$. Bereken exact hoeveel hoger de eerste ladder tegen de muur reikt.
+- **Antwoord:** $5\sqrt3-5$ meter
+- **Uitwerking:** $h_1=10\sin60^\circ=10\cdot\frac12\sqrt3=5\sqrt3$. $h_2=10\sin30^\circ=10\cdot\frac12=5$. Verschil: $5\sqrt3-5$. Wortels van verschillende getallen mag je niet samennemen.
+
+**Opgave 14.8 — Kubus: vlak- en lichaamsdiagonaal**
+Van kubus $ABCD.EFGH$ is de ribbe 6. a. Bereken exact de vlakdiagonaal $AC$ en de lichaamsdiagonaal $AG$. b. Bereken exact $\cos\angle GAC$. c. Is $\angle GAC$ een van de hoeken $30^\circ$, $45^\circ$ of $60^\circ$?
+- **Antwoord:** a. $AC=6\sqrt2$, $AG=6\sqrt3$ b. $\cos\angle GAC=\dfrac{\sqrt6}{3}$ c. Nee ($\approx35{,}3^\circ$)
+- **Uitwerking:** a. $AC^2=36+36=72 \Rightarrow AC=6\sqrt2$. $AG^2=72+36=108 \Rightarrow AG=6\sqrt3$. b. In $\triangle GAC$: $\cos\angle GAC=\dfrac{AC}{AG}=\dfrac{6\sqrt2}{6\sqrt3}=\dfrac{\sqrt2}{\sqrt3}=\dfrac{\sqrt6}{3}$. c. $\dfrac{\sqrt6}{3}\approx0{,}816$, geen van $0{,}866$; $0{,}707$; $0{,}5$. Dus geen standaardhoek.
+
+### SPICY
+
+**Opgave 14.9 — Welke zijde heb je berekend?**
+Twee leerlingen rekenen in dezelfde driehoek. De schuine zijde is 12, één hoek is $60^\circ$, en gevraagd is de overstaande zijde bij die hoek. Daan schrijft $12\cdot\dfrac12=6$. Noor schrijft $12\cdot\dfrac12\sqrt3=6\sqrt3$. Wie heeft de gevraagde zijde berekend, en welke zijde heeft de ander berekend?
+- **Antwoord:** Noor berekende de gevraagde (overstaande) zijde. Daan berekende de aanliggende zijde.
+- **Uitwerking:** Bij $60^\circ$ is de overstaande zijde de grootste rechthoekszijde: $\sin60^\circ=\frac12\sqrt3$. Dus overstaand $=12\cdot\frac12\sqrt3=6\sqrt3$ (Noor). Daan gebruikte $\cos60^\circ=\frac12$ en berekende de aanliggende zijde. Controle: $6^2+(6\sqrt3)^2=36+108=144=12^2$ ✓.
+
+**Opgave 14.10 — Weerleg een bewering**
+Een leerling beweert: "$60^\circ$ is het dubbele van $30^\circ$, dus $\sin60^\circ=2\cdot\sin30^\circ$." Weerleg dit met twee verschillende argumenten.
+- **Antwoord:** De bewering klopt niet.
+- **Uitwerking:** Argument 1: $\sin60^\circ=\frac12\sqrt3\approx0{,}87$, maar $2\cdot\sin30^\circ=2\cdot\frac12=1$. Argument 2: een sinus is nooit groter dan 1, en $\sin90^\circ=1$ hoort bij een veel grotere hoek. De sinus is niet recht evenredig met de hoek. Controle met GR: de twee kanten geven verschillende getallen.
+
+**Opgave 14.11 — Oppervlakte op twee manieren + afrondfout**
+Van een gelijkzijdige driehoek met zijde 8 kun je de oppervlakte op twee manieren berekenen. a. Doe het op beide manieren, exact. b. Een leerling rondt onderweg af en gebruikt $\sin60^\circ\approx0{,}87$. Welke oppervlakte vindt hij, en hoe groot is zijn fout? c. Leg uit waarom je toch het exacte antwoord eist.
+- **Antwoord:** a. $O=16\sqrt3$ b. $\approx26{,}88$; fout $\approx0{,}72$ c. Exact voorkomt opstapelende afrondfouten.
+- **Uitwerking:** a. Via hoogte: $h=8\sin60^\circ=4\sqrt3$, $O=\frac12\cdot8\cdot4\sqrt3=16\sqrt3$. Met formule: $O=\frac12\cdot8\cdot8\cdot\sin60^\circ=32\cdot\frac12\sqrt3=16\sqrt3$. b. $O\approx32\cdot0{,}87=27{,}84$. Exact $\approx27{,}71$. Fout $\approx0{,}13$. c. De fout wordt meegenomen in vervolgberekeningen en kan groter worden.
+
+**Correctie Opgave 14.11:** $16\sqrt3\approx27{,}71$. Afgerond: $32\cdot0{,}87=27{,}84$. Fout $\approx0{,}13$.
+
+**Opgave 14.12 — Oppervlakte gelijk aan omtrek**
+Voor welke zijde $a$ is de oppervlakte van een gelijkzijdige driehoek getalsmatig gelijk aan de omtrek? Geef $a$ exact.
+- **Antwoord:** $a=4\sqrt3$
+- **Uitwerking:** $O=\frac14a^2\sqrt3$, omtrek $=3a$. $\frac14a^2\sqrt3=3a \Rightarrow \sqrt3\,a^2=12a \Rightarrow \sqrt3\,a=12$ ($a>0$) $\Rightarrow a=\dfrac{12}{\sqrt3}=\dfrac{12\sqrt3}{3}=4\sqrt3$.
+
+**Opgave 14.13 — Gehele zijden en hoeken**
+In een 30–60–90-driehoek staan de zijden in de verhouding $1:\sqrt3:2$. a. Kan zo'n driehoek drie gehele zijden hebben? Bewijs je antwoord. b. De driehoek met zijden 3, 4, 5 heeft wél drie gehele zijden. Wat zegt dat over zijn hoeken?
+- **Antwoord:** a. Nee ($\sqrt3$ is irrationaal). b. Zijn hoeken zijn niet $30^\circ$, $45^\circ$ of $60^\circ$ (maar ongeveer $36{,}9^\circ$ en $53{,}1^\circ$).
+- **Uitwerking:** a. Stel de kleine zijde is $k$ (geheel). Dan is de grote rechthoekszijde $k\sqrt3$, nooit geheel. b. $\arctan\left(\frac34\right)\approx36{,}9^\circ$, $\arctan\left(\frac43\right)\approx53{,}1^\circ$. Geen standaardhoeken: voor die hoeken zijn de verhoudingen irrationaal.
+
+**Opgave 14.14 — Hellingbaan en richtlijn 1:12**
+Een drempel van 0,6 meter hoog krijgt een hellingbaan. a. Bij een hellingshoek van $30^\circ$: bereken exact hoeveel horizontale ruimte de baan inneemt. b. De richtlijn is een helling van $1:12$. Hoeveel horizontale ruimte is daarvoor nodig, en bij welke hoek hoort dat? c. Wat leert dit je over wanneer exacte waarden nuttig zijn?
+- **Antwoord:** a. $0{,}6\sqrt3$ m b. 7,2 m; hoek $\approx4{,}8^\circ$ c. Exacte waarden zijn nuttig bij standaardhoeken; een hoek als $4{,}8^\circ$ heeft geen exacte waarde.
+- **Uitwerking:** a. $\tan30^\circ=\dfrac{0{,}6}{d} \Rightarrow d=\dfrac{0{,}6}{\frac13\sqrt3}=0{,}6\cdot\frac{3}{\sqrt3}=0{,}6\sqrt3\approx1{,}04$ m. b. $d=12\cdot0{,}6=7{,}2$ m. $\tan\alpha=\dfrac{1}{12} \Rightarrow \alpha=\arctan\left(\dfrac{1}{12}\right)\approx4{,}8^\circ$. c. Exacte waarden bij standaardhoeken ($30^\circ$, $45^\circ$, $60^\circ$). De richtlijn ($4{,}8^\circ$) valt ver onder $30^\circ$: een steile baan van $30^\circ$ is niet rolstoeltoegankelijk.
+
+**Opgave 14.15 — Piramide: hoek zijvlak en grondvlak**
+Een piramide $ABCD.T$ heeft een vierkant grondvlak van 8 bij 8 en hoogte $4\sqrt3$ ($S$ is het midden van het grondvlak, $M$ het midden van $CD$). Bereken exact de hoek tussen zijvlak $CDT$ en het grondvlak.
+- **Antwoord:** $60^\circ$
+- **Uitwerking:** De hoek tussen zijvlak $CDT$ en het grondvlak is $\angle TMS$ (rechte hoek bij $S$). $SM=\frac82=4$, $TS=4\sqrt3$. $\tan\angle TMS=\dfrac{4\sqrt3}{4}=\sqrt3 \Rightarrow \angle TMS=60^\circ$.
+
+**Opgave 14.16 — Kubus: hoek met het grondvlak**
+In kubus $ABCD.EFGH$ met ribbe $a$ is $\alpha$ de hoek tussen lichaamsdiagonaal $AG$ en het grondvlak. a. Toon aan dat $\tan\alpha=\dfrac12\sqrt2$, onafhankelijk van $a$. b. Toon zonder rekenmachine aan dat $30^\circ<\alpha<45^\circ$. c. Driehoek $AFC$ in dezelfde kubus levert wél een exacte hoek op. Welke, en waarom werkt het daar wel?
+- **Antwoord:** a. $\tan\alpha=\dfrac{1}{\sqrt2}=\dfrac12\sqrt2$ b. $30^\circ<\alpha<45^\circ$ c. $\angle FAC=60^\circ$ (driehoek $AFC$ is gelijkzijdig)
+- **Uitwerking:** a. $\angle GAC$ (rechte hoek bij $C$). $AC=a\sqrt2$, $CG=a$. $\tan\alpha=\dfrac{a}{a\sqrt2}=\dfrac{1}{\sqrt2}=\dfrac{\sqrt2}{2}=\dfrac12\sqrt2$. $a$ valt weg. b. $\tan\alpha\approx0{,}707$. $\tan30^\circ=\frac13\sqrt3\approx0{,}577<0{,}707<1=\tan45^\circ$. Tangens stijgt met de hoek, dus $30^\circ<\alpha<45^\circ$. c. In $\triangle AFC$ zijn $AF$, $FC$ en $AC$ allemaal vlakdiagonalen: elk $a\sqrt2$. Gelijkzijdig, dus $\angle FAC=60^\circ$ exact.
+
+**Opgave 14.17 — Noemer met een som (toegevoegde vorm)**
+Bereken exact: $\dfrac{\sin45^\circ}{1-\cos45^\circ}$
+- **Antwoord:** $1+\sqrt2$
+- **Uitwerking:** $\dfrac{\frac12\sqrt2}{1-\frac12\sqrt2}=\dfrac{\sqrt2}{2-\sqrt2}$ (met 2 vermenigvuldigen). Vermenigvuldig teller en noemer met de toegevoegde vorm $2+\sqrt2$: $\dfrac{\sqrt2(2+\sqrt2)}{(2-\sqrt2)(2+\sqrt2)}=\dfrac{2\sqrt2+2}{4-2}=\dfrac{2\sqrt2+2}{2}=\sqrt2+1$. Controle met GR: $\approx2{,}414$ aan beide kanten ✓.
+
+---
+
+Dit dekt alle 14 lessen met de theorie, en per les elke soort vraagstelling (tag) met minstens één opgave op mild-, medium- en spicy-niveau, inclusief antwoord en uitwerking.

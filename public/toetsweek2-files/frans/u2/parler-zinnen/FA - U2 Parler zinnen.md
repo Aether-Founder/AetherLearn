@@ -1,0 +1,10 @@
+Ik wil graag aangifte doen van diefstal. = Je voudrais faire une déclaration de vol.
+Kunt u uw achternaam spellen? = Vous pourriez épeler votre nom de famille ?
+Wat is er gebeurd? = Qu'est-ce qui s'est passé ?
+Er stond een man naast mij. = Il y avait un homme à côté de moi.
+Kunt u deze man precies beschrijven? = Vous pouvez décrire précisément cet homme ?
+Hij was van gemiddelde lengte, hij had rossig haar. Hij was nogal dik. = Il était de taille moyenne, il avait les cheveux roux. Il était plutôt gros.
+Ik heb niet echt op zijn gezicht gelet. = Je n'ai pas vraiment fait attention à son visage.
+Ik kan mijn portemonnee niet vinden. = Je n'arrive pas à trouver mon porte-monnaie.
+Hij is van zwart leer, vierkant met een rits. = Il est en cuir noir, carré, avec une fermeture éclair.
+Je kunt beter naar de politie gaan. = Il vaut mieux aller à la police.

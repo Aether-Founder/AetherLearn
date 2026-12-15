@@ -1,0 +1,77 @@
+{
+  "id": "engels-leiden-lijst-geheel-bladzijde-7",
+  "title": "Leiden lijst (geheel) - Bladzijde 7",
+  "description": "13 kaarten",
+  "subject": "engels",
+  "subjectName": "Engels",
+  "chapterId": "leiden-lijst-geheel",
+  "chapterTitle": "Leiden lijst (geheel)",
+  "paragraphId": "bladzijde-7",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "in fact",
+      "definition": "feitelijk / eigenlijk"
+    },
+    {
+      "id": "c-2",
+      "term": "in spite of",
+      "definition": "ondanks"
+    },
+    {
+      "id": "c-3",
+      "term": "instead",
+      "definition": "in plaats daarvan"
+    },
+    {
+      "id": "c-4",
+      "term": "nevertheless",
+      "definition": "toch / desalniettemin"
+    },
+    {
+      "id": "c-5",
+      "term": "now",
+      "definition": "nu / tegenwoordig"
+    },
+    {
+      "id": "c-6",
+      "term": "of course",
+      "definition": "natuurlijk"
+    },
+    {
+      "id": "c-7",
+      "term": "on the one hand … on the other",
+      "definition": "enerzijds / anderzijds"
+    },
+    {
+      "id": "c-8",
+      "term": "paradoxically",
+      "definition": "in tegenstrijd daarmee"
+    },
+    {
+      "id": "c-9",
+      "term": "rather",
+      "definition": "eerder dan / in plaats van / liever"
+    },
+    {
+      "id": "c-10",
+      "term": "still",
+      "definition": "toch"
+    },
+    {
+      "id": "c-11",
+      "term": "sure",
+      "definition": "weliswaar"
+    },
+    {
+      "id": "c-12",
+      "term": "then again",
+      "definition": "aan de andere kant"
+    },
+    {
+      "id": "c-13",
+      "term": "to be fair",
+      "definition": "om eerlijk te zijn"
+    }
+  ]
+}

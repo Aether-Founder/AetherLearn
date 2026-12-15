@@ -1,0 +1,52 @@
+{
+  "id": "frans-u2-vocabulaire-thematique-a-la-police-woorden",
+  "title": "Unit 2 - Vocabulaire thématique - à la police woorden",
+  "description": "8 kaarten",
+  "subject": "frans",
+  "subjectName": "Frans",
+  "chapterId": "u2",
+  "chapterTitle": "Unit 2",
+  "paragraphId": "vocabulaire-thematique-a-la-police-woorden",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "de pincode",
+      "definition": "le code personnel"
+    },
+    {
+      "id": "c-2",
+      "term": "zeker zijn",
+      "definition": "être sûr"
+    },
+    {
+      "id": "c-3",
+      "term": "een aanklacht indienen",
+      "definition": "porter plainte"
+    },
+    {
+      "id": "c-4",
+      "term": "de bankpas",
+      "definition": "la carte bancaire"
+    },
+    {
+      "id": "c-5",
+      "term": "iemand aanhouden",
+      "definition": "arrêter quelqu'un"
+    },
+    {
+      "id": "c-6",
+      "term": "de politieman/-vrouw",
+      "definition": "le policier, la policière"
+    },
+    {
+      "id": "c-7",
+      "term": "de aanvaller",
+      "definition": "l'agresseur (m)"
+    },
+    {
+      "id": "c-8",
+      "term": "pinnen",
+      "definition": "retirer de l'argent"
+    }
+  ]
+}

@@ -1,0 +1,732 @@
+{
+  "id": "engels-irregular-verbs-geheel",
+  "title": "Irregular verbs - Irregular verbs (geheel)",
+  "description": "144 kaarten",
+  "subject": "engels",
+  "subjectName": "Engels",
+  "chapterId": "irregular-verbs",
+  "chapterTitle": "Irregular verbs",
+  "paragraphId": "geheel",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "aansteken",
+      "definition": "light lit lit"
+    },
+    {
+      "id": "c-2",
+      "term": "barsten",
+      "definition": "burst burst burst"
+    },
+    {
+      "id": "c-3",
+      "term": "bederven",
+      "definition": "spoil spoilt spoilt"
+    },
+    {
+      "id": "c-4",
+      "term": "bedoelen",
+      "definition": "mean meant meant"
+    },
+    {
+      "id": "c-5",
+      "term": "beginnen",
+      "definition": "begin began begun"
+    },
+    {
+      "id": "c-6",
+      "term": "begrijpen",
+      "definition": "understand understood understood"
+    },
+    {
+      "id": "c-7",
+      "term": "behandelen",
+      "definition": "deal dealt dealt"
+    },
+    {
+      "id": "c-8",
+      "term": "bellen",
+      "definition": "ring rang rung"
+    },
+    {
+      "id": "c-9",
+      "term": "betalen",
+      "definition": "pay paid paid"
+    },
+    {
+      "id": "c-10",
+      "term": "betekenen",
+      "definition": "mean meant meant"
+    },
+    {
+      "id": "c-11",
+      "term": "bijten",
+      "definition": "bite bit bitten"
+    },
+    {
+      "id": "c-12",
+      "term": "binden",
+      "definition": "bind bound bound"
+    },
+    {
+      "id": "c-13",
+      "term": "blazen",
+      "definition": "blow blew blown"
+    },
+    {
+      "id": "c-14",
+      "term": "bloeden",
+      "definition": "bleed bled bled"
+    },
+    {
+      "id": "c-15",
+      "term": "bouwen",
+      "definition": "build built built"
+    },
+    {
+      "id": "c-16",
+      "term": "branden",
+      "definition": "burn burnt burnt"
+    },
+    {
+      "id": "c-17",
+      "term": "breken",
+      "definition": "break broke broken"
+    },
+    {
+      "id": "c-18",
+      "term": "meebrengen",
+      "definition": "bring brought brought"
+    },
+    {
+      "id": "c-19",
+      "term": "wegbrengen",
+      "definition": "take took taken"
+    },
+    {
+      "id": "c-20",
+      "term": "buigen",
+      "definition": "bend bent bent"
+    },
+    {
+      "id": "c-21",
+      "term": "delen",
+      "definition": "deal dealt dealt"
+    },
+    {
+      "id": "c-22",
+      "term": "denken",
+      "definition": "think thought thought"
+    },
+    {
+      "id": "c-23",
+      "term": "dragen",
+      "definition": "wear wore worn"
+    },
+    {
+      "id": "c-24",
+      "term": "drinken",
+      "definition": "drink drank drunk"
+    },
+    {
+      "id": "c-25",
+      "term": "doorbrengen",
+      "definition": "spend spent spent"
+    },
+    {
+      "id": "c-26",
+      "term": "dromen",
+      "definition": "dream dreamt dreamt"
+    },
+    {
+      "id": "c-27",
+      "term": "eten",
+      "definition": "eat ate eaten"
+    },
+    {
+      "id": "c-28",
+      "term": "gaan",
+      "definition": "go went gone"
+    },
+    {
+      "id": "c-29",
+      "term": "geboren worden",
+      "definition": "born born born"
+    },
+    {
+      "id": "c-30",
+      "term": "geven",
+      "definition": "give gave given"
+    },
+    {
+      "id": "c-31",
+      "term": "gooien",
+      "definition": "throw threw thrown"
+    },
+    {
+      "id": "c-32",
+      "term": "graven",
+      "definition": "dig dug dug"
+    },
+    {
+      "id": "c-33",
+      "term": "groeien",
+      "definition": "grow grew grown"
+    },
+    {
+      "id": "c-34",
+      "term": "handelen",
+      "definition": "deal dealt dealt"
+    },
+    {
+      "id": "c-35",
+      "term": "hangen",
+      "definition": "hang hung hung"
+    },
+    {
+      "id": "c-36",
+      "term": "horen",
+      "definition": "hear heard heard"
+    },
+    {
+      "id": "c-37",
+      "term": "houden",
+      "definition": "keep kept kept"
+    },
+    {
+      "id": "c-38",
+      "term": "huilen",
+      "definition": "weep wept wept"
+    },
+    {
+      "id": "c-39",
+      "term": "hebben",
+      "definition": "have had had"
+    },
+    {
+      "id": "c-40",
+      "term": "kiezen",
+      "definition": "choose chose chosen"
+    },
+    {
+      "id": "c-41",
+      "term": "knippen",
+      "definition": "cut cut cut"
+    },
+    {
+      "id": "c-42",
+      "term": "komen",
+      "definition": "come came come"
+    },
+    {
+      "id": "c-43",
+      "term": "kopen",
+      "definition": "buy bought bought"
+    },
+    {
+      "id": "c-44",
+      "term": "kosten",
+      "definition": "cost cost cost"
+    },
+    {
+      "id": "c-45",
+      "term": "krijgen",
+      "definition": "get got got"
+    },
+    {
+      "id": "c-46",
+      "term": "kruipen",
+      "definition": "creep crept crept"
+    },
+    {
+      "id": "c-47",
+      "term": "kunnen",
+      "definition": "can, could/was able, have been able"
+    },
+    {
+      "id": "c-48",
+      "term": "kwesten",
+      "definition": "hurt hurt hurt"
+    },
+    {
+      "id": "c-49",
+      "term": "laten",
+      "definition": "let let let"
+    },
+    {
+      "id": "c-50",
+      "term": "leggen",
+      "definition": "put put put"
+    },
+    {
+      "id": "c-51",
+      "term": "verlaten",
+      "definition": "leave left left"
+    },
+    {
+      "id": "c-52",
+      "term": "neerleggen",
+      "definition": "lay laid laid"
+    },
+    {
+      "id": "c-53",
+      "term": "leiden",
+      "definition": "lead led led"
+    },
+    {
+      "id": "c-54",
+      "term": "lenen",
+      "definition": "lend lent lent"
+    },
+    {
+      "id": "c-55",
+      "term": "leren",
+      "definition": "learn learnt learnt"
+    },
+    {
+      "id": "c-56",
+      "term": "leren, lesgeven",
+      "definition": "teach taught taught"
+    },
+    {
+      "id": "c-57",
+      "term": "leunen",
+      "definition": "lean leant leant"
+    },
+    {
+      "id": "c-58",
+      "term": "lezen",
+      "definition": "read read read"
+    },
+    {
+      "id": "c-59",
+      "term": "liggen",
+      "definition": "lie lay lain"
+    },
+    {
+      "id": "c-60",
+      "term": "maken",
+      "definition": "make made made"
+    },
+    {
+      "id": "c-61",
+      "term": "menen",
+      "definition": "mean meant meant"
+    },
+    {
+      "id": "c-62",
+      "term": "nemen",
+      "definition": "take took taken"
+    },
+    {
+      "id": "c-63",
+      "term": "ondergaan",
+      "definition": "set set set"
+    },
+    {
+      "id": "c-64",
+      "term": "opstaan",
+      "definition": "rise rose risen"
+    },
+    {
+      "id": "c-65",
+      "term": "ontstaan",
+      "definition": "arise arose arisen"
+    },
+    {
+      "id": "c-66",
+      "term": "pijn doen",
+      "definition": "hurt hurt hurt"
+    },
+    {
+      "id": "c-67",
+      "term": "plakken",
+      "definition": "stick stuck stuck"
+    },
+    {
+      "id": "c-68",
+      "term": "rennen",
+      "definition": "run ran run"
+    },
+    {
+      "id": "c-69",
+      "term": "rijden",
+      "definition": "drive drove driven"
+    },
+    {
+      "id": "c-70",
+      "term": "rijden",
+      "definition": "ride rode ridden"
+    },
+    {
+      "id": "c-71",
+      "term": "ruiken",
+      "definition": "smell, smelt/smelled, smelt/smelled"
+    },
+    {
+      "id": "c-72",
+      "term": "scheuren",
+      "definition": "tear tore torn"
+    },
+    {
+      "id": "c-73",
+      "term": "schieten",
+      "definition": "shoot shot shot"
+    },
+    {
+      "id": "c-74",
+      "term": "schijnen",
+      "definition": "shine shone shone"
+    },
+    {
+      "id": "c-75",
+      "term": "schrijven",
+      "definition": "write wrote written"
+    },
+    {
+      "id": "c-76",
+      "term": "schudden",
+      "definition": "shake shook shaken"
+    },
+    {
+      "id": "c-77",
+      "term": "slaan",
+      "definition": "strike struck struck"
+    },
+    {
+      "id": "c-78",
+      "term": "slaan",
+      "definition": "beat beat beaten"
+    },
+    {
+      "id": "c-79",
+      "term": "slaan",
+      "definition": "hit hit hit"
+    },
+    {
+      "id": "c-80",
+      "term": "slapen",
+      "definition": "sleep slept slept"
+    },
+    {
+      "id": "c-81",
+      "term": "sluiten",
+      "definition": "shut shut shut"
+    },
+    {
+      "id": "c-82",
+      "term": "snijden",
+      "definition": "cut cut cut"
+    },
+    {
+      "id": "c-83",
+      "term": "spellen",
+      "definition": "spell spelt, spelled spelt, spelled"
+    },
+    {
+      "id": "c-84",
+      "term": "splijten",
+      "definition": "split split split"
+    },
+    {
+      "id": "c-85",
+      "term": "spreken",
+      "definition": "speak spoke spoken"
+    },
+    {
+      "id": "c-86",
+      "term": "springen",
+      "definition": "leap leapt, leaped leapt, leaped"
+    },
+    {
+      "id": "c-87",
+      "term": "staan",
+      "definition": "stand stood stood"
+    },
+    {
+      "id": "c-88",
+      "term": "steken",
+      "definition": "sting stung stung"
+    },
+    {
+      "id": "c-89",
+      "term": "stelen",
+      "definition": "steal stole stolen"
+    },
+    {
+      "id": "c-90",
+      "term": "stijgen",
+      "definition": "rise rose risen"
+    },
+    {
+      "id": "c-91",
+      "term": "stinken",
+      "definition": "stink stank stunk"
+    },
+    {
+      "id": "c-92",
+      "term": "sturen",
+      "definition": "drive drove driven"
+    },
+    {
+      "id": "c-93",
+      "term": "tekenen",
+      "definition": "draw drew drawn"
+    },
+    {
+      "id": "c-94",
+      "term": "terugtrekken",
+      "definition": "withdraw withdrew withdrawn"
+    },
+    {
+      "id": "c-95",
+      "term": "tonen",
+      "definition": "show showed shown"
+    },
+    {
+      "id": "c-96",
+      "term": "uitgeven",
+      "definition": "spend spent spent"
+    },
+    {
+      "id": "c-97",
+      "term": "uitzenden",
+      "definition": "broadcast broadcast broadcast"
+    },
+    {
+      "id": "c-98",
+      "term": "vallen",
+      "definition": "fall fell fallen"
+    },
+    {
+      "id": "c-99",
+      "term": "vangen",
+      "definition": "catch caught caught"
+    },
+    {
+      "id": "c-100",
+      "term": "vasthouden",
+      "definition": "hold held held"
+    },
+    {
+      "id": "c-101",
+      "term": "vastklampen",
+      "definition": "cling clung clung"
+    },
+    {
+      "id": "c-102",
+      "term": "vechten",
+      "definition": "fight fought fought"
+    },
+    {
+      "id": "c-103",
+      "term": "vegen",
+      "definition": "sweep swept swept"
+    },
+    {
+      "id": "c-104",
+      "term": "verbergen",
+      "definition": "hide hid hidden"
+    },
+    {
+      "id": "c-105",
+      "term": "verbieden",
+      "definition": "forbid forbade forbidden"
+    },
+    {
+      "id": "c-106",
+      "term": "verbouwen",
+      "definition": "grow grew grown"
+    },
+    {
+      "id": "c-107",
+      "term": "verdragen",
+      "definition": "bear bore borne"
+    },
+    {
+      "id": "c-108",
+      "term": "vergeten",
+      "definition": "forget forgot forgotten"
+    },
+    {
+      "id": "c-109",
+      "term": "vergeven",
+      "definition": "forgive forgave forgiven"
+    },
+    {
+      "id": "c-110",
+      "term": "verhuren",
+      "definition": "let let let"
+    },
+    {
+      "id": "c-111",
+      "term": "verkopen",
+      "definition": "sell sold sold"
+    },
+    {
+      "id": "c-112",
+      "term": "verlaten",
+      "definition": "leave left left"
+    },
+    {
+      "id": "c-113",
+      "term": "verliezen",
+      "definition": "lose lost lost"
+    },
+    {
+      "id": "c-114",
+      "term": "verslaan",
+      "definition": "beat beat beaten"
+    },
+    {
+      "id": "c-115",
+      "term": "verstaan",
+      "definition": "understand understood understood"
+    },
+    {
+      "id": "c-116",
+      "term": "vertellen",
+      "definition": "tell told told"
+    },
+    {
+      "id": "c-117",
+      "term": "verwennen",
+      "definition": "spoil spoilt, spoiled spoilt, spoiled"
+    },
+    {
+      "id": "c-118",
+      "term": "vinden",
+      "definition": "find found found"
+    },
+    {
+      "id": "c-119",
+      "term": "vliegen",
+      "definition": "fly flew flown"
+    },
+    {
+      "id": "c-120",
+      "term": "vloeken",
+      "definition": "swear swore sworn"
+    },
+    {
+      "id": "c-121",
+      "term": "voeden",
+      "definition": "feed fed fed"
+    },
+    {
+      "id": "c-122",
+      "term": "voelen",
+      "definition": "feel felt felt"
+    },
+    {
+      "id": "c-123",
+      "term": "voorspellen",
+      "definition": "forecast forecast forecast"
+    },
+    {
+      "id": "c-124",
+      "term": "waaien",
+      "definition": "blow blew blown"
+    },
+    {
+      "id": "c-125",
+      "term": "wakker worden",
+      "definition": "awake awoke awoken"
+    },
+    {
+      "id": "c-126",
+      "term": "wakker worden",
+      "definition": "wake up woke up woken up"
+    },
+    {
+      "id": "c-127",
+      "term": "wedden",
+      "definition": "bet bet bet"
+    },
+    {
+      "id": "c-128",
+      "term": "werpen",
+      "definition": "cast cast cast"
+    },
+    {
+      "id": "c-129",
+      "term": "werpen",
+      "definition": "throw threw thrown"
+    },
+    {
+      "id": "c-130",
+      "term": "weten",
+      "definition": "know knew known"
+    },
+    {
+      "id": "c-131",
+      "term": "winnen",
+      "definition": "win won won"
+    },
+    {
+      "id": "c-132",
+      "term": "worden",
+      "definition": "become became become"
+    },
+    {
+      "id": "c-133",
+      "term": "zeggen",
+      "definition": "say said said"
+    },
+    {
+      "id": "c-134",
+      "term": "zenden",
+      "definition": "send sent sent"
+    },
+    {
+      "id": "c-135",
+      "term": "zetten",
+      "definition": "put put put"
+    },
+    {
+      "id": "c-136",
+      "term": "zetten",
+      "definition": "set set set"
+    },
+    {
+      "id": "c-137",
+      "term": "zien",
+      "definition": "see saw seen"
+    },
+    {
+      "id": "c-138",
+      "term": "zijn",
+      "definition": "be was, were been"
+    },
+    {
+      "id": "c-139",
+      "term": "zingen",
+      "definition": "sing sang sung"
+    },
+    {
+      "id": "c-140",
+      "term": "zinken",
+      "definition": "sink sank sunk"
+    },
+    {
+      "id": "c-141",
+      "term": "zitten",
+      "definition": "sit sat sat"
+    },
+    {
+      "id": "c-142",
+      "term": "zoeken",
+      "definition": "seek sought sought"
+    },
+    {
+      "id": "c-143",
+      "term": "zwemmen",
+      "definition": "swim swam swum"
+    },
+    {
+      "id": "c-144",
+      "term": "zweren",
+      "definition": "swear swore sworn"
+    }
+  ]
+}

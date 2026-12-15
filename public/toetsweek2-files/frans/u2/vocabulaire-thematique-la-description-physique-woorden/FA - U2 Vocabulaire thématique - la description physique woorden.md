@@ -1,0 +1,9 @@
+het rode haar = les cheveux roux
+de paardenstaart = la queue de cheval
+de blauwe / groene / bruine ogen = les yeux (m pl) bleus / verts / marron
+zwaarlijvig = corpulent
+lijken op = ressembler à
+een lichte / donkere huidskleur hebben = avoir la peau blanche / noire
+van gemiddelde lengte = de taille moyenne
+het gekrulde / steile haar = les cheveux frisés / raides
+de snor = la moustache

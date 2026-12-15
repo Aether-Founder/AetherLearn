@@ -1,0 +1,920 @@
+## Opgave 1
+
+**Opgave 1**  
+a) Noteer de drie effecten van een kracht op een voorwerp. (R)  
+b) Wat zijn de drie kenmerken van een vectorpijl? (R)  
+c) Een vectorpijl met een lengte van \(12,2\text{ cm}\) is getekend met een krachtenschaal van \(1\text{ cm} \triangleq 50\text{ N}\). Bereken de grootte van de kracht die de vectorpijl weergeeft. (T1)  
+d) Een kracht van \(138,4\text{ N}\) wordt getekend met een krachtenschaal van \(1\text{ cm} \triangleq 20\text{ N}\). Bereken de lengte van de vectorpijl. (T1)  
+e) Teken een pijl die de zwaartekracht op jou weergeeft. Bedenk zelf een krachtenschaal. (T2)
+
+**Opgave 2**  
+Afbeelding A  
+In afbeelding A staan de krachten die werken op een gewichtheffer en op de gewichten.  
+a) Bepaal de grootte van de krachten aan de hand van de krachtenschaal. (T1)  
+b) Bereken hoeveel kilogram de gewichtheffer tilt. (T2)  
+Beschrijving van Afbeelding A:  
+• Krachtenschaal: \(1\text{ cm} \triangleq 1000\text{ N}\)  
+• Illustratie: Een silhouet van een gewichtheffer die een halter met zware schijven boven zijn hoofd tilt. Er zijn vier krachten met rode vectorpijlen getekend:  
+• \(F_{z}\) (aan de linkerkant van de halter): Wijst recht naar beneden vanaf de linkerschijven.  
+• \(F_{z}\) (aan de rechterkant van de halter): Wijst recht naar beneden vanaf de rechterschijven (even lang als de linker \(F_{z}\)).  
+• \(F_{z}\) (in het midden): Wijst recht naar beneden vanaf het lichaam/bekken van de gewichtheffer.  
+• \(F_{s}\) (twee gelijke pijlen bij de voeten): Wijzen recht omhoog vanaf de linkervoet en de rechtervoet van de gewichtheffer.
+
+**Opgave 3**  
+In figuur 3.3 is een veer getekend die naar beneden wordt getrokken. (Let op: figuur 3.3 staat niet op deze pagina afgebeeld).  
+a) Bereken hoe groot de kracht moet zijn om deze veer \(10\text{ cm}\) uit te rekken. (T1)  
+b) Bereken de lengte van deze veer als je er met een kracht van \(30\text{ N}\) aan trekt. (T1)  
+c) Een andere veer rekt twee keer zo ver uit bij dezelfde kracht. Beredeneer hoe groot de veerconstante van deze veer is. (T2)
+
+**Opgave 4**  
+In een experiment wordt gekeken naar de uitrekking van twee veren en een elastiekje. Van de resultaten van dit experiment is een tabel gemaakt.  
+a) Maak van de gegevens in de tabel een \((F,u)\)-diagram. Kies zelf geschikte eenheden en verhoudingen. (T1)  
+b) Leg uit hoe je aan de grafiek kunt zien welke van beide veren de grootste veerconstante heeft. (T2)  
+c) Bepaal van beide veren de veerconstante. (T2)  
+d) Leg uit welke veer het stugst is. (T1)  
+e) Leg uit of de wet van Hooke geldt voor het elastiekje. (I)  
+Tabel bij opgave 4:
+
+\(F\text{ (N)}\)	\(u_1\text{ (cm)}\)	\(u_2\text{ (cm)}\)	\(u_{\text{elastiek}}\text{ (cm)}\)
+\(0,0\)	\(0,0\)	\(0,0\)	\(0,0\)
+\(1,0\)	\(2,4\)	\(1,6\)	\(2,6\)
+\(2,0\)	\(4,5\)	\(3,1\)	\(5,0\)
+\(3,0\)	\(6,1\)	\(4,5\)	\(6,1\)
+\(4,0\)	\(8,6\)	\(6,2\)	\(6,9\)
+\(5,0\)	\(10,2\)	\(7,6\)	\(7,2\)
+
+---
+
+## Opgave 5
+
+**Opgave 5**  
+Afbeelding B  
+Met de weeghaak uit figuur B kun je de massa van een zak aardappelen meten. In de weeghaak zit een veer met een veerconstante van \(2000\text{ N m}^{-1}\).  
+a) Bereken de uitrekking als je er een zak met aardappelen van \(5\text{ kg}\) aan hangt. (T2)  
+b) Bereken wat de weeghaak op de maan aan zou geven. Maak gebruik van je tabellenboek. (I)  
+Beschrijving van Afbeelding B:  
+• Een rode ronde analoge weeghaak die bovenaan wordt vastgehouden en waaraan onderaan een netzak met aardappelen hangt. (De wijzerplaat is op de foto niet scherp genoeg om een exacte waarde af te lezen).
+
+**Opgave 6**  
+Je schiet een bal tegen een ruit. De bal kaatst terug en op de ruit zie je een ronde vlek met een diameter van de helft van de bal.  
+a) Welke kracht zorgt ervoor dat de bal terugkaatst? (T1)  
+b) Op welk effect van een kracht wijst de ronde vlek? (T1)  
+c) Beschrijf de effecten van de kracht van de ruit op de bal. (T1)  
+d) De bal oefent ook een kracht uit op de ruit. Welk effect heeft deze kracht? (T2)  
+e) Maak een schets met daarin de kracht op de bal en de kracht op de ruit op het moment dat de ronde vlek ontstaat. (I)
+
+**Opgave 7**  
+Afbeelding C / Werkblad 3.7  
+Twee ballen van ongelijke massa worden vanaf een flat losgelaten. In afbeelding C zie je het \((v,t)\)-diagram van de beweging van beide ballen.  
+a) Toon met een bepaling aan dat bij het loslaten van de ballen de versnelling overeenkomt met de valversnelling op aarde. (T1)  
+b) Leg uit welke bal de grootste versnelling heeft op \(t = 1,0\text{ s}\). (T2)  
+c) Verklaar waardoor de eindsnelheid van bal 1 groter is dan die van bal 2. (I)  
+Data van Afbeelding C (\((v,t)\)-diagram):  
+• Horizontale as: \(t\text{ (s)}\), schaalverdeling van \(0\) tot \(2,5\text{ s}\) (rasterlijnen elke \(0,1\text{ s}\), labels bij \(0; 0,5; 1; 1,5; 2; 2,5\)).  
+• Verticale as: \(v\text{ (m s}^{-1}\text{)}\), schaalverdeling van \(0\) tot \(7\text{ m s}^{-1}\) (rasterlijnen elke \(0,5\text{ m s}^{-1}\), labels bij \(0; 1; 2; 3; 4; 5; 6; 7\)).  
+• Legenda:  
+• Zwarte lijn: Bal 1  
+• Grijze lijn: Bal 2  
+Afgelezen meetpunten uit het \((v,t)\)-diagram:
+
+\(t\text{ (s)}\)	\(v_{\text{Bal 1}}\text{ (m s}^{-1}\text{)}\)	\(v_{\text{Bal 2}}\text{ (m s}^{-1}\text{)}\)
+\(0,0\)	\(0,0\)	\(0,0\)
+\(0,2\)	\(1,7\)	\(1,6\)
+\(0,4\)	\(3,0\)	\(2,6\)
+\(0,5\)	\(3,5\)	\(3,0\)
+\(0,6\)	\(4,0\)	\(3,3\)
+\(0,8\)	\(4,7\)	\(3,7\)
+\(1,0\)	\(5,2\)	\(3,9\)
+\(1,2\)	\(5,5\)	\(4,0\)
+\(1,5\)	\(5,8\)	\(4,0\)
+\(2,0\)	\(5,95\)	\(4,0\)
+\(2,5\)	\(6,0\)	\(4,0\)
+
+**Opgave 8**  
+Afbeelding D  
+Het wereldrecord voor de deadlift (een onderdeel van gewichtheffen) staat op naam van Hafþór Júlíus Björnsson, die het in mei 2020 presteerde om een gewicht met een massa van \(501\text{ kg}\) op te tillen.  
+Bereken de maximale massa die Björnsson zou kunnen optillen als hij niet op aarde stond, maar op de maan (gebruik je tabellenboek). (T2)
+
+**Opgave 9**  
+Afbeelding E  
+In afbeelding E zie je vier veren van gelijke lengte die naast elkaar zijn opgehangen. De veren vormen zo een samengesteld veersysteem. Elke individuele veer heeft een veerconstante van \(20\text{ N m}^{-1}\). Aan dit systeem wordt een massa van \(1,5\text{ kg}\) gehangen.  
+a) Bereken de kracht die op elke veer wordt uitgeoefend. (T1)  
+b) Bereken de uitrekking van het veersysteem. (T2)  
+c) Bereken de veerconstante van het veersysteem. (T2)  
+De vier veren worden nu onder elkaar gehangen. Aan de onderste veer wordt een massa van \(1,5\text{ kg}\) gehangen.  
+d) Toon aan dat de veerconstante van dit nieuwe veersysteem berekend kan worden met de volgende formule. De massa van de veren zelf mag je verwaarlozen.  
+\(\frac{1}{C_{\text{totaal}}}=\frac{1}{C_{1}}+\frac{1}{C_{2}}+\frac{1}{C_{3}}+\frac{1}{C_{4}}\)  
+(I)  
+Tip: zie de afleiding van de formule voor de totale weerstand in een parallelschakeling in figuur 2.10b van hoofdstuk 2.  
+Beschrijving van Afbeelding E:  
+• Een schematische tekening van een horizontale balk aan de bovenkant waaraan vier identieke schroefveren parallel (naast elkaar) op gelijke afstand hangen. De onderkanten van de vier veren zijn allemaal verbonden met een horizontale staaf, waaraan in het midden een rechthoekig blok (massa) is opgehangen.
+
+---
+
+## Opgave 11
+
+**Opgave 11**  
+Afbeelding A  
+De student in afbeelding A zit stil op een stoel.  
+a) Welke krachten werken er op de student? (R)  
+b) Hoe groot is de resulterende kracht op de student? (R)  
+c) Leg uit dat de eerste wet van Newton van toepassing is. (T1)
+
+**Opgave 12**  
+Geef voor de onderstaande voorbeelden aan of de beschreven bewegingen voldoen aan de eerste wet van Newton.  
+a) Een fietser trekt op, nadat hij het stoplicht op groen heeft zien springen. (T1)  
+b) Een persoon duwt tegen een zware kist, zonder dat die in beweging komt. (T1)  
+c) Een piano wordt met constante snelheid omhooggehesen door een takel. (T1)  
+d) Een satelliet beweegt met constante snelheid in een baan om de aarde. (T2)  
+e) Een bal wordt recht omhoog gegooid en 'hangt' even stil op zijn hoogste punt. (I)
+
+**Opgave 13**  
+Twee personen trekken samen in horizontale richting aan het touw van een slee. Op de slee zitten twee kinderen. De massa van de slee met de kinderen is \(40\text{ kg}\). De slee beweegt met een constante snelheid.  
+a) Hoe groot is de resulterende kracht die op de slee werkt? (T1)  
+b) Bereken de normaalkracht die de grond op de slee uitoefent. (T1)  
+De slee ondervindt van de sneeuw een weerstandskracht, waarvoor geldt:  
+\(F_w = 0,1 \cdot F_N\).  
+c) Bereken de weerstandskracht. (T2)  
+d) De ene persoon trekt met een kracht van \(20\text{ N}\). Bereken de kracht waarmee de andere persoon trekt. (T1)
+
+**Opgave 14**  
+Een parachutist met een massa van \(90\text{ kg}\) springt uit een vliegtuig. Na korte tijd bereikt hij een zeer hoge constante valsnelheid.  
+a) Welke kracht zorgt ervoor dat de parachutist naar beneden valt? (R)  
+b) Waarom geldt de eerste wet van Newton niet bij het begin van de sprong? (T1)  
+c) Bereken de grootte van de weerstandskracht bij de hoge constante valsnelheid. (T2)  
+Om snelheid te minderen, opent de parachutist zijn parachute, zodat hij met een lagere constante valsnelheid kan landen.  
+d) Leg uit of de weerstandskracht vlak voor de landing groter, gelijk of kleiner is dan bij de maximale valsnelheid. (I)  
+e) Waarom is de constante valsnelheid bij een open parachute lager dan bij een val zonder parachute? (T2)
+
+**Opgave 15**  
+Afbeelding B  
+Een paperclip is vastgemaakt aan een touwtje. De andere kant van het touwtje is bevestigd aan een tafel. Je houdt een magneet boven de paperclip, waardoor deze wordt aangetrokken. In afbeelding B zie je dat de paperclip het touwtje heeft strakgetrokken en net onder de magneet 'zweeft'.  
+a) Welke twee krachten werken op de paperclip omlaag? (T1)  
+b) Welke kracht werkt op de paperclip naar boven? (T1)  
+c) Leg uit welke van de drie krachten het grootst is. (T2)  
+Beschrijving van Afbeelding B:  
+• Een hand houdt een staafmagneet horizontaal boven een paperclip. De paperclip zweeft verticaal net onder de magneet zonder deze te raken en is aan de onderkant verbonden met een strakgespannen verticaal touwtje dat omlaag loopt.
+
+**Opgave 16**  
+Afbeelding C, D en E / Werkblad 3.16  
+In de afbeeldingen C, D en E zijn verschillende krachten getekend met een gegeven krachtenschaal. Niet alle aanwezige krachten zijn getekend. Met een cirkel is weergegeven waar deze ontbrekende krachten aangrijpen.  
+a) Teken de ontbrekende kracht die nodig is om de lamp in afbeelding C in evenwicht te brengen. (T1)  
+b) Teken de ontbrekende kracht die nodig is om de fiets een resulterende kracht van \(200\text{ N}\) naar links te geven. (T2)  
+c) Teken de ontbrekende krachten die nodig zijn om de container in afbeelding E in evenwicht te brengen. (I)  
+Beschrijving van Afbeelding C, D en E:  
+• Afbeelding C:  
+• Krachtenschaal: \(1\text{ cm} \triangleq 100\text{ N}\)  
+• Illustratie: Een hanglamp aan een snoer. Vanuit het zwaartepunt van de lamp wijst een rode vectorpijl \(F_{z}\) recht naar beneden. Boven op de lampenkap, waar het snoer vastzit, staat een klein open cirkeltje als aangrijpingspunt.  
+• Afbeelding D:  
+• Krachtenschaal: \(1\text{ cm} \triangleq 250\text{ N}\)  
+• Illustratie: Een silhouet van een fiets die naar links is gericht. Bij het contactpunt van het voorwiel met de grond wijst een korte rode vectorpijl \(F_{\text{weerstand}}\) horizontaal naar rechts. Bij het contactpunt van het achterwiel met de grond wijst een even lange rode vectorpijl \(F_{\text{weerstand}}\) horizontaal naar rechts, met direct daaronder een klein open cirkeltje als aangrijpingspunt.  
+• Afbeelding E:  
+• Krachtenschaal: \(1\text{ cm} \triangleq 20\text{ kN}\)  
+• Illustratie: De zijkant van een container die aan twee kettingen met haken hangt. Vanuit het midden van de container wijst een rode vectorpijl \(F_{z}\) recht naar beneden. Aan de linkerbovenhoek en rechterbovenhoek van de container, waar de kettingen vastzitten, staan twee kleine open cirkeltjes als aangrijpingspunten.
+
+---
+
+## Opgave 20
+
+**Opgave 20**  
+a) De resulterende kracht op een scooter is tegengesteld gericht aan de rijrichting. Wat gebeurt er met de snelheid van de scooter? (R)  
+b) Wat geven de pijlen in de tweede wet van Newton aan? (R)  
+c) Leg uit dat bij een eenparig versnelde beweging de resulterende kracht constant is. (T1)
+
+**Opgave 21**  
+De Mercedes 200i levert bij het wegrijden een motorkracht van \(1,5\text{ kN}\). De auto heeft een massa van \(1200\text{ kg}\). Een bijbehorende trailer heeft een massa van \(1000\text{ kg}\) als deze maximaal beladen is.  
+a) Bereken de maximale versnelling bij het wegrijden van de auto zonder trailer. (T1)  
+b) Bereken de maximale versnelling bij het wegrijden van de auto met trailer. (T1)  
+c) Waarom is het belangrijk dat de trailer zelf ook voorzien is van een remsysteem? (T2)
+
+**Opgave 22**  
+Een motor met berijder met een totale massa van \(250\text{ kg}\) heeft een constante snelheid van \(20\text{ m s}^{-1}\). Om deze snelheid te behouden, moet de motor een kracht van \(500\text{ N}\) leveren. De bestuurder trekt nu binnen \(4,5\text{ s}\) op van \(20\text{ m s}^{-1}\) naar \(30\text{ m s}^{-1}\).  
+a) Bereken de minimale motorkracht die nodig is voor deze versnelling. (T1)  
+b) De motor trekt op van \(0\) naar \(100\text{ km h}^{-1}\) bij een motorkracht van \(1,5\text{ kN}\). Bereken hoelang dit minimaal duurt. (T2)  
+c) Waarom staat er bij zowel vraag a als vraag b 'minimaal'? (I)
+
+**Opgave 23**  
+Een Drop Tower op de kermis laat mensen in een gondel van grote hoogte vallen, alvorens het remsysteem ze op tijd tot stilstand brengt. Gedurende \(2,0\text{ s}\) valt de gondel eenparig versneld naar beneden. Daarna brengt het remsysteem hem in \(1,0\text{ s}\) weer tot stilstand. De massa van de gondel met inzittenden is gelijk aan \(2000\text{ kg}\).  
+Bepaal de remkracht die nodig is om de gondel tot stilstand te brengen. (T2)
+
+**Opgave 24**  
+Afbeelding A  
+In afbeelding A zie je het \((v,t)\)-diagram van een testrit van een nieuwe elektrische fiets. De massa van de fiets, inclusief bestuurder, is \(103\text{ kg}\). Verwaarloos eerst de weerstandskrachten. Tussen \(t = 0,0\text{ s}\) en \(t = 4,0\text{ s}\) levert de elektromotor een constante kracht van \(85\text{ N}\).  
+a) Bereken de kracht die de fietser zelf moet uitoefenen tijdens het optrekken. (T1)  
+b) Bereken de kracht waarmee geremd wordt tussen \(t = 55\text{ s}\) en \(t = 60\text{ s}\). (T1)  
+Neem nu aan dat er tussen \(t = 20\text{ s}\) en \(t = 30\text{ s}\) een constante weerstandskracht van \(74\text{ N}\) op de fiets wordt uitgeoefend.  
+c) Bereken de grootte van de kracht die de fietser en de elektromotor dan samen moeten leveren. (T2)  
+Data van Afbeelding A (\((v,t)\)-diagram):  
+• Horizontale as: \(t\text{ (s)}\), schaalverdeling van \(0\) tot \(60\text{ s}\) (rasterlijnen elke \(2,5\text{ s}\), labels bij \(0; 5; 10; 15; 20; 25; 30; 35; 40; 45; 50; 55; 60\)).  
+• Verticale as: \(v\text{ (m s}^{-1}\text{)}\), schaalverdeling van \(0\) tot \(8\text{ m s}^{-1}\) (rasterlijnen elke \(0,5\text{ m s}^{-1}\), labels bij \(0; 1; 2; 3; 4; 5; 6; 7; 8\)).  
+Afgelezen hoekpunten van de rode grafieklijn in het \((v,t)\)-diagram:
+
+| \(t\text{ (s)}\) | \(v\text{ (m s}^{-1}\text{)}\) |
+| :--- | :--- |
+| \(0\) | \(0,0\) |
+| \(4\) | \(5,0\) |
+| \(20\) | \(5,0\) |
+| \(24\) | \(7,5\) |
+| \(40\) | \(7,5\) |
+| \(55\) | \(2,5\) |
+| \(60\) | \(0,0\) |
+
+**Opgave 25**  
+Afbeelding B / Werkblad 3.25  
+Bij een botsproef laat men een auto met hoge snelheid tegen een barrière rijden om metingen te verrichten die de veiligheid van de auto in kaart brengen. Er worden twee modellen auto's getest, die beide een massa hebben van \(1100\text{ kg}\). Model A heeft een ingebouwde kreukelzone, model B niet. Het \((v,t)\)-diagram van beide botsproeven is uitvergroot weergegeven op het werkblad.  
+a) Hoe zie je aan de grafieken dat model A een kreukelzone heeft? (T1)  
+b) Bepaal de kracht waarmee beide modellen tegen de barrière botsen. (T2)  
+c) Bepaal de remweg van beide modellen. (T1)  
+Data van Afbeelding B (\((v,t)\)-diagram):  
+• Horizontale as: \(t\text{ (s)}\), schaalverdeling van \(0\) tot \(0,3\text{ s}\) (rasterlijnen elke \(0,01\text{ s}\), labels bij \(0; 0,05; 0,1; 0,15; 0,2; 0,25; 0,3\)).  
+• Verticale as: \(v\text{ (m s}^{-1}\text{)}\), schaalverdeling van \(0\) tot \(35\text{ m s}^{-1}\) (rasterlijnen elke \(2,5\text{ m s}^{-1}\), labels bij \(0; 5; 10; 15; 20; 25; 30; 35\)).  
+• Legenda:  
+• Rode lijn: Model A  
+• Zwarte lijn: Model B  
+• Verloop: Beide lijnen lopen horizontaal bij \(v = 33\text{ m s}^{-1}\) van \(t = 0\text{ s}\) tot \(t = 0,10\text{ s}\) en dalen daarna af naar \(v = 0\text{ m s}^{-1}\).  
+Afgelezen meetpunten uit het \((v,t)\)-diagram vanaf \(t = 0,10\text{ s}\):
+
+\(t\text{ (s)}\)	\(v_{\text{Model A}}\text{ (m s}^{-1}\text{)}\)	\(v_{\text{Model B}}\text{ (m s}^{-1}\text{)}\)
+\(0,10\)	\(33,0\)	\(33,0\)
+\(0,11\)	\(23,0\)	\(12,0\)
+\(0,12\)	\(15,5\)	\(3,0\)
+\(0,13\)	\(10,0\)	\(0,5\)
+\(0,14\)	\(6,5\)	\(0,0\)
+\(0,15\)	\(4,0\)	\(0,0\)
+\(0,16\)	\(2,5\)	\(0,0\)
+\(0,17\)	\(1,2\)	\(0,0\)
+\(0,18\)	\(0,5\)	\(0,0\)
+\(0,19\)	\(0,0\)	\(0,0\)
+
+**Opgave 26**  
+Een auto remt eenparig af van \(104\text{ km h}^{-1}\) naar \(85\text{ km h}^{-1}\). De massa van de auto is gelijk aan \(1,45 \cdot 10^3\text{ kg}\). De remkracht is \(3,3 \cdot 10^3\text{ N}\). Verwaarloos de weerstandskracht. Bereken hoelang het afremmen duurt. (T2)
+
+**Opgave 27**  
+Afbeelding C  
+In afbeelding C is de stuwkracht van een vuurpijl uitgezet tegen de tijd. De massa van de vuurpijl is \(420\text{ g}\). Verwaarloos alle weerstandskrachten.  
+a) Bepaal de maximale versnelling van de vuurpijl. (T1)  
+b) Leg uit dat de vuurpijl versnelt tot het tijdstip \(t = 1,65\text{ s}\). (I)  
+c) Welk soort beweging heeft de vuurpijl op \(t = 2,0\text{ s}\)? (T1)  
+d) Schets het \((v,t)\)-diagram van de beweging van de vuurpijl. (T2)  
+Data van Afbeelding C (\((F,t)\)-diagram):  
+• Horizontale as: \(t\text{ (s)}\), schaalverdeling van \(0\) tot \(2,5\text{ s}\) (rasterlijnen elke \(0,1\text{ s}\), labels bij \(0; 0,5; 1; 1,5; 2; 2,5\)).  
+• Verticale as: \(F\text{ (N)}\), schaalverdeling van \(0\) tot \(20\text{ N}\) (rasterlijnen elke \(1\text{ N}\), labels bij \(0; 5; 10; 15; 20\)).  
+Afgelezen meetpunten uit het \((F,t)\)-diagram:
+
+\(t\text{ (s)}\)	\(F\text{ (N)}\)
+\(0,0\)	\(0,0\)
+\(0,1\)	\(14,0\)
+\(0,2\)	\(17,5\)
+\(0,3\)	\(19,2\)
+\(0,4\)	\(19,8\)
+\(0,5\)	\(20,0\)
+\(0,8\)	\(20,0\)
+\(1,0\)	\(19,8\)
+\(1,2\)	\(18,0\)
+\(1,4\)	\(13,0\)
+\(1,5\)	\(8,5\)
+\(1,6\)	\(5,5\)
+\(1,65\)	\(4,1\)
+\(1,8\)	\(2,8\)
+\(2,0\)	\(2,2\)
+\(2,2\)	\(1,9\)
+\(2,4\)	\(1,2\)
+\(2,5\)	\(0,0\)
+
+**Opgave 28**  
+Straaljagers die landen op een vliegdekschip, hebben maar een heel korte remweg. Om de straaljager snel af te remmen, wordt een speciale kabel gebruikt, die aan het begin van de landingsbaan is gespannen. Tijdens de landing grijpt de straaljager de kabel met een haak die aan de staart van het toestel vastzit. Een straaljager met een massa van \(27000\text{ kg}\) en een aanvliegsnelheid van \(225\text{ km h}^{-1}\) wordt door de kabel in \(2,9\text{ s}\) afgeremd.  
+a) Bereken de gemiddelde remkracht die de kabel levert tijdens het afremmen van de straaljager. Neem aan dat de straaljager eenparig vertraagt. (T2)  
+b) Waarom staat bij vraag a 'gemiddelde' remkracht? (I)  
+c) Bereken de remweg van de straaljager. (T2)  
+De startbaan op het vliegdekschip heeft een lengte van slechts \(75\text{ m}\). Daarom wordt bij het opstijgen een katapultsysteem gebruikt. De motoren van de straaljager kunnen bij het opstijgen een maximale stuwkracht leveren van \(155\text{ kN}\).  
+d) Bereken de extra kracht die de katapult moet leveren om de straaljager van \(0\) naar \(250\text{ km h}^{-1}\) te versnellen. Neem aan dat de versnelling van de straaljager eenparig is. (I)
+
+**Opgave 29**  
+Elke lift is beveiligd met een automatisch remsysteem dat in werking treedt als de snelheid van de lift groter wordt dan \(15\text{ m s}^{-1}\). Bij een keuring moeten de liften binnen \(3,0\text{ m}\) stilstaan. Er worden drie verschillende liften getest:  
+Lift A heeft een massa van \(1000\text{ kg}\) en een maximale remkracht van \(40\text{ kN}\).  
+Lift B staat altijd stil na \(0,5\text{ s}\) en heeft een massa van \(1700\text{ kg}\).  
+Lift C heeft een massa van \(1400\text{ kg}\) en komt binnen \(0,38\text{ s}\) tot stilstand.  
+a) Leg uit welke liften door de keuring komen. Licht je antwoord toe met een berekening. (T2)  
+b) Laat zien dat lift C de grootste remkracht kan uitoefenen. (T2)  
+c) Leg uit waarom lift B voor de gebruikers ervan als het minst intens wordt ervaren bij een noodstop. (I)
+
+---
+
+## Opgave 30
+
+**Examentraining — Opgave 30**  
+Afbeelding D, E en F / Werkblad 3.30  
+Hannes Arch is de eerste mens die een parachutesprong waagde van de 'Champignon'; een \(1800\text{ meter}\) hoge rots aan de noordwand van de Eiger in Zwitserland. Arch maakte een val van \(13\text{ seconden}\) voordat zijn parachute zich opende.  
+De massa van Hannes mét parachute is \(91\text{ kg}\). Na \(13\text{ s}\) ontvouwde de parachute zich in een tijd van \(3,8\text{ s}\). In afbeelding E zie je het \((v,t)\)-diagram dat bij de sprong hoort.  
+Afbeelding F toont de weerstandskracht \(F_{w}\) als functie van de afgelegde afstand \(x\). De piek in deze grafiek correspondeert met het opengaan van de parachute.  
+a) Bepaal na hoeveel meter de parachute zich opende. (T1)  
+b) Leg met behulp van afbeelding E uit dat de val geen eenparig versnelde beweging was. (T1)  
+c) Leg uit dat de weerstandskracht vlak vóór het opengaan van de parachute gelijk was aan de weerstandskracht direct na het opengaan. (I)  
+Uit afbeelding E kan de maximale waarde voor de weerstandskracht bepaald worden.  
+d) Toon aan dat deze waarde overeenkomt met de maximale waarde die uit afbeelding F is af te lezen. (T2)  
+e) Leg uit of de maximale weerstandskracht groter of kleiner wordt als de parachute zich in minder tijd ontvouwt. (I)  
+Naar examen natuurkunde 1 vwo 2005-I, opgave 4  
+Data van Afbeelding E (\((v,t)\)-diagram):  
+• Horizontale as: \(t\text{ (s)}\), schaalverdeling van \(0\) tot \(20\text{ s}\) (rasterlijnen elke \(1\text{ s}\), labels bij \(0; 2; 4; 6; 8; 10; 12; 14; 16; 18; 20\)).  
+• Verticale as: \(v\text{ (m s}^{-1}\text{)}\), schaalverdeling van \(0\) tot \(60\text{ m s}^{-1}\) (rasterlijnen elke \(5\text{ m s}^{-1}\), labels bij \(0; 10; 20; 30; 40; 50; 60\)).  
+Afgelezen meetpunten uit het \((v,t)\)-diagram (Afbeelding E):
+
+\(t\text{ (s)}\)	\(v\text{ (m s}^{-1}\text{)}\)
+\(0\)	\(0\)
+\(1\)	\(10\)
+\(2\)	\(19\)
+\(3\)	\(27\)
+\(4\)	\(34\)
+\(5\)	\(40\)
+\(6\)	\(45\)
+\(7\)	\(49\)
+\(8\)	\(52\)
+\(9\)	\(54\)
+\(10\)	\(55\)
+\(11\)	\(55\)
+\(12\)	\(55\)
+\(13\)	\(55\)
+\(14\)	\(39\)
+\(15\)	\(15\)
+\(16\)	\(9\)
+\(16,8\)	\(8\)
+\(18\)	\(8\)
+\(20\)	\(8\)
+
+Data van Afbeelding F (\((F_w, x)\)-diagram):  
+• Horizontale as: \(x\text{ (m)}\), schaalverdeling van \(0\) tot \(700\text{ m}\) (rasterlijnen elke \(50\text{ m}\), labels bij \(0; 100; 200; 300; 400; 500; 600; 700\)).  
+• Verticale as: \(F_w\text{ (N)}\), schaalverdeling van \(0\) tot \(5000\text{ N}\) (rasterlijnen elke \(500\text{ N}\), labels bij \(0; 1000; 2000; 3000; 4000; 5000\)).  
+Afgelezen meetpunten uit het \((F_w, x)\)-diagram (Afbeelding F):
+
+\(x\text{ (m)}\)	\(F_w\text{ (N)}\)
+\(0\)	\(0\)
+\(50\)	\(350\)
+\(100\)	\(600\)
+\(150\)	\(750\)
+\(200\)	\(850\)
+\(250\)	\(880\)
+\(300\)	\(890\)
+\(400\)	\(890\)
+\(490\)	\(890\)
+\(500\)	\(2200\)
+\(515\)	\(4350\)
+\(530\)	\(3600\)
+\(550\)	\(2000\)
+\(575\)	\(1050\)
+\(600\)	\(900\)
+\(650\)	\(890\)
+\(700\)	\(890\)
+
+---
+
+## Opgave 31
+
+**Opgave 31**  
+Bij een honkbalwedstrijd wordt vaak met grote kracht tegen een bal geslagen.  
+a) Welke kracht is het grootst, de kracht van de knuppel tegen de bal of de kracht van de bal tegen de knuppel? (R)  
+b) Maak een schets van de knuppel en de bal en teken beide krachten. (T1)  
+c) Leg uit wie de grootste versnelling krijgt: de bal of de knuppel. (T1)  
+d) Een speler in het veld vangt de bal op in zijn hand. Wat zijn hier de actiekracht en de reactiekracht? (T1)  
+e) Waarom zijn de termen 'actiekracht' en 'reactiekracht' ongelukkig gekozen? (I)
+
+**Opgave 32**  
+In figuur 3.11 zijn drie krachten getekend. (Let op: figuur 3.11 staat niet op deze pagina afgebeeld).  
+a) Welke twee krachten zijn elkaars krachtenpaar? (R)  
+b) Welke twee krachten heffen elkaar op? (T1)
+
+**Opgave 33**  
+Afbeelding A / Werkblad 3.33  
+In afbeelding A zie je een hardloper die wegsprint. Hij zet zich daarbij met een kracht van \(600\text{ N}\) af tegen de grond.  
+a) Teken de reactiekracht. Let op het aangrijpingspunt van deze kracht. (T1)  
+b) Leg uit dat beide krachten elkaar niet kunnen opheffen. (T1)  
+c) Bereken de versnelling van de sprinter als zijn massa \(70\text{ kg}\) is. (T1)  
+Beschrijving van Afbeelding A:  
+• Een silhouet van een sprinter die naar rechts wegrent. Zijn achterste voet (links) staat op de grond. Vanaf het contactpunt van die voet met de grond wijst een rode vectorpijl \(F_{\text{afzet}}\) horizontaal naar links.
+
+**Opgave 34**  
+Afbeelding B / Werkblad 3.34  
+Bij een touwtrekwedstrijd trekt persoon P via een touw met \(500\text{ N}\) aan persoon Q. Dit is \(F_{\text{trek}}\) in afbeelding A (opmerking: in de tekst staat afbeelding A, bedoeld wordt afbeelding B). Langzaam bewegen beide personen met een constante snelheid naar links.  
+a) Leg uit of de kracht van persoon Q op persoon P groter dan, kleiner dan of gelijk is aan \(500\text{ N}\). (T2)  
+b) Teken de krachten waarmee beide personen zich afzetten tegen de grond en teken de bijbehorende reactiekrachten. Let op dat je ze de juiste lengte geeft. (T2)  
+c) Leg uit wat de rechter persoon moet doen om alsnog te winnen. Tip: welke kracht moet groter worden? (I)  
+Beschrijving van Afbeelding B:  
+• Een silhouet van twee personen die aan een strakgespannen horizontaal touw trekken: persoon P staat links en persoon Q staat rechts. Op het touw is een rode vectorpijl \(F_{\text{trek}}\) getekend die horizontaal naar links wijst (met aangrijpingspunt op het touw aan de kant van persoon Q).
+
+**Opgave 35**  
+Afbeelding C / Werkblad 3.35  
+Een houten plank wordt vastgezet in een klem. De boven- en onderkant van de klem oefenen ieder een kracht van \(80\text{ N}\) uit op de plank.  
+a) Teken de twee aanwezige krachtenparen. (T1)  
+b) Als de klem strakker wordt aangedraaid, wordt de kracht gelijkmatig verdeeld. Leg uit dat de bovenkant van de klem niet meer kracht kan uitoefenen op de plank dan de onderkant. (I)  
+Beschrijving van Afbeelding C:  
+• Een rode C-vormige lijmklem (schroefklem) klemt een lichtbruine horizontale houten plank vast tussen het vaste bovendeel en de aangedraaide onderplaat van de klem.
+
+**Opgave 36**  
+Afbeelding D / Werkblad 3.36  
+Twee magnetische ringen worden rondom een cilinder geplaatst. De bovenste magneet blijft zweven. De massa van elke ring is \(100\text{ g}\).  
+a) Welke twee krachten werken op de bovenste magneet? (T1)  
+b) Leg uit dat de twee krachten uit vraag a even groot zijn. (T1)  
+c) Welke drie krachten werken op de onderste magneet? (T1)  
+d) Teken de vijf krachten. Geef daarbij duidelijk het aangrijpingspunt aan en de grootte van de krachten. (T2)  
+e) Welke twee van de vijf getekende krachten zijn een krachtenpaar? (I)  
+f) Hoe groot is het gewicht van de onderste magneet? (I)  
+g) Je haalt de bovenste magneet weg. Hoe groot is nu het gewicht van de onderste magneet? (T2)  
+Beschrijving van Afbeelding D:  
+• Een foto van een zwarte verticale cilinder (staaf) op een vierkant voetstuk. Om de cilinder zitten twee ringmagneten: de onderste ring rust op het voetstuk en de bovenste ring zweeft los daarboven om de cilinder.
+
+**Opgave 37**  
+Afbeelding E  
+Een leerling staat in een lift op een weegschaal. Op de weegschaal kan ze aflezen dat haar massa \(65\text{ kg}\) is. Als de lift in beweging komt, ziet ze dat de weegschaal (tijdelijk) een andere waarde aangeeft.  
+a) Welke grootheid meet de weegschaal? (T1)  
+In afbeelding E zie je de massa die de weegschaal aangeeft tijdens de beweging van de lift naar boven. Op \(t = 2,0\text{ s}\) start de lift. De leerling oefent een kracht uit op de weegschaal. Dit is het gewicht.  
+b) Wat is de naam van de reactiekracht? (R)  
+c) Bereken het gewicht van de leerling op \(t = 3,0\text{ s}\). (T1)  
+d) Welke twee krachten werken op de leerling? (T1)  
+e) Bereken de versnelling van de lift en de leerling op \(t = 3,0\text{ s}\). (I)  
+f) Leg uit wat er op \(t = 7,0\text{ s}\) gebeurt en verklaar waarom de weegschaal nu een lagere waarde aangeeft. (T2)  
+Data van Afbeelding E (\((m,t)\)-diagram):  
+• Horizontale as: \(t\text{ (s)}\), schaalverdeling van \(0\) tot \(10\text{ s}\) (rasterlijnen elke \(1\text{ s}\), labels bij \(0; 1; 2; 3; 4; 5; 6; 7; 8; 9; 10\)).  
+• Verticale as: \(m\text{ (kg)}\), schaalverdeling van \(40\) tot \(80\text{ kg}\) (rasterlijnen elke \(5\text{ kg}\), labels bij \(40; 50; 60; 70; 80\)).  
+Afgelezen meetwaarden uit het \((m,t)\)-diagram:
+
+Tijdsinterval \(t\text{ (s)}\)	\(m\text{ (kg)}\)
+\(0,0\text{ s tot }2,0\text{ s}\)	\(65\text{ kg}\)
+\(2,0\text{ s tot }4,0\text{ s}\)	\(78\text{ kg}\)
+\(4,0\text{ s tot }7,0\text{ s}\)	\(65\text{ kg}\)
+\(7,0\text{ s tot }9,0\text{ s}\)	\(45\text{ kg}\)
+\(9,0\text{ s tot }10,0\text{ s}\)	\(65\text{ kg}\)
+
+**Opgave 38**  
+De aarde oefent op elk voorwerp op aarde een aantrekkende kracht uit: de zwaartekracht. Volgens de derde wet van Newton oefent dan elk voorwerp ook een kracht op de aarde uit. Stel je laat een bal met een massa van \(800\text{ g}\) vallen.  
+a) Leg uit hoe groot de kracht is die de bal op de aarde uitoefent. (T1)  
+b) Leg uit dat je het effect van die kracht op de aarde niet ziet. (I)
+
+**Opgave 39**  
+Afbeelding F  
+In de ruimte doen astronauten experimenten bij gewichtloosheid. Om ze aan de gewichtloosheid te laten wennen, worden zogenaamde paraboolvluchten uitgevoerd. Daarbij stijgt een vliegtuig in korte tijd naar een grote hoogte. Op een bepaald moment worden de kleppen aan de vleugels in een zodanige stand gezet dat er geen liftkracht meer werkt. De versnelling die het vliegtuig dan ondervindt, is gelijk aan de valversnelling. Afbeelding F laat het verloop zien van zo'n paraboolvlucht.  
+a) Leg uit wat er in afbeelding F wordt bedoeld met '\(1\text{g}\)', '\(1,8\text{g}\)' en '\(0\text{g}\)'. (I)  
+De piloten van het vliegtuig kunnen niet zomaar de motoren uitzetten.  
+b) Leg uit waarom de motoren gedurende het gewichtloze stuk alsnog kracht moeten leveren. (T2)  
+c) Leg uit dat de astronauten gewichtloos zijn vanaf het moment dat alleen de valversnelling op het vliegtuig werkt. (I)  
+Data van Afbeelding F (\((h,t)\)-diagram):  
+• Horizontale as: \(t\text{ (s)}\), schaalverdeling van \(0\) tot \(100\text{ s}\) (rasterlijnen elke \(5\text{ s}\), labels bij \(0; 20; 40; 60; 80; 100\)).  
+• Verticale as: \(h\text{ (m)}\), schaalverdeling van \(5000\) tot \(10000\text{ m}\) (rasterlijnen elke \(500\text{ m}\), labels bij \(5000; 6000; 7000; 8000; 9000; 10000\)).  
+• Fasen onderaan de grafiek (gescheiden door verticale stippellijnen):  
+• \(t = 0\text{ s tot }20\text{ s}\): \(1\text{g}\) (horizontale vlucht)  
+• \(t = 20\text{ s tot }40\text{ s}\): \(1,8\text{g}\) (optrekken / steile klim)  
+• \(t = 40\text{ s tot }60\text{ s}\): \(0\text{g}\) (paraboolbaan)  
+• \(t = 60\text{ s tot }80\text{ s}\): \(1,8\text{g}\) (optrekken uit duikvlucht)  
+• \(t = 80\text{ s tot }100\text{ s}\): \(1\text{g}\) (horizontale vlucht)  
+• Silhouetten van een vliegtuig langs de rode grafieklijn tonen de stand van het toestel: horizontaal bij \(t \approx 10\text{ s}\), schuin omhoog bij \(t \approx 35\text{ s}\), horizontaal op het hoogste punt bij \(t \approx 50\text{ s}\), schuin omlaag bij \(t \approx 65\text{ s}\), en horizontaal bij \(t \approx 90\text{ s}\).  
+Afgelezen meetpunten uit het \((h,t)\)-diagram:
+
+\(t\text{ (s)}\)	\(h\text{ (m)}\)
+\(0\)	\(6000\)
+\(20\)	\(6000\)
+\(30\)	\(6800\)
+\(40\)	\(8200\)
+\(45\)	\(8800\)
+\(50\)	\(9000\)
+\(55\)	\(8800\)
+\(60\)	\(8200\)
+\(70\)	\(6800\)
+\(80\)	\(6000\)
+\(100\)	\(6000\)
+
+---
+
+## Opgave 40
+
+**Examentraining — Opgave 40**  
+Afbeelding G en H / Werkblad 3.40  
+Om satellieten in een baan om de aarde te brengen of het International Space Station te voorzien van goederen, wordt gebruikgemaakt van raketten. Een van deze raketten is de Ariane-5. Door het uitstoten van verbrandingsgassen wordt de raket voortgestuwd.  
+a) Leg dit uit met een natuurkundige wet. (T2)  
+De beweging tijdens de start van de Ariane-5-raket wordt onderzocht aan de hand van een video-opname. Van de eerste honderd seconde is een \((v,t)\)-diagram gemaakt (afbeelding H). De totale massa van de Ariane-5-raket bij de start is \(7,14 \cdot 10^5\text{ kg}\).  
+b) Bepaal de stuwkracht die de Ariane-5-raket ondervindt op \(t = 0\text{ s}\). (T1)  
+Vlak na de start is de stuwkracht die op de Ariane-5-raket werkt constant. De versnelling van de Ariane-5-raket blijkt niet constant te zijn. Voor deze versnelling geldt: \(a = \frac{F_{\text{stuw}} - F_z}{m}\). De weerstandskracht mag je verwaarlozen.  
+c) Leg aan de hand van deze formule uit of de versnelling in het begin toeneemt of afneemt. (I)  
+Zelfs als de raket buiten de atmosfeer van de aarde is, ondervindt hij de zwaartekracht van de aarde.  
+d) Wat is de reactiekracht van de zwaartekracht en waarop werkt deze reactiekracht? (T2)  
+In het International Space Station (ISS), dat in een baan om de aarde beweegt, zijn de astronauten gewichtloos.  
+e) Geef hier een verklaring voor. (I)  
+Naar examen natuurkunde vwo 2009-I, opgave 3  
+Data van Afbeelding H (\((v,t)\)-diagram):  
+• Horizontale as: \(t\text{ (s)}\), schaalverdeling van \(0\) tot \(100\text{ s}\) (rasterlijnen elke \(10\text{ s}\), labels bij \(0; 10; 20; 30; 40; 50; 60; 70; 80; 90; 100\)).  
+• Verticale as: \(v\text{ (m s}^{-1}\text{)}\), schaalverdeling van \(0\) tot \(1200\text{ m s}^{-1}\) (rasterlijnen elke \(100\text{ m s}^{-1}\), labels bij \(0; 200; 400; 600; 800; 1000; 1200\)).  
+Afgelezen meetpunten uit het \((v,t)\)-diagram (Afbeelding H):
+
+\(t\text{ (s)}\)	\(v\text{ (m s}^{-1}\text{)}\)
+\(0\)	\(0\)
+\(10\)	\(50\)
+\(20\)	\(120\)
+\(30\)	\(200\)
+\(40\)	\(300\)
+\(50\)	\(420\)
+\(60\)	\(560\)
+\(70\)	\(720\)
+\(80\)	\(900\)
+\(90\)	\(1080\)
+\(100\)	\(1280\)
+
+---
+
+## Opgave 41
+
+**Opgave 41**  
+a) Welke vier grootheden bepalen de luchtweerstandskracht? (R)  
+b) Leg uit welke van deze grootheden de meeste invloed heeft op de grootte van de luchtweerstandskracht. (R)  
+c) Op grote hoogte in de atmosfeer ondervinden vliegtuigen minder luchtweerstandskracht. Wat is hier de belangrijkste oorzaak van? (T1)  
+d) Leg uit of de \(c_{w}\)-waarde van een racewagen groter of kleiner is dan de \(c_{w}\)-waarde van een personenauto. (T1)  
+e) Toon met de formule voor de luchtweerstandskracht aan dat \(c_{w}\) geen eenheid heeft. (T2)  
+f) Bekijk voorbeeld 5 nog eens. Bepaal met behulp van figuur 3.13 de massa van de parachutist met parachute. (Let op: voorbeeld 5 en figuur 3.13 staan niet op deze pagina afgebeeld). (T2)
+
+**Opgave 42**  
+Een kast met een massa van \(60\text{ kg}\) staat op een horizontale ondergrond. De schuifwrijvingscoëfficiënt van de kast op de grond is \(1,0\).  
+a) Hoe groot is de schuifwrijvingskracht als er niet tegen de kast wordt geduwd? (R)  
+b) Bereken de maximale grootte van de schuifwrijvingskracht op de kast. (T1)  
+c) Een persoon duwt met een kracht van \(400\text{ N}\) tegen de kast. Wat is de grootte van de schuifwrijvingskracht op de kast? (T1)  
+Er is minder kracht nodig om de kast in beweging te houden dan om hem bij stilstand in beweging te krijgen. De waarde van \(f\) is dan \(0,5\).  
+d) Bereken de resulterende kracht op de bewegende kast als je met een kracht van \(400\text{ N}\) duwt. (T1)
+
+**Opgave 43**  
+Afbeelding A  
+Het houten frame van een schilderij wordt tegen muren van verschillende materialen gedrukt, zodat het niet omlaagvalt. De massa van het schilderij is \(1,2\text{ kg}\).  
+a) Toon met de formule voor de maximale schuifwrijvingskracht aan dat \(f\) geen eenheid heeft. (T1)  
+Als het schilderij tegen een betonnen muur wordt gedrukt, is er een minimale kracht nodig van \(19\text{ N}\).  
+b) Toon met een berekening aan dat de schuifwrijvingscoëfficiënt van hout op beton \(0,62\) is. (T1)  
+Tegen een ijzeren muur moet het houten frame met een grotere kracht worden gedrukt.  
+c) Leg uit of de schuifwrijvingscoëfficiënt van hout op ijzer groter of kleiner is dan die van hout op beton. (T2)  
+Een klem kan maximaal een kracht van \(30\text{ N}\) uitoefenen op het houten frame.  
+d) Bereken wat de maximale massa van het schilderij mag zijn als dit tegen een betonnen muur wordt geklemd. (T2)  
+Beschrijving van Afbeelding A:  
+• Een zijaanzicht van een verticale lichtbruine muur met daartegen een verticaal dun bruin schilderijframe. Een rode horizontale vectorpijl wijst van rechts naar links tegen het schilderijframe aan om de aandrukkracht weer te geven.
+
+**Opgave 44**  
+Afbeelding B  
+Een vrachtwagen ondervindt weerstandskrachten tijdens het rijden. De grootte van deze krachten bij verschillende snelheden is weergegeven in afbeelding B.  
+De vrachtwagen heeft een \(c_{w}\)-waarde van \(1,1\), en de lucht heeft een dichtheid van \(1,3\text{ kg m}^{-3}\). De motor van de vrachtwagen kan maximaal \(8,0\text{ kN}\) leveren.  
+a) Welke kracht moet de vrachtwagen leveren om met een constante snelheid van \(60\text{ km h}^{-1}\) te rijden? (T1)  
+b) Bepaal de grootte van het frontale oppervlak van de vrachtwagen. (T2)  
+c) Bepaal de maximale snelheid van de vrachtwagen als deze tegen de wind in rijdt. De windsnelheid is \(40\text{ km h}^{-1}\). (I)  
+Data van Afbeelding B (\((F,v)\)-diagram):  
+• Horizontale as: \(v\text{ (km h}^{-1}\text{)}\), schaalverdeling van \(0\) tot \(140\text{ km h}^{-1}\) (rasterlijnen elke \(10\text{ km h}^{-1}\), labels bij \(0; 20; 40; 60; 80; 100; 120; 140\)).  
+• Verticale as: \(F\text{ (N)}\), schaalverdeling van \(0\) tot \(10000\text{ N}\) (rasterlijnen elke \(1000\text{ N}\), labels bij \(0; 2000; 4000; 6000; 8000; 10000\)).  
+• Legenda:  
+• Rode lijn: Luchtweerstandskracht  
+• Zwarte lijn: Rolweerstandskracht  
+Afgelezen meetpunten uit het \((F,v)\)-diagram (Afbeelding B):
+
+\(v\text{ (km h}^{-1}\text{)}\)	\(F_{\text{lucht}}\text{ (N)}\)	\(F_{\text{rol}}\text{ (N)}\)
+\(0\)	\(0\)	\(2000\)
+\(20\)	\(200\)	\(2000\)
+\(40\)	\(750\)	\(2000\)
+\(60\)	\(1700\)	\(2000\)
+\(80\)	\(3000\)	\(2000\)
+\(100\)	\(4700\)	\(2000\)
+\(120\)	\(6800\)	\(2000\)
+\(140\)	\(9250\)	\(2000\)
+
+**Opgave 45**  
+Schuifwrijving is hinderlijk als je bijvoorbeeld een zware kist wilt verschuiven. Maar in sommige gevallen is schuifwrijving onmisbaar. Zonder schuifwrijvingskracht zou je bijvoorbeeld niet kunnen lopen. Als je loopt, oefen je met je voeten een kracht naar achteren uit op de ondergrond.  
+a) Welke kracht zorgt ervoor dat je vooruitgaat? (T2)  
+b) Leg uit wat er gebeurt als je over een spiegelgladde weg probeert te rennen. (T2)  
+c) Voorzichtig lopen lukt dan vaak nog wel. Leg dat uit. (I)
+
+**Opgave 46**  
+Afbeelding C  
+Het is een misverstand dat kogels tot een grote diepte in water kunnen doordringen. Een kogel met een diameter van \(9\text{ mm}\) en een \(c_{w}\)-waarde van \(0,295\) raakt het water met een snelheid van \(720\text{ m s}^{-1}\). De massa van de kogel is \(25\text{ g}\) en de dichtheid van water is \(1000\text{ kg m}^{-3}\).  
+a) Toon met een berekening aan dat de weerstandskracht die de kogel ondervindt op het moment dat deze het water raakt, gelijk is aan \(4,9\text{ kN}\). (T1)  
+Neem aan dat tijdens het afremmen in het water de gemiddelde weerstandskracht \(40\%\) van de waarde bij vraag a is.  
+b) Bereken na hoeveel meter de kogel in het water tot stilstand komt. Neem daarbij aan dat de kogel eenparig vertraagt. (T2)  
+De kogel vervormt als hij het water raakt.  
+c) Leg uit of de kogel daardoor dieper of minder diep doordringt in het water. (I)
+
+**Opgave 47**  
+Afbeelding D  
+De remschijven van een auto (\(m = 1200\text{ kg}\)) slijten bij veelvuldig gebruik. In afbeelding D is de schuifwrijvingscoëfficiënt \(f\) van een remschijf uitgezet tegen de tijd. De auto is uitgerust met een remschijf bij elk wiel.  
+Bij een snelheid van \(120\text{ km h}^{-1}\) wordt tijdens een noodstop de remschijf met een kracht van \(6000\text{ N}\) tegen het wiel aan gedrukt.  
+De auto moet binnen \(2,0\text{ s}\) kunnen stilstaan.  
+Na hoeveel maanden moeten de remschijven worden vervangen om aan deze eis te voldoen? (T2)  
+Data van Afbeelding D (\((f,t)\)-diagram):  
+• Horizontale as: \(t\text{ (maanden)}\), schaalverdeling van \(0\) tot \(24\text{ maanden}\) (rasterlijnen elke \(2\text{ maanden}\), labels bij \(0; 2; 4; 6; 8; 10; 12; 14; 16; 18; 20; 22; 24\)).  
+• Verticale as: \(f\), schaalverdeling van \(0\) tot \(2,5\) (rasterlijnen elke \(0,25\), labels bij \(0; 0,5; 1; 1,5; 2; 2,5\)).  
+Afgelezen meetpunten uit het \((f,t)\)-diagram (Afbeelding D):
+
+\(t\text{ (maanden)}\)	\(f\)
+\(0\)	\(2,15\)
+\(2\)	\(1,95\)
+\(4\)	\(1,75\)
+\(6\)	\(1,60\)
+\(8\)	\(1,45\)
+\(10\)	\(1,35\)
+\(12\)	\(1,25\)
+\(14\)	\(1,15\)
+\(16\)	\(1,05\)
+\(18\)	\(1,00\)
+\(20\)	\(0,95\)
+\(22\)	\(0,90\)
+\(24\)	\(0,85\)
+
+**Opgave 48**  
+Afbeelding E  
+Op een grasveld vindt een touwtrekwedstrijd plaats tussen twee leerlingen. Leerling A is zwaarder dan leerling B.  
+a) Leg uit welke leerling in het voordeel is. (I)  
+b) Welke factoren spelen nog meer een rol? (I)  
+Beschrijving van Afbeelding E:  
+• Een silhouet van twee leerlingen die aan een horizontaal touw trekken: leerling A staat links en leerling B staat rechts.
+
+---
+
+## Opgave 49
+
+**Examentraining — Opgave 49**  
+Afbeelding F en G / Werkblad 3.49  
+Een leerling onderzoekt de natuurkundige aspecten van het steppen. In afbeelding F zie je een foto van de step die de leerling voor het experiment gebruikt. De leerling gaat met zijn rechtervoet op de step staan en zet (periodiek) met zijn linkervoet af.  
+Tijdens de afzet neemt de snelheid toe. Na de afzet neemt de snelheid af, door de rolweerstandskracht \(F_{\text{w,rol}}\) en de luchtweerstandskracht \(F_{\text{w,lucht}}\).  
+De massa van de leerling en de step samen is \(67\text{ kg}\).  
+a) Beschrijf hoe de leerling, door gebruik te maken van een krachtmeter, de waarde van de rolweerstandskracht kan bepalen. (T2)  
+De leerling heeft een \((v,t)\)-diagram gemaakt van de beweging met de step. In afbeelding G is dit diagram getekend.  
+b) Hoe kun je aan de grafiek in het diagram zien dat bij elke afzet de kracht even groot is? (T2)  
+Voor \(F_{\text{w,rol}}\) geldt: \(F_{\text{w,rol}} = f\,F_{\text{N}}\).  
+c) Leg uit dat \(F_{\text{w,rol}}\) kleiner is tijdens het afzetten dan tijdens het uitrijden. (I)  
+Tijdens het uitrijden geldt: \(F_{\text{w,rol}} = 2,6\text{ N}\).  
+d) Bepaal met behulp van afbeelding G de grootte van de \(c_{\text{w}}\)-waarde. Bepaal daarvoor eerst de versnelling op tijdstip \(t = 5,0\text{ s}\), en maak een schatting van het frontale oppervlak. (T2)  
+Naar examen natuurkunde 1,2 vwo 2006-I, opgave 1  
+Data van Afbeelding G (\((v,t)\)-diagram):  
+• Horizontale as: \(t\text{ (s)}\), schaalverdeling van \(0\) tot \(12\text{ s}\) (rasterlijnen elke \(1\text{ s}\), labels bij \(0; 2; 4; 6; 8; 10; 12\)).  
+• Verticale as: \(v\text{ (m s}^{-1}\text{)}\), schaalverdeling van \(0\) tot \(5,0\text{ m s}^{-1}\) (rasterlijnen elke \(0,25\text{ m s}^{-1}\), labels bij \(0; 0,5; 1,0; 1,5; 2,0; 2,5; 3,0; 3,5; 4,0; 4,5; 5,0\)).  
+• Verloop: Een periodiek zaagtandpatroon bestaande uit drie identieke cycli tussen \(t = 0\text{ s}\) en \(t = 9,0\text{ s}\), gevolgd door een laatste piek en daling tot \(t = 10,5\text{ s}\). Elke cyclus bestaat uit een steile lineaire stijging van \(0,5\text{ s}\) (van \(v = 3,25\text{ m s}^{-1}\) naar \(v = 4,00\text{ m s}^{-1}\)) en een licht gebogen daling van \(2,5\text{ s}\) (van \(v = 4,00\text{ m s}^{-1}\) terug naar \(v = 3,25\text{ m s}^{-1}\)).  
+Afgelezen meetpunten uit het \((v,t)\)-diagram (Afbeelding G):
+
+\(t\text{ (s)}\)	\(v\text{ (m s}^{-1}\text{)}\)
+\(0,0\)	\(4,00\)
+\(0,5\)	\(3,80\)
+\(1,0\)	\(3,65\)
+\(1,5\)	\(3,50\)
+\(2,0\)	\(3,35\)
+\(2,5\)	\(3,25\)
+\(3,0\)	\(4,00\)
+\(3,5\)	\(3,80\)
+\(4,0\)	\(3,65\)
+\(4,5\)	\(3,50\)
+\(5,0\)	\(3,35\)
+\(5,5\)	\(3,25\)
+\(6,0\)	\(4,00\)
+\(6,5\)	\(3,80\)
+\(7,0\)	\(3,65\)
+\(7,5\)	\(3,50\)
+\(8,0\)	\(3,35\)
+\(8,5\)	\(3,25\)
+\(9,0\)	\(4,00\)
+\(9,5\)	\(3,80\)
+\(10,0\)	\(3,65\)
+\(10,5\)	\(3,50\)
+
+---
+
+## Toetsvoorbereiding — extra opgaven
+
+**Toetsvoorbereiding — Opgave 1**  
+\(v = \sqrt{\frac{2 \cdot F_{w,l}}{\rho \cdot A \cdot c_w}}\)  
+Afbeelding A  
+Een liftkooi met een massa van \(1200\text{ kg}\) is aan zestien kabels opgehangen. In afbeelding A zie je het \((h,t)\)-diagram van de lift. De lift versnelt eenparig in de eerste \(5\text{ s}\).  
+a) Toon met behulp van het \((h,t)\)-diagram aan dat de lift een versnelling heeft van \(0,64\text{ m s}^{-2}\). (T1)  
+b) Bereken de spankracht in elke kabel tijdens de versnelling. (T2)  
+c) Als je in de lift op een weegschaal gaat staan, geeft deze in de eerste \(5\text{ s}\) meer aan dan je werkelijk weegt. Leg dat uit. (T2)  
+Data van Afbeelding A (\((h,t)\)-diagram):  
+• Horizontale as: \(t\text{ (s)}\), schaalverdeling van \(0\) tot \(10\text{ s}\) (rasterlijnen elke \(1\text{ s}\), labels bij \(0; 1; 2; 3; 4; 5; 6; 7; 8; 9; 10\)).  
+• Verticale as: \(h\text{ (m)}\), schaalverdeling van \(0\) tot \(16\text{ m}\) (rasterlijnen elke \(1\text{ m}\), labels bij \(0; 2; 4; 6; 8; 10; 12; 14; 16\)).  
+Afgelezen meetpunten uit het \((h,t)\)-diagram (Afbeelding A):
+
+\(t\text{ (s)}\)	\(h\text{ (m)}\)
+\(0\)	\(0,0\)
+\(1\)	\(0,3\)
+\(2\)	\(1,3\)
+\(3\)	\(2,9\)
+\(4\)	\(5,1\)
+\(5\)	\(8,0\)
+\(6\)	\(11,0\)
+\(7\)	\(13,4\)
+\(8\)	\(15,0\)
+\(9\)	\(15,8\)
+\(10\)	\(16,0\)
+
+**Toetsvoorbereiding — Opgave 3**  
+Afbeelding B / Werkblad T3.3  
+Met de opstelling in afbeelding B kun je de schuifwrijvingscoëfficiënt bepalen. Een stalen blok A met een massa van \(500\text{ g}\) ligt op een aluminium plaat en is via een koord en een katrol verbonden met een massa \(m\).  
+a) Schets de vier aanwezige krachten op blok A als het in rust is. Geef daarbij aan welke krachten even groot zijn. (T1)  
+b) Schets de twee krachten op \(m\) in de juiste verhouding. (T1)  
+c) Welke van de zes getekende krachten vormen een krachtenpaar? (T1)  
+d) Bij een massa \(m\) van \(305\text{ g}\) komt blok A in beweging. Bereken de waarde van de schuifwrijvingscoëfficiënt van staal op aluminium. (T1)  
+Je vervangt de aluminiumplaat door een plaat van ijzer. De \(f\) van staal op ijzer is \(0,40\).  
+e) Bereken de versnelling die blok A krijgt als de massa \(m\) gelijk is aan \(400\text{ g}\). (T2)  
+Beschrijving van Afbeelding B:  
+• Een horizontaal tafelblad met daarop een vlakke plaat. Op deze plaat ligt een rechthoekig blok A. Aan de rechterkant van blok A zit een horizontaal touw dat naar rechts loopt over een kleine katrol op de rechterrand van het tafelblad. Vanaf de katrol hangt het touw verticaal naar beneden met daaraan een gewichtje \(m\).
+
+**Toetsvoorbereiding — Opgave 4**  
+Verklaar de volgende gebeurtenissen met de wetten van Newton.  
+a) Je stopt met trappen en komt tot stilstand met je fiets. (T1)  
+b) Een blad valt met een constante snelheid van een boom. (T1)  
+c) Je schiet naar voren als de bus plotseling hard remt. (T1)  
+d) Je glijdt uit over een bananenschil. (T2)  
+e) Een veer waaraan een massa hangt, valt. Tijdens het vallen is er geen uitrekking. (I)  
+f) Je zakt door het ijs. (I)
+
+**Toetsvoorbereiding — Opgave 10**  
+Afbeelding F, G en H  
+Voor het verwijderen van behang kun je gebruikmaken van een afstomer (afbeelding F en H). Dit apparaat bevochtigt het behang, waardoor het van de muur loskomt. Aangezien een afstomer met hete stoom werkt, is het belangrijk dat de druk binnen in de ketel niet té hoog wordt.  
+Als veiligheidsmaatregel is er daarom een veiligheidsventiel (afbeelding G) op de ketel gemonteerd. Als de druk te hoog wordt, gaat het ventiel open en neemt de overtollige druk af.  
+De druk op het ventiel bereken je met:  
+\(p=\frac{F}{A}\)  
+\(p\) druk in Pa of \(\text{N\ m}^{-2}\)  
+\(A\) oppervlakte in \(\text{m}^{2}\)  
+De diameter \(d\) van de klep is \(2,9\text{ cm}\). In de getekende situatie van afbeelding G is de veer al \(7,5\text{ mm}\) ingedrukt. De veerconstante van deze veer bedraagt \(6,5 \cdot 10^3\text{ N m}^{-1}\).  
+a) Bereken met welke kracht het veiligheidsventiel de ketel afsluit. (T1)  
+b) Bereken bij welke druk in de ketel het ventiel opengaat. (T2)  
+Naar examen natuurkunde vwo 2005-II, opgave 4  
+Beschrijving van Afbeelding F, G en H:  
+• Afbeelding F: Een schematische tekening van een behangafstomer bestaande uit een ketel op wielen (met daarop een vuldop) die via een verlengsnoer is aangesloten op een stopcontact en via een slang verbonden is met een platte doos.  
+• Afbeelding G: Een schematische doorsnede van het veiligheidsventiel. Een ronde klep met diameter \(d\) sluit de opening van de ketel (waarin 'stoom' staat) van bovenaf af. Boven op de klep zit een samengedrukte duwveer die de klep naar beneden op de opening drukt.  
+• Afbeelding H: Een foto van een hand die de platte doos van de behangafstomer tegen een muur met behang houdt.
+
+**Toetsvoorbereiding — Opgave 17**  
+Buiten de atmosfeer van de aarde ondervinden ruimteschepen geen weerstandskrachten.  
+a) Leg met behulp van de eerste wet van Newton uit dat het ruimteschip zonder gebruik van de motoren zijn snelheid kan behouden. (T1)  
+b) Leg uit hoe een ruimteschip kan afremmen. (I)  
+Door slim gebruik te maken van de beweging van de planeten is het mogelijk om een ruimteschip in de juiste richting te sturen, zonder dat daarvoor extra brandstof nodig is.  
+c) Welke kracht stuurt bij zo'n manoeuvre het ruimteschip in de juiste richting? (I)  
+d) Waarom zijn de krachten op het ruimteschip tijdens zo'n manoeuvre niet in evenwicht? (T2)
+
+**Toetsvoorbereiding — Opgave 18**  
+Afbeelding F / Werkblad 3.18  
+In afbeelding F zie je een geparkeerde auto op een helling. Als je een auto op een helling parkeert, is het belangrijk dat je de parkeerrem gebruikt.  
+a) Teken op het werkblad de twee normaalkrachten op de voor- en achterwielen in de juiste richting. De pijlen hoeven niet de juiste lengte te hebben. (T2)  
+b) Beredeneer of een auto op een helling met enkel de zwaartekracht en de normaalkracht in evenwicht kan zijn. (I)  
+c) Teken op het werkblad de remkracht in de juiste richting. De pijl hoeft niet de juiste lengte te hebben. (T2)  
+Beschrijving van Afbeelding F:  
+• Een auto staat op een helling die van linksonder naar rechtsboven oploopt, met de voorkant van de auto naar rechtsboven gericht. Vanuit het zwaartepunt in het midden van de auto wijst een rode vectorpijl \(F_{z}\) recht verticaal naar beneden.
+
+**Toetsvoorbereiding — Opgave 19**  
+Afbeelding G en H / werkblad 3.19  
+Een heteluchtballon kan stijgen door gebruik te maken van warme lucht. Omdat het opwarmen van zo'n ballon even kan duren, zit deze met touwen aan de grond verankerd tot aan het vertrek.  
+Als de resulterende verticale kracht groot genoeg is, laat men de touwen los en stijgt de ballon op. Tijdens het opstijgen, werken er in verticale richting drie krachten: de zwaartekracht \(F_{z}\), de opwaartse kracht \(F_{\text{op}}\) en de luchtweerstandskracht \(F_{w}\).  
+Een heteluchtballon heeft een massa van \(250\text{ kg}\). In figuur H is weergegeven hoe de luchtweerstandskracht \(F_{w}\) op deze ballon verandert tijdens het opstijgen. \(F_{\text{op}} - F_z\) heeft een constante waarde van \(350\text{ N}\). In de grafiek is \(h\) de hoogte boven de grond.  
+a) In welke richting werkt de luchtweerstandskracht? (T1)  
+b) Leg uit dat de ballon na enige tijd een constante verticale snelheid krijgt. (T2)  
+c) Bereken de opwaartse kracht bij deze constante snelheid. (T2)  
+Na enige tijd komt de ballon op de gewenste hoogte en houdt hij deze hoogte aan.  
+d) Bereken de opwaartse kracht en de luchtweerstandskracht op de ballon op deze hoogte. (T2)  
+e) Heteluchtballonnen hebben een maximale hoogte tot waar ze kunnen stijgen. Geef hier twee redenen voor. (I)  
+Naar examen natuurkunde 1 vwo 2006-I, opgave 5  
+Data van Afbeelding H (\((F,h)\)-diagram):  
+• Horizontale as: \(h\text{ (m)}\), schaalverdeling van \(0\) tot \(40\text{ m}\) (rasterlijnen elke \(2,5\text{ m}\), labels bij \(0; 5; 10; 15; 20; 25; 30; 35; 40\)).  
+• Verticale as: \(F\text{ (N)}\), schaalverdeling van \(0\) tot \(400\text{ N}\) (rasterlijnen elke \(25\text{ N}\), labels bij \(0; 50; 100; 150; 200; 250; 300; 350; 400\)).  
+• Horizontale stippellijn: Bij \(F = 350\text{ N}\) staat het label \(F_{\text{op}} - F_z\).  
+• Rode curve (\(F_{w}\)): Start bij \((0, 0)\), stijgt eerst snel en vlakt daarna af tot een constante waarde van \(350\text{ N}\) vanaf \(h \approx 22,5\text{ m}\).  
+Afgelezen meetpunten uit het \((F,h)\)-diagram voor \(F_{w}\):
+
+\(h\text{ (m)}\)	\(F_w\text{ (N)}\)
+\(0,0\)	\(0\)
+\(2,5\)	\(145\)
+\(5,0\)	\(235\)
+\(7,5\)	\(285\)
+\(10,0\)	\(315\)
+\(12,5\)	\(330\)
+\(15,0\)	\(340\)
+\(20,0\)	\(348\)
+\(25,0\)	\(350\)
+\(30,0\)	\(350\)
+\(35,0\)	\(350\)
+\(40,0\)	\(350\)
+
+
+--------
+
+Hieronder staat alles **geordend per paragraaf en in logische volgorde**. Dit is de **geordende inhoudsopgave**.  
+**TB** = Toetsvoorbereiding (extra opgave).  
+
+---
+
+## 3.1 – Eigenschappen van krachten
+
+| Volgorde | Opgave | Korte inhoud | Type |
+|---:|---|---|---|
+| 1 | Opgave 1 | Effecten van kracht, vectorpijl, krachtenschaal | R/T1/T2 |
+| 2 | Opgave 2 | Krachten op gewichtheffer bepalen | T1/T2 |
+| 3 | Opgave 3 | Veer uitrekken, veerconstante | T1/T2 |
+| 4 | Opgave 4 | \((F,u)\)-diagram, veerconstante, wet van Hooke | T1/T2/I |
+| 5 | Opgave 5 | Weeghaak met veer | T2/I |
+| 6 | Opgave 6 | Bal tegen ruit: krachtseffecten | T1/T2/I |
+| 7 | Opgave 7 | Twee vallende ballen, \((v,t)\)-diagram | T1/T2/I |
+| 8 | Opgave 8 | Deadlift op aarde vs. maan | T2 |
+| 9 | Opgave 9 | Veersystemen parallel en in serie | T1/T2/I |
+| 10 | TB-7 | Motorfietsveren: veerconstante | T2 |
+| 11 | TB-10 | Veiligheidsventiel: veerkracht en druk | T1/T2 |
+
+**Leerdoelen 3.1**  
+- **R:** kracht, vector, zwaartekracht, massa, valversnelling, veerkracht, uitrekking, wet van Hooke, veerconstante.  
+- **T1:** rekenen met de formules voor zwaartekracht en veerkracht.  
+- **T2:** uitleggen wat het effect van een kracht op een voorwerp is.  
+- **I:** veersystemen analyseren.
+
+---
+
+## 3.2 – De eerste wet van Newton
+
+| Volgorde | Opgave | Korte inhoud | Type |
+|---:|---|---|---|
+| 1 | Opgave 11 | Student zit stil op stoel | R/T1 |
+| 2 | Opgave 12 | Eerste wet wel/niet van toepassing | T1/T2/I |
+| 3 | Opgave 13 | Slee met constante snelheid | T1/T2 |
+| 4 | Opgave 14 | Parachutist: krachten en constante valsnelheid | R/T1/T2/I |
+| 5 | Opgave 15 | Paperclip onder magneet | T1/T2 |
+| 6 | Opgave 16 | Ontbrekende krachten tekenen bij evenwicht | T1/T2/I |
+| 7 | Opgave 17 (TB-17) | Ruimteschip buiten de atmosfeer | T1/I/T2 |
+| 8 | Opgave 18 (TB-18) | Auto op helling, normaalkracht en remkracht | T2/I |
+| 9 | TB-4 | Gebeurtenissen verklaren met de wetten van Newton | T1/T2/I |
+
+**Leerdoelen 3.2**  
+- **R:** spankracht, resulterende kracht, evenwicht, eerste wet van Newton, normaalkracht.  
+- **T1:** de eerste wet van Newton toepassen.  
+- **T2:** uitleggen of een voorwerp in evenwicht is.  
+- **I:** analyseren hoe de beweging van een voorwerp verandert als gevolg van een resulterende kracht.
+
+---
+
+## 3.3 – De tweede wet van Newton
+
+| Volgorde | Opgave | Korte inhoud | Type |
+|---:|---|---|---|
+| 1 | Opgave 20 | Resulterende kracht en snelheid; tweede wet | R/T1 |
+| 2 | Opgave 21 | Mercedes met/zonder trailer | T1/T2 |
+| 3 | Opgave 22 | Motor optrekken; minimale motorkracht | T1/T2/I |
+| 4 | Opgave 23 | Drop Tower: remkracht | T2 |
+| 5 | Opgave 24 | Elektrische fiets, \((v,t)\)-diagram | T1/T2 |
+| 6 | Opgave 25 | Botsproef met/zonder kreukelzone | T1/T2 |
+| 7 | Opgave 26 | Auto remt eenparig af | T2 |
+| 8 | Opgave 27 | Vuurpijl: \((F,t)\)-diagram | T1/T2/I |
+| 9 | Opgave 28 | Straaljager op vliegdekschip | T2/I |
+| 10 | Opgave 29 | Drie liften keuren | T2/I |
+| 11 | TB-1 | Liftkooi: versnelling en spankracht | T1/T2 |
+
+**Leerdoelen 3.3**  
+- **R:** tweede wet van Newton.  
+- **T1:** rekenen met de tweede wet van Newton.  
+- **T2:** informatie uit bewegingsgrafieken combineren met de tweede wet van Newton.  
+- **I:** de eerste en tweede wet van Newton gebruiken om de beweging van een voorwerp te analyseren.
+
+---
+
+## 3.4 – De derde wet van Newton
+
+| Volgorde | Opgave | Korte inhoud | Type |
+|---:|---|---|---|
+| 1 | Opgave 31 | Knuppel en bal: actie/reactie | R/T1/I |
+| 2 | Opgave 32 | Krachtenparen en elkaar opheffende krachten | R/T1 |
+| 3 | Opgave 33 | Sprinter zet af tegen de grond | T1 |
+| 4 | Opgave 34 | Touwtrekken: krachten en reactiekrachten | T2/I |
+| 5 | Opgave 35 | Plank in klem: krachtenparen | T1/I |
+| 6 | Opgave 36 | Twee magnetische ringen | T1/T2/I |
+| 7 | Opgave 37 | Lift met weegschaal | T1/R/I/T2 |
+| 8 | Opgave 38 | Bal en aarde: reactiekracht | T1/I |
+| 9 | Opgave 39 | Paraboolvlucht en gewichtloosheid | I/T2 |
+| 10 | TB-5 | Knikker omhoog: gewichtloosheid en vertraging | T1/T2/I |
+
+**Leerdoelen 3.4**  
+- **R:** actiekracht, reactiekracht, derde wet van Newton, gewicht, gewichtloos.  
+- **T1:** de aanwezige krachtenparen in beschreven situaties herkennen.  
+- **T2:** uitleggen hoe je van snelheid of richting verandert in de ruimte.  
+- **I:** uitleggen wanneer er gewichtloosheid optreedt.
+
+---
+
+## 3.5 – Weerstandskrachten
+
+| Volgorde | Opgave | Korte inhoud | Type |
+|---:|---|---|---|
+| 1 | Opgave 41 | Luchtweerstand: grootheden en \(c_w\) | R/T1/T2 |
+| 2 | Opgave 42 | Kast: schuifwrijvingskracht | R/T1 |
+| 3 | Opgave 43 | Schilderij tegen muur: schuifwrijving | T1/T2 |
+| 4 | Opgave 44 | Vrachtwagen: lucht- en rolweerstand | T1/T2/I |
+| 5 | Opgave 45 | Lopen en schuifwrijving | T2/I |
+| 6 | Opgave 46 | Kogel in water: weerstandskracht | T1/T2/I |
+| 7 | Opgave 47 | Remschijven: slijtage en noodstop | T2 |
+| 8 | Opgave 48 | Touwtrekken op gras | I |
+| 9 | TB-3 | Blok A op plaat: schuifwrijvingscoëfficiënt | T1/T2 |
+| 10 | TB-6 | Magneetzweeftrein: luchtweerstand en vacuümbuis | T2/T1/I |
+| 11 | TB-19 | Heteluchtballon: opwaartse kracht en luchtweerstand | T1/T2/I |
+
+**Leerdoelen 3.5**  
+- **R:** luchtweerstandskracht, schuifwrijvingskracht, rolweerstandskracht.  
+- **T1:** de luchtweerstandskracht en de schuifwrijvingskracht berekenen.  
+- **T2:** weerstandskrachten toepassen in combinatie met de wetten van Newton.  
+- **I:** beredeneren hoe weerstandskrachten het evenwicht van een voorwerp beïnvloeden.
+
+---
+
+## Examentraining H3
+
+| Volgorde | Opgave | Korte inhoud | Type |
+|---:|---|---|---|
+| 1 | Opgave 30 | Hannes Arch: parachutesprong, \((v,t)\) en \((F_w,x)\) | T1/T2/I |
+| 2 | Opgave 40 | Ariane-5-raket: derde wet, stuwkracht, gewichtloosheid | T2/T1/I |
+| 3 | Opgave 49 | Steppen: rolweerstand, luchtweerstand, \(c_w\) | T2/I |

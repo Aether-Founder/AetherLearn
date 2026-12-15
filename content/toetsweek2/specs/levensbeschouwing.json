@@ -1,0 +1,65 @@
+{
+  "sourceDir": "Levensbeschouwing",
+  "subjectFiles": [
+    "Samenvatting Leerdoelen Ethiek.pdf",
+    "Studieboek Ethiek.pdf"
+  ],
+  "chapters": [
+    {
+      "id": "h1-ethiek",
+      "title": "H1 - Ethiek",
+      "order": 1,
+      "paragraphs": [
+        {
+          "id": "h1",
+          "title": "Ethiek",
+          "files": [
+            "H1 - Ethiek.pptx"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h2-politiek",
+      "title": "H2 - Politiek",
+      "order": 2,
+      "paragraphs": [
+        {
+          "id": "h2",
+          "title": "Politiek",
+          "files": [
+            "H2 - Politiek.pptx"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "title": "H3",
+      "order": 3,
+      "paragraphs": [
+        {
+          "id": "h3",
+          "title": "H3",
+          "files": [
+            "H3.2.pptx"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h4-stromingen",
+      "title": "H4 - Ethische stromingen",
+      "order": 4,
+      "paragraphs": [
+        {
+          "id": "h4",
+          "title": "Ethische stromingen",
+          "files": [
+            "H4 - Ethische stromingen.pptx"
+          ]
+        }
+      ]
+    }
+  ]
+}

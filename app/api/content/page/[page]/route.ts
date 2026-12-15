@@ -16,21 +16,22 @@ export async function GET(_req: NextRequest, { params }: { params: { page: strin
     ? getJsonPath(registeredPage)
     : path.join(process.cwd(), 'content', `${pageName}.json`);
 
-  // If not found, try looking in content/subjects/ directory
+  // If not found, try looking in content/subjects/ directory (recursive,
+  // learnpages may live in chapter subfolders like subjects/natuurkunde/h2/)
   if (!filePath || !fs.existsSync(filePath)) {
     const subjectsDir = path.join(process.cwd(), 'content', 'subjects');
-    if (fs.existsSync(subjectsDir)) {
-      const subjectFolders = fs.readdirSync(subjectsDir, { withFileTypes: true });
-      for (const folder of subjectFolders) {
-        if (folder.isDirectory()) {
-          const subjectJsonPath = path.join(subjectsDir, folder.name, `${pageName}.json`);
-          if (fs.existsSync(subjectJsonPath)) {
-            filePath = subjectJsonPath;
-            break;
-          }
-        }
+    const findPage = (dir: string, depth: number): string | null => {
+      if (!fs.existsSync(dir) || depth < 0) return null;
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (!entry.isDirectory()) continue;
+        const candidate = path.join(dir, entry.name, `${pageName}.json`);
+        if (fs.existsSync(candidate)) return candidate;
+        const nested = findPage(path.join(dir, entry.name), depth - 1);
+        if (nested) return nested;
       }
-    }
+      return null;
+    };
+    filePath = findPage(subjectsDir, 3) || filePath;
   }
 
   if (!filePath || !fs.existsSync(filePath)) {

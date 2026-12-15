@@ -1,0 +1,122 @@
+{
+  "id": "frans-u2-ecrire-woorden",
+  "title": "Unit 2 - Écrire woorden",
+  "description": "22 kaarten",
+  "subject": "frans",
+  "subjectName": "Frans",
+  "chapterId": "u2",
+  "chapterTitle": "Unit 2",
+  "paragraphId": "ecrire-woorden",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "de dief",
+      "definition": "le voleur, la voleuse"
+    },
+    {
+      "id": "c-2",
+      "term": "de bril",
+      "definition": "les lunettes (f pl)"
+    },
+    {
+      "id": "c-3",
+      "term": "ontsnappen",
+      "definition": "se sauver"
+    },
+    {
+      "id": "c-4",
+      "term": "proberen",
+      "definition": "essayer"
+    },
+    {
+      "id": "c-5",
+      "term": "precies",
+      "definition": "précis"
+    },
+    {
+      "id": "c-6",
+      "term": "meten / lang zijn",
+      "definition": "mesurer"
+    },
+    {
+      "id": "c-7",
+      "term": "nog erger",
+      "definition": "pire encore"
+    },
+    {
+      "id": "c-8",
+      "term": "kaal",
+      "definition": "chauve"
+    },
+    {
+      "id": "c-9",
+      "term": "het wapen",
+      "definition": "l'arme (f)"
+    },
+    {
+      "id": "c-10",
+      "term": "het opsporingsbericht",
+      "definition": "l'avis de recherche (m)"
+    },
+    {
+      "id": "c-11",
+      "term": "de inwoner",
+      "definition": "l'habitant (m, f)"
+    },
+    {
+      "id": "c-12",
+      "term": "dankzij",
+      "definition": "grâce à"
+    },
+    {
+      "id": "c-13",
+      "term": "de afdruk",
+      "definition": "l'empreinte (f)"
+    },
+    {
+      "id": "c-14",
+      "term": "de donsjas",
+      "definition": "la doudoune"
+    },
+    {
+      "id": "c-15",
+      "term": "het onderzoek / de enquête",
+      "definition": "l'enquête (f)"
+    },
+    {
+      "id": "c-16",
+      "term": "slank",
+      "definition": "mince"
+    },
+    {
+      "id": "c-17",
+      "term": "de verdachte",
+      "definition": "le suspect"
+    },
+    {
+      "id": "c-18",
+      "term": "stelen",
+      "definition": "voler"
+    },
+    {
+      "id": "c-19",
+      "term": "de getuige",
+      "definition": "le témoin"
+    },
+    {
+      "id": "c-20",
+      "term": "de pet",
+      "definition": "la casquette"
+    },
+    {
+      "id": "c-21",
+      "term": "verliezen (verloren)",
+      "definition": "perdre (perdu)"
+    },
+    {
+      "id": "c-22",
+      "term": "de veiligheid",
+      "definition": "la sécurité"
+    }
+  ]
+}

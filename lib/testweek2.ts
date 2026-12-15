@@ -1,14 +1,11 @@
 import fs from 'fs';
 import path from 'path';
-import {
-  getLocalContentForSubject,
-  listContentPagesForSubject,
-} from '@/lib/json-content-pages';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
 const SUBJECTS_DIR = path.join(CONTENT_DIR, 'subjects');
 const TESTWEEK_DIR = path.join(CONTENT_DIR, 'toetsweek2');
 const OVERRIDES_FILE = path.join(CONTENT_DIR, 'toetsweek2.json');
+const LEARNPAGES_FILE = path.join(CONTENT_DIR, 'toetsweek2', 'learnpages.json');
 const FILES_DIR = path.join(process.cwd(), 'public', 'toetsweek2-files');
 
 // Subjects that never appear on /toetsweek2.
@@ -34,6 +31,7 @@ export interface TestWeekLearnPage {
   id: string;
   title: string;
   url: string;
+  chapterId?: string;
 }
 
 export interface TestWeekParagraph {
@@ -41,7 +39,7 @@ export interface TestWeekParagraph {
   number?: string;
   title: string;
   summary?: string;
-  learnUrl: string;
+  learnUrl?: string;
   files: TestWeekFile[];
 }
 
@@ -82,6 +80,49 @@ export function readOverrides(): TestWeekOverrides {
   }
 }
 
+// TW2 learnpages: only pages generated from TOETSWEEK 2 source material
+// (listed in content/toetsweek2/learnpages.json). Old subject JSON content
+// is intentionally excluded.
+function readLearnPagesManifest(): Record<string, string[]> {
+  try {
+    const data = JSON.parse(fs.readFileSync(LEARNPAGES_FILE, 'utf-8'));
+    return data?.subjects ?? {};
+  } catch {
+    return {};
+  }
+}
+
+function findLearnPageFile(slug: string, pageId: string): string | null {
+  const base = path.join(SUBJECTS_DIR, slug);
+  const direct = path.join(base, `${pageId}.json`);
+  if (fs.existsSync(direct)) return direct;
+  try {
+    for (const entry of fs.readdirSync(base, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const nested = path.join(base, entry.name, `${pageId}.json`);
+      if (fs.existsSync(nested)) return nested;
+    }
+  } catch {
+    // subject dir unreadable
+  }
+  return null;
+}
+
+function readLearnPageMeta(slug: string, pageId: string): { title: string; chapterId?: string } {
+  const fallback = pageId.replace(/-/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
+  const file = findLearnPageFile(slug, pageId);
+  if (!file) return { title: fallback };
+  try {
+    const data = JSON.parse(fs.readFileSync(file, 'utf-8'));
+    return {
+      title: data?.siteMetadata?.title || data?.title || fallback,
+      chapterId: typeof data?.chapterId === 'string' ? data.chapterId : undefined,
+    };
+  } catch {
+    return { title: fallback };
+  }
+}
+
 function listFiles(dir: string, baseUrl: string): TestWeekFile[] {
   try {
     return fs
@@ -97,6 +138,7 @@ export function loadTestWeekSubjects(options?: { includeHidden?: boolean }): Tes
   const index = JSON.parse(fs.readFileSync(path.join(SUBJECTS_DIR, 'index.json'), 'utf-8'));
   const catalog: Array<{ id: string; name: string; slug?: string }> = index.subjects || [];
   const overrides = readOverrides();
+  const learnPagesManifest = readLearnPagesManifest();
 
   const subjects: TestWeekSubject[] = [];
 
@@ -136,12 +178,22 @@ export function loadTestWeekSubjects(options?: { includeHidden?: boolean }): Tes
         try {
           const para = JSON.parse(fs.readFileSync(path.join(paragraphsDir, paraFile), 'utf-8'));
           const paraId = para.id || paraFile.replace(/\.json$/, '');
+          const learnJsonPath = path.join(
+            SUBJECTS_DIR,
+            entry.slug || entry.id,
+            'chapters',
+            chapterEntry.name,
+            'paragraphs',
+            `${paraId}.json`
+          );
           paragraphs.push({
             id: paraId,
             number: para.number,
             title: para.title || paraId,
             summary: para.goal || para.summary,
-            learnUrl: `/subjects/${entry.id}/${chapterEntry.name}/${paraId}`,
+            learnUrl: fs.existsSync(learnJsonPath)
+              ? `/subjects/${entry.id}/${chapterEntry.name}/${paraId}`
+              : undefined,
             files: listFiles(
               path.join(FILES_DIR, entry.id, chapterEntry.name, paraId),
               `/toetsweek2-files/${entry.id}/${chapterEntry.name}/${paraId}`
@@ -191,25 +243,18 @@ export function loadTestWeekSubjects(options?: { includeHidden?: boolean }): Tes
 
     chapters.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'nl'));
 
-    // JSON learn pages for this subject: local subject JSON files plus
-    // pages registered in content/content-pages.json.
-    const learnPages: TestWeekLearnPage[] = [];
-    const seenPages = new Set<string>();
+    // JSON learn pages for this subject: ONLY pages generated from TW2
+    // source material (manifest in content/toetsweek2/learnpages.json).
     const slug = entry.slug || entry.id;
-    for (const page of getLocalContentForSubject(slug)) {
-      if (seenPages.has(page.id)) continue;
-      seenPages.add(page.id);
-      learnPages.push({
-        id: page.id,
-        title: page.title,
-        url: `/learn/${entry.id}/${page.id}`,
-      });
-    }
-    for (const page of listContentPagesForSubject(entry.id)) {
-      if (seenPages.has(page.id)) continue;
-      seenPages.add(page.id);
-      learnPages.push({ id: page.id, title: page.title, url: `/learn/${entry.id}/${page.id}` });
-    }
+    const learnPages: TestWeekLearnPage[] = (learnPagesManifest[slug] || []).map((pageId) => {
+      const meta = readLearnPageMeta(slug, pageId);
+      return {
+        id: pageId,
+        title: meta.title,
+        chapterId: meta.chapterId,
+        url: `/learn/${entry.id}/${pageId}`,
+      };
+    });
 
     subjects.push({
       id: entry.id,

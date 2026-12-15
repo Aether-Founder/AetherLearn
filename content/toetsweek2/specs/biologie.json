@@ -1,0 +1,91 @@
+{
+  "sourceDir": "Biologie",
+  "subjectFiles": [
+    "BI - TW2.docx"
+  ],
+  "chapters": [
+    {
+      "id": "h2",
+      "title": "H2",
+      "order": 1,
+      "paragraphs": [
+        {
+          "id": "h2-begrippenlijst",
+          "title": "Begrippenlijst",
+          "files": [
+            "BI - H2 Begrippenlijst.docx"
+          ]
+        },
+        {
+          "id": "h2-practica",
+          "title": "Practica",
+          "files": [
+            "BI - H2 Practica.pdf"
+          ]
+        },
+        {
+          "id": "h2-uitwerkingen",
+          "title": "Uitwerkingen",
+          "files": [
+            "BI - H2 Uitwerkingen.pdf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "title": "H3",
+      "order": 2,
+      "paragraphs": [
+        {
+          "id": "h3-begrippenlijst",
+          "title": "Begrippenlijst",
+          "files": [
+            "BI - H3 Begrippenlijst.docx"
+          ]
+        },
+        {
+          "id": "h3-practica",
+          "title": "Practica",
+          "files": [
+            "BI - H3 Practica.pdf"
+          ]
+        },
+        {
+          "id": "h3-uitwerkingen",
+          "title": "Uitwerkingen",
+          "files": [
+            "BI - H3 Uitwerkingen.pdf"
+          ]
+        }
+      ]
+    }
+  ],
+  "learnpages": [
+    {
+      "src": "Biologie/BI - TW2.docx",
+      "id": "biologie-tw2",
+      "title": "TW2",
+      "subject": "Biologie",
+      "description": "Leerstofoverzicht Biologie voor Toetsweek 2"
+    },
+    {
+      "src": "Biologie/BI - H2 Begrippenlijst.docx",
+      "id": "biologie-h2-begrippenlijst",
+      "title": "H2 - Begrippenlijst",
+      "subject": "Biologie",
+      "description": "Begrippenlijst bij H2",
+      "dir": "h2",
+      "chapter": "h2"
+    },
+    {
+      "src": "Biologie/BI - H3 Begrippenlijst.docx",
+      "id": "biologie-h3-begrippenlijst",
+      "title": "H3 - Begrippenlijst",
+      "subject": "Biologie",
+      "description": "Begrippenlijst bij H3",
+      "dir": "h3",
+      "chapter": "h3"
+    }
+  ]
+}

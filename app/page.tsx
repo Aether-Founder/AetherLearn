@@ -14,6 +14,7 @@ import { useTranslation } from "@/lib/useTranslation";
 import { getSubjectDisplayName } from "@/lib/subject-i18n";
 import MoltenMetal from "@/components/MoltenMetal";
 import { GlowLink } from "@/components/GlowLink";
+import { TOETSWEEK2_ENABLED } from "@/lib/features";
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
@@ -447,6 +448,7 @@ export default function Home() {
             </div>
           </section>
 
+          {TOETSWEEK2_ENABLED && (
           <div className="relative -mx-6 overflow-hidden">
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
               <MoltenMetal
@@ -481,13 +483,16 @@ export default function Home() {
             <div className="relative flex justify-center px-6 py-12">
               <GlowLink
                 href="/toetsweek2"
-                className="glow-card-sm relative inline-flex h-20 items-center overflow-hidden rounded-2xl border border-white/20 bg-gradient-to-b from-white/[0.08] to-white/[0.02] px-14 text-xl font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),inset_0_-1px_0_rgba(255,255,255,0.06),0_12px_40px_-12px_rgba(0,0,0,0.45)] backdrop-blur-sm transition-transform hover:scale-[1.03]"
+                className="glow-card-sm relative inline-flex h-20 items-center overflow-hidden rounded-2xl border border-white/25 bg-gradient-to-b from-white/[0.03] to-white/[0.01] px-14 text-xl font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-1px_0_rgba(255,255,255,0.08),0_12px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur-lg transition-transform hover:scale-[1.03]"
               >
+                {/* Shimmer disabled — re-enable by uncommenting:
                 <span className="tw2-shimmer" aria-hidden="true" />
+                */}
                 <span className="relative z-10">{t('testweek2_btn')}</span>
               </GlowLink>
             </div>
           </div>
+          )}
 
           <dl className="mt-10 grid grid-cols-3 gap-6 md:ml-auto md:max-w-md md:border-l md:border-border md:pl-8">
             <Stat value={String(totalSets)} label="Sets" />

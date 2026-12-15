@@ -1,0 +1,1049 @@
+# Planner 4V Hfdst 1. Microstructuren.
+
+| Behandeld en af op: | Paragraaf in boek en ook ChemDrivePlus: | Opgaven: |
+|---|---|---|
+| 25 Aug. | Par. 1. Atoombouw | Zoveel mogelijk! |
+| 31 Aug. | Par. 2. Periodiek Systeem | Zoveel mogelijk! |
+| 7 Sept. | Par. 3. Metalen | Zoveel mogelijk! |
+| 14 Sept. | Par. 4. Moleculen | Zoveel mogelijk! |
+| 21 Sept. | Par. 5. Zouten | Zoveel mogelijk! |
+| 30 Sept. | Uitloop en extra oefenen in de klas |  |
+
+**In pww1**  
+Heel hfdst 1
+
+---
+
+# Scheikunde op het vwo in de bovenbouw: Chemdrive plus
+
+## Uitleg Chemdrive Plus scheikunde
+
+We gaan het anders aanpakken bij scheikunde dan je gewend bent. We gaan namelijk werken met een boek én met een Googledrive-document, zoals je gewend bent uit klas 3.
+
+Scheikunde is opgedeeld in een aantal hoofdstukken, elk hoofdstuk heeft een eigen document dat je gedeeld krijgt door je docent in je Drive. Elk hoofdstuk deelonderwerpen die weer opgebouwd zijn uit begrippen/leerdoelen, dat noemen we paragrafen (de leerdoelen zijn samen bij elkaar geparagraafd ;-)).
+
+Bij de paragrafen staan begrippen, dan kun je alvast even kijken wat je al weet. Daaronder staan de officiële leerdoelen die zijn geformuleerd door het CvE (College van Examens) voor het vak scheikunde. Dat is een lijst die je ook hier: https://www.examenblad.nl/system/files/2022/syllabi/Syllabus_scheikunde_vwo_2025_januari_2022_v2.pdf vindt en daar staat alles in wat moet je beheersen om het eindexamen te maken. Iedereen die iets te maken heeft met scheikunde op middelbare scholen houdt zich hieraan.
+
+Helemaal onderaan vind je het kopje Naslag/gemist. Daar tref je links aan naar filmpjes met (extra) uitleg mocht je de les gemist hebben of het nog een keer willen horen maar dan van iemand anders. Ook tref je daar de paragrafen aan van het boek waar je rustig nog het één en ander kunt nalezen. Je kunt de les dus gewoon zelfstandig inhalen of de stof herhalen.
+
+Bij ieder paragraaf horen opgaven, daar kun je naar toe door op een link te klikken, je kunt daar ook weer mee terug. Deze opgaven hebben een aantal sterren. De sterren komen zoveel mogelijk overeen met de RTTI codering, zo zat dat:
+
+| Ster | Komt overeen met | Oftewel: |
+|---|---|---|
+| * | R | Reproductie |
+| ** | T1 | Toepassen eenvoudig (op deze wijze ken je het al) |
+| *** | T2 | Toepassen ingewikkeld(er) |
+| **** | I | Inzicht |
+
+Je moet je docent kunnen laten zien hoeveel sterren je hebt gemaakt voor een bepaalde paragraaf zodat je echt begrijpt waar het over gaat. Je moet dus even bijhouden hoeveel je er hebt gehaald. Welke opdrachten je maakt mag je (uiteindelijk) zelf bepalen. Dat kan het ene paragraaf dus anders zijn dan het andere paragraaf.
+
+Je docent geeft aan hoeveel lessen hij denkt nodig te hebben voor het paragraaf en geeft gewoon huiswerk op, in het begin is dat een verplicht aantal sterren dat je moet maken van een paragraaf.
+
+## Potloodvragen
+
+Nog belangrijker dan het goede antwoord op een opgave weten is niet het goede antwoord weten. Op dat moment kan er namelijk wat “geleerd” worden. Dat leren is niet zo makkelijk als het lijkt, maar daar hebben we een oplossing voor.
+
+We willen dat je gaat werken met zogenaamde “potloodvragen” in je schrift.  
+Als je een opgave aan het maken bent en je komt er niet uit, dan ga je (in plaats van meteen naar het antwoord kijken of dat aan je buurman/vrouw vragen) een potloodvraag formuleren. Dat is een met potlood geschreven vraag in de kantlijn of op een plek in je schrift dichtbij de opgave waar je ruimte hebt. Bijvoorbeeld: “ik weet niet wat een isotoop is (dit is een potloodvraag over een begrip dat je blijkbaar niet (meer) weet).”  
+Na een aantal opgaven ga je nakijken en dan kun je antwoord krijgen op je potloodvraag. Als je dat antwoord hebt dan schrijf je het bij je potloodvraag in je schrift en zet je een cirkel om de vraag (het teken dat je het antwoord op je potloodvraag gevonden hebt). Bijvoorbeeld: ”Een isotoop is een atoom met hetzelfde atoomnummer maar met een andere massa, dit wordt veroorzaakt door een ander aantal neutronen in de kern”  
+Het zou ook kunnen dat je het antwoord op de potloodvraag niet vindt door na te kijken. In dat geval vraag je het aan een klasgenoot of aan je docent.  
+Alle potloodvragen in je schrift moeten dus uiteindelijk een cirkel om zich heen hebben, met een antwoord.  
+Wanneer je gaat leren voor een toets dan moet je extra aandacht geven aan de potloodvragen in je schrift, want die vertellen iets over dat wat je geleerd hebt en nog niet (goed) wist!
+
+## Tot slot
+
+We proberen het onderwijs bij scheikunde steeds beter te maken. We willen toe naar een situatie waarin leerlingen meer eigenaar worden van hun leerproces. Daarvoor is het nodig dat alle doelen duidelijk zijn (de paragrafen met begrippen en leerdoelen), dat je thuis nog eens rustig kan kijken naar de stof (Naslag/gemist), dat er extra oefenmateriaal is (zie de enorme lading vragen bij de paragrafen) en dat we focussen op hoger rendement (potloodvragen en uitgebreide toetsanalyse). Dit hebben we natuurlijk niet allemaal zelf bedacht, maar is gebaseerd op wetenschappelijk onderzoek gecombineerd met onze eigen ervaring.  
+4 VWO is het eerste jaar waarin we gaan kijken hoe dit werkt, dus als je denkt dat het beter kan dan horen we dat graag. Hou er rekening mee dat “eigenaar worden van je leerproces” niet altijd even makkelijk is, loop je vast: vraag hulp aan je docent.
+
+---
+
+# Hoofdstuk 1: Microstructuren
+
+- Paragraaf 1.1: Atoombouw
+- Paragraaf 1.2: Periodiek systeem
+- Paragraaf 1.3: Metalen
+- Paragraaf 1.4: Moleculaire stoffen/Moleculen
+- Paragraaf 1.5: Zouten
+
+---
+
+## 1.1 Atoombouw
+
+- atoomnummer
+- protonen
+- neutronen
+- elektronen
+- elektronenschillen
+- atoommodellen
+- massagetal
+- isotopen (tabel 25)
+- notatie van isotopen
+- atoommassa (en gemiddelde/relatieve atoommassa)
+
+**Naslag/gemist:**  
+Boek: par 1.1  
+https://www.youtube.com/watch?v=wuWR60HNWyU
+
+*Ga naar opgaven van paragraaf 1*
+
+---
+
+## 1.2 Periodiek systeem
+
+- periodes
+- groepen (waarvan 4 bij naam)
+- metalen
+- niet-metalen
+- edelgasconfiguratie
+- valentie-elektronen
+
+**Naslag/gemist:**  
+Boek: par 1.2  
+https://www.youtube.com/watch?v=kZduOIZu7bM
+
+*Ga naar opgaven paragraaf 2*
+
+---
+
+## 1.3 Metalen
+
+- geleiding
+- metaalbinding
+- alliage/legering
+- edelmetalen / onedele metalen
+
+**Naslag/gemist:**  
+Boek: par 1.3  
+https://www.youtube.com/watch?v=TNPSvFLLf0E&list=PLA67FE4B0A481EFBF&index=1  
+https://www.youtube.com/watch?v=TQ-_Co1j0WQ&list=PLA67FE4B0A481EFBF&index=3
+
+*Ga naar opgaven van paragraaf 3*
+
+---
+
+## 1.4 Moleculaire stoffen/Moleculen
+
+- atoombinding
+- covalentie
+- molecuulformule
+- structuurformule
+- vanderwaalsbinding
+- waterstofbrug
+- naamgeving van moleculen met twee atoomsoorten
+- Indeling van stofgroepen met het PS: moleculaire stoffen
+
+**Naslag/gemist:**  
+Boek: par 1.4 en 1.6  
+https://www.youtube.com/watch?v=3Q8tx1p4kqI  
+https://www.youtube.com/watch?v=JW9ZzgDcCvE  
+https://www.youtube.com/watch?v=q_mKd1D_t-M
+
+*Ga naar opgaven van paragraaf 4*
+
+---
+
+## 1.5 Zouten
+
+- Indeling van stofgroepen met het PS: Zouten
+- Elektrovalentie van metalen en niet-metalen
+- Het ontstaan van ionen
+- Enkelvoudige en samengestelde ionen
+- Ionbinding
+- Zoutformules (verhoudingsformules)
+- Wel en niet gebruik van Romeinse cijfers in zoutnamen
+- Naamgeving
+- Fysische eigenschappen
+
+**De ionen die je uit je hoofd moet kennen (van formule naar naam en omgekeerd):**
+
+| Naam | Formule |
+|---|---|
+| Zilver-ion | Ag⁺ |
+| Calcium-ion | Ca²⁺ |
+| Barium-ion | Ba²⁺ |
+| Zink-ion | Zn²⁺ |
+| Aluminium-ion | Al³⁺ |
+| Natrium-ion | Na⁺ |
+| Kalium-ion | K⁺ |
+| Lithium-ion | Li⁺ |
+| Magnesium-ion | Mg²⁺ |
+| Ammonium-ion | NH₄⁺ |
+| Kwik(I)- en (II)-ion | Hg⁺ , Hg²⁺ |
+| Koper(I)- en (II)-ion | Cu⁺, Cu²⁺ |
+| IJzer(II)- en (III)-ion | Fe²⁺, Fe³⁺ |
+| Lood(II)- en (IV)-ion | Pb²⁺, Pb⁴⁺ |
+| Tin(II) en (IV)-ion | Sn²⁺, Sn⁴⁺ |
+| Goud(I) en (III)-ion | Au⁺, Au³⁺ |
+| Uranium(III) en (VI)-ion | U³⁺, U⁶⁺ |
+| Fluoride-ion | F⁻ |
+| Chloride-ion | Cl⁻ |
+| Bromide-ion | Br⁻ |
+| Jodide-ion | I⁻ |
+| Oxide-ion | O²⁻ |
+| Sulfide-ion | S²⁻ |
+| Waterstofsulfide-ion | HS⁻ |
+| Hydroxide-ion | OH⁻ |
+| Nitriet-ion | NO₂⁻ |
+| Nitraat-ion | NO₃⁻ |
+| Acetaat-ion | CH₃COO⁻ |
+| Sulfiet-ion | SO₃²⁻ |
+| Waterstofsulfiet-ion | HSO₃⁻ |
+| Sulfaat-ion | SO₄²⁻ |
+| Waterstofsulfaat-ion | HSO₄⁻ |
+| Carbonaat-ion | CO₃²⁻ |
+| Waterstofcarbonaat-ion | HCO₃⁻ |
+| Fosfaat-ion | PO₄³⁻ |
+| Thiosulfaat-ion | S₂O₃²⁻ |
+| Permanganaat-ion | MnO₄⁻ |
+| Monowaterstoffosfaat-ion | HPO₄²⁻ |
+| Diwaterstoffosfaat-ion | H₂PO₄⁻ |
+| Dichromaat-ion | Cr₂O₇²⁻ |
+
+Docent: uitdelen ionenslang zie bijlage 1  
+Voorbeeld SO zie bijlage 2
+
+**Naslag/gemist:**  
+Boek: par 1.5  
+https://www.youtube.com/watch?v=DhWmWOL_ch8  
+https://www.youtube.com/watch?v=HrAGkD9bHYU
+
+*Ga naar opgaven van paragraaf 5*
+
+---
+
+# Opgaven paragraaf 1
+
+**Opgave 1**  
+Maak bij deze opgave gebruik van Binas tabel 25 en 99. Leg steeds uit hoe je aan je antwoord komt.
+- Hoeveel protonen heeft een neonatoom?
+- Hoeveel elektronen heeft een zilveratoom?
+- Hoeveel neutronen heeft O-18?
+- Van welk(e) element(en) bestaan atomen met 23 protonen?
+- Van welk(e) element(en) bestaan atomen met massagetal 109?
+
+**Opgave 2**  
+Leg aan de hand van het element chloor uit wat er bedoeld wordt met het massagetal, de atoommassa en de relatieve atoommassa.
+
+**Opgave 3**  
+Om aan te geven welk specifiek isotoop bedoeld wordt, zijn twee notaties in symbolen mogelijk.
+- Hoeveel neutronen bevat Kr-82?
+- Hoeveel neutronen bevat ³¹₁₄Si?
+- Geef beide notaties voor stikstof met massagetal 15.
+- Waarom zou in de notatie van opgave b het atoomnummer op zich weggelaten kunnen worden?
+- Beschrijf de bouw van het koolstofatoom C-14 (ofwel: teken het C-14 atoom volgens het model van Bohr, inclusief de “inhoud” van de atoomkern).
+
+**Opgave 4**  
+Bereken met behulp van de gegevens in Binas tabel 25 de relatieve atoommassa van magnesium in twee decimalen nauwkeurig. Vergelijk je antwoord met de opgegeven relatieve atoommassa in Binas tabel 99.
+
+**Opgave 5**  
+Hoeveel elektronen en hoeveel protonen heeft een kaliumatoom met massagetal 40?
+
+**Opgave 6**  
+Een deeltje heeft een massagetal van 42 en een atoomgetal van 18. Geef de twee iets verschillende wetenschappelijke schrijfwijzen van dit atoom.
+
+**Opgave 7**  
+Bereken de atoommassa van K-40 in u én in gram.
+
+**Opgave 8**  
+Welk atoomsoort heeft een gemiddelde atoommassa van 5,15·10⁻²³ gram?
+
+**Opgave 9**  
+Van een onbekend atoom zijn drie isotopen bekend. 30% van die atomen heeft een massa van 34 u, 45% van 35 u en de rest heeft een massa van 37 u. Wat is de gemiddelde atoommassa in u van dit element?
+
+**Opgave 10**  
+In het atoommodel van Bohr komen K, L en M schillen voor. Welke twee atoomsorten bezitten geen L-schil (en ook geen M-schil)?
+
+**Opgave 11**  
+Waarom is de notatie Br-79,90 niet correct?
+
+**Opgave 12**  
+Neem onderstaande tabel over en vul in:
+
+| Symbool | Atoomnummer | Aantal protonen | Aantal elektronen | Aantal neutronen | Massagetal |
+|---|---:|---:|---:|---:|---:|
+| F |  |  |  |  |  |
+|  |  |  |  | 11 |  |
+|  |  |  |  |  |  |
+|  |  | 28 | 28 |  |  |
+|  |  |  |  |  | 60 |
+| Cl |  |  |  |  |  |
+|  |  |  | 17 |  |  |
+|  |  |  |  | 34 |  |
+|  |  | 20 |  |  |  |
+|  |  |  |  | 21 |  |
+|  |  |  |  |  |  |
+| Pb |  |  |  |  |  |
+|  |  |  |  |  | 210 |
+
+**Opgave 13**  
+Teken het lood-atoom volgens Rutherford.
+
+**Opgave 14**  
+Teken het aluminium-atoom volgens Bohr.
+
+**Opgave 15**  
+Geef de definitie van het begrip isotoop.
+
+*Terug naar paragraaf 1*  
+*Nakijken opgaven paragraaf 1*
+
+---
+
+# Opgaven paragraaf 2
+
+**Opgave 1**  
+In het periodiek systeem zijn de elementen in groepen en perioden gerangschikt. Gebruik bij deze vraag Binas tabel 99.
+- Geef de symbolen van alle elementen in groep 10.
+- Geef de symbolen van alle elementen in periode 3.
+- Wat is de verzamelnaam van de elementen uit groep 2?
+- In welke groep staan de edelgassen?
+- Welke periode bevat geen metalen?
+
+**Opgave 2**  
+In het periodiek systeem staan elementen met vergelijkbare eigenschappen onder elkaar. Bijvoorbeeld bij de aardalkalimetalen en de edelgassen. Voor welke groepen gaat dat niet helemaal op? Geef het nummer of de nummers van zo’n groep. Licht je antwoord toe.
+
+**Opgave 3**  
+Uit Binas tabel 99 zou je de elektronenconfiguratie (=verdeling van de elektronen over de schillen) van alle elementen kunnen afleiden.
+- Hoeveel valentie-elektronen hebben de elementen van groep 2?
+- Bekijk de tabel nauwkeurig en leid af hoeveel elektronen er in de vierde schil passen.
+
+**Opgave 4**  
+Onlangs is in Rusland een nieuw superzwaar element gesynthetiseerd door berkelium (atoomnummer 97) te beschieten met bundels calciumisotopen.  
+Hierbij smolten beide kernen samen. Er werden echter maar zes atomen van een nieuw element gevonden.
+- Wat is het atoomnummer van dit nieuwe element?
+- Voorspel de chemische eigenschappen van dit element. Licht je antwoord toe.
+
+**Opgave 5**  
+Geef vier voorbeelden van niet-metalen die bovendien als duo’s voorkomen (X₂)
+
+**Opgave 6**  
+Metalen geleiden de elektrische stroom, de niet metalen (zoals zwavel en fosfor, maar ook bijvoorbeeld kaarsvet en keukenzout) geleiden geen elektrische stroom. Bedenk en teken schematisch een natuurkunde-opstelling waarmee je kunt uitzoeken of een stof een metaal of een niet-metaal is.
+
+**Opgave 7**  
+Wat wordt er bedoeld met de edelgasconfiguratie?
+
+**Opgave 8**  
+Hoeveel valentie-elektronen bezit een atoom van een alkalimetaal?
+
+**Opgave 9**  
+Zwavel en zuurstof staan in dezelfde groep; ze bezitten veel overeenkomstige chemische eigenschappen. Koolstof en tin staan ook in eenzelfde groep. Toch hebben ze geen gemeenschappelijke eigenschappen. Waarom niet?
+
+**Opgave 10**  
+Van één halogeen bestaan er geen isotopen. Welke is dat? Gebruik je Binas.
+
+**Opgave 11**  
+Wat is de naam van de groep in het Periodiek Systeem waaronder de atomen natrium, lithium en francium vallen? En, wat is de gezamenlijke eigenschap op macroniveau?
+
+**Opgave 12**  
+In welke periode (nummer) en in welke groep (nummer) staat barium?
+
+*Terug naar paragraaf 2*  
+*Nakijken opgaven paragraaf 2*
+
+---
+
+# Opgaven paragraaf 3
+
+**Opgave 1**  
+IJzer is een bros, breekbaar metaal. Staal en roestvrijstaal daarentegen is harder en buigzamer. Zoek in Binas tabel 9 de samenstelling van roestvrij staal op.
+- Wat is het hoofdbestanddeel van staal?
+- Welk element zorgt er blijkbaar voor dat roestvrij staal minder gevoelig is voor corrosie (reacties met water en lucht = roesten)?
+- Wat is de rol van het andere element?
+- Gietijzer kun je niet bewerken door smeden, kloppen, buigen en trekken. Hoe krijg je het dan toch in de gewenste vorm?
+
+**Opgave 2**  
+Brons is een legering van koper en tin.
+- Zoek op in tabel 9 in welke verhouding de twee metalen aanwezig zijn in het materiaal.
+- De koperprijs bedraagt 5,86 euro per kg. Bereken hoeveel een bronzen beeld van 125 kg aan koper kan opbrengen.
+- Om het koper uit een bronzen beeld apart te kunnen verkopen, moet eerst het tin van het koper gescheiden worden. Dat kan op meerdere manieren. Leg uit met behulp van gegevens uit Binas tabel 8 hoe dat in zijn werk zou kunnen gaan.
+
+*Terug naar paragraaf 3*  
+*Nakijken opgaven paragraaf 3*
+
+---
+
+# Opgaven paragraaf 4
+
+**Opgave 1**  
+Gebruik bij deze opgave Binas tabel 99. Geef de covalentie van:
+- Cl
+- O
+- As
+- Si
+- H
+- Xe
+
+**Opgave 2**  
+Teken de structuurformule van:
+- HCN
+- CO₂
+- H₂CO
+- C₂H₄
+
+**Opgave 3**  
+Hoeveel elektronen delen:
+- twee H-atomen in H₂?
+- twee C-atomen in C₂H₂?
+- twee O-atomen in O₂?
+- twee N-atomen in N₂?
+
+**Opgave 4**  
+Welke moleculen staan in onderstaande afbeelding getekend?
+
+**Opgave 5**  
+Geef de systematische naam van de volgende moleculen:
+- P₂O₃
+- H₂S
+- NO₂
+
+**Opgave 6**  
+Geef de molecuulformule van de volgende stoffen:
+- koolstofdisulfide
+- stikstofmono-oxide
+- fosfortrichloride
+
+**Opgave 7**  
+Welk bindingstype wordt verbroken bij de volgende processen?
+- het verdampen van vloeibaar stikstof
+- het ontleden van water
+- het oplossen van de vaste stof jood in ethanol (C₂H₅OH)
+
+**Opgave 8**  
+Leg van de volgende moleculen uit of ze oplossen in water. Licht je antwoord zorgvuldig toe.
+
+**Opgave 9**  
+Ethanol, C₂H₆O, lost goed op in water. De structuurformule van ethanol staat hieronder.
+- Teken een oplossing van ethanol in water op microniveau. Teken een ethanol molecuul en drie watermoleculen die met elkaar verbonden zijn met drie waterstofbruggen. Een waterstofbrug geef je aan met een stippellijntje van maximaal 0,5 cm!
+- De molecuulmassa van ethanol is groter dan die van water. Daardoor verwacht je, vanwege de Vanderwaalsbindingen, dat ethanol een hoger kookpunt heeft dan die van water (100℃). Toch kookt ethanol ‘al’ bij 78℃. Hoe kun je dat aan de hand van de structuurformules en waterstofbruggen verklaren dat water een hoger kookpunt heeft dan ethanol?
+
+**Opgave 10**  
+In dit figuur staat een molecuul getekend dat omringd is met moleculen water en ammoniak (NH₃). Er staan waterstofbruggen aangegeven met stippellijntjes. Maar niet elk stippellijntje stelt ook echt een waterstofbrug voor.
+- Welke stippellijntjes stellen waterstofbruggen voor? Geef de letters er van.
+- De interacties tussen de moleculen (die met stippellijntjes zijn aangegeven) die géén waterstofbruggen zijn, stellen wel een ander type binding voor. Welk bindingstype wordt hier bedoeld?
+
+*Terug naar paragraaf 4*  
+*Nakijken opgaven paragraaf 4*
+
+---
+
+# Opgaven paragraaf 5
+
+**Opgave 1**  
+Neem de tabel over en vul de ontbrekende getallen of woorden in.
+
+| Symbool | Naam | Atoom-nummer | Aantal protonen | Aantal elektronen | Aantal neutronen | Massagetal |
+|---|---|---|---:|---:|---:|---:|---:|
+| F⁻ | Fluoride-ion |  |  |  |  | 20 |
+| Ni⁴⁺ |  |  |  |  | 32 |  |
+| O²⁻ |  | 8 |  |  |  | 17 |
+|  |  | 20 |  | 18 |  | 41 |
+|  |  |  |  | 18 | 15 | 31 |
+|  | goud(III)-ion |  |  |  | 118 |  |
+
+**Opgave 2**  
+Barium(II)hydroxide en ijzerbromide zijn beide geen correcte zoutnamen, ondanks dat het er best goed uitziet. Het heeft met het wel of juist niet gebruik maken van Romeinse cijfers te maken. Wanneer gebruik je bij de naam van een metaal-ion de Romeinse cijfers? En wanneer juist niet? Welke tabel in Binas is daarvoor reuze handig?
+
+**Opgave 3**  
+Geef de verhoudingsformule van de volgende zouten:
+- kaliumbromide
+- calciumchloride
+- magnesiumsulfaat
+- natriumfosfaat
+- aluminiumcarbonaat
+- natriumoxide
+
+**Opgave 4**  
+Geef de naam van de volgende zouten:
+- Zn(OH)₂
+- FeSO₄
+- NaCH₃COO
+- Hg₂O
+
+**Opgave 5**  
+Geef de reactievergelijking van de volgende reacties:
+- Calcium reageert met fluorgas tot calciumfluoride.
+- Blootgesteld aan lucht reageert aluminium met zuurstof tot aluminiumoxide.
+- Vloeibaar natriumchloride ontleedt onder invloed van elektriciteit tot een vloeibaar metaal en een gasvormig halogeen.
+
+**Opgave 6**  
+Je kunt stoffen indelen in zouten, moleculaire stoffen en metalen door gebruik te maken van de formule. Maar als je de formule van een onbekende stof niet weet, kun je toch eenvoudig nagaan of het om een zout, moleculaire stof of metaal gaat. Hoe doe je dat?
+
+**Opgave 7**  
+Oefenen met zoutformules en molecuulformules. Geef de systematische molecuulnaam of zoutnaam van de volgende verbindingen:
+
+a. CaS  
+b. PBr₃  
+c. SnS₂  
+d. CaSO₄  
+e. AlPO₄  
+f. N₂O₅  
+g. I₂O  
+h. SiBr₄  
+i. C₂F₆  
+j. Pb(SO₄)₂  
+k. LiCH₃COO  
+l. NO  
+m. P₂O₅  
+n. H₂O  
+o. Cr₂O₃  
+p. Hg₃(PO₄)₂  
+q. Fe(HCO₃)₃  
+r. Na₂SO₃  
+s. BF₃  
+t. AgCH₃COO  
+u. KNO₃  
+v. SO₂  
+w. SiO₂  
+x. Cu(OH)₂  
+y. W(CO₃)₂  
+z. N₂O  
+aa. CO  
+bb. ICl  
+cc. Pb(SO₄)₂
+
+**Opgave 8**  
+Geef de zoutformule of molecuulformule van:
+
+a. zilversulfaat  
+b. Difosfortrisulfide  
+c. Tin(IV)sulfiet  
+d. calciumwaterstofcarbonaat  
+e. Aluminiumoxide  
+f. Koper(II)sulfaat  
+g. Joodchloride  
+h. Kaliumfosfaat  
+i. Goud(III)chloride  
+j. Dizwaveltrioxide  
+k. Trikoolstofoctafluoride  
+l. Stikstoftrijodide  
+m. siliciumtetrachloride  
+n. Kobalt(III)oxide  
+o. koolstofmonooxide  
+p. Natriumcarbonaat  
+q. fosfortrichloride  
+r. difluoroxide  
+s. Zinkhydroxide  
+t. Ammoniumsulfiet  
+u. Diwaterstofsulfide  
+v. Calciumdiwaterstoffosfaat  
+w. Ammoniumsulfaat  
+x. stikstofmonooxide  
+y. Diwaterstofdioxide  
+z. Ammoniumsulfiet  
+aa. Kaliumoxide  
+bb. Distikstofpentasulfide  
+cc. Fosforpentachloride  
+dd. Boortrichloride  
+ee. Kwik(I)sulfide  
+ff. IJzer(II)acetaat  
+gg. Koolstoftetrafluoride  
+hh. Tin(II)oxide  
+ii. Kaliumsulfaat  
+jj. Aluminiumhydroxide  
+kk. Waterstoffluoride  
+ll. Ammoniumnitraat
+
+*Terug naar paragraaf 5*  
+*Nakijken opgaven paragraaf 5*
+
+---
+
+# Antwoorden paragraaf 1
+
+**Opgave 1**  
+10 p  
+47 e  
+10 n  
+V / vanadium  
+Ag/zilver en Cd/cadmium
+
+**Opgave 2**  
+Massagetal is het aantal protonen + aantal neutronen. Voor chloor is dat 35 of 37. De atoommassa is van een enkel atoom de massa in u en is een onafgerond getal. De relatieve atoommassa is het gemiddelde van de isotopen. Cl is 35,45 (binas tabel 99)
+
+**Opgave 3**  
+82-36 = 46  
+31-14 = 17  
+N-15 of ¹⁵₇N  
+protonen zijn gelijk aan het atoomnummer en deze geven de identiteit van het atoom, dit kun je dus zo opzoeken als je weet wat voor atoom het is  
+Koolstof heeft 6 protonen, dus ook 6 elektronen, in zijn eerste schil zal koolstof 2 elektronen hebben en in de 2de schil heeft koolstof 4 elektronen
+
+**Opgave 4**  
+78,99 % 24 u  
+10,00 % 25 u  
+11,01 % 26 u +  
+------------------  
+2432,02 u / 100 = 24,32 u. Binas tabel 99 is 24,31 u.
+
+**Opgave 5**  
+Een kalium-atoom heeft 19 protonen en dus ook 19 elektronen; het massagetal heeft daar niets mee te maken. Naar het aantal neutronen wordt niet gevraagd.
+
+**Opgave 6**  
+⁴²₁₈Ar, Ar-42
+
+**Opgave 7**  
+De atoomassa van K-40 is 40 u, 1 u = 1,66 × 10⁻²⁴ g. 40 × 1,66 × 10⁻²⁴ = 6,64 × 10⁻²³ gram
+
+**Opgave 8**  
+Massa is 5,15 × 10⁻²³ gram, delen door massa van 1 u = 1,66 × 10⁻²⁷ kg = 1,66 × 10⁻²⁴ gram. (5,15 × 10⁻²³) / 1,66 × 10⁻²⁴ gram = 31,0 u. Fosfor heeft een gemiddelde atoommassa van 31,0 u
+
+**Opgave 9**  
+30% 34 u  
+45% 35 u  
+25% 37 u +  
+-----------------  
+= 100 %  
+0,3 × 34 + 0,45 × 35 + 0,25 × 37 = 35,2 u
+
+**Opgave 10**  
+Waterstof (H) en Helium (He)
+
+**Opgave 11**  
+Omdat in die notatie alleen het massagetal wordt gebruikt en dat is een telwaarde. Bij telwaarden komen er geen getallen achter de komma.
+
+**Opgave 12**
+
+| Symbool | Atoomnummer | Aantal protonen | Aantal elektronen | Aantal neutronen | Massagetal |
+|---|---:|---:|---:|---:|---:|
+| F | 9 | 9 | 9 | 11 | 20 |
+| Ni | 28 | 28 | 28 | 32 | 60 |
+| Cl | 17 | 17 | 17 | 17 | 34 |
+| Ca | 20 | 20 | 20 | 21 | 41 |
+| Pb | 82 | 82 | 82 | 128 | 210 |
+
+**Opgave 13**  
+— (geen tekstueel antwoord in de aangeleverde bron)
+
+**Opgave 14**  
+— (geen tekstueel antwoord in de aangeleverde bron)
+
+**Opgave 15**  
+Een isotoop is een atoom waarbij een verschillend aantal neutronen in de kern zit.
+
+*Terug naar paragraaf 1*  
+*Terug naar opgaven paragraaf 1*
+
+---
+
+# Antwoorden paragraaf 2
+
+**Opgave 1**  
+- Ni, Pd, Pt, Ds
+- Na, Mg, Al, Si, P, S, Cl, Ar
+- aardalkalimetalen
+- 18
+- Periode 1
+
+**Opgave 2**  
+Alle groepen waarvan een deel van de atomen onder de metalen en een ander deel onder de niet-metalen valt.
+
+**Opgave 3**  
+- 2
+- 18
+
+**Opgave 4**  
+97+20 = 117  
+metaal, groep 17
+
+**Opgave 5**  
+H₂ , N₂, O₂, F₂, Cl₂, Br₂, I₂
+
+**Opgave 6**  
+Plaatje
+
+**Opgave 7**  
+Toestand van een deeltje waarbij de buitenste elektronenschil vol zit.
+
+**Opgave 8**  
+één valentie-elektron
+
+**Opgave 9**  
+Tin is een metaal, Koolstof is een niet-metaal.
+
+**Opgave 10**  
+Fluor
+
+**Opgave 11**  
+alkalimetalen; ze reageren snel en heftig met water en of zuurstof.
+
+**Opgave 12**  
+Periode 6, groep 2
+
+*Terug naar paragraaf 2*  
+*Terug naar opgaven paragraaf 2*
+
+---
+
+# Antwoorden paragraaf 3
+
+**Opgave 1**  
+ijzer  
+chroom  
+koolstof zorgt voor stevigheid  
+verwarmen
+
+**Opgave 2**  
+90% koper en 10% tin  
+125 × 0,9 × 5,86 = 659,25 euro  
+smeltpunt ligt ver uit elkaar en je zou het kunnen destilleren (bij erg hoge temperaturen welliswaar) of smelten en dan hopen dat de twee vloeibare metalen vanwege verschil in dichtheid op elkaar gaan drijven.
+
+*Terug naar paragraaf 3*  
+*Terug naar opgaven paragraaf 3*
+
+---
+
+# Antwoorden paragraaf 4
+
+**Opgave 1**  
+1  
+2  
+3  
+4  
+1  
+0
+
+**Opgave 2**  
+— (geen tekstueel antwoord in de aangeleverde bron)
+
+**Opgave 3**  
+2 (= enkelvoudige atoombinding)  
+6 (= drievoudige atoombinding)  
+4 (= dubbele atoombinding)  
+6 (= drievoudige atoombinding)
+
+**Opgave 4**  
+a. H₂O en b. HCl
+
+**Opgave 5**  
+difosfortrioxide  
+diwaterstofsulfide  
+stikstofdioxide
+
+**Opgave 6**  
+CS₂  
+NO  
+PCl₃
+
+**Opgave 7**  
+Vanderwaalsbinding  
+atoombinding tussen de O en H verbreekt, (maar omdat de watermoleculen kapot gaan, verdwijnen daardoor ook de vanderwaalsbindingen en de waterstofbrugen tussen die watermoleculen.)  
+Vanderwaalsbinding tussen de jodiummoleculen (I₂) raakt los.
+
+**Opgave 8**  
+ja, heeft NH groep  
+nee  
+ja, heeft OH groep  
+ja, heeft OH groep, maar is ook een groot molecuul dat niet oplost dus het wordt wel lastiger
+
+**Opgave 9**  
+Heeft ook een hydrofoob deel en maar 1 O-H groep, water heeft geen hydrofoob deel en 2 O-H groepen.
+
+**Opgave 10**  
+a. B, C, G, I en K  
+b. Vanderwaalsbindingen
+
+*Terug naar paragraaf 4*  
+*Terug naar opgaven paragraaf 4*
+
+---
+
+# Antwoorden paragraaf 5
+
+**Opgave 1**
+
+| Symbool | Naam | Atoom-nummer | Aantal protonen | Aantal elektronen | Aantal neutronen | Massagetal |
+|---|---|---|---:|---:|---:|---:|---:|
+| F⁻ | Fluoride-ion | 9 | 9 | 10 | 11 | 20 |
+| Ni⁴⁺ | nikkel(IV)-ion | 28 | 28 | 24 | 32 | 60 |
+| O²⁻ | oxide-ion | 8 | 8 | 10 | 9 | 17 |
+| Ca²⁺ | calcium-ion | 20 | 20 | 18 | 21 | 41 |
+| S²⁻ | sulfide-ion | 16 | 16 | 18 | 15 | 31 |
+| Au³⁺ | goud(III)-ion | 79 | 79 | 76 | 118 | 197 |
+
+**Opgave 2**  
+Het is bariumhydroxide en ijzer(II)bromide of ijzer(III)bromide. Je noteert ALLEEN de Romeinse cijfers als er meerdere elektrovalenties (=ionladingen) van het metaal-ion bestaan. Dat is bij barium-ionen niet het geval (alléén 2+ mogelijk). Voor bijvoorbeeld ijzer-ionen is er 2+ en 3+ mogelijk. En bij keuze moet je in de zoutnaam aangeven welk ionsoort er in dat zout zit. Dan gebruik je WEL de Romeinse cijfers. In zoutformules staan NOOIT Romeinse cijfers! Tabel 40A is erg handig om het wel of niet hebben van meerdere elektrovalenties te kunnen opzoeken.
+
+**Opgave 3**  
+Geef de correcte naam van deze verbindingen.  
+KBr  
+CaCl₂  
+MgSO₄  
+Na₃PO₄  
+Al₂(CO₃)₃  
+Na₂O
+
+**Opgave 4**  
+Geef de correcte formule van deze verbindingen.  
+zinkhydroxide  
+ijzer(II)sulfaat  
+natriumacetaat  
+kwik(I)oxide
+
+**Opgave 5**  
+Ca (s) + F₂ (g) → CaF₂ (s)  
+4 Al (s) + 3 O₂ (g) → 2 Al₂O₃ (s)  
+2 NaCl (l) → 2 Na(l) + Cl₂ (g)
+
+**Opgave 6**  
+Met behulp van een geleidbaarheidsexperiment; moleculaire stoffen geleiden nooit, metalen in de vaste en vloeibare fase en zouten alleen in de vloeibare/gesmolten fase.
+
+**Opgave 7**  
+Antwoorden zoutformules en molecuulformules:
+
+a. CaS — calciumsulfide — z  
+b. PBr₃ — fosfortribromide — m  
+c. SnS₂ — tin(IV)sulfide — z  
+d. CaSO₄ — Calciumsulfaat — z  
+e. AlPO₄ — aluminiumfosfaat — z  
+f. N₂O₅ — distikstofpentaoxide — m  
+g. I₂O — dijoodoxide — m  
+h. SiBr₄ — silliciumtetrabromide — m  
+i. C₂F₆ — dikoolstofhexafluoride — m  
+j. Pb(SO₄)₂ — Lood(IV)sulfaat — z  
+k. LiCH₃COO — lithiumacetaat — z  
+l. NO — stikstofmonoxide — m  
+m. P₂O₅ — difosforpentaoxide — m  
+n. H₂O — diwaterstofoxide — m  
+o. Cr₂O₃ — chroomoxide — z  
+p. Hg₃(PO₄)₂ — kwik(II)fosfaat — z  
+q. Fe(HCO₃)₃ — ijzer(III)waterstofcarbonaat — z  
+r. Na₂SO₃ — Natriumsulfiet — z  
+s. BF₃ — Boortrifluoride — m  
+t. AgCH₃COO — Zilveracetaat — z  
+u. KNO₃ — Kaliumnitraat — z  
+v. SO₂ — Zwaveldioxide — m  
+w. SiO₂ — Siliciumdioxide — m  
+x. Cu(OH)₂ — Koper(II)hydroxide — z  
+y. W(CO₃)₂ — wolfraam(IV)carbonaat — z  
+z. N₂O — Distikstofoxide — m  
+aa. CO — Koolstofmonoxide — m  
+bb. ICl — Joodchloride — m  
+cc. Pb(SO₄)₂ — Lood(IV)sulfaat — z
+
+**Opgave 8**  
+8.  
+a. Zilversulfaat — Ag₂SO₄ — Z  
+b. Difosfortrisulfide — P₂S₃ — M  
+c. Tin(IV)sulfiet — Sn(SO₃)₂ — Z  
+d. Calciumwaterstofcarbonaat — Ca(HCO₃)₂ — Z  
+e. Aluminiumoxide — Al₂O₃ — Z  
+f. Koper(II)sulfaat — CuSO₄ — Z  
+g. Joodchloride — ICl — M  
+h. Kaliumfosfaat — K₃PO₄ — Z  
+i. Goud(III)chloride — AuCl₃ — Z  
+j. Dizwaveltrioxide — S₂O₃ — M  
+k. Trikoolstofoctofluoride — C₃F₈ — M  
+l. Stikstoftrijodide — NI₃ — M  
+m. Siliciumtetrachloride — SiCl₄ — M  
+n. Kobalt(III)oxide — Co₂O₃ — Z  
+o. Koolstofmonoxide — CO — M  
+p. Natriumcarbonaat — Na₂CO₃ — Z  
+q. Fosfortrichloride — PCl₃ — M  
+r. Difluoroxide — F₂O — M  
+s. Zinkhydroxide — Zn(OH)₂ — Z  
+t. Ammoniumsulfiet — (NH₄)₂SO₃ — Z  
+u. Diwaterstofsulfide — H₂S — M  
+v. Calciumdiwaterstoffosfaat — Ca(H₂PO₄)₂ — Z  
+w. Ammoniumsulfaat — (NH₄)₂SO₄ — M  
+x. Stikstofmonoxide — NO — M  
+y. Diwaterstofdioxide — H₂O₂ — M  
+z. Ammoniumsulfiet — (NH₄)₂SO₃ — Z  
+aa. Kaliumoxide — K₂O — Z  
+bb. Distikstofpentasulfide — N₂S₅ — M  
+cc. Fosforpentachloride — PCl₅ — M  
+dd. Boortrichloride — BCl₃ — M  
+ee. Kwik(I)sulfide — Hg₂S — Z  
+ff. IJzer(II)acetaat — Fe(CH₃COO)₂ — Z  
+gg. Koolstoftetrafluoride — CF₄ — M  
+hh. Tin(II)oxide — SnO — Z  
+ii. Kaliumsulfaat — K₂SO₄ — Z  
+jj. Aluminiumhydroxide — Al(OH)₃ — Z  
+kk. Waterstoffluoride — HF — M  
+ll. Ammoniumnitraat — NH₄NO₃ — Z
+
+SO in 2 delen:  
+Eerste deel zonder BINAS: ionnamen en –formules. (zie boven)  
+Tweede deel met BINAS: molecuulnamen en –formules, zoutnamen en –formules.  
+Let op: een formule of naam is óf goed óf fout. Dus elk foutje wordt aangerekend.
+
+Voorbeeld eerste deel SO (zonder BINAS):  
+Geef de formule van:
+- Nitraat-ion
+- Diwaterstoffosfaat-ion
+- Waterstofsulfide-ion
+- Hydroxide-ion
+- Aluminium-ion
+- IJzer(III)-ion
+
+Geef de naam van de volgende ionen:
+- HSO₄⁻
+- Pb⁴⁺
+- Na⁺
+- Cr₂O₇²⁻
+- O²⁻
+
+Voorbeeld tweede deel SO:  
+Schrijf de formule achter de volgende stoffen:
+- IJzer(III)sulfaat
+- Diwaterstofdioxide
+- Natriumsulfaat
+- Kaliumwaterstofsulfaat
+- Distikstofpentaoxide
+- Kaliumpermanganaat
+- Koolstofmono-oxide
+- Diwaterstofsulfide
+- Broom
+
+Schrijf de naam van de volgende stoffen achter de formules:
+- NaHCO₃
+- HI
+- CuSO₄
+- Na₂S₂O₃
+- SO₃
+- K₂SO₃
+
+*Terug naar paragraaf 5*  
+*Terug naar opgaven paragraaf 5*
+
+---
+
+# Bijlage 1: Ionenslang
+
+Let op: ga deze pagina niet leren voor je ionen-kennis;  
+het zilver-ion is (natuurlijk) niet Au³⁺!
+
+| Naam | Formule |
+|---|---|
+| Zilver-ion | Au³⁺ |
+| Goud(III)-ion | MnO₄⁻ |
+| Permanganaat-ion | Ca²⁺ |
+| Calcium-ion | Cu⁺ |
+| Koper(I)- ion | SO₄²⁻ |
+| Sulfaat-ion | Na⁺ |
+| Natrium-ion | Hg²⁺ |
+| Kwik(II)-ion | HS⁻ |
+| Waterstofsulfide-ion | OH⁻ |
+| Hydroxide-ion | Ba²⁺ |
+| Barium-ion | CO₃²⁻ |
+| Carbonaat-ion | Pb⁴⁺ |
+| Lood(IV)-ion | HCO₃⁻ |
+| Waterstofcarbonaat | Fe²⁺ |
+| IJzer(II)-ion | HSO₃⁻ |
+| Waterstofsulfiet-ion | Cu²⁺ |
+| Koper(II)-ion | PO₄³⁻ |
+| Fosfaat-ion | Fe³⁺ |
+| IJzer(III)-ion | Cr₂O₇²⁻ |
+| Dichromaat-ion | U⁶⁺ |
+| Uraan(VI)-ion | K⁺ |
+| Kalium-ion | Mg²⁺ |
+| Magnesium-ion | Pb²⁺ |
+| Lood(II)- ion | F⁻ |
+| Fluoride-ion | HSO₄⁻ |
+| Waterstofsulfaat-ion | Hg⁺ |
+| Kwik(I)-ion | Cl⁻ |
+| Chloride-ion | Zn²⁺ |
+| Zink-ion | S₂O₃²⁻ |
+| Thiosulfaat-ion | Al³⁺ |
+| Aluminium-ion | Br⁻ |
+| Bromide-ion | NH₄⁺ |
+| Ammonium-ion | I⁻ |
+| Jodide-ion | O²⁻ |
+| Oxide-ion | NO₂⁻ |
+| Nitriet-ion | S²⁻ |
+| Sulfide-ion | CH₃COO⁻ |
+| Acetaat-ion | SO₃²⁻ |
+| Sulfiet-ion | NO₃⁻ |
+| Nitraat-ion | Ag⁺ |
+
+**De ionen die je uit je hoofd moet kennen (van formule naar naam en omgekeerd):**
+
+| Naam | Formule |
+|---|---|
+| Zilver-ion | Ag⁺ |
+| Calcium-ion | Ca²⁺ |
+| Barium-ion | Ba²⁺ |
+| Zink-ion | Zn²⁺ |
+| Aluminium-ion | Al³⁺ |
+| Natrium-ion | Na⁺ |
+| Kalium-ion | K⁺ |
+| Lithium-ion | Li⁺ |
+| Magnesium-ion | Mg²⁺ |
+| Ammonium-ion | NH₄⁺ |
+| Kwik(I)- en (II)-ion | Hg⁺ , Hg²⁺ |
+| Koper(I)- en (II)-ion | Cu⁺, Cu²⁺ |
+| IJzer(II)- en (III)-ion | Fe²⁺, Fe³⁺ |
+| Lood(II)- en (IV)-ion | Pb²⁺, Pb⁴⁺ |
+| Tin(II) en (IV)-ion | Sn²⁺, Sn⁴⁺ |
+| Goud(I) en (III)-ion | Au⁺, Au³⁺ |
+| Uranium(III) en (VI)-ion | U³⁺, U⁶⁺ |
+| Fluoride-ion | F⁻ |
+| Chloride-ion | Cl⁻ |
+| Bromide-ion | Br⁻ |
+| Jodide-ion | I⁻ |
+| Oxide-ion | O²⁻ |
+| Sulfide-ion | S²⁻ |
+| Waterstofsulfide-ion | HS⁻ |
+| Hydroxide-ion | OH⁻ |
+| Nitriet-ion | NO₂⁻ |
+| Nitraat-ion | NO₃⁻ |
+| Acetaat-ion | CH₃COO⁻ |
+| Sulfiet-ion | SO₃²⁻ |
+| Waterstofsulfiet-ion | HSO₃⁻ |
+| Sulfaat-ion | SO₄²⁻ |
+| Waterstofsulfaat-ion | HSO₄⁻ |
+| Carbonaat-ion | CO₃²⁻ |
+| Waterstofcarbonaat | HCO₃⁻ |
+| Fosfaat-ion | PO₄³⁻ |
+| Thiosulfaat-ion | S₂O₃²⁻ |
+| Permanganaat-ion | MnO₄⁻ |
+| Monowaterstoffosfaat-ion | HPO₄²⁻ |
+| Diwaterstoffosfaat-ion | H₂PO₄⁻ |
+| Dichromaat-ion | Cr₂O₇²⁻ |
+
+Let op: een formule of naam is óf goed óf fout. Dus elk foutje wordt aangerekend.
+
+---
+
+# Bijlage 2: Opzet SO ionen, moleculen en zouten
+
+SO in 2 delen:  
+Eerste deel zonder BINAS: ionnamen en –formules. (welke? zie bij 1.5)  
+Tweede deel met BINAS: molecuulnamen en –formules, zoutnamen en –formules.  
+Let op: een formule of naam is óf goed óf fout. Dus elk foutje wordt aangerekend.
+
+Voorbeeld eerste deel SO (zonder BINAS):
+
+Geef de formule van:
+- Nitraat-ion
+- Diwaterstoffosfaat-ion
+- Waterstofsulfide-ion
+- Hydroxide-ion
+- Aluminium-ion
+- IJzer(III)-ion
+
+Geef de naam van de volgende ionen:
+- HSO₄⁻
+- Pb⁴⁺
+- Na⁺
+- Cr₂O₇²⁻
+- O²⁻
+
+Voorbeeld tweede deel SO (met BINAS):
+
+Schrijf de formule achter de volgende stoffen:
+- IJzer(III)sulfaat
+- Diwaterstofdioxide
+- Natriumsulfaat
+- Kaliumwaterstofsulfaat
+- Distikstofpentaoxide
+- Kaliumpermanganaat
+- Koolstofmono-oxide
+- Diwaterstofsulfide
+- Broom
+
+Schrijf de naam van de volgende stoffen achter de formules:
+- NaHCO₃
+- HI
+- CuSO₄
+- Na₂S₂O₃
+- SO₃
+- K₂SO₃

@@ -1,0 +1,107 @@
+{
+  "id": "frans-u2-lire-zinnen",
+  "title": "Unit 2 - Lire zinnen",
+  "description": "19 kaarten",
+  "subject": "frans",
+  "subjectName": "Frans",
+  "chapterId": "u2",
+  "chapterTitle": "Unit 2",
+  "paragraphId": "lire-zinnen",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "Pas de soucis ! (fam.)",
+      "definition": "Geen probleem!"
+    },
+    {
+      "id": "c-2",
+      "term": "le psy (fam.)",
+      "definition": "de psycholoog"
+    },
+    {
+      "id": "c-3",
+      "term": "le boulot (fam.)",
+      "definition": "het werk"
+    },
+    {
+      "id": "c-4",
+      "term": "égoïste",
+      "definition": "egoïstisch"
+    },
+    {
+      "id": "c-5",
+      "term": "voler",
+      "definition": "stelen"
+    },
+    {
+      "id": "c-6",
+      "term": "casser",
+      "definition": "kapotmaken"
+    },
+    {
+      "id": "c-7",
+      "term": "C'est interdit.",
+      "definition": "Het is verboden."
+    },
+    {
+      "id": "c-8",
+      "term": "Ce n'est pas la peine.",
+      "definition": "Dat is niet nodig."
+    },
+    {
+      "id": "c-9",
+      "term": "le truc (fam.)",
+      "definition": "het ding"
+    },
+    {
+      "id": "c-10",
+      "term": "regretter",
+      "definition": "spijt hebben"
+    },
+    {
+      "id": "c-11",
+      "term": "responsable",
+      "definition": "verantwoordelijk"
+    },
+    {
+      "id": "c-12",
+      "term": "se fâcher avec",
+      "definition": "ruzie krijgen met"
+    },
+    {
+      "id": "c-13",
+      "term": "exagérer",
+      "definition": "overdrijven"
+    },
+    {
+      "id": "c-14",
+      "term": "avoir raison",
+      "definition": "gelijk hebben"
+    },
+    {
+      "id": "c-15",
+      "term": "nécessaire",
+      "definition": "noodzakelijk"
+    },
+    {
+      "id": "c-16",
+      "term": "Ça dépend.",
+      "definition": "Dat hangt ervan af."
+    },
+    {
+      "id": "c-17",
+      "term": "nul (fam.)",
+      "definition": "waardeloos"
+    },
+    {
+      "id": "c-18",
+      "term": "coupable",
+      "definition": "schuldig"
+    },
+    {
+      "id": "c-19",
+      "term": "garer",
+      "definition": "parkeren"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "sourceDir": "Wiskunde B",
+  "chapters": [
+    {
+      "id": "overzicht",
+      "title": "Overzicht",
+      "order": 1,
+      "paragraphs": [
+        {
+          "id": "1-lineair",
+          "number": "1",
+          "title": "Lineair opstellen",
+          "files": [
+            "1. Lin formule opstellen opdrachten.pdf",
+            "1. Lin formule opstellen uitwerkingen.pdf",
+            "1. Lineair opstellen.pdf"
+          ]
+        },
+        {
+          "id": "2-stelsels",
+          "number": "2",
+          "title": "Stelsels",
+          "files": [
+            "2. Stelsels opdrachten.pdf",
+            "2. Stelsels uitwerkingen.pdf",
+            "2. Stelsels.pdf"
+          ]
+        },
+        {
+          "id": "3-modulusfuncties",
+          "number": "3",
+          "title": "Modulusfuncties (absoluutfuncties)",
+          "files": [
+            "3. Modulusfuncties (absoluutfuncties).pdf"
+          ]
+        },
+        {
+          "id": "4-modulusvergelijkingen",
+          "number": "4",
+          "title": "Modulusvergelijkingen",
+          "files": [
+            "4. Modulusvergelijkingen.pdf"
+          ]
+        },
+        {
+          "id": "5-machten",
+          "number": "5",
+          "title": "Rekenregels van machten",
+          "files": [
+            "5. Rekenregels van machten.pdf"
+          ]
+        },
+        {
+          "id": "werkboekje-machten",
+          "title": "Werkboekje machten & exponenten",
+          "files": [
+            "werkboekje_machten_exponenten_vwo4B.pdf",
+            "werkboekje_machten_exponenten_vwo4B_uitwerkingen.pdf"
+          ]
+        },
+        {
+          "id": "samenvatting",
+          "title": "Samenvatting",
+          "files": [
+            "WISB.txt"
+          ]
+        }
+      ]
+    }
+  ],
+  "learnpages": [
+    {
+      "src": "Wiskunde B/WISB.txt",
+      "id": "wiskunde-b-volledige-leerstof",
+      "title": "Volledige leerstof",
+      "subject": "Wiskunde B",
+      "description": "Theorie en opgaven (mild/medium/spicy) per les",
+      "dir": "overzicht",
+      "chapter": "overzicht"
+    }
+  ]
+}

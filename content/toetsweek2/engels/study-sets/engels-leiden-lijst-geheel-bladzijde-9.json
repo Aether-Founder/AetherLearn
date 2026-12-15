@@ -1,0 +1,82 @@
+{
+  "id": "engels-leiden-lijst-geheel-bladzijde-9",
+  "title": "Leiden lijst (geheel) - Bladzijde 9",
+  "description": "14 kaarten",
+  "subject": "engels",
+  "subjectName": "Engels",
+  "chapterId": "leiden-lijst-geheel",
+  "chapterTitle": "Leiden lijst (geheel)",
+  "paragraphId": "bladzijde-9",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "once",
+      "definition": "zodra / toen eenmaal / ooit"
+    },
+    {
+      "id": "c-2",
+      "term": "once upon a time",
+      "definition": "op een keer … er was eens …"
+    },
+    {
+      "id": "c-3",
+      "term": "present / present-day",
+      "definition": "nu / tegenwoordig / vandaag de dag"
+    },
+    {
+      "id": "c-4",
+      "term": "today",
+      "definition": "tegenwoordig / vandaag de dag"
+    },
+    {
+      "id": "c-5",
+      "term": "until",
+      "definition": "totdat"
+    },
+    {
+      "id": "c-6",
+      "term": "after all",
+      "definition": "tenslotte"
+    },
+    {
+      "id": "c-7",
+      "term": "as a result",
+      "definition": "daarom"
+    },
+    {
+      "id": "c-8",
+      "term": "consequently",
+      "definition": "met als gevolg"
+    },
+    {
+      "id": "c-9",
+      "term": "hence",
+      "definition": "daarom / zodoende"
+    },
+    {
+      "id": "c-10",
+      "term": "in short",
+      "definition": "kortom"
+    },
+    {
+      "id": "c-11",
+      "term": "so",
+      "definition": "dus / daarom"
+    },
+    {
+      "id": "c-12",
+      "term": "that's why",
+      "definition": "daarom"
+    },
+    {
+      "id": "c-13",
+      "term": "therefore",
+      "definition": "daarom"
+    },
+    {
+      "id": "c-14",
+      "term": "thus",
+      "definition": "zo / op die manier / samenvattend"
+    }
+  ]
+}

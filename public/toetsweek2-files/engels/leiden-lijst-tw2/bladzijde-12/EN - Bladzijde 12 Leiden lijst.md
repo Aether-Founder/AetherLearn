@@ -1,0 +1,15 @@
+to contradict = tegenspreken
+to criticise = bekritiseren
+to present a different perspective/put into perspective = van een andere kant bekijken
+to question = in twijfel trekken
+to tone down = afzwakken
+to undermine = ondermijnen
+to analyse = analyseren
+to describe = beschrijven
+to outline = beschrijven
+to add = toevoegen
+to elaborate = uitbreiden
+to list = opsommen
+to praise = prijzen
+to support = ondersteunen
+to explain = uitleggen

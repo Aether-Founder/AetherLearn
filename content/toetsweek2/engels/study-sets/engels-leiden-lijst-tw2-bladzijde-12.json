@@ -1,0 +1,87 @@
+{
+  "id": "engels-leiden-lijst-tw2-bladzijde-12",
+  "title": "Leiden lijst (TW2) - Bladzijde 12",
+  "description": "15 kaarten",
+  "subject": "engels",
+  "subjectName": "Engels",
+  "chapterId": "leiden-lijst-tw2",
+  "chapterTitle": "Leiden lijst (TW2)",
+  "paragraphId": "bladzijde-12",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "to contradict",
+      "definition": "tegenspreken"
+    },
+    {
+      "id": "c-2",
+      "term": "to criticise",
+      "definition": "bekritiseren"
+    },
+    {
+      "id": "c-3",
+      "term": "to present a different perspective/put into perspective",
+      "definition": "van een andere kant bekijken"
+    },
+    {
+      "id": "c-4",
+      "term": "to question",
+      "definition": "in twijfel trekken"
+    },
+    {
+      "id": "c-5",
+      "term": "to tone down",
+      "definition": "afzwakken"
+    },
+    {
+      "id": "c-6",
+      "term": "to undermine",
+      "definition": "ondermijnen"
+    },
+    {
+      "id": "c-7",
+      "term": "to analyse",
+      "definition": "analyseren"
+    },
+    {
+      "id": "c-8",
+      "term": "to describe",
+      "definition": "beschrijven"
+    },
+    {
+      "id": "c-9",
+      "term": "to outline",
+      "definition": "beschrijven"
+    },
+    {
+      "id": "c-10",
+      "term": "to add",
+      "definition": "toevoegen"
+    },
+    {
+      "id": "c-11",
+      "term": "to elaborate",
+      "definition": "uitbreiden"
+    },
+    {
+      "id": "c-12",
+      "term": "to list",
+      "definition": "opsommen"
+    },
+    {
+      "id": "c-13",
+      "term": "to praise",
+      "definition": "prijzen"
+    },
+    {
+      "id": "c-14",
+      "term": "to support",
+      "definition": "ondersteunen"
+    },
+    {
+      "id": "c-15",
+      "term": "to explain",
+      "definition": "uitleggen"
+    }
+  ]
+}

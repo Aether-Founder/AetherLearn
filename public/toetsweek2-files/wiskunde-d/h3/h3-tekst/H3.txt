@@ -1,0 +1,551 @@
+## Voorkennis Verzamelingen en combinatoriek
+
+### Opgave 1
+Voor de verzamelingen \(A\), \(B\) en \(C\) geldt \(A \cup B \cup C = U\), \(\#(A) = 18\), \(\#(B) = 19\), \(\#(C) = 20\), \(\#(A \cap B) = 8\), \(\#(A \cap C) = 5\), \(\#(B \cap C) = 7\) en \(\#(A \cap B \cap C) = 3\).  
+Bereken.  
+a) \(\#(U)\)  
+b) \(\#(\overline{A})\)  
+c) \(\#(A \cup B)\)  
+d) \(\#(\overline{A \cup B})\)  
+e) \(\#(\overline{A} \cup \overline{B})\)  
+f) \(\#(A \setminus (B \cap C))\)  
+g) \(\#(\overline{A} \setminus (B \cap C))\)  
+h) \(\#(\overline{A \cap B})\)  
+i) \(\#(\overline{A} \cap \overline{B})\)
+
+### Opgave 2
+Daan gooit met twee dobbelstenen.  
+Hoeveel uitkomsten zijn er  
+a) met in totaal minstens 9 ogen  
+b) met op elke dobbelsteen evenveel ogen  
+c) waarbij het product van de ogen hoogstens 6 is  
+d) waarbij de som van de ogen even is?
+
+### Opgave 3
+Een bedrijf maakt bij het coderen van zijn artikelen gebruik van de letters A, B, C, D en E. Hoeveel codes zijn er  
+a) van 3 letters als herhalingen zijn toegestaan  
+b) van 4 letters als herhalingen niet zijn toegestaan  
+c) van 2, 3 of 4 letters als herhalingen zijn toegestaan  
+d) van hoogstens 3 letters als herhalingen niet zijn toegestaan  
+e) van 5 letters die met AA beginnen als herhalingen zijn toegestaan  
+f) van 5 letters die op DE eindigen als herhalingen niet zijn toegestaan?
+
+### Opgave 4
+Een bedrijf codeert zijn artikelen door in een rooster met 5 rijen en 4 kolommen de vakjes al dan niet zwart te maken. In figuur 3.2 zie je een van de ruim een miljoen mogelijke codes.  
+a) Bereken hoeveel codes er in totaal zijn.  
+Hoeveel codes zijn er  
+b) met aan de rand allemaal zwarte vakjes  
+c) met in elke rij één zwart vakje  
+d) met in elke kolom twee zwarte vakjes  
+e) met in de eerste kolom één zwart vakje, in de tweede kolom twee zwarte vakjes, in de derde kolom drie zwarte vakjes en in de vierde kolom vier zwarte vakjes  
+f) met in geen enkele rij vier zwarte vakjes?
+
+Beschrijving van figuur 3.2:  
+• Een rooster van 5 rijen (van boven naar beneden genummerd vanaf '1e rij') en 4 kolommen (van links naar rechts genummerd vanaf '1e kolom'). De volgende vakjes zijn zwart gekleurd (overige vakjes zijn wit):  
+• Rij 1: kolom 2  
+• Rij 2: kolom 2, kolom 3, kolom 4  
+• Rij 3: kolom 1, kolom 2  
+• Rij 4: kolom 2, kolom 3  
+• Rij 5: kolom 1, kolom 4
+
+### Opgave 5
+Amber gooit met zeven dobbelstenen.  
+Hoeveel uitkomsten zijn er met  
+a) twee zessen en vijf enen  
+b) geen enkele zes  
+c) in totaal 41 ogen  
+d) in totaal 40 ogen  
+e) in totaal hoogstens 9 ogen?
+
+---
+
+## 3.1 Het kansbegrip
+
+### Opgave 1
+Bekijk bij het experiment 'een worp met twee dobbelstenen' de gebeurtenissen  
+\(A\): de som van de ogen is \(7\) en  
+\(B\): de som van de ogen is \(9\).  
+a) Bereken \(\#(A)\) en \(\#(B)\).  
+b) Welke van de gebeurtenissen \(A\) en \(B\) heeft de grootste kans? Licht toe.
+
+### Opgave 2
+Zie het voorbeeld.  
+a) \(U\) is de productverzameling van twee verzamelingen \(G_{1}\) en \(G_{2}\). Noteer de elementen van \(G_{1}\) en van \(G_{2}\).  
+b) Noteer de elementen van \(A\), van \(B\) en van \(C\).
+
+### Opgave 3
+Experiment: een worp met een rode en een groene dobbelsteen.  
+Bereken exact de kans op de gebeurtenis  
+a) \(A\): de som van de ogen is meer dan \(9\)  
+b) \(B\): het aantal ogen op de rode dobbelsteen is één meer dan op de groene  
+c) \(C\): het verschil van de ogen is \(3\)  
+d) \(D\): het product van de ogen is minstens \(20\).
+
+### Opgave 4
+Lieke gooit met twee viervlaksdobbelstenen.  
+a) Noteer de elementen van de uitkomstenverzameling \(U\).  
+b) Noteer de elementen die bij de gebeurtenis \(A\): 'de som van de ogen is meer dan \(5\)' horen en bereken exact \(P(A)\).  
+c) Noteer de elementen die bij de gebeurtenis \(B\): 'het product van de ogen is minder dan \(5\)' horen en bereken exact \(P(B)\).
+
+### Opgave 5
+Experiment: een worp met een rode en een groene dobbelsteen.  
+Bereken exact de kans op de gebeurtenis  
+a) \(A\): de som van de ogen is meer dan \(10\)  
+b) \(B\): de som van de ogen is even  
+c) \(C\): met beide dobbelstenen hetzelfde aantal ogen gooien  
+d) \(D\): het aantal ogen op de rode dobbelsteen is hoger dan op de groene.
+
+### Opgave 6
+Experiment: het gooien met twee dobbelstenen.  
+Bereken exact de kans op de gebeurtenis  
+a) \(A\): het verschil van de ogen is \(2\)  
+b) \(B\): het product van de ogen is \(12\)  
+c) \(C\): het product van de ogen is minder dan \(30\).  
+Het verschil van \(5\) en \(3\) is \(2\) en ook het verschil van \(3\) en \(5\) is \(2\).
+
+### Opgave 7
+Harm laat de schijf in figuur 3.4 ronddraaien. Nadat de schijf is uitgedraaid wijst de pijl één sector aan. Harm zegt: "Er zijn vijf uitkomsten mogelijk, dus de kans dat de pijl \(3\) aanwijst is \(\dfrac{1}{5}\)."  
+a) Wat is er mis met de redenering van Harm?  
+b) Geef de kans dat de pijl \(3\) aanwijst.
+
+Beschrijving van figuur 3.4:  
+• Een cirkelvormige draaischijf verdeeld in \(5\) ongelijke sectoren, genummerd met de cijfers \(2, 3, 4, 5\) en \(6\) (met de klok mee vanaf rechtsboven: \(3, 2, 6, 5, 4\)), met een wijzer in het midden:  
+• Sector \(4\) (geel): grootte van \(\dfrac{1}{8}\) van de cirkel.  
+• Sector \(3\) (grijs): grootte van \(\dfrac{1}{4}\) van de cirkel.  
+• Sector \(2\) (blauw): grootte van \(\dfrac{1}{4}\) van de cirkel.  
+• Sector \(6\) (geel): grootte van \(\dfrac{1}{8}\) van de cirkel.  
+• Sector \(5\) (rood): grootte van \(\dfrac{1}{4}\) van de cirkel.
+
+### Opgave 8
+Experiment: een worp met een octaëder en met een viervlaksdobbelsteen. Op de zijvlakken van de octaëder staan de cijfers \(1\) tot en met \(8\).  
+Bereken exact de kans op de gebeurtenis  
+a) \(A\): de cijfers zijn gelijk  
+b) \(B\): de som van de cijfers is \(8\)  
+c) \(C\): het product van de cijfers is minstens \(16\)  
+d) \(D\): het verschil van de cijfers is \(1\).
+
+### Opgave 9
+Sophie gooit met een rode en een groene dobbelsteen (beide met ogen \(1\) t/m \(6\)). Het aantal punten hangt af van of de rode dobbelsteen even of oneven gooit:  
+• Rood is even (\(2, 4, 6\)): Punten = rood \(+ 2 \times\) groen.  
+• Rood is oneven (\(1, 3, 5\)): Punten = rood \(+ 3 \times\) groen.  
+Bereken de kansen voor de specifieke vragen uit deze opgave door alle gunstige combinaties uit de totaal \(36\) mogelijke uitkomsten te tellen.
+
+### Opgave 11
+Experiment: een worp met drie geldstukken.  
+De uitkomstenverzameling is \(U = G \times G \times G\), waarbij \(G = \{k, m\}\).  
+a) Hoeveel elementen heeft \(U\)?  
+b) Noteer de elementen van \(U\).
+
+### Opgave 12
+Experiment: een worp met vier dobbelstenen.  
+a) Bereken exact de kans dat de som van de ogen \(22\) is.  
+b) Bereken exact de kans dat de som van de ogen minder dan \(7\) is.  
+c) Toon aan dat \(P(\text{het product van de ogen is } 4) = \dfrac{5}{648}\).
+
+### Opgave 13
+Experiment: het gooien met vier geldstukken.  
+Bereken exact de kans op de gebeurtenis  
+a) vier keer hetzelfde  
+b) één keer kop  
+c) meer dan één keer munt.
+
+### Opgave 14
+Experiment: een worp met drie dobbelstenen.  
+Bereken exact de kans op de gebeurtenis  
+a) de som van de ogen is \(5\)  
+b) de som van de ogen is minder dan \(7\)  
+c) hetzelfde aantal ogen.
+
+### Opgave 15
+Bereken exact de kans dat je met zes geldstukken  
+a) vijf keer kop gooit  
+b) drie keer munt gooit  
+c) minder dan drie keer kop gooit.
+
+### Opgave 16
+Experiment: een worp met vijf dobbelstenen.  
+Bereken exact de kans op de gebeurtenis  
+a) twee vijven en drie zessen  
+b) de som van de ogen is minder dan \(8\)  
+c) drie enen, een twee en een vier  
+d) het product van de ogen is \(12\).
+
+### Opgave 17
+In een doos zitten \(15\) briefjes die genummerd zijn van \(1\) tot en met \(15\). Lisa pakt drie briefjes uit de doos.  
+Bereken exact de kans dat de som van de getallen op deze drie briefjes gelijk is aan \(15\).
+
+---
+
+## 3.2 Empirische kansen
+
+### Opgave 18
+Margo gooit eerst 50 keer met een punaise, dan 100 keer, dan 150 keer, enzovoort. Bij elke serie telt ze hoe vaak de punt van de punaise omhoog ligt. Zie de tabel.  
+PUNT VAN PUNAISE OMHOOG
+
+| aantal keer gooien \(N\) | 50 | 100 | 150 | 200 | 250 | 300 | 500 | 1000 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| frequentie \(f\) | 31 | 61 | 89 | 114 | 141 | 174 | 282 | 579 |
+| relatieve frequentie \(\dfrac{f}{N}\) | 0,62 |  |  |  |  |  |  |  |
+
+a) Vul de tabel verder in. Rond af op twee decimalen.  
+b) Geef een schatting van \(P(\text{punt van punaise ligt omhoog})\).  
+c) Volgens Bart zijn er twee mogelijkheden bij het gooien met een punaise: de punt ligt omhoog of de punt ligt niet omhoog. Daarom is volgens Bart \(P(\text{punt van punaise ligt omhoog}) = \dfrac{1}{2}\). Geef commentaar.
+
+### Opgave 19
+Hemelvaartsdag valt altijd op een donderdag, tien dagen voor Pinksteren. De vroegste datum waarop Hemelvaartsdag kan vallen is 30 april en de laatst mogelijke datum is 3 juni.  
+Het weer op Hemelvaartsdag kan erg uiteenlopen. De hoogste maximumtemperatuur is gemeten op 27 mei 1954. Het werd toen maar liefst \(29,2\text{ }^\circ\text{C}\). De laagste maximumtemperatuur was op 13 mei 2010. De temperatuur kwam toen niet hoger dan \(9,2\text{ }^\circ\text{C}\). Ook de neerslaghoeveelheden variëren sterk, evenals het aantal uren zonneschijn.  
+In de tabel zie je gegevens over het weer op Hemelvaartsdag in de periode van 1910 tot en met 2012. De gegevens zijn afkomstig van het KNMI in De Bilt. Je leest af dat er 31 Hemelvaartsdagen waren met een maximumtemperatuur van minstens \(20\text{ }^\circ\text{C}\).
+
+Tabel: HET WEER OP HEMELVAARTSDAG
+
+| max. temperatuur | freq. | neerslag | freq. | uren zon | freq. |
+|---|---:|---|---:|---|---:|
+| lager dan \(10\text{ }^\circ\text{C}\) | 2 | \(0 - < 0,1\text{ mm}\) | 46 | \(0 - < 1\) | 17 |
+| \(10 - < 15\text{ }^\circ\text{C}\) | 31 | \(0,1 - < 1,0\text{ mm}\) | 15 | \(1 - < 5\) | 30 |
+| \(15 - < 20\text{ }^\circ\text{C}\) | 39 | \(1,0\text{ mm} - < 5,0\text{ mm}\) | 24 | \(5 - < 10\) | 34 |
+| \(20\text{ }^\circ\text{C}\) of hoger | 31 | \(5,0\text{ mm}\) of meer | 18 | \(10\) of meer | 22 |
+| Totaal | 103 | Totaal | 103 | Totaal | 103 |
+
+Neem aan dat deze gegevens ook gelden voor een willekeurige Hemelvaartsdag in de toekomst.  
+Bereken in twee decimalen nauwkeurig de kans dat op een Hemelvaartsdag  
+a) de maximumtemperatuur minstens \(15\text{ }^\circ\text{C}\) is  
+b) minder dan \(5,0\text{ mm}\) regen valt  
+c) de zon minstens één uur schijnt.
+
+### Opgave 20
+Matthijs gaat elke dag met de trein naar school. Een maand lang heeft hij bijgehouden hoeveel minuten de trein te laat aankwam. De gegevens heeft hij verwerkt in het kanshistogram van figuur 3.6.  
+Gebruik dit kanshistogram om de kans te berekenen dat de trein op een willekeurige dag  
+a) meer dan drie minuten te laat aankomt  
+b) minstens twee, maar niet meer dan vier minuten te laat aankomt  
+c) minder dan twee minuten te laat aankomt.
+
+Data van figuur 3.6 (kanshistogram):  
+• Horizontale as: aantal minuten te laat, labels bij \(0, 1, 2, 3, 4, 5\).  
+• Verticale as: kans, schaalverdeling van \(0\) tot \(0,35\) met hoofdlabels bij \(0,1\); \(0,2\) en \(0,3\) (rasterlijnen elke \(0,05\)).  
+Afgelezen waarden uit het kanshistogram (figuur 3.6):
+
+| aantal minuten te laat | kans |
+|---:|---:|
+| \(0\) | \(0,15\) |
+| \(1\) | \(0,05\) |
+| \(2\) | \(0,10\) |
+| \(3\) | \(0,30\) |
+| \(4\) | \(0,25\) |
+| \(5\) | \(0,15\) |
+
+### Opgave 21
+In welke van de volgende situaties gaat het om theoretische kansen en in welke om empirische kansen?  
+De kans dat  
+a) een Nederlander linkshandig is  
+b) Annemiek bij een loterij een prijs wint  
+c) een trein te laat vertrekt uit Zutphen  
+d) je bij een worp met drie dobbelstenen in totaal negen ogen gooit  
+e) een Nederlander bloedgroep A heeft.
+
+### Opgave 22
+Het CBS heeft een onderzoek gedaan naar korte vakanties van Nederlanders in het buitenland. In de kruistabel staan de aantallen in duizendtallen.
+
+Tabel: KORTE VAKANTIES VAN NEDERLANDERS IN HET BUITENLAND (\(\times 1000\))
+
+|  | België | Frankrijk | Duitsland | overig | totaal |
+|---|---:|---:|---:|---:|---:|
+| georganiseerd | 699 | 365 | 813 | 756 | 2633 |
+| niet-georganiseerd | 411 | 135 | 437 | 84 | 1067 |
+| totaal | 1110 | 500 | 1250 | 840 | 3700 |
+
+a) Toon aan dat de kans dat een georganiseerde reis naar België ging, ongeveer gelijk is aan \(0,265\).  
+b) Bereken in drie decimalen nauwkeurig de kans dat een niet-georganiseerde reis naar België ging.  
+c) Volgens een onderzoeker was België bij de niet-georganiseerde reizen een populairdere bestemming dan bij de georganiseerde reizen. Hoe komt de onderzoeker tot deze conclusie?
+
+### Opgave 23
+De gemeenteraad van Vierhouten wil weten hoeveel auto's dagelijks het kruispunt in het centrum passeren. Op een dinsdag in mei is niet alleen geteld hoeveel auto's het kruispunt passeerden, maar ook uit welke richting ze kwamen en in welke richting ze hun weg vervolgden. De resultaten staan in de kruistabel.
+
+Kruistabel bij opgave 23:
+
+| van | N | O | Z | W | totaal |
+|---|---:|---:|---:|---:|---:|
+| naar N | 0 | 877 | 51 | 408 | 1336 |
+| O | 1053 | 1 | 234 | 1682 | 2970 |
+| Z | 53 | 154 | 0 | 491 | 698 |
+| W | 982 | 1711 | 830 | 0 | 3523 |
+| totaal | 2088 | 2743 | 1115 | 2581 | 8527 |
+
+Bereken de kans dat een willekeurig gekozen auto  
+a) uit het westen kwam  
+b) verder ging naar het oosten  
+c) die uit het noorden kwam, verder ging naar het westen  
+d) rechtdoor ging  
+e) linksaf sloeg  
+f) die uit het westen kwam, verder ging naar het noorden.  
+Op een andere dinsdag in mei passeerden 7520 auto's het kruispunt.  
+g) Hoeveel auto's daarvan, verwacht je, kwamen uit het westen?
+
+### Opgave 24
+In 1985 werden in Nederland 496 000 nieuwe personenauto's verkocht. In de tabel zie je dat er van deze auto's 169 000 minstens 15 jaar meegaan en 32 000 minstens 20 jaar.  
+Dus de kans dat een in 1985 verkochte auto die 15 jaar meegaat, ook 20 jaar meegaat, is \(\dfrac{32}{169} \approx 0,189\).
+
+Tabel: LEVENSDUUR VAN IN 1985 VERKOCHTE NIEUWE AUTO'S
+
+| leeftijd in jaren | 0 | 15 | 16 | 17 | 18 | 19 | 20 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| aantal \(\times 1000\) | 496 | 169 | 118 | 82 | 59 | 42 | 32 |
+
+Bereken de kans dat een in 1985 verkochte auto  
+a) minstens 17 jaar meegaat  
+b) 17 jaar meegaat, maar geen 18 jaar  
+c) die 15 jaar meegaat, ook 18 jaar meegaat  
+d) van 19 jaar binnen een jaar van de weg verdwijnt  
+e) die al 16 jaar meegaat, binnen drie jaar van de weg verdwijnt.
+
+### Opgave 25
+Hiernaast zie je een sterftetabel van de Nederlandse bevolking. Er is uitgegaan van \(1\,000\,000\) baby's.  
+Je ziet dat van de \(1\,000\,000\) baby's er \(983\,378\) de leeftijd van \(30\) jaar halen.  
+Bereken de kans dat  
+a) een dertigjarige zijn zestigste verjaardag haalt  
+b) een dertigjarige voor zijn veertigste sterft  
+c) een tachtigjarige minstens \(95\) jaar wordt  
+d) een pasgeboren baby voor zijn dertigste sterft  
+e) een zestigjarige wel zijn zeventigste, maar niet zijn tachtigste verjaardag viert.
+
+Sterftetabel bij opgave 25:
+
+| leeftijd | levenden |
+|---:|---:|
+| 30 | 983 378 |
+| 35 | 976 843 |
+| 40 | 967 252 |
+| 45 | 952 699 |
+| 50 | 930 601 |
+| 55 | 896 701 |
+| 60 | 845 134 |
+| 65 | 768 465 |
+| 70 | 659 273 |
+| 75 | 514 596 |
+| 80 | 344 752 |
+| 85 | 180 300 |
+| 90 | 63 017 |
+| 95 | 11 472 |
+| 100 | 726 |
+
+### Opgave 26
+Bij een onderzoek zijn van \(83\) treinpassagiers enkele reisgegevens genoteerd.
+
+Kruistabel bij opgave 26:
+
+|  | afgelegde afstand in km \(0 - < 20\) | \(20 - < 40\) | \(40 - < 60\) | \(60\) of meer | totaal |
+|---|---:|---:|---:|---:|---:|
+| met voordeelurenabonnement | 6 | 9 | 12 | 10 | 37 |
+| zonder voordeelurenabonnement | 8 | 11 | 12 | 15 | 46 |
+| totaal | 14 | 20 | 24 | 25 | 83 |
+
+Bij de tabel is een aantal kansen berekend. De antwoorden staan hieronder. Bedenk bij elk van deze kansen een passende gebeurtenis. Noteer je antwoord in de vorm \(P(\dots)\).  
+a) \(\dfrac{14}{83}\)  
+b) \(\dfrac{9}{20}\)  
+c) \(\dfrac{11}{46}\)
+
+### Opgave 27
+Aan een onderzoek naar de betrouwbaarheid van een irisscanner doen 1200 personen mee. Aan de hand van de irisscan wordt bepaald of een persoon al dan niet toestemming krijgt een ruimte te betreden. Van deze groep zijn de gegevens van 800 personen zo geprogrammeerd, dat ze gerechtigd zijn de ruimte te betreden, de andere 400 personen zijn daartoe niet gerechtigd.  
+Van de personen die de ruimte mogen betreden, wordt \(1,5\%\) de toestemming ten onrechte geweigerd. En van de personen die de ruimte niet mogen betreden, wordt \(2,5\%\) toch toegelaten.  
+Uit de groep van 1200 personen wordt willekeurig één persoon gekozen. Deze persoon blijkt niet toegelaten te zijn.  
+Bereken de kans dat deze persoon ten onrechte geweigerd is.
+
+### Opgave 28
+Bij kabelexploitant PCU werken Alec, Bram en Cas op de afdeling klantenservice. Van de 1500 vragen die in een week zijn binnengekomen, heeft Alec \(40\%\) behandeld, Bram \(50\%\) en Cas \(10\%\). De ervaring leert dat Alec \(5\%\) van de vragen niet kan beantwoorden. Bij Bram is dat \(8\%\) en bij Cas \(2\%\).  
+Bereken de kans dat een willekeurig binnengekomen vraag  
+a) beantwoord is  
+b) die beantwoord is, door Alec is behandeld  
+c) die niet beantwoord is, door Cas is behandeld.
+
+### Opgave 29
+Een onderzoeksbureau ondervraagt 4157 personen die vorige maand een auto hebben aangeschaft. Van hen hebben er 2895 een tweedehands auto gekocht: \(64,0\%\) een Europese auto en \(8,3\%\) een Amerikaanse. Van de personen die een nieuwe auto kochten, schafte \(72,3\%\) een Europese auto aan en bleek \(15,6\%\) een andere (dus niet-Europese en niet-Amerikaanse) auto gekocht te hebben.  
+Bereken de kans dat een bij dit onderzoek betrokken persoon  
+a) een nieuwe Europese auto kocht  
+b) die een Europese auto aanschafte, een nieuwe auto kocht  
+c) die een Amerikaanse auto aanschafte, een tweedehands auto kocht.
+
+### Opgave 30
+Bij het opsporen van hoofd- en halskanker gebruikt men een 'elektronische neus' (nano artificial nose, kortweg NA-nose). Dit is een methode om de adem te onderzoeken. Omdat deze techniek nog in de kinderschoenen staat, zijn de resultaten echter niet betrouwbaar genoeg.  
+Van de mensen die kanker hebben wordt met deze methode \(82\%\) opgespoord. Bij \(16\%\) van de mensen die geen kanker hebben, geeft deze test toch een positieve uitslag. Dit wil zeggen dat het testresultaat de aanwezigheid van kanker aangeeft.  
+Neem aan dat er 2500 personen worden onderzocht met de NA-nose-methode en dat van deze 2500 personen 350 kanker hebben.  
+a) Bereken de kans dat iemand die positief reageert op de test inderdaad kanker heeft.  
+Men hoopt in de toekomst betere resultaten te boeken met deze methode. De in vraag a berekende kans moet voor een verantwoord gebruik van de test minstens \(95\%\) zijn. Neem aan dat het genoemde percentage van \(82\%\) kan worden opgehoogd naar \(90\%\).  
+b) Bereken in één decimaal nauwkeurig wat het genoemde percentage van \(16\%\) moet worden, opdat de kans dat iemand die positief reageert op de test inderdaad kanker blijkt te hebben \(95\%\) is. Neem aan dat \(14\%\) van de onderzochte personen kanker heeft.
+
+### Opgave 31
+Op een school zitten 970 leerlingen.  
+Er zijn 520 leerlingen met een lengte van meer dan \(170\text{ cm}\).  
+Er zijn 388 leerlingen met blond haar.  
+Er zijn 208 leerlingen met blond haar die een lengte hebben van meer dan \(170\text{ cm}\).  
+\(A\): leerling heeft een lengte van meer dan \(170\text{ cm}\).  
+\(B\): leerling heeft blond haar.  
+Bereken \(P(A)\) en \(P(A \mid B)\).
+
+### Opgave 32
+Van een groep van 2000 aboriginals heeft iedereen bloedgroep 0 of bloedgroep A. Van elk van deze personen is ook de resusfactor bekend. Zie de tabel hiernaast.  
+Toon aan dat het hebben van bloedgroep 0 en het hebben van een positieve resusfactor afhankelijke gebeurtenissen zijn.
+
+Tabel bij opgave 32:
+
+| bloedgroep | 0 | A | totaal |
+|---|---:|---:|---:|
+| \(\text{Rh}^{+}\) | 1250 | 450 | 1700 |
+| \(\text{Rh}^{-}\) | 250 | 50 | 300 |
+| totaal | 1500 | 500 | 2000 |
+
+### Opgave 33
+Van de 200 werknemers van de firma G&R is het bloed onderzocht: 60 personen blijken bloedgroep A te hebben en 170 hebben een positieve resusfactor. De gebeurtenissen 'bezit bloedgroep A' en 'de resusfactor is positief' zijn onafhankelijk.  
+a) Maak bij de gegevens een kruistabel.  
+b) Bereken de kans dat een werknemer van G&R bloedgroep A heeft en een negatieve resusfactor.  
+c) Bereken de kans dat een werknemer met positieve resusfactor bloedgroep A heeft.
+
+---
+
+## 3.3 Het vaasmodel en de productregel
+
+### Opgave 34
+Uit een groep van tien leerlingen wordt door loting een afvaardiging van drie personen aangewezen.  
+a) Volgens Eva zijn er \(10 \cdot 10 \cdot 10\) drietallen mogelijk. Welke fout maakt Eva?  
+b) Volgens Wilco zijn er \(10 \cdot 9 \cdot 8\) drietallen mogelijk. Welke fout maakt Wilco?  
+c) Hoeveel drietallen zijn er volgens jou?
+
+### Opgave 35
+De samenhang onderaan de vorige bladzijde lijkt bij vraag b van het voorbeeld te ontbreken.  
+Noteer de kans van vraag b zo, dat ook hier dit verband zichtbaar wordt.
+
+### Opgave 36
+In een vaas zitten zeven rode, acht witte en zes groene knikkers.  
+Experiment: pak drie knikkers uit de vaas.  
+Bereken de kans op de gebeurtenis  
+a) drie rode knikkers  
+b) geen groene knikkers  
+c) twee rode knikkers en één witte  
+d) twee witte knikkers.
+
+### Opgave 37
+In een vaas zitten 18 rode, 12 blauwe en 32 witte knikkers.  
+Experiment: pak zes knikkers uit de vaas.  
+Bereken de kans op de gebeurtenis  
+a) drie witte en drie blauwe knikkers  
+b) geen witte knikkers  
+c) vier witte knikkers  
+d) één rode knikker.
+
+### Opgave 38
+Klaverjassen is een kaartspel met 32 kaarten. Er zijn vier soorten kaarten: klaveren (zwart), schoppen (zwart), harten (rood) en ruiten (rood). Van elke soort wordt gespeeld met de 7, 8, 9, 10, boer, vrouw, heer en aas. We trekken acht kaarten uit het spel.  
+Bereken de kans op  
+a) vier rode en vier zwarte kaarten  
+b) vier azen  
+c) geen enkele schoppenkaart  
+d) van klaveren de 7, 8, 9 en 10 en verder geen klaveren.
+
+### Opgave 39
+Bij een loterij zijn 60 loten verkocht. Er is één hoofdprijs en er zijn vijf tweede prijzen. Dennis heeft vijf loten gekocht.  
+a) Bij deze situatie hoort een vaasmodel. Hoe is de vaas samengesteld? Hoeveel knikkers pakt Dennis uit de vaas?  
+Bereken de kans dat Dennis  
+b) twee tweede prijzen wint en verder niets  
+c) de hoofdprijs en één tweede prijs wint.
+
+### Opgave 40
+Bij een loterij zijn 40 loten verkocht. Er zijn drie eerste prijzen en zeven tweede prijzen. Monique koopt drie loten en Barbara koopt er vier.  
+Bereken de kans dat  
+a) Monique één prijs wint  
+b) Barbara twee tweede prijzen wint  
+c) geen van beiden een prijs wint  
+d) elk lot van Barbara een prijs oplevert.
+
+### Opgave 41
+Rutger kiest willekeurig vier letters van de 26 letters van het alfabet. Met deze letters gaat hij woorden vormen.  
+Bereken exact de kans dat hij met die letters  
+a) het woord 'boek' kan vormen  
+b) het woord 'bak' kan vormen  
+c) het woord 'de' kan vormen.  
+Bij lastige opgaven schrijf je de samenstelling van de vaas op.
+
+### Opgave 42
+Bij een trekking van de lotto worden uit de getallen 1 tot en met 45 zes getallen getrokken.  
+Bereken de kans dat  
+a) alle zes getallen even zijn  
+b) alle getallen kleiner dan 20 zijn  
+c) het kleinste getal groter dan 5 is  
+d) het grootste getal 37 is  
+e) het grootste getal 35 en het kleinste getal 10 is.
+
+### Opgave 43
+Een fabriek levert lampen af in dozen van 20 stuks. Voordat een doos de fabriek verlaat, vindt de eindcontrole plaats. Daarbij kiest men willekeurig vier lampen uit de doos. Als alle vier de lampen het doen, wordt de hele doos goedgekeurd.  
+Neem aan dat in een doos twee defecte lampen zitten.  
+Bereken de kans dat deze doos wordt goedgekeurd bij de eindcontrole.
+
+### Opgave 44
+Een partij van 500 appels wordt verpakt in 20 dozen van elk 25 stuks. Bij deze appels zijn er tien met een rotte plek. Marloes koopt een doos.  
+Bereken de kans dat alle appels in de doos gaaf zijn.
+
+### Opgave 45
+De leerlingen van vwo 4 van het Laplace College gaan een week naar een Europese hoofdstad. Van de 125 leerlingen hebben 38 gekozen voor Londen, 36 voor Parijs, 27 voor Berlijn en 24 voor Praag.  
+Om te kunnen deelnemen aan de reis moeten de leerlingen hun bloedgroep opgeven. Zie de tabel hiernaast.  
+Bereken de kans dat  
+a) geen van de leerlingen die naar Praag gaat bloedgroep AB heeft  
+b) van de leerlingen die naar Londen gaan de helft bloedgroep 0 heeft  
+c) alle leerlingen die bloedgroep AB hebben naar Parijs gaan  
+d) van de leerlingen die bloedgroep A of bloedgroep B hebben een kwart naar Berlijn gaat.
+
+Tabel bij opgave 45:
+
+| bloedgroep | aantal leerlingen |
+|---|---:|
+| 0 | 57 |
+| A | 53 |
+| B | 11 |
+| AB | 4 |
+
+### Opgave 46
+In vaas I zitten twee rode, drie witte en vier blauwe knikkers.  
+In vaas II zitten drie rode, twee witte en twee groene knikkers.  
+In vaas III zitten vier rode, twee groene en twee blauwe knikkers.  
+Bram pakt uit elk van de drie vazen één knikker.  
+Bereken de kans dat Bram  
+a) drie rode knikkers pakt  
+b) geen enkele rode knikker pakt  
+c) geen enkele blauwe knikker pakt  
+d) twee blauwe knikkers en een groene knikker pakt.
+
+### Opgave 47
+In vaas I zitten twee rode, vijf witte en drie blauwe knikkers.  
+In vaas II zitten twee witte, twee blauwe en één groene knikker.  
+Mark pakt uit beide vazen één knikker.  
+Bereken exact de kans op  
+a) twee witte knikkers  
+b) een blauwe en een rode knikker  
+c) een witte en een groene knikker  
+d) geen enkele blauwe knikker  
+e) geen enkele rode knikker.
+
+### Opgave 48
+Nadat de schijven in figuur 3.12 tot stilstand zijn gekomen, wijzen de pijlen elk één vrucht aan.  
+Bereken exact.  
+a) \(P(\text{drie keer banaan})\)  
+b) \(P(\text{geen enkele keer kersen})\)  
+c) \(P(\text{twee citroenen en één banaan})\)  
+d) \(P(\text{drie keer citroen})\)
+
+Beschrijving van figuur 3.12 (drie draaischijven met pijlen):  
+• Schijf I (4 gelijke sectoren): 1 sector met kersen, 1 sector met banaan, 2 sectoren met citroen.  
+• Schijf II (5 gelijke sectoren): 2 sectoren met kersen, 2 sectoren met banaan, 1 sector met citroen.  
+• Schijf III (3 gelijke sectoren): 1 sector met kersen, 1 sector met banaan, 1 sector met citroen.
+
+### Opgave 49
+Lodewijk gooit met drie dobbelstenen.  
+Bij \(P(\text{met elke dobbelsteen minder dan 5 ogen})\) hoort de kansboom hiernaast.  
+Bereken exact de kans dat Lodewijk  
+a) met elke dobbelsteen minder dan 5 ogen gooit  
+b) geen enkele keer 5 ogen gooit  
+c) met elke dobbelsteen meer dan 4 ogen gooit.
+
+Beschrijving van figuur 3.13 (kansboom):  
+• Eén pad met drie opeenvolgende stappen: \(\bullet \xrightarrow{\frac{4}{6}} (<5) \xrightarrow{\frac{4}{6}} (<5) \xrightarrow{\frac{4}{6}} (<5)\)
+
+### Opgave 50
+Leonie gooit met vier viervlaksdobbelstenen.  
+Bereken de kans dat zij  
+a) met geen enkele dobbelsteen 4 ogen gooit  
+b) met elke dobbelsteen minder dan 3 ogen gooit  
+c) in totaal 4 ogen gooit.

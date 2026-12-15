@@ -1,0 +1,15 @@
+true = weliswaar
+unfortunately = helaas
+whereas = terwijl
+(mean)while = ondertussen
+yet = toch
+if = als / indien
+provided / providing = mits / op voorwaarde dat
+unless = tenzij
+before = voor
+earlier = vroeger
+eventually = uiteindelijk
+initially = aanvankelijk
+in the past = in het verleden
+later = later
+now = nu

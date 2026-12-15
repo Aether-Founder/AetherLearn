@@ -1,0 +1,72 @@
+{
+  "id": "engels-leiden-lijst-geheel-bladzijde-4",
+  "title": "Leiden lijst (geheel) - Bladzijde 4",
+  "description": "12 kaarten",
+  "subject": "engels",
+  "subjectName": "Engels",
+  "chapterId": "leiden-lijst-geheel",
+  "chapterTitle": "Leiden lijst (geheel)",
+  "paragraphId": "bladzijde-4",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "actually",
+      "definition": "sterker nog"
+    },
+    {
+      "id": "c-2",
+      "term": "also",
+      "definition": "ook"
+    },
+    {
+      "id": "c-3",
+      "term": "and",
+      "definition": "en"
+    },
+    {
+      "id": "c-4",
+      "term": "as well as",
+      "definition": "evenals"
+    },
+    {
+      "id": "c-5",
+      "term": "besides",
+      "definition": "bovendien"
+    },
+    {
+      "id": "c-6",
+      "term": "both … and …",
+      "definition": "zowel … als …"
+    },
+    {
+      "id": "c-7",
+      "term": "even",
+      "definition": "zelfs"
+    },
+    {
+      "id": "c-8",
+      "term": "first / second / third",
+      "definition": "eerste / tweede / derde"
+    },
+    {
+      "id": "c-9",
+      "term": "furthermore",
+      "definition": "bovendien"
+    },
+    {
+      "id": "c-10",
+      "term": "in addition",
+      "definition": "bovendien"
+    },
+    {
+      "id": "c-11",
+      "term": "indeed",
+      "definition": "sterker nog"
+    },
+    {
+      "id": "c-12",
+      "term": "in fact",
+      "definition": "sterker nog"
+    }
+  ]
+}

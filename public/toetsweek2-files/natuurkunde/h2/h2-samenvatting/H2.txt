@@ -1,0 +1,398 @@
+--- 2.1 Spanning en stroomsterkte ---
+
+1. Afbeelding A
+[Schakelschema: Een gesloten stroomkring met een spanningsbron van 4,5 V, een lampje en een stroommeter die 0,25 A aanwijst. Punten P en Q zijn aangeduid op de draden.]
+a) Stroomt elektronen van P naar Q of van Q naar P? R
+b) Bereken hoeveel elektronen er per seconde door het lampje stromen. T1
+c) Bereken de energie die per seconde in het lampje wordt omgezet. T1
+d) Bereken de weerstand van het lampje. T1
+e) Onder welke voorwaarde voldoet dit lampje aan de wet van Ohm? R
+
+2. Afbeelding B
+[Schakelschema: Een gesloten stroomkring met een spanningsbron van 6,0 V en een weerstand van 67 Ω.]
+Je wilt de spanning over en de stroomsterkte in de weerstand meten.
+a) Neem het schakelschema over en teken de stroommeter en de spanningsmeter op de juiste manier in het schema. R
+b) Bereken hoeveel elektronen in 1,0 min door de weerstand stromen. T2
+c) Bereken de elektrische energie die één el    ektron afgeeft in de weerstand. T1
+d) Bereken hoeveel energie in 1,0 min in de weerstand wordt omgezet. T1
+
+3.
+Vroeger had je fietslampjes waarop stond: 6V; 0,3A. Tegenwoordig gebruikt men ledlampjes die kunnen branden op een spanning van 3,0 V. De stroomsterkte door zo’n lampje is 20 mA.
+a) Laat met een berekening zien welk lampje de grootste weerstand heeft. T1
+b) Laat met een berekening zien welk lampje per seconde de meeste energie omzet. T2
+
+4. Afbeelding C
+[Grafiek: Een (I,U)-diagram van twee lampen. Op de x-as staat U(V) van 0 tot 240. Op de y-as staat I(A) van 0,00 tot 0,30. Lijn W is een kromme die afvlakt. Lijn K is een rechte lijn.]
+In afbeelding C zie je het (I,U)-diagram van twee lampen.
+a) Zijn de lampen ohmse weerstanden? Licht je antwoord toe. T1
+b) Leg uit van welke lamp de weerstand toeneemt als de spanning toeneemt. T2
+c) Leg uit of in lamp W elk elektron meer of minder energie afgeeft als je de spanning verhoogt. I
+
+5. Afbeelding D
+Op een oplaadbare accu staat dat de capaciteit 2000 mAh is. Dat betekent dat de accu 1 h lang 2000 mA stroom kan leveren, of 2 h lang 1000 mA, enzovoort. De accu heeft een spanning van 3,7 V.
+a) Bereken hoelang deze batterij een stroomsterkte van 0,15 A kan leveren. T1
+b) Laat zien dat je uit de eenheid van capaciteit kunt afleiden dat 1,0 mAh gelijk is aan 3,6 C lading. T2
+c) Bereken hoeveel lading is opgeslagen in een volle accu. T1
+d) Bereken hoeveel energie een volle accu kan leveren. T1
+Het versturen van een berichtje met je telefoon duurt gemiddeld 3,3 s en er is een stroomsterkte van 410 mA voor nodig.
+e) Bereken hoeveel berichtjes je met een volledig opgeladen accu kunt sturen. T2
+De lege accu wordt daarna weer geheel opgeladen. Afbeelding D geeft de laadstroom weer als functie van de tijd.
+[Grafiek: Op de x-as t(min), op de y-as I(mA) van 0 tot 1200. De grafiek toont een kromme die start bij 1000 mA en afneemt naar bijna 0 mA.]
+f) Maak een schatting van de tijd die bij A aangegeven moet zijn. Laat zien hoe je de geschatte tijd hebt bepaald. Tip: bepaal met behulp van de grafiek de gemiddelde stroomsterkte tijdens het laden. I
+
+6. Afbeelding E
+Een AED (automatische externe defibrillator) wordt gebruikt om bij een acute hartstilstand het hart weer het juiste ritme te geven. Op de borstkas van de patiënt worden twee elektroden op de huid geplaatst. De AED geeft dan een korte, sterke spanningspuls af (afbeelding E). Door het hart van de patiënt loopt dan heel even een grote stroom. Bij het gebruik van de AED blijkt bij een patiënt de weerstand van het lichaam tussen de twee elektroden 25 Ω te zijn.
+[Grafiek: Op de x-as t(ms) van 0 tot 3,5. Op de y-as U(kV) van 0 tot 2,0. De grafiek toont een rechthoekige puls die start bij circa 0,8 ms, omhoog schiet naar 2,0 kV, licht afneemt en bij circa 3,0 ms weer naar 0 gaat.]
+a) Bereken de maximale stroomsterkte die door het lichaam stroomt. T2
+b) De hoeveelheid energie die de puls bevat, mag niet groter zijn dan 360 J. Bepaal met behulp van de grafiek of bij deze puls aan die voorwaarde is voldaan. I
+
+7. Afbeelding F / Werkblad 2.7
+[Grafiek: (I,U)-diagram van een lampje. Op de x-as U(V) van 0 tot 30, op de y-as I(A) van 0 tot 0,5. De grafiek is een kromme die afvlakt.]
+Je kunt de weerstand van een lampje niet berekenen bij een spanning van 0 V.
+a) Leg dit uit. T2
+Om een schatting van de weerstand bij 0 V te maken, kun je een raaklijn tekenen in het punt (0,0). Door de helling van de raaklijn te bepalen, vind je de weerstand bij U = 0 V.
+b) Bepaal met behulp van het werkblad de weerstand bij U = 0 V. T2
+Je kunt ook gebruikmaken van een (R,U)-diagram.
+c) Schets het (R,U)-diagram van een ohmse weerstand. T1
+d) Bereken de weerstand van het lampje bij minstens vier verschillende spanningen en schets daarmee het (R,U)-diagram van dit lampje. T2
+e) Bepaal nu de weerstand van het lampje bij een spanning van 0 V, door de grafiek te extrapoleren. I
+
+8. Afbeelding G
+[Grafiek: (I,U)-diagram van een led. Op de x-as U(V) van 0 tot 2,0, op de y-as I(mA) van 0 tot 5. De grafiek blijft lang bijna 0 en schiet rond 1,5 V steil omhoog.]
+Afbeelding G is het (I,U)-diagram van een led.
+a) Leg uit hoe je aan de grafiek kunt zien dat een led geen ohmse weerstand is. T1
+b) Leg aan de hand van de grafiek uit hoe de weerstand van de led verandert rond de spanning van 1,4 V. I
+
+9. Afbeelding H (Examentraining)
+In een wetenschapsquiz kregen wetenschappers de volgende vraag voorgelegd:
+Een lamp is met twee koperdraden van 1 meter lengte en een doorsnede van 2 millimeter verbonden aan een accu. Er loopt een stroom van 1 ampère door de draden. Hoelang doet een elektron erover om van de stroombron naar de lamp te komen?
+a) Ongeveer 3 miljardste van een seconde.
+b) Ongeveer een halve dag.
+c) Niet te zeggen, want het hangt af van de spanning.
+De snelheid van de elektronen waarover het in de quizvraag gaat, heet de 'driftsnelheid'. Dit is de snelheid waarmee de geleidingselektronen bij een elektrische spanning over de draad bewegen in de richting van de positieve pool. Geleidingselektronen zijn elektronen die nauwelijks aan een atoom gebonden zijn en daardoor vrij door het metaal kunnen bewegen. Je mag ervan uitgaan dat per atoom één elektron bijdraagt aan de elektrische stroom.
+a) In de quizvraag wordt gesproken over een draad met een doorsnede van 2 mm. Leg uit dat men hier niet de doorsnede bedoelt, maar de diameter. R
+b) Bereken de doorsnede van de draad (Tip: gebruik A = π r²). T1
+c) Bereken het aantal elektronen dat per s door de draad stroomt bij 1 A. T1
+Er zijn 1 · 10²⁰ geleidingselektronen per mm³ koper beschikbaar.
+d) Bereken de driftsnelheid van de elektronen. I
+e) Leg uit welk antwoord het beste antwoord op de quizvraag is. T1
+Een koperatoom heeft een diameter van ongeveer 1 · 10⁻¹⁰ m.
+f) Laat zien of het genoemde aantal geleidingselektronen per mm³ een redelijke benadering is. I
+
+---
+
+--- 2.2 Weerstand ---
+
+10.
+Weerstanden worden in allerlei apparaten gebruikt. Welke soort weerstand wordt in de volgende apparaten gebruikt? T1
+a) Een digitale thermometer
+b) Een zonnescherm dat bij te veel licht automatisch sluit
+c) De volumeknop op een mengpaneel
+d) Een gelijkrichter (maakt van een wisselstroom een gelijkstroom)
+
+11.
+a) De weerstand van een draad is recht evenredig met de lengte van de draad en omgekeerd evenredig met de doorsnede. Leg uit hoe je dat aan de formule kunt zien. T1
+b) Bereken de weerstand van een koperen stroomdraad met een lengte van 2,0 m en een diameter van 1,5 mm. T1
+c) Bereken de lengte van een aluminium stroomdraad met een weerstand van 20 Ω en een doorsnede van 0,50 mm². T1
+
+12. Afbeelding A
+[Grafiek: (I,U)-diagram van een led. Op de x-as U_led(V), op de y-as I(mA). De grafiek toont eerst geen stroom (drempelspanning) en stijgt daarna lineair.]
+Bekijk het (I,U)-diagram van een led in afbeelding A en beredeneer of de onderstaande uitspraken over de led juist of onjuist zijn. T2
+I Als de led stroom doorlaat, is de stroomsterkte vrijwel recht evenredig met de spanning.
+II De weerstand van de led neemt sterk af als de spanning over de led toeneemt.
+III Als de drempelspanning nog niet bereikt is, heeft de led een zeer grote weerstand.
+
+13.
+Bekijk het (I,U)-diagram van een lamp in paragraaf 1 (figuur 2.3). Leg uit of de weerstand van de lamp de kenmerken heeft van een PTC-weerstand of van een NTC-weerstand. T2
+
+14.
+Een constantaandraad wordt in vier stukken geknipt: twee stukken met een lengte van 50 cm en twee stukken van 30 cm. Een stuk van 50 cm heeft een weerstand van 15,0 Ω. Je draait de twee stukken van 50 cm in elkaar en sluit de dubbele draad aan op een spanningsbron van 3,0 V.
+a) Bereken de doorsnede van de draad. T1
+b) Leg uit dat de weerstand van de twee draden van 50 cm samen 7,5 Ω is. T1
+c) Bereken de weerstand van de twee draden van 30 cm als ze in elkaar gedraaid zijn. T2
+
+15. Afbeelding B
+[Grafiek: (R,T)-diagram van een NTC-weerstand. Op de x-as T(°C) van 0 tot 80, op de y-as R(Ω) van 0 tot 180. De grafiek is een dalende kromme.]
+Afbeelding B is het (R,T)-diagram van een NTC-weerstand. Door de NTC loopt een stroom van 25 mA. De spanning over de NTC is 2,0 V.
+a) Wat is het verschil tussen een PTC-weerstand en een NTC-weerstand? R
+b) Bepaal de temperatuur waarbij de meting is gedaan. T2
+c) Als er stroom door de NTC loopt, wordt de NTC warm. Leg uit dat de NTC na enige tijd zo heet kan worden dat hij doorbrandt. T2
+
+16. Afbeelding C
+Op sommige batterijen zit een tester, om te kunnen zien hoe 'vol' de batterij nog is. De tester bestaat uit een trapeziumvormige metalen strip met temperatuurgevoelige verf.
+[Afbeelding: Een trapeziumvormige strip, dun aan de linkerkant, breder naar rechts.]
+Stel deze strip voor als vijf strookjes metaal die overal even dik zijn, maar sprongsgewijs breder worden. Het dunste deel is 1,0 mm breed en heeft een weerstand van 1,3 Ω. De breedte van de volgende strookjes neemt steeds met 1,0 mm toe.
+a) Leg uit aan welke zijde van de strip het geleidend vermogen het grootst is. T1
+b) Bereken de weerstand van de hele strip. I
+
+17. Afbeelding D / Werkblad 2.17
+Een wisselspanningsbron maakt een stroom die 50 keer per seconde van richting wisselt. Een gelijkrichter kan van een wisselspanning een gelijkspanning maken. Een gelijkrichter bestaat uit vier diodes, die zijn geschakeld als in afbeelding D.
+[Schakelschema: Een brugschakeling van vier diodes met een wisselspanningsbron en een weerstand.]
+a) Teken met een blauwe pen hoe de stroom door de schakeling loopt als de bovenkant van de spanningsbron + is en geef met pijltjes de stroomrichting aan. T1
+b) Doe hetzelfde met een rode pen als de onderkant van de spanningsbron + is. T1
+c) Wat kun je zeggen over de richting van de stroom in de weerstand? T1
+
+18. Afbeelding E
+[Schakelschema: Een batterij van 3,0 V, een stroommeter, een bak met een oplossing (Na+- en Cl-ionen) en twee aluminiumfoliecontacten bij Q en R.]
+Een batterij is aangesloten op een bakje met opgelost keukenzout. In de oplossing bevinden zich Na+- en Cl⁻-ionen. Bij Q en bij R maakt een stukje aluminiumfolie contact met de oplossing. De stroommeter geeft 5,6 mA aan.
+a) Bewegen de Cl⁻-ionen naar R of naar Q? T1
+b) Leg uit of er elektronen of ionen door de ampèremeter stromen. I
+Bij vloeistoffen gebruik je vaak het begrip 'geleidbaarheid' in plaats van weerstand. Voor de geleidbaarheid G in siemens (S) geldt: G = 1/R.
+c) Bereken de geleidbaarheid van de oplossing. T1
+Je kunt de volgende aanpassingen uitvoeren:
+I Neem een groter bakje.
+II Voeg wat extra zout toe.
+III Wacht een aantal minuten.
+d) Leg uit bij welke aanpassing de geleidbaarheid toeneemt en bij welke niet. I
+
+19.
+In figuur 2.5 is het (I,U)-diagram van een NTC-weerstand weergegeven.
+a) Leg uit dat deze NTC-weerstand zich gedraagt als een ohmse weerstand voor spanningen tot 3,0 V. T1
+b) Bepaal de weerstand van de NTC bij een spanning van 3,0 V. T1
+c) Beredeneer aan de hand van de grafiek dat de weerstand afneemt als de spanning hoger wordt dan 3,0 V. T2
+
+20. Afbeelding F
+[Afbeelding: Een zwarte buis met een lampje erin dat kan verschuiven. Aan het uiteinde zit een LDR. De afstand x is de afstand van het lampje tot de LDR.]
+Een lampje is in een zwarte plastic buis geplaatst (afbeelding F). Aan de achterkant van de buis is een LDR bevestigd. Het lampje kan in de donkere buis verschoven worden. Bij een spanning van 4,0 V wordt steeds de stroomsterkte door de LDR gemeten bij verschillende afstanden tot de LDR. De metingen zijn in de tabel weergegeven:
+[Tabel: x (cm) | 6,0 | 12,0 | 30,0 | 50,0 | 60,0
+I (mA) | 78 | 41 | 19 | 12 | 10]
+a) Bereken de weerstand van de LDR bij een afstand x = 6,0 cm. T1
+b) Bereken de weerstanden bij de overige metingen en teken het bijbehorende (R,x)-diagram. T2
+c) Bepaal met behulp van het diagram de weerstand van de LDR als het lampje ertegenaan zit. T2
+
+21. Afbeelding G, H en I (Examentraining)
+Een rekstrookje zit in een sensor die de belasting van bruggen meet. Het bevat een lange dunne constantaandraad en is op de kabels van de brug geplaatst. Als de kabel uitrekt, rekt de constantaandraad evenredig uit. In het rekstrookje van afbeelding H heeft deze constantaandraad een weerstand van 350 Ω en een lengte van 1,0 m. Als er veel verkeer op de brug is, rekken de kabels een beetje uit. Het rekstrookje rekt relatief evenveel uit, waardoor de weerstand van de constantaandraad verandert. Als de weerstand van de draad in het rekstrookje te veel verandert, weet men dat de kabel te veel uitrekt.
+a) Bereken de diameter van de gebruikte constantaandraad. T2
+b) Leg uit of de weerstand van de constantaandraad groter of kleiner wordt als de draad uitrekt. I
+Het rekstrookje heeft een lengte van 6,1 cm en is op een 198 m lange kabel van de brug geplaatst. Als door veel verkeer de kabel van de brug 12 cm uitrekt, gaat er een alarm af. In het diagram (afbeelding I) is het verband tussen de weerstand van de draad en de uitrekking u van het rekstrookje te zien.
+[Grafiek: Op de x-as u(μm) van 0 tot 60, op de y-as R(Ω) van 350,0 tot 352,0. De grafiek is een rechte lijn.]
+c) Bepaal hoeveel de weerstand van de draad in het rekstrookje is toegenomen als het alarm afgaat. I
+
+---
+
+--- 2.3 Serie- en parallelschakelingen ---
+
+22. Afbeelding A
+[Schakelschema: Serieschakeling van weerstanden 100 Ω, 200 Ω en 300 Ω aangesloten op een spanningsbron van 12 V.]
+a) Met welke formule bereken je de totale weerstand van deze schakeling? R
+b) Bereken de totale stroomsterkte. T1
+c) Bereken de spanning over de weerstand van 300 Ω. T1
+
+23. Afbeelding B
+[Schakelschema: Drie parallel geschakelde lampjes aangesloten op een spanningsbron van 4,5 V. Een stroommeter meet de totale stroomsterkte van 480 mA.]
+De drie lampjes zijn gelijk.
+a) Met welke formule bereken je de totale stroomsterkte? R
+b) Bereken de totale weerstand. T1
+c) Bereken de weerstand van één lamp. T2
+Het middelste lampje gaat kapot.
+d) Leg van de volgende zinnen uit of ze juist of onjuist zijn: T2
+I Over de andere lampjes staat nu meer spanning.
+II Door het bovenste lampje gaat nu meer stroom.
+III De batterij levert nu minder stroom.
+IV De batterij levert nu minder spanning.
+
+24. Afbeelding C
+Een prikkabel heeft twee hoofdders. Daarin kun je op elke gewenste plek een houder met een lampje prikken, zodat de aders via het lampje verbonden worden en er een stroomkring ontstaat. De kabel op de foto heeft negen lampjes. De kabel is aangesloten op 230 V en in elk lampje is de stroomsterkte 110 mA.
+a) Leg uit dat de lampjes parallel geschakeld zijn. R
+b) Bereken de totale weerstand van de lampjes. T1
+De volgende zinnen zijn natuurkundig niet juist.
+I Als je er een extra lampje in prikt, gaan de overige lampjes minder fel branden.
+II Door het extra lampje wordt de totale weerstand van de schakeling groter.
+c) Verbeter beide zinnen. T2
+
+25. Afbeelding D
+De achterruitverwarming van een auto bestaat uit 8 parallelle draden op het glas, met elk een lengte van 1,0 m (afbeelding D). Ze hebben een diameter van 0,25 mm en zijn gemaakt van nichroom. De verwarming is aangesloten op de accu met een spanning van 12 V.
+[Schakelschema: Spanningsbron 12 V parallel aangesloten op 8 draden.]
+a) Bereken de weerstand van één draad. T1
+b) Bereken de totale weerstand van de achterruitverwarming. T1
+c) Bereken de totale stroomsterkte door de achterruitverwarming. T1
+d) Bereken de elektrische energie die per seconde in de verwarming wordt omgezet. T2
+
+26. Afbeelding E
+[Schakelschema: Spanningsbron 24 V. Een stroommeter (8,2 A) meet de totale stroom. De stroom splitst zich in een bovenste tak met een onbekende weerstand R en een weerstand van 5,6 Ω in serie, en een onderste tak met een weerstand van 3,9 Ω.]
+a) Bekijk nog eens figuur 2.11. Je verwisselt de weerstanden R1 en R2. Bereken wat de stroommeter nu aanwijst. T2
+b) Bekijk de schakeling in afbeelding E. Bereken de onbekende weerstand R. T2
+
+27. Afbeelding F
+[Schakelschema: Spanningsbron 10 V. Bovenste tak: twee weerstanden van 2 Ω in serie. Onderste tak: twee weerstanden van 2 Ω in serie. Tussen de twee takken zit een weerstand van 18 Ω. Een weerstand van 10 Ω staat parallel aan de rechterhelft van de schakeling.]
+a) Bereken de totale weerstand. T1
+b) Bereken de spanning over de weerstand van 18 Ω. T2
+c) Leg uit of door de weerstand van 10 Ω een grotere of kleinere stroom loopt dan door de weerstand van 18 Ω. T2
+
+28. Afbeelding G
+[Schakelschema: Spanningsbron 20 V. Een lampje is in serie geschakeld met een regelbare weerstand (schuifweerstand) met aansluitpunten A en B.]
+In afbeelding G zie je een lampje dat is aangesloten op een regelbare weerstand. Door de schuif heen en weer te bewegen, verandert de spanning over de lamp. De spanning van de bron is 20 V.
+a) Beredeneer of je de schuif naar A of naar B moet bewegen om het lampje zo zwak mogelijk te laten branden. I
+Het lampje geeft genoeg licht om te lezen als er 10 V over het lampje staat.
+b) Leg uit of de schuif daarvoor in het midden, links van het midden, of rechts van het midden van de regelbare weerstand moet staan. I
+
+29. Afbeelding H
+[Schakelschema: Spanningsbron. Lampje A staat parallel aan de serieschakeling van B, C en D. Lampje C gaat kapot.]
+In afbeelding H zie je vier dezelfde lampjes. Lampje C gaat kapot. Leg uit voor elk lampje, dus A, B en D, of het nu feller brandt, minder fel brandt of uitgaat. I
+
+30. Afbeelding I
+[Grafiek: (I,U)-diagram van een lampje en een ohmse weerstand. Op de x-as U(V) van 0 tot 5,0, op de y-as I(mA) van 0 tot 50. De weerstand is een rechte lijn, de lamp een kromme die afvlakt.]
+In afbeelding I zie je het (I,U)-diagram van een lampje en een ohmse weerstand. Het lampje en de weerstand worden parallel aangesloten op een spanningsbron van 5,0 V.
+a) Bepaal met behulp van het diagram de totale stroomsterkte die de spanningsbron dan levert. T2
+Daarna worden beide weerstanden in serie geschakeld op dezelfde spanningsbron.
+b) Bepaal met behulp van het diagram zo nauwkeurig mogelijk de stroomsterkte die dan in de schakeling loopt. I
+
+31.
+Je hebt vier weerstanden, van 4, 6, 8 en 10 Ω.
+a) Bepaal de grootste en de kleinste totale weerstand die je met deze vier weerstanden kunt maken. T1
+b) Ontwerp met deze vier weerstanden een schakeling waarvan de totale weerstand 13 Ω is. I
+
+---
+
+--- 2.4 Elektriciteit in huis ---
+
+32. Afbeelding J, K, L en M / Werkblad 2.32 (Examentraining)
+Een temperatuursensor registreert veranderingen in de temperatuur van de omgeving. In zo'n sensor zit een NTC-weerstand. De NTC wordt in serie met een ohmse weerstand aangesloten op een batterij. Door spanningsdeling veranderen de spanningen over de NTC en de weerstand bij een temperatuursverandering. Een chip meet de verandering in spanning. De chip maakt daarbij gebruik van een ijkgrafiek van de NTC. Deze ijkgrafiek geeft het verband weer tussen de spanning en de temperatuur (afbeelding L). Daardoor kan de chip bij elke sensorspanning de bijbehorende temperatuur weergeven.
+[Afbeelding K toont drie schakelschemas (A, B, C) met een 5V bron, een NTC en een weerstand R. In A staat de NTC in serie met een vaste R, U_sensor over R. In B staat NTC in serie met R, U_sensor over NTC. In C staat R in serie met NTC, U_sensor over R.]
+[Grafiek L: U(V) tegen T(°C). Een dalende kromme.]
+In afbeelding K staan drie mogelijke ontwerpen van zo'n sensor.
+a) Leg uit waarom schakeling A geen handige schakeling is voor een temperatuursensor. T1
+Ontwerp C wordt gebouwd. Men meet de sensorspanning U_sensor over de weerstand R bij meerdere temperaturen en maakt een (U_sensor,T)-diagram (afbeelding M).
+[Grafiek M: U_sensor tegen T(°C). Een stijgende kromme.]
+b) Schets het (U_sensor,T)-diagram voor de schakelingen A en B. T2
+c) Waarom heeft schakeling C de voorkeur boven B? I
+d) Bij een temperatuur van 25 °C is de waarde van de NTC 2,2 kΩ. Bereken de waarde van de weerstand R. T2
+e) Bereken de waarde van de NTC als de temperatuur 70 °C is. T2
+
+33.
+a) Wat is overbelasting? R
+b) Welke veiligheidsvoorziening reageert bij overbelasting? R
+c) Een wasmachine heeft een maximaal vermogen van ongeveer 3,0 kW. Leg uit waarom een wasmachine op een aparte groep wordt aangesloten. T2
+d) Leg uit dat bij kortsluiting zowel de zekering als de aardlekschakelaar kan reageren. I
+
+34. Afbeelding A
+Een frituurpan wordt 's avonds 2,0 h lang gebruikt op vol vermogen. De elektrische energie kun je ook berekenen in kWh. Het vermogen in kW vermenigvuldig je dan met de tijd in h. De gegevens van de frituurpan staan in afbeelding A.
+[Afbeelding: Label met "INVENTUM Model NO.:GF555 Type: GF555 230V~50Hz 3000 Watt (132012)"]
+a) Bereken het energiegebruik van de frituurpan in kWh. T1
+b) Bereken de stroomsterkte door het verwarmingselement van de frituurpan. T1
+c) Bereken de weerstand van het verwarmingselement. T1
+d) Leg uit of je tegelijkertijd ook een tosti-ijzer met een vermogen van 750 W kunt gebruiken die is aangesloten op dezelfde groep. T2
+
+35.
+In huis kunnen allerlei gevaarlijke situaties voorkomen die te maken hebben met elektriciteit. Leg in onderstaande situaties uit om welk gevaar het gaat en welke veiligheidsvoorziening kan reageren. T2
+a) De hond knaagt op de draad van een brandende lamp.
+b) Je trekt een stekker aan het snoer uit het stopcontact.
+c) De bliksem slaat in.
+
+36. Afbeelding B / Werkblad 2.36
+In afbeelding B zie je hoe een stopcontact en een lamp zijn aangesloten op het lichtnet.
+[Schema: Fasedraad, nuldraad, schakeldraad, lamp, stopcontact.]
+a) Teken in de juiste kleuren:
+- de fasedraad
+- de nuldraad
+- de schakeldraad T1
+b) In welke draad zit de zekering? I
+c) Geef met groene punten aan waar de aardedraad in het stopcontact te zien is. T1
+
+37.
+Een strijkijzer is van 20.00 h tot de volgende ochtend 11.45 h aan blijven staan. Het maximale vermogen van het strijkijzer is 700 W.
+a) Leid uit de formule P = UI af dat de eenheid voor vermogen J s⁻¹ is. T2
+b) Bereken de maximale stroomsterkte in het strijkijzer. T1
+c) Bereken hoeveel elektrische energie het strijkijzer gebruikt zou hebben bij een constant maximaal vermogen. T1
+d) Leg uit waarom de werkelijk gebruikte energie lager is dan bij vraag c is berekend. I
+
+38. Afbeelding C
+Met een spanningszoeker kun je nagaan welk gat van het stopcontact met de fasedraad is verbonden en welk gat met de nuldraad. In de spanningszoeker zitten een grote weerstand en een lampje. Druk je je duim op de achterkant, dan maak je via je eigen lichaam een stroomkring met de aarde. Er loopt dan een stroompje waardoor het lampje brandt als er spanning op de draad staat.
+[Schema: Spanningszoeker met 230 V, een lampje, een weerstand van 1,0 MΩ en een weerstand van 300 kΩ (lichaam).]
+a) Leg uit bij welke draad het lampje niet brandt. T1
+b) Leg uit dat de stroom door de spanningszoeker niet groter mag zijn dan enkele mA. T1
+c) Laat met een berekening zien dat aan die voorwaarde is voldaan in afbeelding B. T1
+d) Het lampje gaat branden bij een spanning van 80 V. Bereken hoe groot de weerstand van het lampje minstens moet zijn. T2
+
+39.
+Op een kabelhaspel staat dat er bij een opgerolde kabel 1000 W aan vermogen mag worden aangesloten en bij een geheel afgerolde kabel 2500 W.
+a) Leg uit dat er bij een afgerolde kabel meer vermogen mag worden afgenomen. T2
+Je sluit een apparaat met een vermogen van 1,5 kW aan op een opgerolde haspel.
+b) Leg uit waarom dit niet verstandig is. I
+
+40.
+Je sluit op een volledig afgerolde kabelhaspel een elektrische kachel van 2,5 kW aan. De aders in de haspel zetten een deel van het elektrische vermogen om in warmte. Dit vermogen is te berekenen met de formule P_ader = I²R.
+a) Leid deze formule af met behulp van formules uit je tabellenboek. T2
+b) Leg uit dat het geleverde elektrische vermogen nu minder dan 2500 W is. T2
+De diameter van de koperdraad in de haspel is 0,7 mm en de lengte van de kabel is 25 m.
+c) Bereken de weerstand van de twee aders in de haspel. T1
+d) Laat met een berekening zien dat het vermogen van de kachel nu slechts 2,1 kW is. I
+
+41. Afbeelding D
+[Grafiek: Een staafdiagram van het energieverbruik over een dag (0 tot 24 uur). Op de y-as staat Vermogen in Watt (0 tot 500). Er is een rode lijn voor Normaaltarief en een gele lijn voor Laagtarief. De gemiddelde lijn is rond de 200 Watt.]
+Afbeelding D is een grafische weergave van het gebruikte vermogen in huis. Maak aan de hand van de afbeelding een schatting van het energiegebruik in kWh voor de gehele dag, tot 24 h. T2
+
+42. Afbeelding E
+[Grafiek: P(kW) tegen t(u). Op de x-as 0 tot 24 uur. Op de y-as 0 tot 0,9 kW. Twee lijnen: 'zomer' (rood) en 'winter' (zwart). De winterlijn ligt hoger.]
+Afbeelding E laat zien hoe het gebruikte vermogen van een huishouden gedurende een dag varieert.
+a) Bepaal het gemiddelde vermogen gedurende een dag in de winter. T2
+b) Bepaal het verschil in energiegebruik gedurende een dag in de zomer en een dag in de winter. I
+
+43.
+Een oude wasmachine is aan het centrifugeren. De fasedraad raakt los van de motor en raakt de metalen behuizing.
+a) Leg uit waarom je de geaarde stekker in een geaard stopcontact moet steken. T2
+b) Leg uit of de aardlekschakelaar reageert. T2
+
+44. Afbeelding F, G en H (Examentraining)
+In de wijk 'Stad van de Zon' in Heerhugowaard is een groot aantal zonnepanelen geïnstalleerd (afbeelding F). De wijk bestaat uit 1600 huizen. In totaal moet de wijk net zoveel energie opwekken als zij met al haar functies (wonen, werken, verkeer) verbruikt. De zonnepanelen hebben samen een elektrisch piekvermogen van 3,75 MW (bij maximale zonnenschijn en een loodrechte inval). Het gemiddeld elektrisch vermogen van de zonnepanelen is 10% van het piekvermogen. Eén huishouden verbruikt per jaar 3,6 · 10³ kWh aan elektrische energie.
+a) Laat met een berekening zien of de zonnepanelen per jaar genoeg energie leveren voor de huizen in de wijk. T2
+Op een zonnepaneel wordt een regelbare weerstand aangesloten. Zie het schakelschema in afbeelding G. [Schema: Spanningsbron (zonnepaneel), stroommeter, spanningsmeter over de regelbare weerstand.] Bij een constante lichtsterkte worden spanning en stroomsterkte gemeten bij verschillende waarden van de regelbare weerstand. Zowel de stroomsterkte als de spanning verandert als de weerstand wordt verhoogd. De gegevens staan in het diagram van afbeelding H.
+[Grafiek H: I(A) tegen U(V). Op de x-as U(V) 0 tot 18, op de y-as I(A) 0 tot 6. De grafiek blijft lang rond de 5,5 A en daalt bij hogere spanning naar 0.]
+b) Welke spanning meet men bij een weerstand van 0 Ω? T2
+c) Bij welke spanning is de weerstand maximaal? T2
+d) Bereken het geleverde vermogen van het zonnepaneel bij een spanning van achtereenvolgens 4 V, 8 V, 12 V, 14 V, 16 V en 17 V. T2
+e) Schets het (P,U)-diagram van dit paneel en maak een schatting van de weerstand waarbij het grootste vermogen geleverd wordt. T2
+
+---
+
+--- Toetsvoorbereiding ---
+
+1.
+a) Wat is kortsluiting? R
+b) Wat is een ohmse weerstand? R
+c) Over welke draad in de huisinstallatie staat altijd spanning? R
+
+2.
+Een koolweerstand van 6,8 Ω is aangesloten op een spanning van 3,0 V.
+a) Bereken de stroomsterkte door de weerstand. T1
+b) Wat is het elementaire ladingsquantum? R
+c) Bereken het aantal elektronen dat per seconde door de weerstand stroomt. T1
+d) Bereken de energie die per seconde in de weerstand wordt omgezet. T2
+e) Teken het (I,U)-diagram van de weerstand voor een spanning tot 5,0 V. T2
+
+3. Afbeelding A
+[Schakelschema: Spanningsbron 20V. Serieschakeling van 10 Ω, een parallelschakeling van 30 Ω en een regelbare weerstand (0-30 Ω), en 25 Ω. Stroommeter in serie.]
+a) Bereken de totale weerstand van de schakeling in afbeelding A als de regelbare weerstand een waarde heeft van 15 Ω. T1
+b) Bereken de maximale stroomsterkte in deze schakeling. T2
+c) Bereken op welke waarde de regelbare weerstand is ingesteld als de stroommeter een stroomsterkte van 0,50 A meet. T2
+d) Beredeneer of de spanning over de weerstand van 10 Ω toe- of afneemt als de regelbare weerstand groter wordt gemaakt. I
+
+4. Afbeelding B
+[Schema: Elektrolyse-opstelling met een stroombron. Een ijzeren voorwerp (kathode) en een anode in een zinkoplossing van 70 °C. Zinkionen (Zn2+) bewegen naar de kathode.]
+Bij galvaniseren wordt een ijzeren voorwerp met een laagje zink bedekt. Het voorwerp wordt ondergedompeld in een oplossing van zinkchloride, en verbonden aan de minpool van een spanningsbron. De stroomkring wordt gesloten met een elektrode (anode) aan de pluspool van de spanningsbron. In de oplossing bevinden zich Zn²⁺- en Cl⁻-ionen.
+a) Beschrijf hoe de ionen ervoor zorgen dat er een stroom door de oplossing loopt. T1
+De zinkionen vormen op het ijzeren voorwerp een laagje zink. In 80 min is er een zinklaagje op het voorwerp gevormd bij een spanning van 4,0 V en een stroomsterkte van 2,0 A. Eén zinkatoom heeft een massa van 1,1 · 10⁻²⁵ kg.
+b) Bereken hoeveel gram zink er in 80 min is gevormd. T2
+c) Bereken de energie die nodig was voor het verzinken in kWh. T2
+d) Leg uit dat na verloop van tijd de stroomsterkte afneemt. I
+
+5. Afbeelding C
+Een soepele draad bestaat uit een groot aantal dunne koperdraadjes die in elkaar zijn gedraaid tot één dikke draad. Een draad bestaat uit 30 draadjes met een diameter van 0,10 mm. Per mm² mag er maximaal 3,6 A door 1,0 m van zo'n draad lopen.
+a) Bereken de weerstand van deze draad. T2
+b) Bereken de maximale spanning die over de draad mag staan. T2
+c) Bereken hoeveel warmte per seconde er in deze draad wordt geproduceerd. T2
+Nu knipt men de draadjes één voor één door, en meet dan de geleidbaarheid van de draad. Voor de geleidbaarheid G in siemens (S) geldt: G = 1/R.
+Hieronder staan vier mogelijke (G,n)-diagrammen (n is het aantal doorgeknipte draadjes).
+[Grafieken: a) G daalt eerst licht en dan steil naar 0. b) G daalt lineair naar 0. c) G blijft lang gelijk, stijgt dan steil. d) G stijgt lineair.]
+d) Leg met behulp van de begrippen 'serie' en/of 'parallel' uit welk diagram het best bij het experiment past. I
+
+6. Afbeelding D en E
+Een wasdroger is aangesloten op de netspanning. In afbeelding D is dit schematisch weergegeven. In de wasdroger zit een verwarmingselement, dat is gemaakt van koperdraad met een diameter van 0,20 mm. De stroomsterkte in het verwarmingselement is 10 A.
+[Schema D: Netspanning 230V aangesloten op de wasdroger. I_fasedraad en I_nuldraad zijn aangegeven.]
+a) Bereken de lengte van de koperdraad in het verwarmingselement. T2
+Door een defect aan de wasdroger kan de metalen buitenkant onder spanning komen te staan. Daardoor kan er een lekstroom optreden als iemand de metalen buitenkant van de wasdroger aanraakt. Zie afbeelding E. De aardlekschakelaar reageert als er meer dan 30 mA verschil is tussen de nuldraad en de fasedraad.
+[Schema E: Fasedraad splitst naar wasdroger en naar een persoon (lichaam) die de wasdroger aanraakt. De nuldraad gaat terug. I_lek is de stroom door het lichaam naar aarde.]
+b) Bereken de grootte van de lichaamswerstand bij een lekstroom van 30 mA. T2
+c) Leg uit of de aardlekschakelaar reageert bij waarden van de lichaamswerstand die groter zijn of juist kleiner dan de bij vraag b berekende waarde. T1
+De wasdroger is apart aangesloten op een groep.
+d) Leg uit dat je geen andere apparaten op deze groep mag aansluiten. Gebruik in je antwoord de begrippen vermogen, stroomsterkte, overbelasting en zekering. T2

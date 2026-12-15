@@ -1,0 +1,13 @@
+(mean)while = ondertussen
+moreover = bovendien
+neither … nor … = noch … noch …
+not only … but also = niet alleen … maar ook
+or = of
+too = ook
+what is more = bovendien
+after all = tenslotte / immers
+as = daar / omdat
+as a result = als gevolg van
+because = omdat
+for = want
+since = aangezien

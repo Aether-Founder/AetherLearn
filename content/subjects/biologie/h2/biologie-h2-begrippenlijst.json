@@ -1,0 +1,71 @@
+{
+  "id": "biologie-h2-begrippenlijst",
+  "subject": "Biologie",
+  "chapterId": "h2",
+  "siteMetadata": {
+    "title": "H2 - Begrippenlijst",
+    "description": "Begrippenlijst bij H2"
+  },
+  "summary": "Begrippenlijst bij H2",
+  "contentFormat": "textbook",
+  "defaultViewMode": "simple",
+  "availableModes": [
+    "simple",
+    "study",
+    "samenvatting",
+    "quiz"
+  ],
+  "showTimestamps": false,
+  "showExportButtons": false,
+  "showTranscriptExport": false,
+  "showAnkiExport": false,
+  "showFlashcardsExport": false,
+  "showCopyTranscript": false,
+  "buttons": [],
+  "sections": [
+    {
+      "id": "inhoud",
+      "title": "Inhoud",
+      "blocks": [
+        {
+          "id": "inhoud-content",
+          "type": "text",
+          "content": "Basisstof 1 Ongeslachtelijke voortplanting\n\nOngeslachtelijke voortplanting\n\nDoor celdeling ontstaan nakomelingen met dezelfde erfelijke eigenschappen als de ouder\n\nSporen\n\nVoortplantingscellen van schimmels en sommige planten en bacteriën\n\nKlonen\n\nKweken van organismen door ongeslachtelijke voortplanting\n\nEthische argumenten\n\nArgumenten gebaseerd op wat goed of kwaad is\n\nBiologische argumenten\n\nArgumenten gebaseerd op biologie\n\nChromosomen\n\nLange moleculen DNA\n\nLevenscyclus\n\nDe stadia die een individu doorloopt vanaf de bevruchting tot volwassenheid\n\nMitose\n\nHet delen van de celkern\n\nBasisstof 2 Geslachtelijke voortplanting\n\nGameet\n\nGeslachtscel, cel met chromosomen in enkelvoud\n\nVoortplantingsorganen van de mens\n\nOrganen van de mens waar gameten worden gevormd\n\nGeslachtelijke voortplanting\n\nDoor celfusie ontstaan nakomelingen met erfelijke eigenschappen van beide ouders\n\nBevruchting\n\nHet fuseren van twee gameten\n\nGenetische variatie\n\nVerschil in erfelijke eigenschappen\n\nHaploïde cellen\n\nCellen met één volledige set chromosomen (n)\n\nDiploïde cellen\n\nCellen met twee volledige sets chromosomen (2n)\n\nPolyploïde cellen\n\nCellen met meer dan twee volledige sets chromosomen\n\nEierstokken\n\nOrgaan waar eicellen worden gevormd\n\nTeelballen\n\nOrgaan waar zaadcellen worden gevormd\n\nMeiose\nReductiedeling, proces waarbij het aantal chromosomen van een cel wordt gereduceerd\n\nPrimaire geslachtskenmerken\n\nKenmerken van een geslacht die direct bij de geboorte al zichtbaar zijn\n\nClitoris\n\nZeer gevoelig deel van het vrouwelijk geslachtsorgaan\n\nVagina\n\nIngang naar de vrouwelijke geslachtsorganen\n\nOrgasme\n\nSeksuele ontlading tijdens het vrijen of masturberen\n\nEicel\n\nVrouwelijke geslachtscel\n\nFollikel"
+        }
+      ]
+    },
+    {
+      "id": "deel-2",
+      "title": "Deel 2",
+      "blocks": [
+        {
+          "id": "deel-2-content",
+          "type": "text",
+          "content": "Blaasje om de eicel in het ovarium\n\nPoollichaampje\n\nKleine haploïde cel, ontstaan uit de ongelijke deling van een eicel\n\nEileider\n\nTrechtervormig orgaan dat de eierstokken met de baarmoeder verbindt\n\nGele lichaam\n\nCorpus luteum, deel dat achterblijft in de eierstok na de eisprong\n\nBaarmoeder\n\nVoortplantingsorgaan waar een eicel zich innestelt\n\nZygote\n\nEen bevruchte eicel\n\nPenis\n\nMannelijk voortplantingsorgaan\n\nSpermacel\n\nMannelijke geslachtscel\n\nBasisstof 3 Hormonen\n\nHormonen\n\nSignaalstoffen die de werking van processen in het lichaam regelen\n\nHormoonklieren\n\nKlieren die hormonen afgeven aan het bloed\n\nGeslachtshormonen\n\nSignaalstoffen die verschillende aspecten van de voortplanting regelen\n\nSecundaire geslachtskenmerken\n\nKenmerken van een geslacht die zich ontwikkelen in de puberteit\n\nHormoonconcentraties\n\nDe concentratie van hormonen in het lichaam\n\nHypothalamus\n\nDeel van de hersenen dat de hormoonproductie door de hypofyse regelt\n\nHypofyse\n\nHormoonklier direct onder de hersenen\n\nReleasing hormoon (RH)\n\nHormoon gemaakt door de hypothalamus om de hypofyse te activeren\n\nFollikelstimulerend hormoon (FSH)\n\nHypofysehormoon, regelt onder andere de productie van geslachtshormonen\n\nLuteïniserend hormoon (LH)\n\nHypofysehormoon, regelt onder andere de productie van geslachtshormonen\n\nTestosteron\n\nMannelijk geslachtshormoon\n\nNegatieve terugkoppeling\n\nHet resultaat remt het proces; hierdoor ontstaat een constante hormoonconcentratie\n\nMenstruatiecyclus\n\nVrouwelijke voortplantingscyclus\n\nOestrogeen\n\nVrouwelijk geslachtshormoon\n\nProgesteron\n\nHormoon gevormd door het gele lichaam\n\nBasisstof 4 Zwanger\n\nEmbryo\n\nEen ongeboren baby in de eerste acht weken van de ontwikkeling\n\nEmbryonale ontwikkeling"
+        }
+      ]
+    },
+    {
+      "id": "deel-3",
+      "title": "Deel 3",
+      "blocks": [
+        {
+          "id": "deel-3-content",
+          "type": "text",
+          "content": "Veranderingsproces van een ongeboren baby in de eerste weken na de bevruchting\n\nKlievingsdelingen\n\nEerste delingen van de zygote waarbij geen celgroei plaatsvindt\n\nStamcellen\n\nCellen die nog niet gespecialiseerd zijn\n\nHCG\n\nHormoon dat onder andere het gele lichaam in stand houdt\n\nPlacenta\n\nOrgaan waarin uitwisseling van stoffen plaatsvindt tussen moeder en embryo\n\nNavelstreng\n\nBloedvaten die het embryo met de placenta verbinden\n\nFoetus\n\nEen ongeboren baby vanaf acht weken na de bevruchting tot geboorte\n\nCeltypen\n\nVerschillende cellen met een specifieke vorm en functie\n\nCeldifferentiatie\n\nProces waarbij cellen zich specialiseren en gaan verschillen in vorm en functie\n\nGespecialiseerde cellen\n\nCellen met een specifieke vorm en functie\n\nApoptose\n\nGeprogrammeerde celdood\n\nBasisstof 5 Seksualiteit\n\nLevensfase\n\nPeriode in de levensloop\n\nAdolescentie\n\nDe periode waarin een mens geestelijk volwassen wordt\n\nSeksualiteit\n\nAlle gevoelens, gedachten en handelingen die te maken hebben met seks\n\nSeksuele opwinding\n\nZin hebben in seks\n\nVoortplantingsprikkel\n\nVoortplanting als reden om seks te hebben\n\nHeteroseksueel\n\nIemand die zich aangetrokken voelt tot het andere geslacht\n\nHomoseksueel\n\nIemand die zich aangetrokken voelt tot hetzelfde geslacht\n\nBiseksueel\n\nIemand die zich aangetrokken voelt tot beide geslachten\n\nComing-out\n\nHet moment waarop je kiest om je geaardheid aan je omgeving te vertellen\n\nGender\n\nGeheel van psychologische, culturele en sociale kenmerken van een sekse\n\nTransgender persoon\n\nIemand die zich anders voelt dan het geslacht waarmee hij of zij is geboren\n\nBasisstof 6 Soa’s en geboorteregeling\n\nSeksueel overdraagbare aandoening\n\nInfectieziekte waarbij de ziekteverwekker via seksueel contact wordt overgedragen\n\nAids\n\nZiekte die voortkomt uit een besmetting met het hiv-virus\n\nAnticonceptie"
+        }
+      ]
+    },
+    {
+      "id": "deel-4",
+      "title": "Deel 4",
+      "blocks": [
+        {
+          "id": "deel-4-content",
+          "type": "text",
+          "content": "Voorkomen van zwangerschap\n\nVoorbehoedsmiddelen\n\nMiddelen om zwangerschap te voorkomen\n\nHormonale regulatie\n\nBeïnvloeden van lichaamsprocessen door toediening van hormonen\n\nBasisstof 7 Ongewenst kinderloos\n\nKunstmatige inseminatie\n\nInbrengen van zaadcellen in de baarmoeder zonder seks te hebben\n\nIn-vitrofertilisatie (ivf)\n\nVruchtbaarheidsbehandeling waarbij de bevruchting buiten het lichaam plaatsvindt\n\nIntracytoplasmatische sperma-injectie (ICSI)\n\nVorm van ivf waarbij er handmatig een spermacel in een eicel wordt gebracht"
+        }
+      ]
+    }
+  ]
+}

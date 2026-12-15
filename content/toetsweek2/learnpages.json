@@ -1,0 +1,28 @@
+{
+  "subjects": {
+    "biologie": [
+      "biologie-tw2",
+      "biologie-h2-begrippenlijst",
+      "biologie-h3-begrippenlijst"
+    ],
+    "informatica": [
+      "informatica-tw2"
+    ],
+    "natuurkunde": [
+      "natuurkunde-h2-elektriciteit",
+      "natuurkunde-h3-kracht-beweging",
+      "natuurkunde-h2-oefenvragen"
+    ],
+    "scheikunde": [
+      "scheikunde-h1-microstructuren",
+      "scheikunde-h2"
+    ],
+    "wiskunde-b": [
+      "wiskunde-b-volledige-leerstof"
+    ],
+    "wiskunde-d": [
+      "wiskunde-d-h2",
+      "wiskunde-d-h3"
+    ]
+  }
+}

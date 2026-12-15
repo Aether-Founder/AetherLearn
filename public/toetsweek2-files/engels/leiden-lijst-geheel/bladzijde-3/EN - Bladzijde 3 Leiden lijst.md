@@ -1,0 +1,9 @@
+sure = weliswaar
+then again = aan de andere kant
+though = ofschoon / hoewel
+today = tegenwoordig / vandaag de dag
+too = ook
+true = weliswaar
+unless = tenzij
+while = ondertussen
+yet = toch

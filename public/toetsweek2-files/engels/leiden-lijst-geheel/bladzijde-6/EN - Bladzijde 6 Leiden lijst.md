@@ -1,0 +1,13 @@
+actually = feitelijk / eigenlijk
+admittedly = toegegeven
+although / though = ofschoon / hoewel
+besides = behalve
+but = maar
+by contrast = daarentegen / als contrast
+certainly = weliswaar
+conversely = daarentegen
+despite = ondanks
+either … or … = ofwel … of …
+even so = toch / desondanks
+fortunately = gelukkig
+however = echter

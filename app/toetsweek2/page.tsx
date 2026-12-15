@@ -6,7 +6,6 @@ import { ArrowLeft, CalendarDays } from 'lucide-react';
 import { GlowLink } from '@/components/GlowLink';
 import { ToetsweekMetalBg } from '@/components/ToetsweekMetalBg';
 import { AppShell, PageHeader } from '@/components/AppShell';
-import { useTranslation } from '@/lib/useTranslation';
 import { getSubjectDutchName } from '@/lib/subject-i18n';
 import type { TestWeekSubject } from '@/lib/testweek2';
 
@@ -32,8 +31,7 @@ function loadHidden(): string[] {
 }
 
 export default function TestWeek2Page() {
-  const { t, currentLanguage } = useTranslation();
-  const dateLocale = currentLanguage === 'nl' ? 'nl-NL' : 'en-US';
+  const dateLocale = 'nl-NL';
   const [subjects, setSubjects] = useState<TestWeekSubject[]>([]);
   const [hiddenIds, setHiddenIds] = useState<string[]>([]);
   const [showAll, setShowAll] = useState(false);
@@ -95,13 +93,14 @@ export default function TestWeek2Page() {
           <Link
             href="/"
             className="mt-2 p-2 text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-md hover:bg-secondary/50 flex-shrink-0 inline-flex items-center justify-center"
-            title={t('tw2_back')}
-            aria-label={t('tw2_back')}
+            title="Terug"
+            aria-label="Terug"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
         }
         actionPosition="left"
+        bordered={false}
       />
 
       <div className="mt-8">
@@ -147,14 +146,14 @@ export default function TestWeek2Page() {
             onClick={() => setShowAll((v) => !v)}
             className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
           >
-            {t('tw2_show_all_subjects')}
+            Alle vakken tonen
           </button>
           <button
             type="button"
             onClick={resetHidden}
             className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
           >
-            {t('tw2_reset_hidden_subjects')}
+            Verborgen vakken resetten
           </button>
         </div>
       </div>

@@ -1,0 +1,53 @@
+{
+  "sourceDir": "Wiskunde D",
+  "chapters": [
+    {
+      "id": "h2",
+      "title": "H2",
+      "order": 1,
+      "paragraphs": [
+        {
+          "id": "h2-tekst",
+          "title": "Tekst",
+          "files": [
+            "H2.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "title": "H3",
+      "order": 2,
+      "paragraphs": [
+        {
+          "id": "h3-tekst",
+          "title": "Tekst",
+          "files": [
+            "H3.txt"
+          ]
+        }
+      ]
+    }
+  ],
+  "learnpages": [
+    {
+      "src": "Wiskunde D/H2.txt",
+      "id": "wiskunde-d-h2",
+      "title": "H2",
+      "subject": "Wiskunde D",
+      "description": "Leerstof bij H2",
+      "dir": "h2",
+      "chapter": "h2"
+    },
+    {
+      "src": "Wiskunde D/H3.txt",
+      "id": "wiskunde-d-h3",
+      "title": "H3",
+      "subject": "Wiskunde D",
+      "description": "Leerstof bij H3",
+      "dir": "h3",
+      "chapter": "h3"
+    }
+  ]
+}

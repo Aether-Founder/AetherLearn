@@ -1,0 +1,134 @@
+{
+  "sourceDir": "Informatica",
+  "subjectFiles": [
+    "IN - TW2.docx"
+  ],
+  "chapters": [
+    {
+      "id": "git",
+      "title": "GIT",
+      "order": 1,
+      "paragraphs": [
+        {
+          "id": "git-01",
+          "number": "01",
+          "title": "Introductie",
+          "files": [
+            "GIT 01 - intoductie.pdf"
+          ]
+        },
+        {
+          "id": "git-02",
+          "number": "02",
+          "title": "Init, clone, commit, pull, push",
+          "files": [
+            "GIT 02 - init clone commit pull push.pdf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-css",
+      "title": "HTML & CSS",
+      "order": 2,
+      "paragraphs": [
+        {
+          "id": "html-css-01",
+          "number": "01",
+          "title": "Introductie",
+          "files": [
+            "HTML & CSS 01 - 1 tmt 2.3 - introductie.pdf"
+          ]
+        },
+        {
+          "id": "html-css-02",
+          "number": "02",
+          "title": "Hyperlinks en multimedia",
+          "files": [
+            "HTML & CSS 02 - 2.4 tmt 3.2 - Hyperlinks en multimedia.pdf"
+          ]
+        },
+        {
+          "id": "html-css-03",
+          "number": "03",
+          "title": "Lijsten, tabellen, embedden",
+          "files": [
+            "HTML & CSS 03 - 3.3 tmt 3.6 - Lijsten, tabellen, embedden.pdf"
+          ]
+        },
+        {
+          "id": "html-css-04",
+          "number": "04",
+          "title": "CSS methodes, opmaak",
+          "files": [
+            "HTML & CSS 04 - 4.1 - CSS methodes, opmaak.pdf"
+          ]
+        },
+        {
+          "id": "html-css-05",
+          "number": "05",
+          "title": "CSS kleuren, hyperlinks, lijsten, tabellen, valideren",
+          "files": [
+            "HTML & CSS 05 - 5.1 - CSS kleuren, hyperlinks, lijsten, tabellen, valideren.pdf"
+          ]
+        },
+        {
+          "id": "html-css-06",
+          "number": "06",
+          "title": "Standaardblokken, nesten elementen, margin padding afmetingen blok",
+          "files": [
+            "HTML & CSS 06 - 6.1 - (Standaard)blokken, nesten elementen, margin padding afmetingen blok.pdf"
+          ]
+        },
+        {
+          "id": "html-css-07",
+          "number": "07",
+          "title": "Wrapper float",
+          "files": [
+            "HTML & CSS 06 - 7.1 - wrapper float.pdf"
+          ]
+        },
+        {
+          "id": "html-css-08",
+          "number": "08",
+          "title": "Inspector",
+          "files": [
+            "HTML & CSS 08 - 8.1 - Inspector.pdf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "informatie-en-data",
+      "title": "Informatie en Data",
+      "order": 3,
+      "paragraphs": [
+        {
+          "id": "info-data-01",
+          "number": "01",
+          "title": "Informatie, ICT, eisen en doelen",
+          "files": [
+            "Informatie en Data 01 - Informatie, ICT, Eisen en doelen aan informatie.pdf"
+          ]
+        },
+        {
+          "id": "info-data-02",
+          "number": "02",
+          "title": "Informatiesystemen, api, dataverwerking",
+          "files": [
+            "Informatie en Data 02 - Informatiesystemen, api, dataverwerking, data.pdf"
+          ]
+        }
+      ]
+    }
+  ],
+  "learnpages": [
+    {
+      "src": "Informatica/IN - TW2.docx",
+      "id": "informatica-tw2",
+      "title": "TW2",
+      "subject": "Informatica",
+      "description": "Leerstofoverzicht Informatica voor Toetsweek 2"
+    }
+  ]
+}

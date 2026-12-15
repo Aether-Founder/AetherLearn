@@ -1,0 +1,62 @@
+{
+  "id": "frans-u2-parler-zinnen",
+  "title": "Unit 2 - Parler zinnen",
+  "description": "10 kaarten",
+  "subject": "frans",
+  "subjectName": "Frans",
+  "chapterId": "u2",
+  "chapterTitle": "Unit 2",
+  "paragraphId": "parler-zinnen",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "Ik wil graag aangifte doen van diefstal.",
+      "definition": "Je voudrais faire une déclaration de vol."
+    },
+    {
+      "id": "c-2",
+      "term": "Kunt u uw achternaam spellen?",
+      "definition": "Vous pourriez épeler votre nom de famille ?"
+    },
+    {
+      "id": "c-3",
+      "term": "Wat is er gebeurd?",
+      "definition": "Qu'est-ce qui s'est passé ?"
+    },
+    {
+      "id": "c-4",
+      "term": "Er stond een man naast mij.",
+      "definition": "Il y avait un homme à côté de moi."
+    },
+    {
+      "id": "c-5",
+      "term": "Kunt u deze man precies beschrijven?",
+      "definition": "Vous pouvez décrire précisément cet homme ?"
+    },
+    {
+      "id": "c-6",
+      "term": "Hij was van gemiddelde lengte, hij had rossig haar. Hij was nogal dik.",
+      "definition": "Il était de taille moyenne, il avait les cheveux roux. Il était plutôt gros."
+    },
+    {
+      "id": "c-7",
+      "term": "Ik heb niet echt op zijn gezicht gelet.",
+      "definition": "Je n'ai pas vraiment fait attention à son visage."
+    },
+    {
+      "id": "c-8",
+      "term": "Ik kan mijn portemonnee niet vinden.",
+      "definition": "Je n'arrive pas à trouver mon porte-monnaie."
+    },
+    {
+      "id": "c-9",
+      "term": "Hij is van zwart leer, vierkant met een rits.",
+      "definition": "Il est en cuir noir, carré, avec une fermeture éclair."
+    },
+    {
+      "id": "c-10",
+      "term": "Je kunt beter naar de politie gaan.",
+      "definition": "Il vaut mieux aller à la police."
+    }
+  ]
+}

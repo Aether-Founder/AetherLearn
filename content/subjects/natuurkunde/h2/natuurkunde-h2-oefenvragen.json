@@ -1,0 +1,38 @@
+{
+  "id": "natuurkunde-h2-oefenvragen",
+  "subject": "Natuurkunde",
+  "chapterId": "h2",
+  "siteMetadata": {
+    "title": "H2 - Oefenvragen",
+    "description": "Oefenvragen bij H2 Elektriciteit"
+  },
+  "summary": "Oefenvragen bij H2 Elektriciteit",
+  "contentFormat": "textbook",
+  "defaultViewMode": "simple",
+  "availableModes": [
+    "simple",
+    "study",
+    "samenvatting",
+    "quiz"
+  ],
+  "showTimestamps": false,
+  "showExportButtons": false,
+  "showTranscriptExport": false,
+  "showAnkiExport": false,
+  "showFlashcardsExport": false,
+  "showCopyTranscript": false,
+  "buttons": [],
+  "sections": [
+    {
+      "id": "inhoud",
+      "title": "Inhoud",
+      "blocks": [
+        {
+          "id": "inhoud-content",
+          "type": "text",
+          "content": "Oefenvragen §2 en §3\n\nVul de onderstaande tabellen in\n\nTotaal\n\n5,0\n\n10\n\n15\n\n20\n\nTotaal\n\n8,0 V\n\n20\n\n80\n\nTotaal\n\n8,0 V\n\n20\n\n80\n\nTotaal\n\n12 V\n\n20\n\n8,0\n\n12\n\nTotaal\n\n12 V\n\n20\n\n8,0\n\n12\n\nDennis wil de soortelijke weerstand van koper bepalen. Hij maakt een schakeling en meet een stroomsterkte van 0,20 A en een spanning van 0,7 V. Het draad is 150 cm lang en heeft een diameter van 0,5 mm.\n\nBereken de weerstand over de schakeling\n\nBereken de oppervlakte van het draad\n\nBereken soortelijke weerstand van koper\n\nKomt dit overeen met Tabel 1 uit je boek?\n\nDennis wil weten hoe de weerstand van een LDR verandert als je er licht op schijnt.\n\nHij schakelt een LDR samen met een stroommeter en een spanningsmeter.\n\nTeken de schakeling (op pagina 242 en 243 zie je hoe je speciale weerstanden tekent)\n\nDe stroommeter meet 2 mA en de schakeling is aangesloten op een bron die 5 V levert. Bereken de weerstand van de LDR.\n\nElke keer als de spanning 4x zo groot wordt, wordt de stroomsterkte maar 2x zo groot. Maak een schets van het (U,I)-diagram.\n\nNeemt de weerstand van de LDR toe of af naar mate de spanning en stroomsterkte toenemen?"
+        }
+      ]
+    }
+  ]
+}

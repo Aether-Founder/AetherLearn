@@ -1,0 +1,547 @@
+# Planner 4V Hfdst 2. Microstructuren.
+
+| Behandeld en af op: | Paragraaf in boek en ook ChemDrivePlus: | Opgaven: |
+|---|---|---|
+| 19 okt. | Par. 1. Zouten in water | alles |
+| 26 okt. | Par. 2. Neerslagreacties | alles |
+| 2 nov. | Par. 3. Toepassingen van neerslagen | alles |
+| 9 nov. | Par. 4. bijzondere zouten | alles |
+| 16 nov. | Uitloop en extra oefenen in de klas | alles |
+| 23 nov. | Uitloop en extra oefenen in de klas |  |
+| 30 nov. | Uitloop en extra oefenen in de klas |  |
+
+**In pww2**  
+Heel hfdst 2 (uiteraard wordt H1 als bekend verondersteld)
+
+---
+
+# Hoofdstuk 2: Zouten
+
+- Paragraaf 2.1: Zouten in water
+- Paragraaf 2.2: Neerslagreacties
+- Paragraaf 2.3: Toepassingen van neerslagen
+- Paragraaf 2.4: Bijzondere zouten
+
+**Bijlage 1: Voorbeeld SO “De grote Zouten Check”**
+
+---
+
+## 2.1 Zouten in water
+
+- Oplossen van zouten
+- Tabel 45A
+- Notatie van oplossingen (wel C₆H₁₂O₆(aq) en niet NaCl(aq))
+- Oplosvergelijking van zouten
+- Indampvergelijking van zouten
+
+**Naslag/gemist:**  
+Boek paragraaf 3.1  
+https://www.youtube.com/watch?v=QQPKgk58ULQ
+
+*Ga naar opgaven van paragraaf 1*
+
+---
+
+## 2.2 Neerslagreacties
+
+- Oplosbaarheid
+- Tabel 45A en s/g/m
+- Neerslag-reactievergelijking
+
+(CvE 1.4) De kandidaat kan van bovenstaande processen (C1.1 t/m C1.3) een (reactie)vergelijking geven. (lees: zouten)
+
+**Naslag/gemist:**  
+Boek paragraaf 3.2  
+https://www.youtube.com/watch?v=X50rye03kBo  
+https://www.youtube.com/watch?v=gjw9-1n0rqk
+
+*Ga naar opgaven van paragraaf 2*
+
+---
+
+## 2.3 Toepassingen van neerslagen
+
+- Ionen aantonen
+- Ionen verwijderen
+- Het maken van goed- en slecht oplosbare zouten
+
+**Naslag/gemist:**  
+Boek paragraaf 3.2  
+https://www.youtube.com/watch?v=LZcjqwg7Aa0
+
+*Ga naar opgaven van paragraaf 3*
+
+---
+
+## 2.4 Bijzondere zouten
+
+- Zouthydraten; formules en naamgeving
+- Kristalwater
+- Reacties met zouthydraten
+- Tabel 45B
+- Tabel 45A en de r
+- Reactie-met-water-zouten
+- Triviale namen voor zout-oplossingen
+- Dubbelzouten
+
+(CvE B1.11) De kandidaat kan kristalwater herkennen in de gegeven formule van een hydraat (notatie .n H₂O).
+
+**Naslag/gemist:**  
+Boek paragraaf 3.5  
+https://www.youtube.com/watch?v=nwkJNdZIOOk
+
+*Ga naar opgaven paragraaf 4*
+
+---
+
+# Opgaven paragraaf 1
+
+**Opgave 1**  
+Geef de verhoudingsformule van:
+- natriumcarbonaat
+- koper(I)oxide
+- natriumacetaat
+- lood(IV)fosfaat
+- tin(II)bromide
+- chloor
+- goud(III)acetaat
+- bariumsulfide
+
+**Opgave 2**  
+Geef de systematische naam van:
+- Fe(HSO₄)₃
+- Cr(OH)₃
+- NH₄Br
+- Hg₃(PO₄)₂
+- K₂S
+- (NH₄)₂SO₃
+- Cr₂S₃
+- Cu₂O
+
+**Opgave 3**  
+Geef met behulp van Binas tabel 45A aan welke van de volgende zouten goed oplosbaar zijn in water.
+- calciumcarbonaat
+- natriumfosfaat
+- zilvernitraat
+- magnesiumhydroxide
+- lood(II)sulfiet
+
+**Opgave 4**  
+Geef de oplosvergelijking van:
+- natriumsulfiet
+- ammoniumfluoride
+- aluminiumsulfaat
+- ijzer(III)nitraat
+- lood(II)acetaat
+- kaliumcarbonaat
+- ammoniumchloride
+- ijzer(III)sulfaat
+
+**Opgave 5**  
+Geef de indampvergelijking van:
+- een kaliumcarbonaat-oplossing
+- een koper(II)jodide-oplossing
+- een natriumfosfaat-oplossing
+- kalkwater
+- een aluminiumacetaat-oplossing
+- natronloog
+
+*Terug naar paragraaf 1*  
+*Nakijken opgaven paragraaf 1*
+
+---
+
+# Opgaven paragraaf 2
+
+**Opgave 1**  
+Een oplossing van natriumchloride wordt bij een oplossing van zilvernitraat gegoten.
+- Welke deeltjes zijn aanwezig in beide oplossingen voor het samenvoegen?
+- Wanneer de oplossingen bij elkaar gegoten worden, ontstaat er geen heldere oplossing. Voorspel met behulp van Binas tabel 45A wat er wel ontstaat.
+- Geef met behulp van een reactievergelijking aan welke stof er ontstaat.
+
+**Opgave 2**  
+Geef steeds aan of er een neerslagreactie plaatsvindt. Geef indien van toepassing de reactievergelijking en de kleur van het neerslag.
+- Een aluminiumjodide-oplossing wordt toegevoegd aan een lood(II)nitraat-oplossing.
+- Een zilvernitraat-oplossing wordt toegevoegd aan een koper(II)fluoride-oplossing.
+- Een natriumsulfiet-oplossing wordt toegevoegd aan een calciumnitraat-oplossing.
+- Een bariumhydroxide-oplossing wordt toegevoegd aan een magnesiumchloride-oplossing.
+
+**Opgave 3**  
+Geef de neerslagvergelijking van:
+- kaliumhydroxide-oplossing met een aluminiumnitraat-oplossing
+- barietwater met een koper(II)sulfaat-oplossing
+- zinkchloride-oplossing met een zilvernitraat-oplossing
+- kalkwater met een natriumsulfaat-oplossing
+
+**Opgave 4**  
+Karin en Marloes voeren een neerslagreactie uit met een ijzer(II)sulfaatoplossing en een kaliumsulfide-oplossing. Ze voegen de oplossingen in verschillende verhoudingen bij elkaar.
+- Geef de reactievergelijking.
+- Beschrijf wat Karin en Marloes waarnemen tijdens de reactie.
+
+De leerlingen filtreren de ontstane suspensies. Ze moeten uitzoeken welke oplossing in overmaat aanwezig was tijdens hun experiment. Karin hoeft geen proef uit te voeren maar ziet aan het filtraat meteen al dat ze de ijzer(II)sulfaatoplossing in overmaat heeft toegevoegd.  
+Leg uit hoe ze dat kan zien. Gebruik tabel 65 voor je antwoord.
+
+Marloes is niet zo zeker van haar zaak. Ze wil toch een experiment uitvoeren om uitsluitsel te verkrijgen.  
+Leg uit welk experiment ze kan uitvoeren en welke waarneming vervolgens tot welke conclusie leidt.
+
+*Terug naar paragraaf 2*  
+*Nakijken opgaven paragraaf 2*
+
+---
+
+# Opgaven paragraaf 3
+
+**Opgave 1**  
+Men vermoedt dat een pot kaliumbromide vervuild is geraakt met kaliumfluoride. Beschrijf het experiment waarmee dit vermoeden bevestigd kan worden.
+
+**Opgave 2**  
+Leg uit hoe je met behulp van een neerslagvergelijking de volgende zouten kunt maken. Gebruik de woorden filtreren en indampen indien van toepassing.
+- koper(II)fosfaat
+- lood(II)sulfiet
+- magnesiumfluoride
+- ijzer(III)acetaat
+
+**Opgave 3**  
+Hoe kun je de vaste stof natriumsulfaat maken als je de volgende oplossingen kunt gebruiken? koper(II)sulfaat, natriumchloride en natriumfosfaat.
+
+**Opgave 4**  
+Beschrijf nauwkeurig hoe je kwik(II)-ionen uit een afvalwaterstroom kunt verwijderen.
+
+**Opgave 5**  
+Hoe kun je aantonen dat een pot natriumchloride is verontreinigd met soda? Beschrijf het proefje nauwkeurig met vergelijkingen.
+
+**Opgave 6**  
+Een pot calciumfosfaat is verontreinigd met natriumchloride. Dit is aan te tonen met een neerslagreactie. Beschrijf hoe je dit moet doen. Met vergelijkingen erbij.
+
+**Opgave 7**  
+Welke 2 zoutoplossingen moet je aan elkaar toevoegen om de volgende 3 zouten te maken? Je mag zelf de te gebruiken oplossingen kiezen/bedenken.
+- zinksulfide
+- magnesiumnitraat
+- magnesiumcarbonaat
+
+**Opgave 8**  
+Vermiljoenrood is een pigment dat lange tijd het enige echt rode pigment was dat voorhanden was. Het is een zout, kwik(II)sulfide, dat aanvankelijk alleen gewonnen werd uit een zeer zeldzaam mineraal, cinnebar, waardoor het zo kostbaar was als goud. Sinds de achtste eeuw wordt het ook gesynthetiseerd uit kwik en zwavel.  
+Geef de reactievergelijking van de synthese van vermiljoen uit kwik en zwavel.
+
+Vermiljoen is ook te maken door middel van een neerslagreactie.  
+Je hebt de volgende zouten tot je beschikking: natriumsulfide, zinksulfide, kwik(II)chloride en kwik(II)jodide. Leg uit hoe je uit deze zouten vermiljoen kunt bereiden.
+
+Een nadeel van vermiljoenrood is dat het onder invloed van licht langzaam ontleedt. Chloride-ionen werken hierbij als katalysator.
+- Geef de reactievergelijking van de ontleding van kwik(II)sulfide.
+- Welke verkleuring zal er ontstaan?
+
+*Terug naar paragraaf 3*  
+*Nakijken opgaven paragraaf 3*
+
+---
+
+# Opgaven paragraaf 4
+
+**Opgave 1**  
+Geef de formules van de volgende zouten:
+- natriumcarbonaatdecahydraat
+- magnesiumsulfaatheptahydraat
+- kobalt(II)chloridehexahydraat
+
+**Opgave 2**  
+Kaliloog kan op twee manieren uit verschillende zouten verkregen worden.
+- Wat is kaliloog?
+- Leg uit op welke twee manieren (en met welke twee verschillende zouten) deze oplossing gemaakt kan worden.
+- Geef van beide manieren de (reactie)vergelijking.
+
+**Opgave 3**  
+Barietwater kan worden gemaakt door bariumoxide op te lossen in water.
+- Geef de reactievergelijking.
+- Welke stof ontstaat er als de oplossing wordt ingedampt?
+- Geef de vergelijking van het indampen.
+
+**Opgave 4**  
+Er bestaan zogeheten dubbelzouten. Gebruik Binas tabel 66A en eventueel 66C.
+- Zoek de systematische naam van aluin op en leid daaruit de zoutformule af.
+- Geef de oplosvergelijking van aluin.
+- Zoek de systematische naam van Mohr’s zout op en leid daaruit de zoutformule af.
+- Geef de oplosvergelijking van Mohr’s zout.
+
+**Opgave 5**  
+Geef de reactievergelijking als de volgende zouten in water worden gebracht:
+- Bariumoxide
+- Natriumoxide
+- Natriumcarbonaatdecahydraat
+
+**Opgave 6**  
+Geef de indampvergelijking van:
+- Een natriumcarbonaat-opl tot vast natriumcarbonaatdecahydraat
+- een zinksulfaat-opl tot vast zinksulfaatheptahydraat
+
+**Opgave 7**  
+Geef de reactievergelijking van het sterk verhitten van calciumchloridedihydraat.
+
+**Opgave 8**  
+Bereken het % water van kristalwater in kobalt(II)chloridehexahydraat.
+
+**Opgave 9**  
+Al voor 1500 werd langs de Nederlandse kust ongebluste kalk uit schelpen gewonnen. De door schelpenvissers verzamelde schelpen werden per kar vervoerd naar een kalkoven en daar verhit tot 1000 ᣞC. Hierbij werd het calciumcarbonaat uit de schelpen omgezet in ongebluste kalk (CaO) en maar één gas dat ontweek uit de schoorsteen van de oven. In de oven bleef de ongebluste kalk over.  
+Geef de reactievergelijking van deze reactie.
+
+Ongebluste kalk werd (en wordt) met name geproduceerd voor toepassing in de bouw. Het wordt dan eerst ‘geblust’ met water. Er wordt zo weinig water aan de ongebluste kalk toegevoegd dat er geen kalkwater ontstaat maar een vaste stof: ‘gebluste kalk’.  
+Wat is de formule van die vaste stof? Gebruik Binas tabel 66.
+
+Door gebluste kalk te vermengen met zand en water ontstaat kalkmortel. Deze hardt na het metselen aan de lucht uit doordat hij reageert met koolstofdioxide uit de lucht. Hierbij ontstaat calciumcarbonaat en water.  
+Geef de reactievergelijking van het uitharden. (Het zand komt niet in de reactievergelijking voor)
+
+Historische gebouwen zijn gemetseld met kalkmortel, dat veel elastischer is dan het moderne cementmortel. Hierdoor kan een gebouw flink verzakken zonder dat het metselwerk scheurt. Een nadeel is wel dat het ‘regenvrij’ moet worden aangebracht.  
+Leg met behulp van Binas tabel 45A uit dat kalkmortel die nog aan het uitharden is niet tegen al te veel nattigheid kan.
+
+*Terug naar paragraaf 4*  
+*Nakijken opgaven paragraaf 4*
+
+---
+
+# Antwoorden paragraaf 1
+
+**Opgave 1**  
+Na₂CO₃  
+Cu₂O  
+NaCH₃COO  
+Pb₃(PO₄)₄  
+SnBr₂  
+Cl₂  
+Au(CH₃COO)₃  
+BaS
+
+**Opgave 2**  
+ijzer(III)waterstofsulfaat  
+chroomhydroxide  
+ammoniumbromide  
+kwik(II)fosfaat  
+kaliumsulfide  
+ammoniumsulfiet  
+chroomsulfide  
+koper(I)oxide
+
+**Opgave 3**  
+slecht  
+goed  
+goed  
+slecht  
+slecht
+
+**Opgave 4**  
+Bij de oplosvergelijkingen moet aangegeven worden dat er water bij komt met aq/water/H₂O boven de pijl  
+Na₂SO₃ (s) → 2 Na⁺ (aq) + SO₃²⁻ (aq)  
+NH₄F (s) → NH₄⁺ (aq) + F⁻ (aq)  
+Al₂(SO₄)₃ (s) → 2 Al³⁺ (aq) + 3 SO₄²⁻ (aq)  
+Fe(NO₃)₃ (s) → Fe³⁺ (aq) + 3 NO₃⁻ (aq)  
+Pb(CH₃COO)₂ (s) → Pb²⁺ (aq) + 2 CH₃COO⁻ (aq)  
+K₂CO₃ (s) → 2 K⁺ (aq) + CO₃²⁻ (aq)  
+NH₄Cl (s) → NH₄⁺ (aq) + Cl⁻ (aq)  
+Fe₂(SO₄)₃ (s) → 2 Fe³⁺ (aq) + 3 SO₄²⁻ (aq)
+
+**Opgave 5**  
+Bij de indampvergelijkingen moet aangegeven worden dat er warmte wordt toegevoegd met delta T boven de pijl  
+2 K⁺ (aq) + CO₃²⁻ (aq) → K₂CO₃ (s)  
+Cu²⁺ (aq) + 2 I⁻ (aq) → CuI₂ (s)  
+3 Na⁺ (aq) + PO₄³⁻ (aq) → Na₃PO₄ (s)  
+Ca²⁺ (aq) + 2 OH⁻ (aq) → Ca(OH)₂ (s)  
+Al³⁺ (aq) + 3 CH₃COO⁻ (aq) → Al(CH₃COO)₃ (s)  
+Na⁺ (aq) + OH⁻ (aq) → NaOH (s)
+
+*Terug naar paragraaf 1*  
+*Terug naar opgaven paragraaf 1*
+
+---
+
+# Antwoorden paragraaf 2
+
+**Opgave 1**  
+Na⁺ , Cl⁻ , Ag⁺ , NO₃⁻ , H₂O  
+Een neerslag, een troebele suspensie  
+Ag⁺ (aq) + Cl⁻ (aq) → AgCl (s)
+
+**Opgave 2**  
+Pb²⁺ (aq) + 2 I⁻ (aq) → PbI₂ (s)  
+Geen neerslag  
+Ca²⁺ (aq) + SO₃²⁻ (aq) → CaSO₃ (s)  
+Mg²⁺ (aq) + 2 OH⁻ (aq) → Mg(OH)₂ (s)
+
+**Opgave 3**  
+Al³⁺ (aq) + 3 OH⁻ (aq) → Al(OH)₃ (s)  
+Ba²⁺ (aq) + SO₄²⁻ (aq) → BaSO₄ (s) en Cu²⁺(aq) + 2 OH⁻(aq) → Cu(OH)₂(s)  
+Ag⁺ (aq) + Cl⁻ (aq) → AgCl (s)  
+Ca²⁺ (aq) + SO₄²⁻ (aq) → CaSO₄ (s)
+
+**Opgave 4**  
+Fe²⁺ (aq) + S²⁻ (aq) → FeS (s)  
+Eerst zien ze twee kleurloze oplossingen en vervolgens zien ze een zwarte suspensie ontstaan.  
+Opgeloste ijzer(II)-ionen hebben een lichtgroene kleur.
+
+Ze kan bijvoorbeeld nog een beetje kaliumsulfide-oplossing toevoegen. Als er dan wederom een suspensie ontstaat was de ijzer(II)sulfaat-oplossing in overmaat, zien ze geen suspensie ontstaan dan was de kaliumsulfide-oplossing in overmaat.
+
+*Terug naar paragraaf 2*  
+*Terug naar opgaven paragraaf 2*
+
+---
+
+# Antwoorden paragraaf 3
+
+**Opgave 1**  
+Je kunt bijvoorbeeld een oplossing toevoegen met calcium-ionen erin, zoals een calciumnitraat-oplossing. Als er fluoride-ionen aanwezig zijn zie je een suspensie ontstaan, als er alleen bromide-ionen aanwezig zijn zie je geen suspensie ontstaan.
+
+**Opgave 2**  
+Het mengen van een koper(II)nitraat-oplossing met een natriumfosfaat-oplossing. Hierbij ontstaat een neerslag. Dit neerslag moet gefiltreerd worden en dan heb je de vaste stof in het filter zitten.  
+Het toevoegen van een lood(II)nitraat-oplossing aan een natriumsulfiet-oplossing. Het neerslag dat ontstaat moet gefiltreerd worden en dan heb je de vaste stof in het filter zitten.  
+Het toevoegen van een magnesiumnitraat-oplossing aan een natriumfluoride-oplossing. Het neerslag dat ontstaat moet gefiltreerd worden en dan heb je de vaste stof in het filter zitten.  
+Het toevoegen van een lood(II)acetaat-oplossing aan een ijzer(III)sulfaat-oplossing. Het neerslag dat ontstaat moet gefiltreerd worden en dan zit de ijzer(III)acetaat-oplossing in het filtraat. Het filtraat moet dan ingedampt worden en dan heb je ijzer(III)acetaat als vaste stof.
+
+**Opgave 3**  
+De oplossingen van koper(II)sulfaat en natriumfosfaat samenvoegen. Het neerslag eruit filtreren en dan de verkregen natriumsulfaat-oplossing indampen.
+
+**Opgave 4**  
+Een oplossing toevoegen met een negatief ion waarmee kwik(II)-ionen neerslaan. Bijvoorbeeld natriumjodide-oplossing. Dan ontstaat er een neerslag tussen de kwik(II)-ionen en de jodide-ionen. Deze kun je uit het afvalwater filtreren.
+
+**Opgave 5**  
+Door het toevoegen van een zoutoplossing met een positief ion dat neerslaat met de carbonaat-ionen. Bijvoorbeeld zinknitraat-oplossing, deze vormt een neerslag tussen de zink-ionen en de carbonaat-ionen als deze aanwezig zijn. Zie je geen suspensie ontstaan dan was het potje niet verontreinigd.  
+Zn²⁺ (aq) + CO₃²⁻ (aq) → ZnCO₃ (s)
+
+**Opgave 6**  
+Eerst water toevoegen. Calciumfosfaat is een slecht oplosbaar zout. Dit moet je eruit filtreren. Daarna heb je mogelijk nog een oplossing van natriumchloride. Hier kun je een zilvernitraat-oplossing aan toevoegen. Als er een neerslag ontstaat tussen de zilver-ionen en de chloride-ionen dan was het potje verontreinigd. Als je geen neerslag ziet dan was het potje niet verontreinigd.
+
+**Opgave 7**  
+Denk erom, meerdere antwoorden mogelijk. Twijfel je of het antwoord goed is, vraag aan je docent!  
+zinknitraat-oplossing en natriumsulfide-oplossing  
+bariumnitraat-oplossing en magnesiumsulfaat-oplossing  
+magnesiumnitraat-oplossing en natriumcarbonaat-oplossing
+
+**Opgave 8**  
+Hg (l) + S (s) → HgS (s)  
+Een natriumsulfide-oplossing en kwik(II)chloride-oplossing samenvoegen. Het neerslag dat ontstaat moet je filtreren en dan zit kwik(II)sulfide in het filter.
+
+HgS (s) → Hg (l) + S (s) met fotolyse boven de pijl  
+kwik(II)sulfide is wit, kwik is zilver en zwavel is geel. Dus van wit naar zilvergelig. (tabel 65A)
+
+*Terug naar paragraaf 3*  
+*Terug naar opgaven paragraaf 3*
+
+---
+
+# Antwoorden paragraaf 4
+
+**Opgave 1**  
+Na₂CO₃·10H₂O  
+MgSO₄·7H₂O  
+CoCl₂·6H₂O
+
+**Opgave 2**  
+Kaliloog kan op twee manieren bereid worden.  
+Een oplossing van kaliumhydroxide in water. (tabel 66A)  
+1: oplossen van kaliumhydroxide in water  
+2: laten reageren van kaliumoxide met water  
+1: KOH (s) → K⁺ (aq) + OH⁻ (aq) met aq boven de pijl  
+2: K₂O (s) + H₂O (l) → 2 K⁺ (aq) + 2 OH⁻ (aq)
+
+**Opgave 3**  
+BaO (s) + H₂O (l) → Ba²⁺ (aq) + 2 OH⁻ (aq)  
+bariumhydroxide  
+Ba²⁺ (aq) + 2 OH⁻ (aq) → Ba(OH)₂ (s) met delta T boven de pijl
+
+**Opgave 4**  
+AlK(SO₄)₂·12H₂O  
+AlK(SO₄)₂·12H₂O (s) → Al³⁺ (aq) + K⁺ (aq) + 2 SO₄²⁻ (aq) + 12 H₂O (l) met aq boven de pijl  
+ammoniumijzer(II)sulfaathexahydraat: (NH₄)₂Fe(SO₄)₂·6H₂O (s) (totaal 4+ en 4- aan ionen in deze formule. Je mag ook een andere volgorde van de ionen noteren)  
+(NH₄)₂Fe(SO₄)₂·6H₂O (s) → 2 NH₄⁺ (aq) + Fe²⁺ (aq) + 2 SO₄²⁻ (aq) + 6 H₂O (l) met aq boven de pijl
+
+**Opgave 5**  
+BaO (s) + H₂O (l) → Ba²⁺ (aq) + 2 OH⁻ (aq)  
+Na₂O (s) + H₂O (l) → 2 Na⁺ (aq) + 2 OH⁻ (aq)  
+Na₂CO₃·10H₂O (s) → 2 Na⁺ (aq) + CO₃²⁻ (aq) + 10 H₂O (l) met aq boven de pijl
+
+**Opgave 6**  
+2 Na⁺ (aq) + CO₃²⁻ (aq) + 10 H₂O (l) → Na₂CO₃·10H₂O (s) met delta boven de pijl  
+Zn²⁺(aq) + SO₄²⁻ (aq) + 7 H₂O (l) → ZnSO₄·7H₂O (s)
+
+**Opgave 7**  
+CaCl₂·2H₂O (s) → CaCl₂ (s) + 2 H₂O (g)
+
+**Opgave 8**  
+kobalt(II)chloride = 129,84 u, 6 x water = 108,096 u  
+Dus 108,096/(129,84+108,096) * 100 = 45,43%
+
+**Opgave 9**  
+CaCO₃ (s) → CaO (s) + CO₂ (g)  
+Ca(OH)₂  
+Ca(OH)₂ (s) + CO₂ (g) → CaCO₃ (s) + H₂O (l)  
+Calciumhydroxide is matig oplosbaar, wat betekent dat het gedeeltelijk oplost.
+
+*Terug naar paragraaf 4*  
+*Terug naar opgaven paragraaf 4*
+
+---
+
+# BIJLAGE 1: De grote Zouten-bij-Sk check.
+
+Let op: reactievergelijkingen mét fasen noteren!  
+De antwoorden staan op de pagina hieronder.
+
+**Bijlage-opgave 1**  
+Geef de systematische naam van:  
+a. W(SO₄)₃  
+b. CuSO₄·5H₂O  
+c. Cr₂O₃
+
+**Bijlage-opgave 2**  
+Geef de verhoudingsformule van:  
+a. Natriumcarbonaat  
+b. Koper(I)oxide  
+c. Natriumacetaattrihydraat
+
+**Bijlage-opgave 3**  
+Geef de oplosvergelijking in water - of de reactievergelijking van het zout met water - als de volgende zouten in een grote hoeveelheid water worden gebracht.  
+a. Aluminiumsulfaat  
+b. Kaliumoxide  
+c. Natriumcarbonaatdecahydraat
+
+**Bijlage-opgave 4**  
+Geef de reactievergelijking van het indampen van de volgende oplossingen:  
+a. IJzer(III)waterstofcarbonaat-oplossing  
+b. Ammoniumsulfaat-oplossing  
+c. Barietwater
+
+**Bijlage-opgave 5**  
+Geef de reactievergelijking van het sterk verhitten van kobalt(II)chloridehexahydraat.
+
+**Bijlage-opgave 6**  
+Geef de neerslag-reactievergelijking als:  
+a. kaliloog wordt toegevoegd aan een koper(II)chloride-oplossing  
+b. Een ijzer(II)nitraat-oplossing wordt toegevoegd aan een natriumfosfaat-oplossing.
+
+Antwoorden. Let op: Jouw antwoorden dienen exact hetzelfde te zijn, dus zelf geen alternatieve schrijfwijzen en dergelijke bedenken.
+
+**Bijlage-antwoord 1**  
+a. W(SO₄)₃ — Wolfraam(VI)sulfaat  
+b. CuSO₄·5H₂O — Koper(II)sulfaatpentahydraat  
+c. Cr₂O₃ — Chroomoxide
+
+**Bijlage-antwoord 2**  
+a. Natriumcarbonaat — Na₂CO₃  
+b. Koper(I)oxide — Cu₂O  
+c. Natriumacetaattrihydraat — NaCH₃COO·3H₂O
+
+**Bijlage-antwoord 3**  
+a. Aluminiumsulfaat — Al₂(SO₄)₃(s) → 2Al³⁺(aq) + 3SO₄²⁻(aq)  
+b. Kaliumoxide — K₂O(s) + H₂O(l) → 2K⁺(aq) + 2OH⁻(aq)  
+c. Natriumcarbonaatdecahydraat — Na₂CO₃·10H₂O(s) → 2Na⁺(aq) + CO₃²⁻(aq) + 10H₂O(l) (Boven alle drie de reactiepijlen van deze vraag moet +aq staan!)
+
+**Bijlage-antwoord 4**  
+a. IJzer(III)waterstofcarbonaat-oplossing — Fe³⁺(aq) + 3HCO₃⁻(aq) → Fe(HCO₃)₃(s)  
+b. Ammoniumsulfaat-oplossing — 2NH₄⁺(aq) + SO₄²⁻(aq) → (NH₄)₂SO₄(s)  
+c. Barietwater — Ba²⁺(aq) + 2OH⁻(aq) → Ba(OH)₂(s)  
+(Boven alle drie de reactiepijlen van deze vraag moet ΔT staan!)
+
+**Bijlage-antwoord 5**  
+CoCl₂·6H₂O(s) → CoCl₂(s) + 6H₂O(l) (of 6H₂O(g)) (Boven de pijl moet ΔT staan!)
+
+**Bijlage-antwoord 6**  
+a. kaliloog wordt toegevoegd aan een koper(II)chloride-oplossing.  
+Cu²⁺(aq) + 2OH⁻(aq) → Cu(OH)₂(s)  
+b. Een ijzer(II)nitraat-oplossing wordt toegevoegd aan een natriumfosfaat-oplossing.  
+3Fe²⁺(aq) + 2PO₄³⁻(aq) → Fe₃(PO₄)₂(s)

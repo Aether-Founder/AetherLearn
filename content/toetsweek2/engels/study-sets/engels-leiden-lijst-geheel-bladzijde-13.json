@@ -1,0 +1,32 @@
+{
+  "id": "engels-leiden-lijst-geheel-bladzijde-13",
+  "title": "Leiden lijst (geheel) - Bladzijde 13",
+  "description": "4 kaarten",
+  "subject": "engels",
+  "subjectName": "Engels",
+  "chapterId": "leiden-lijst-geheel",
+  "chapterTitle": "Leiden lijst (geheel)",
+  "paragraphId": "bladzijde-13",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "to introduce",
+      "definition": "inleiden"
+    },
+    {
+      "id": "c-2",
+      "term": "to modify",
+      "definition": "aanpassen"
+    },
+    {
+      "id": "c-3",
+      "term": "to present solutions",
+      "definition": "oplossingen aandragen"
+    },
+    {
+      "id": "c-4",
+      "term": "to summarise",
+      "definition": "samenvatten"
+    }
+  ]
+}

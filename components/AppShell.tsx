@@ -542,6 +542,7 @@ export function PageHeader({
   action,
   actionPosition = 'right',
   compact = false,
+  bordered = true,
 }: {
   eyebrow?: string;
   title: string;
@@ -549,11 +550,12 @@ export function PageHeader({
   action?: ReactNode;
   actionPosition?: 'left' | 'right';
   compact?: boolean;
+  bordered?: boolean;
 }) {
   return (
     <section
       className={`flex flex-wrap items-center justify-start gap-6 ${
-        compact ? 'pb-4' : 'border-b border-border py-10'
+        compact ? 'pb-4' : bordered ? 'border-b border-border py-10' : 'py-10'
       }`}
     >
       {action && actionPosition === 'left' && <div className="flex-shrink-0">{action}</div>}

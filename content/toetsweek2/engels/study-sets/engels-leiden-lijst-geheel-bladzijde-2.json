@@ -1,0 +1,182 @@
+{
+  "id": "engels-leiden-lijst-geheel-bladzijde-2",
+  "title": "Leiden lijst (geheel) - Bladzijde 2",
+  "description": "34 kaarten",
+  "subject": "engels",
+  "subjectName": "Engels",
+  "chapterId": "leiden-lijst-geheel",
+  "chapterTitle": "Leiden lijst (geheel)",
+  "paragraphId": "bladzijde-2",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "actually",
+      "definition": "eigenlijk / in feite / feitelijk"
+    },
+    {
+      "id": "c-2",
+      "term": "also",
+      "definition": "ook"
+    },
+    {
+      "id": "c-3",
+      "term": "although",
+      "definition": "ofschoon / hoewel"
+    },
+    {
+      "id": "c-4",
+      "term": "and",
+      "definition": "en"
+    },
+    {
+      "id": "c-5",
+      "term": "as",
+      "definition": "daar / omdat"
+    },
+    {
+      "id": "c-6",
+      "term": "as a result of",
+      "definition": "als gevolg van"
+    },
+    {
+      "id": "c-7",
+      "term": "at least",
+      "definition": "ten minste"
+    },
+    {
+      "id": "c-8",
+      "term": "because",
+      "definition": "omdat"
+    },
+    {
+      "id": "c-9",
+      "term": "before",
+      "definition": "voor"
+    },
+    {
+      "id": "c-10",
+      "term": "both … and",
+      "definition": "zowel ... als ..."
+    },
+    {
+      "id": "c-11",
+      "term": "but",
+      "definition": "maar"
+    },
+    {
+      "id": "c-12",
+      "term": "compared to / compared with",
+      "definition": "vergeleken met"
+    },
+    {
+      "id": "c-13",
+      "term": "consequently",
+      "definition": "met als gevolg van"
+    },
+    {
+      "id": "c-14",
+      "term": "despite",
+      "definition": "ondanks"
+    },
+    {
+      "id": "c-15",
+      "term": "even",
+      "definition": "zelfs"
+    },
+    {
+      "id": "c-16",
+      "term": "first",
+      "definition": "eerst"
+    },
+    {
+      "id": "c-17",
+      "term": "for",
+      "definition": "want"
+    },
+    {
+      "id": "c-18",
+      "term": "for example",
+      "definition": "bijvoorbeeld"
+    },
+    {
+      "id": "c-19",
+      "term": "for instance",
+      "definition": "bijvoorbeeld"
+    },
+    {
+      "id": "c-20",
+      "term": "however",
+      "definition": "echter"
+    },
+    {
+      "id": "c-21",
+      "term": "if",
+      "definition": "als / indien"
+    },
+    {
+      "id": "c-22",
+      "term": "in fact",
+      "definition": "sterker nog"
+    },
+    {
+      "id": "c-23",
+      "term": "in short",
+      "definition": "kortom"
+    },
+    {
+      "id": "c-24",
+      "term": "instead",
+      "definition": "in plaats daarvan"
+    },
+    {
+      "id": "c-25",
+      "term": "later",
+      "definition": "later"
+    },
+    {
+      "id": "c-26",
+      "term": "nevertheless",
+      "definition": "desalniettemin"
+    },
+    {
+      "id": "c-27",
+      "term": "now",
+      "definition": "nu"
+    },
+    {
+      "id": "c-28",
+      "term": "of course",
+      "definition": "natuurlijk"
+    },
+    {
+      "id": "c-29",
+      "term": "once",
+      "definition": "zodra / toen eenmaal / ooit"
+    },
+    {
+      "id": "c-30",
+      "term": "rather",
+      "definition": "eerder dan / in plaats van"
+    },
+    {
+      "id": "c-31",
+      "term": "since",
+      "definition": "aangezien"
+    },
+    {
+      "id": "c-32",
+      "term": "so",
+      "definition": "dus / daarom"
+    },
+    {
+      "id": "c-33",
+      "term": "still",
+      "definition": "toch"
+    },
+    {
+      "id": "c-34",
+      "term": "such as",
+      "definition": "zoals"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "frans-u2-vocabulaire-thematique-la-description-physique-woorden",
+  "title": "Unit 2 - Vocabulaire thématique - la description physique woorden",
+  "description": "9 kaarten",
+  "subject": "frans",
+  "subjectName": "Frans",
+  "chapterId": "u2",
+  "chapterTitle": "Unit 2",
+  "paragraphId": "vocabulaire-thematique-la-description-physique-woorden",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "het rode haar",
+      "definition": "les cheveux roux"
+    },
+    {
+      "id": "c-2",
+      "term": "de paardenstaart",
+      "definition": "la queue de cheval"
+    },
+    {
+      "id": "c-3",
+      "term": "de blauwe / groene / bruine ogen",
+      "definition": "les yeux (m pl) bleus / verts / marron"
+    },
+    {
+      "id": "c-4",
+      "term": "zwaarlijvig",
+      "definition": "corpulent"
+    },
+    {
+      "id": "c-5",
+      "term": "lijken op",
+      "definition": "ressembler à"
+    },
+    {
+      "id": "c-6",
+      "term": "een lichte / donkere huidskleur hebben",
+      "definition": "avoir la peau blanche / noire"
+    },
+    {
+      "id": "c-7",
+      "term": "van gemiddelde lengte",
+      "definition": "de taille moyenne"
+    },
+    {
+      "id": "c-8",
+      "term": "het gekrulde / steile haar",
+      "definition": "les cheveux frisés / raides"
+    },
+    {
+      "id": "c-9",
+      "term": "de snor",
+      "definition": "la moustache"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "biologie-h3-begrippenlijst",
+  "subject": "Biologie",
+  "chapterId": "h3",
+  "siteMetadata": {
+    "title": "H3 - Begrippenlijst",
+    "description": "Begrippenlijst bij H3"
+  },
+  "summary": "Begrippenlijst bij H3",
+  "contentFormat": "textbook",
+  "defaultViewMode": "simple",
+  "availableModes": [
+    "simple",
+    "study",
+    "samenvatting",
+    "quiz"
+  ],
+  "showTimestamps": false,
+  "showExportButtons": false,
+  "showTranscriptExport": false,
+  "showAnkiExport": false,
+  "showFlashcardsExport": false,
+  "showCopyTranscript": false,
+  "buttons": [],
+  "sections": [
+    {
+      "id": "inhoud",
+      "title": "Inhoud",
+      "blocks": [
+        {
+          "id": "inhoud-content",
+          "type": "text",
+          "content": "Basisstof 1 Fenotype en genotype\n\nFenotype\n\nAlle waarneembare eigenschappen van een individu\n\nChromosomen\n\nLanggerekte dunne draden in de celkern die bestaan uit opgerold DNA\n\nGenotype\n\nDe informatie voor alle erfelijke eigenschappen van een individu\n\nAutosomen\n\nChromosomen die chromosomenparen vormen, dus geen geslachtschromosomen\n\nGeslachtschromosomen\n\nChromosomen die het geslacht bepalen; bij een vrouw gelijk in lengte en vorm en bij een man ongelijk in lengte en vorm\n\nX-chromosoom\n\nGeslachtschromosoom, grootste van de geslachtschromosomen\n\nY-chromosoom\n\nGeslachtschromosoom, kleinste van de geslachtschromosomen, alleen bij mannen aanwezig\n\nHomologe chromosomen\n\nChromosomen van een paar die gelijk van vorm en lengte zijn\n\nGen\n\nEen deel van een chromosoom dat de informatie bevat voor een of meer erfelijke eigenschappen of een deel van een erfelijke eigenschap\n\nGenoom\n\nAlle DNA-moleculen in een cel\n\nAllel\n\nVerschillende varianten van een gen voor een bepaalde eigenschap in homologe chromosomen\n\nMilieufactoren\n\nFactoren vanuit de omgeving die het fenotype beïnvloeden, bijvoorbeeld licht, temperatuur en opvoeding\n\nGenexpressie\n\nGenen worden aangezet, waardoor een eigenschap tot uiting komt in het fenotype\n\nBasisstof 2 Genenparen\n\nHomozygoot\n\nHet genenpaar voor een eigenschap bestaat uit twee gelijke allelen\n\nHeterozygoot\n\nHet genenpaar voor een eigenschap bestaat uit twee ongelijke allelen\n\nDominant allel\n\nAllel dat altijd tot uiting komt in het fenotype\n\nRecessief allel\n\nAllel dat alleen tot uiting komt in het fenotype als er geen dominant gen aanwezig is\n\nOnvolledig dominant allel\n\nRecessief allel komt beetje tot uiting in het fenotype bij een heterozygoot organisme\n\nIntermediair (fenotype)\n\nFenotype waarbij twee onvolledig dominante allelen als mengvorm tot uiting komen\n\nRecombinatie\n\nHerverdeling van erfelijke eigenschappen door meiose en geslachtelijke voortplanting\n\nHaplotype\n\nEen groep allelen die een organisme samen van één ouder overerft\n\nGenetische variatie\n\nVerscheidenheid in genotypen binnen een soort\n\nMutatie\n\nVeranderingen in het DNA\n\nBasisstof 3 Monohybride kruisingen\n\nMonohybride kruising"
+        }
+      ]
+    },
+    {
+      "id": "deel-2",
+      "title": "Deel 2",
+      "blocks": [
+        {
+          "id": "deel-2-content",
+          "type": "text",
+          "content": "Kruising waarbij je let op de overerving van één eigenschap waarbij slechts één allelenpaar betrokken is\n\nKruisingsschema\n\nEen schematisch overzicht van een kruising tussen twee organismen, waarin de allelen van de eicellen en zaadcellen en de mogelijke genotypen van de nakomelingen staan\n\nStamboom\n\nOverzicht van erfelijke familiegegevens\n\nBasisstof 4 Geslachtschromosomen\n\nX-chromosomaal\n\nGenen die alleen in het X-chromosoom voorkomen\n\nBasisstof 5 Dihybride kruisingen\n\nDihybride kruising\n\nKruising waarbij je let op de overerving van twee eigenschappen waarbij twee allelenparen zijn betrokken\n\nBasisstof 6 Speciale manieren van overerven\n\nMultipele allelen\n\nVoor één erfelijke eigenschap bestaan drie of meer verschillende allelen\n\nLetale factoren\n\nAllel dat in homozygote toestand geen levensvatbare cel of individu oplevert\n\nGekoppelde genen\n\nGenen die in hetzelfde chromosomenpaar liggen\n\nCrossing-over\n\nHet uitwisselen van afgebroken chromosoomdelen\n\nMitochondriaal DNA\n\nDNA dat in mitochondriën zit en alleen via eicellen overerft naar een volgende generatie\n\nBasisstof 7 Opvoeding of aanleg\n\nEpigenetica\n\nWetenschap die het mechanisme bestudeert dat allelen aan- en uitzet en de invloed van milieufactoren hierop zonder dat de DNA-sequentie van het gen wordt gewijzigd"
+        }
+      ]
+    }
+  ]
+}

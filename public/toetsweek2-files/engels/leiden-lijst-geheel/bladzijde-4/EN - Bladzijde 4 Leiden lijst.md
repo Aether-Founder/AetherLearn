@@ -1,0 +1,12 @@
+actually = sterker nog
+also = ook
+and = en
+as well as = evenals
+besides = bovendien
+both … and … = zowel … als …
+even = zelfs
+first / second / third = eerste / tweede / derde
+furthermore = bovendien
+in addition = bovendien
+indeed = sterker nog
+in fact = sterker nog

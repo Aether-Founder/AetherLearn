@@ -1,0 +1,144 @@
+{
+  "sourceDir": "Natuurkunde",
+  "subjectFiles": [
+    "Studiewijzer Natuurkunde 4 vwo 2026-2027.pdf"
+  ],
+  "chapters": [
+    {
+      "id": "h2",
+      "title": "H2 - Elektriciteit",
+      "order": 1,
+      "paragraphs": [
+        {
+          "id": "h2-presentatie",
+          "title": "Presentatie",
+          "files": [
+            "H2/H2 - Elektriciteit.pptx"
+          ]
+        },
+        {
+          "id": "h2-werkbladen",
+          "title": "Werkbladen",
+          "files": [
+            "H2/H2 - Werkbladen.pdf"
+          ]
+        },
+        {
+          "id": "h2-uitwerkingen",
+          "title": "Uitwerkingen",
+          "files": [
+            "H2/H2 - Uitwerkingen.pdf"
+          ]
+        },
+        {
+          "id": "h2-examenopgaven",
+          "title": "Examenopgaven",
+          "files": [
+            "H2/Examenopgave Elektriciteit op een plankje (havo, 2013-I).pdf",
+            "H2/Examenopgave Operatiedeken (havo, 2018-I).pdf"
+          ]
+        },
+        {
+          "id": "h2-oefenvragen",
+          "title": "Oefenvragen",
+          "files": [
+            "H2/Oefenvragen vwo4.docx"
+          ]
+        },
+        {
+          "id": "h2-samenvatting",
+          "title": "Samenvatting",
+          "files": [
+            "H2/H2.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "title": "H3 - Kracht en beweging",
+      "order": 2,
+      "paragraphs": [
+        {
+          "id": "h3-presentatie",
+          "title": "Presentatie",
+          "files": [
+            "H3/H3 - Kracht en beweging.pptx"
+          ]
+        },
+        {
+          "id": "h3-uitwerkingen",
+          "title": "Uitwerkingen",
+          "files": [
+            "H3/H3 - Uitwerkingen.pdf"
+          ]
+        },
+        {
+          "id": "h3-examenopgaven",
+          "title": "Examenopgaven",
+          "files": [
+            "H3/Examenopgave Nerobergbahn (vraag 1 tm 4 - havo 2005-II).pdf",
+            "H3/Examenopgave Vooruitgang (vraag 1 tm 4 - havo 2011-II).pdf"
+          ]
+        },
+        {
+          "id": "h3-samenvatting",
+          "title": "Samenvatting",
+          "files": [
+            "H3/H3.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vaardigheden",
+      "title": "Vaardigheden",
+      "order": 3,
+      "paragraphs": [
+        {
+          "id": "vaardigheden",
+          "title": "Vaardigheden",
+          "files": [
+            "Vaardigheden/Vaardigheden.pdf"
+          ]
+        },
+        {
+          "id": "vaardigheden-uitwerkingen",
+          "title": "Uitwerkingen",
+          "files": [
+            "Vaardigheden/Vaardigheden - Uitwerkingen.pdf"
+          ]
+        }
+      ]
+    }
+  ],
+  "learnpages": [
+    {
+      "src": "Natuurkunde/H2/H2.txt",
+      "id": "natuurkunde-h2-elektriciteit",
+      "title": "H2 - Elektriciteit",
+      "subject": "Natuurkunde",
+      "description": "Leerstof, opgaven en uitwerkingen bij H2 Elektriciteit",
+      "dir": "h2",
+      "chapter": "h2"
+    },
+    {
+      "src": "Natuurkunde/H3/H3.txt",
+      "id": "natuurkunde-h3-kracht-beweging",
+      "title": "H3 - Kracht en beweging",
+      "subject": "Natuurkunde",
+      "description": "Leerstof, opgaven en uitwerkingen bij H3 Kracht en beweging",
+      "dir": "h3",
+      "chapter": "h3"
+    },
+    {
+      "src": "Natuurkunde/H2/Oefenvragen vwo4.docx",
+      "id": "natuurkunde-h2-oefenvragen",
+      "title": "H2 - Oefenvragen",
+      "subject": "Natuurkunde",
+      "description": "Oefenvragen bij H2 Elektriciteit",
+      "dir": "h2",
+      "chapter": "h2"
+    }
+  ]
+}

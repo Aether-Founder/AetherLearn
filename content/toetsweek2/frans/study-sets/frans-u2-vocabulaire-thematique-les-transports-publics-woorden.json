@@ -1,0 +1,42 @@
+{
+  "id": "frans-u2-vocabulaire-thematique-les-transports-publics-woorden",
+  "title": "Unit 2 - Vocabulaire thématique - les transports publics woorden",
+  "description": "6 kaarten",
+  "subject": "frans",
+  "subjectName": "Frans",
+  "chapterId": "u2",
+  "chapterTitle": "Unit 2",
+  "paragraphId": "vocabulaire-thematique-les-transports-publics-woorden",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "les transports publics (m pl)",
+      "definition": "het openbaar vervoer"
+    },
+    {
+      "id": "c-2",
+      "term": "le conducteur",
+      "definition": "de bestuurder"
+    },
+    {
+      "id": "c-3",
+      "term": "l'usager (m)",
+      "definition": "de gebruiker"
+    },
+    {
+      "id": "c-4",
+      "term": "l'heure de pointe (f)",
+      "definition": "het spitsuur"
+    },
+    {
+      "id": "c-5",
+      "term": "l'embarquement (m)",
+      "definition": "het aan boord gaan (van vliegtuig of boot)"
+    },
+    {
+      "id": "c-6",
+      "term": "décoller",
+      "definition": "opstijgen"
+    }
+  ]
+}

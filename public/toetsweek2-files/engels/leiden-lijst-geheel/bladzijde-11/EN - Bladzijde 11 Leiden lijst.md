@@ -1,0 +1,9 @@
+to make clear = duidelijk maken
+to prove = bewijzen
+to point out = wijzen op
+to illustrate = illustreren
+to give examples = voorbeelden geven
+to show = aantonen
+to emphasise = benadrukken
+to highlight = uitlichten
+to stress = benadrukken

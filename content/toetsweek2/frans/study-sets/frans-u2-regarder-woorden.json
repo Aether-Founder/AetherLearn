@@ -1,0 +1,112 @@
+{
+  "id": "frans-u2-regarder-woorden",
+  "title": "Unit 2 - Regarder woorden",
+  "description": "20 kaarten",
+  "subject": "frans",
+  "subjectName": "Frans",
+  "chapterId": "u2",
+  "chapterTitle": "Unit 2",
+  "paragraphId": "regarder-woorden",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "le cours",
+      "definition": "de les"
+    },
+    {
+      "id": "c-2",
+      "term": "déçu",
+      "definition": "teleurgesteld"
+    },
+    {
+      "id": "c-3",
+      "term": "lève-toi",
+      "definition": "sta op"
+    },
+    {
+      "id": "c-4",
+      "term": "dur",
+      "definition": "zwaar, moeilijk"
+    },
+    {
+      "id": "c-5",
+      "term": "c'est une horreur",
+      "definition": "het is verschrikkelijk"
+    },
+    {
+      "id": "c-6",
+      "term": "la victime",
+      "definition": "het slachtoffer"
+    },
+    {
+      "id": "c-7",
+      "term": "exagérer",
+      "definition": "overdrijven"
+    },
+    {
+      "id": "c-8",
+      "term": "tranquille",
+      "definition": "rustig"
+    },
+    {
+      "id": "c-9",
+      "term": "l'enregistrement (m)",
+      "definition": "de opname"
+    },
+    {
+      "id": "c-10",
+      "term": "discuter de",
+      "definition": "praten over"
+    },
+    {
+      "id": "c-11",
+      "term": "se balader",
+      "definition": "wandelen"
+    },
+    {
+      "id": "c-12",
+      "term": "d'un coup",
+      "definition": "plotseling"
+    },
+    {
+      "id": "c-13",
+      "term": "se mettre à",
+      "definition": "beginnen met"
+    },
+    {
+      "id": "c-14",
+      "term": "au secours !",
+      "definition": "help!"
+    },
+    {
+      "id": "c-15",
+      "term": "se sauver",
+      "definition": "ervandoor gaan"
+    },
+    {
+      "id": "c-16",
+      "term": "reconnu",
+      "definition": "herkend"
+    },
+    {
+      "id": "c-17",
+      "term": "aidez-nous",
+      "definition": "help ons"
+    },
+    {
+      "id": "c-18",
+      "term": "le coupable",
+      "definition": "de schuldige"
+    },
+    {
+      "id": "c-19",
+      "term": "utiliser",
+      "definition": "gebruiken"
+    },
+    {
+      "id": "c-20",
+      "term": "l'imagination (f)",
+      "definition": "de fantasie"
+    }
+  ]
+}

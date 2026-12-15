@@ -1,0 +1,42 @@
+{
+  "id": "frans-u2-vocabulaire-thematique-les-vetements-woorden",
+  "title": "Unit 2 - Vocabulaire thématique - les vêtements woorden",
+  "description": "6 kaarten",
+  "subject": "frans",
+  "subjectName": "Frans",
+  "chapterId": "u2",
+  "chapterTitle": "Unit 2",
+  "paragraphId": "vocabulaire-thematique-les-vetements-woorden",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "les baskets (f pl)",
+      "definition": "de sportschoenen"
+    },
+    {
+      "id": "c-2",
+      "term": "porter",
+      "definition": "dragen"
+    },
+    {
+      "id": "c-3",
+      "term": "le blouson",
+      "definition": "het jack"
+    },
+    {
+      "id": "c-4",
+      "term": "dessous",
+      "definition": "onder"
+    },
+    {
+      "id": "c-5",
+      "term": "bleu marine",
+      "definition": "donkerblauw"
+    },
+    {
+      "id": "c-6",
+      "term": "la capuche",
+      "definition": "de capuchon"
+    }
+  ]
+}

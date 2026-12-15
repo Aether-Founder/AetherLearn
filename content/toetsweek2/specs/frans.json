@@ -1,0 +1,96 @@
+{
+  "sourceDir": "Frans",
+  "chapters": [
+    {
+      "id": "u2",
+      "title": "Unit 2",
+      "order": 1,
+      "paragraphs": [
+        {
+          "id": "lire-zinnen",
+          "title": "Lire zinnen",
+          "files": [
+            "FA - U2 Lire zinnen.md"
+          ]
+        },
+        {
+          "id": "parler-woorden",
+          "title": "Parler woorden",
+          "files": [
+            "FA - U2 Parler woorden.md"
+          ]
+        },
+        {
+          "id": "parler-zinnen",
+          "title": "Parler zinnen",
+          "files": [
+            "FA - U2 Parler zinnen.md"
+          ]
+        },
+        {
+          "id": "regarder-woorden",
+          "title": "Regarder woorden",
+          "files": [
+            "FA - U2 Regarder woorden.md"
+          ]
+        },
+        {
+          "id": "vocabulaire-thematique-la-description-physique-woorden",
+          "title": "Vocabulaire thématique - la description physique woorden",
+          "files": [
+            "FA - U2 Vocabulaire thématique - la description physique woorden.md"
+          ]
+        },
+        {
+          "id": "vocabulaire-thematique-le-caractere-woorden",
+          "title": "Vocabulaire thématique - le caractère woorden",
+          "files": [
+            "FA - U2 Vocabulaire thématique - le caractère woorden.md"
+          ]
+        },
+        {
+          "id": "vocabulaire-thematique-les-transports-publics-woorden",
+          "title": "Vocabulaire thématique - les transports publics woorden",
+          "files": [
+            "FA - U2 Vocabulaire thématique - les transports publics woorden.md"
+          ]
+        },
+        {
+          "id": "vocabulaire-thematique-les-vetements-woorden",
+          "title": "Vocabulaire thématique - les vêtements woorden",
+          "files": [
+            "FA - U2 Vocabulaire thématique - les vêtements woorden.md"
+          ]
+        },
+        {
+          "id": "vocabulaire-thematique-a-la-police-woorden",
+          "title": "Vocabulaire thématique - à la police woorden",
+          "files": [
+            "FA - U2 Vocabulaire thématique - à la police woorden.md"
+          ]
+        },
+        {
+          "id": "ecouter-woorden",
+          "title": "Écouter woorden",
+          "files": [
+            "FA - U2 Écouter woorden.md"
+          ]
+        },
+        {
+          "id": "ecrire-woorden",
+          "title": "Écrire woorden",
+          "files": [
+            "FA - U2 Écrire woorden.md"
+          ]
+        },
+        {
+          "id": "ecrire-zinnen",
+          "title": "Écrire zinnen",
+          "files": [
+            "FA - U2 Écrire zinnen.md"
+          ]
+        }
+      ]
+    }
+  ]
+}

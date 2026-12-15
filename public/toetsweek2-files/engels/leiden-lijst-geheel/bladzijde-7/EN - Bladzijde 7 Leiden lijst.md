@@ -1,0 +1,13 @@
+in fact = feitelijk / eigenlijk
+in spite of = ondanks
+instead = in plaats daarvan
+nevertheless = toch / desalniettemin
+now = nu / tegenwoordig
+of course = natuurlijk
+on the one hand … on the other = enerzijds / anderzijds
+paradoxically = in tegenstrijd daarmee
+rather = eerder dan / in plaats van / liever
+still = toch
+sure = weliswaar
+then again = aan de andere kant
+to be fair = om eerlijk te zijn

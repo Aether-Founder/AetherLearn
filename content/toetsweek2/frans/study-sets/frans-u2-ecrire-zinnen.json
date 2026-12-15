@@ -1,0 +1,62 @@
+{
+  "id": "frans-u2-ecrire-zinnen",
+  "title": "Unit 2 - Écrire zinnen",
+  "description": "10 kaarten",
+  "subject": "frans",
+  "subjectName": "Frans",
+  "chapterId": "u2",
+  "chapterTitle": "Unit 2",
+  "paragraphId": "ecrire-zinnen",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "Het gaat om een vrouw van 30 jaar.",
+      "definition": "Il s'agit d'une femme de 30 ans."
+    },
+    {
+      "id": "c-2",
+      "term": "Zij is 1,75 m lang.",
+      "definition": "Elle mesure environ 1m75."
+    },
+    {
+      "id": "c-3",
+      "term": "Zij heeft blond / bruin / grijs / kort / lang haar.",
+      "definition": "Elle a les cheveux blonds / bruns / blancs / courts / longs."
+    },
+    {
+      "id": "c-4",
+      "term": "De man is heel mager en kaal.",
+      "definition": "L'homme est très maigre et chauve."
+    },
+    {
+      "id": "c-5",
+      "term": "Hij heeft zijn bril verloren.",
+      "definition": "Il a perdu ses lunettes."
+    },
+    {
+      "id": "c-6",
+      "term": "Hij droeg ook een donkerblauw jack en witte sportschoenen.",
+      "definition": "Il portait aussi un blouson bleu marine et des baskets blanches."
+    },
+    {
+      "id": "c-7",
+      "term": "Hij droeg een groene pet met de letters NY.",
+      "definition": "Il portait une casquette verte avec les lettres NY."
+    },
+    {
+      "id": "c-8",
+      "term": "Het gebeurde gisteravond, maandag 13 oktober, tegen 22.00 uur.",
+      "definition": "Ça s'est passé hier soir, lundi 13 octobre, vers 22h00."
+    },
+    {
+      "id": "c-9",
+      "term": "Iemand heeft een zwarte fiets in de fietsenstalling van het station gestolen.",
+      "definition": "Quelqu'un a volé un vélo noir dans le garage à vélos de la gare."
+    },
+    {
+      "id": "c-10",
+      "term": "De politie vraagt u contact op te nemen.",
+      "definition": "La police vous demande de la contacter."
+    }
+  ]
+}

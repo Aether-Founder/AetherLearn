@@ -1,0 +1,137 @@
+{
+  "id": "frans-u2-parler-woorden",
+  "title": "Unit 2 - Parler woorden",
+  "description": "25 kaarten",
+  "subject": "frans",
+  "subjectName": "Frans",
+  "chapterId": "u2",
+  "chapterTitle": "Unit 2",
+  "paragraphId": "parler-woorden",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "verdwijnen (verdwenen)",
+      "definition": "disparaître (disparu)"
+    },
+    {
+      "id": "c-2",
+      "term": "van zwart leer",
+      "definition": "en cuir noir"
+    },
+    {
+      "id": "c-3",
+      "term": "de spullen",
+      "definition": "les affaires (f pl)"
+    },
+    {
+      "id": "c-4",
+      "term": "spellen",
+      "definition": "épeler"
+    },
+    {
+      "id": "c-5",
+      "term": "stevig",
+      "definition": "robuste"
+    },
+    {
+      "id": "c-6",
+      "term": "missen",
+      "definition": "rater"
+    },
+    {
+      "id": "c-7",
+      "term": "slechts",
+      "definition": "juste"
+    },
+    {
+      "id": "c-8",
+      "term": "de zakkenroller",
+      "definition": "le pickpocket"
+    },
+    {
+      "id": "c-9",
+      "term": "de aangifte van diefstal",
+      "definition": "la déclaration de vol"
+    },
+    {
+      "id": "c-10",
+      "term": "de rits",
+      "definition": "la fermeture éclair"
+    },
+    {
+      "id": "c-11",
+      "term": "niet letten op",
+      "definition": "ne pas faire attention à"
+    },
+    {
+      "id": "c-12",
+      "term": "het fietsslot",
+      "definition": "l'antivol (m)"
+    },
+    {
+      "id": "c-13",
+      "term": "het beroep",
+      "definition": "la profession"
+    },
+    {
+      "id": "c-14",
+      "term": "snijden",
+      "definition": "couper"
+    },
+    {
+      "id": "c-15",
+      "term": "aangeven",
+      "definition": "déclarer"
+    },
+    {
+      "id": "c-16",
+      "term": "beschrijven",
+      "definition": "décrire"
+    },
+    {
+      "id": "c-17",
+      "term": "verlaten",
+      "definition": "abandonner"
+    },
+    {
+      "id": "c-18",
+      "term": "de verdwijning",
+      "definition": "la disparition"
+    },
+    {
+      "id": "c-19",
+      "term": "zich wenden tot",
+      "definition": "s'adresser à"
+    },
+    {
+      "id": "c-20",
+      "term": "vierkant",
+      "definition": "carré"
+    },
+    {
+      "id": "c-21",
+      "term": "schreeuwen",
+      "definition": "crier"
+    },
+    {
+      "id": "c-22",
+      "term": "dichterbij komen",
+      "definition": "s'approcher"
+    },
+    {
+      "id": "c-23",
+      "term": "rood en kort haar hebben",
+      "definition": "avoir les cheveux roux et courts"
+    },
+    {
+      "id": "c-24",
+      "term": "duwen",
+      "definition": "pousser"
+    },
+    {
+      "id": "c-25",
+      "term": "het treinkaartje",
+      "definition": "le billet de train"
+    }
+  ]
+}

@@ -186,11 +186,27 @@ export function ContentSidebar({ sections, pageTitle, className = "", hidden = f
             </div>
 
             <div className="ml-2 space-y-0.5 pl-3">
-              {sections.map((section) => (
+              {sections.map((section) => {
+                // Only blocks with a real sub-heading become TOC sub-items.
+                // Plain content blocks (e.g. "blk-2-content") are skipped so
+                // sections without sub-headers show no fold arrow at all.
+                const subBlocks = (section.blocks || [])
+                  .map((block) => ({
+                    block,
+                    title:
+                      block.title ||
+                      block.content?.match(/^#+\s+(.+)$/m)?.[1] ||
+                      (block.type === 'questions'
+                        ? t('content_block_assignments')
+                        : null),
+                  }))
+                  .filter((x): x is { block: SectionBlock; title: string } => Boolean(x.title));
+
+                return (
                 <div key={section.id} className="space-y-1">
                   <button
                     onClick={() => {
-                      toggleSection(section.id);
+                      if (subBlocks.length > 0) toggleSection(section.id);
                       scrollToSection(section.id);
                     }}
                     className={`w-full text-left px-2 py-1.5 rounded text-[12px] font-medium transition-colors hover:bg-secondary/50 flex items-center gap-2 ${
@@ -199,35 +215,33 @@ export function ContentSidebar({ sections, pageTitle, className = "", hidden = f
                         : 'text-muted-foreground'
                     }`}
                   >
-                    <ChevronRight
-                      className={`w-4 h-4 transition-transform ${
-                        expandedSections.has(section.id) ? 'rotate-90' : ''
-                      }`}
-                    />
+                    {subBlocks.length > 0 && (
+                      <ChevronRight
+                        className={`w-4 h-4 transition-transform ${
+                          expandedSections.has(section.id) ? 'rotate-90' : ''
+                        }`}
+                      />
+                    )}
                     <span className="inline">{getSectionTitle(section)}</span>
                   </button>
-                  {expandedSections.has(section.id) &&
-                    section.blocks?.map((block) => {
-                      const title =
-                        block.title ||
-                        block.content?.match(/^#+\s+(.+)$/m)?.[1] ||
-                        (block.type === 'questions' ? t('content_block_assignments') : block.id);
-                      return (
-                        <button
-                          key={block.id}
-                          onClick={() => scrollToSection(block.id)}
-                          className={`w-full text-left px-4 py-1 rounded text-[11px] transition-colors hover:bg-secondary/50 ml-6 ${
-                            activeSection === block.id
-                              ? 'bg-secondary/50 text-foreground'
-                              : 'text-muted-foreground'
-                          }`}
-                        >
-                          <span className="inline">{title}</span>
-                        </button>
-                      );
-                    })}
+                  {subBlocks.length > 0 &&
+                    expandedSections.has(section.id) &&
+                    subBlocks.map(({ block, title }) => (
+                      <button
+                        key={block.id}
+                        onClick={() => scrollToSection(block.id)}
+                        className={`w-full text-left px-4 py-1 rounded text-[11px] transition-colors hover:bg-secondary/50 ml-6 ${
+                          activeSection === block.id
+                            ? 'bg-secondary/50 text-foreground'
+                            : 'text-muted-foreground'
+                        }`}
+                      >
+                        <span className="inline">{title}</span>
+                      </button>
+                    ))}
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </nav>

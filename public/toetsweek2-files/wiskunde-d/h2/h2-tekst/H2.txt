@@ -1,0 +1,451 @@
+**Paragraaf 2.2 Recursieve formules**
+
+**Opgave 19**
+Thomas heeft op 1 januari 2015 bij de bank 10 000 euro geleend. Hij betaalt 5% rente per jaar. Met ingang van 1 januari 2016 betaalt hij telkens op 1 januari 700 euro van zijn schuld terug. Op 1 januari 2016 heeft hij zo een restschuld van 9800 euro.
+a) Licht dit toe met een berekening.
+b) Laat met een berekening zien dat op 1 januari 2017 zijn restschuld 9590 euro bedraagt.
+c) Vul de tabel verder in. Rond af op centen.
+| datum | 1-1-2015 | 1-1-2016 | 1-1-2017 | 1-1-2018 | 1-1-2019 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| restschuld | 10 000 | 9800 | 9590 | | |
+
+**Opgave 20**
+Gegeven is de recursieve formule \(u_n = 0,9u_{n-1} + 50\) met \(u_0 = 200\).
+a) Bereken de zevende en de achtste term van de rij. Rond af op twee decimalen.
+b) Vanaf de hoeveelste term is \(u_n > 400\)?
+
+**Opgave 21**
+Gegeven is de recursieve formule \(u_n = 10 + 20\sqrt{u_{n-1}}\) met \(u_0 = 50\).
+a) Bereken de vierde en de vijfde term van de rij. Rond af op twee decimalen.
+b) Vanaf de hoeveelste term is \(u_n > 419,5\)?
+c) Is er een term waarvoor \(u_n > 420\)? Licht toe.
+
+**Opgave 22**
+Gegeven is de recursieve formule \(u_n = u_{n-1} + \frac{u_{n-1}}{1 + u_{n-1}}\) met \(u_0 = 25\).
+a) Bereken in twee decimalen nauwkeurig de zevende en de achtste term van de rij.
+b) Vanaf de hoeveelste term is \(u_n > 35\)?
+c) Vanaf welke \(n\) is \(u_n - u_{n-1} > 0,975\)?
+
+**Opgave 23**
+Stel van de volgende rijen de recursieve formule op. Vergeet de startwaarde niet.
+a) 100, 110, 120, 130, 140, ...
+b) 200, 180, 160, 140, 120, ...
+c) 1000, 1200, 1440, 1728, 2073,6, ...
+d) 2000, 1200, 720, 432, 259,2, ...
+
+**Opgave 24**
+a) Hoeveel positieve termen heeft de rij 800, 727, 654, 581, 508, ...?
+b) Gegeven is de rij 1024, 768, 576, 432, 324, ... Hoeveel termen van de rij zijn groter dan 10?
+
+**Opgave 25**
+Gegeven is de getallenrij 1, 1, 2, 3, 5, 8, 13, 21, 34, ...
+a) Wat is de volgende term van de rij?
+b) Waarom lukt het niet deze rij door te rekenen op het basisscherm van de GR?
+
+**Opgave 26**
+Gegeven is de recursieve formule \(u_n = 0,5u_{n-1} + n^2\) met \(u_0 = 100\).
+a) Welke term is de kleinste term van deze rij?
+b) Bereken in twee decimalen nauwkeurig de achtste term van de rij.
+c) Vanaf de hoeveelste term is \(u_n > 500\)?
+
+**Opgave 27**
+Gegeven is de recursieve formule \(u_n = 2u_{n-1} + u_{n-2}\) met \(u_0 = 2\) en \(u_1 = 3\).
+a) Bereken de eerste zes termen van de rij.
+b) Vanaf de hoeveelste term is \(u_n\) meer dan 1 miljoen?
+
+**Opgave 28**
+De rijen \(u_n\) en \(v_n\) zijn gegeven door \(u_n = u_{n-1} + 5n\) met \(u_0 = 100\) en \(v_n = v_{n-1} + n^2\) met \(v_0 = 10\).
+a) Vanaf welke \(n\) is \(v_n > u_n\)?
+b) Vanaf welke \(n\) is \(v_n - u_n > 1000\)?
+c) Bereken \(v_n - u_n\) in het geval \(u_n = 1600\).
+
+**Opgave 29**
+Frans zet op 1 januari 2015 een bedrag van €1000 op de bank tegen een vaste rente van 3% per jaar. Met ingang van 1 januari 2016 neemt hij jaarlijks op 1 januari €100 op.
+Bij deze situatie hoort een van de volgende recursieve formules.
+- \(u_n = u_{n-1} - 100\) met \(u_0 = 1000\)
+- \(u_n = 1,03u_{n-1}\) met \(u_0 = 1000\)
+- \(u_n = 1,03u_{n-1} - 100\) met \(u_0 = 1000\)
+a) Zoek de juiste formule.
+b) Onderzoek met de GR op welke datum het saldo voor het eerst ontoereikend is om €100 op te nemen.
+*(Plaatje: Een strip met twee personen. Persoon 1: "Heb jij die 1000 euro nog die je een jaar geleden op de bank hebt gezet?" Persoon 2: "Ja en die zijn 1030 euro geworden!!")*
+
+**Opgave 30**
+In een natuurgebied op de Veluwe leeft op 1 juli 2015 een populatie van 275 Schotse hooglanders. De populatie groeit jaarlijks met 8%. Natuurbeheer maakt zich zorgen over de omvang van de populatie. Besloten wordt ingaande 1 juli 2016 jaarlijks 30 exemplaren naar een ander gebied te verplaatsen.
+a) Stel de recursieve formule op van het aantal Schotse hooglanders \(H_n\).
+b) In welk jaar zijn er op 1 juli voor het eerst minder dan 150 Schotse hooglanders in het natuurgebied?
+c) Hoeveel Schotse hooglanders moeten jaarlijks ingaande 1 juli 2016 verplaatst worden om de populatie op peil te houden?
+
+**Opgave 31**
+Op 1 januari 2015 heeft Eva €17 500 op een spaarrekening gezet. Ze krijgt elk jaar 3,5% rente. Ze neemt elk jaar op 1 januari €500 op van deze rekening. Ze begint hiermee op 1 januari 2016.
+a) Stel de recursieve formule op van het bedrag \(B_n\) op de spaarrekening van Eva.
+b) Welk bedrag staat op 1 januari 2026, direct na het opnemen van de €500, op haar rekening?
+c) Op 1 januari van welk jaar heeft Eva voor het eerst meer dan €20 000 op haar spaarrekening staan?
+d) Welk bedrag kan Eva vanaf 1 januari 2016 jaarlijks opnemen opdat het saldo direct na het opnemen elk jaar hetzelfde is?
+
+**Opgave 32**
+Zie het voorbeeld met de uitwerking van de TI. Waarom is het niet nodig om bij \(u(n\text{Min})\) iets in te vullen, en waarom is dit wel nodig bij \(v(n\text{Min})\)?
+
+---
+
+**Paragraaf 2.3 Rekenkundige rijen**
+
+**Opgave 33**
+Gegeven is de rij \(u_n = n^2 - 2n + 1\).
+a) Bereken \(\sum_{k=0}^{15} u_k\).
+b) Vanaf welke \(n\) is \(\sum_{k=0}^{n} u_k > 2500\)?
+
+**Opgave 34**
+Gegeven is de rij \(u_n = 2u_{n-1} - 5\) met \(u_0 = 10\).
+a) Bereken \(\sum_{k=0}^{8} u_k\).
+b) Vanaf welke \(n\) is \(\sum_{k=0}^{n} u_k > 25 000\)?
+
+**Opgave 35**
+Bereken.
+a) \(\sum_{k=0}^{20} (k^2 + 1)\)
+b) \(\sum_{k=0}^{20} (k + 1)^2\)
+c) \(\sum_{k=2}^{15} (k^2 - 2k)\)
+d) \(\sum_{k=6}^{30} (\frac{1}{2}k^2 - 4)\)
+
+**Opgave 36**
+Bereken in twee decimalen nauwkeurig.
+a) \(\sum_{k=0}^{10} \frac{1}{k+1}\)
+b) \(\sum_{k=0}^{15} \frac{k}{k^2+1}\)
+c) \(\sum_{k=5}^{20} \sqrt{k^3+1}\)
+d) \(\sum_{k=1}^{10} 50 \cdot (\frac{1}{2})^k\)
+
+**Opgave 37**
+Schrijf met de sigmanotatie en bereken. Rond zo nodig af op twee decimalen.
+a) \(1 + 5 + 9 + 13 + 17 + 21 + ... + 101\)
+b) \(\frac{1}{2} + \frac{2}{3} + \frac{3}{4} + \frac{4}{5} + \frac{5}{6} + ... + \frac{15}{16}\)
+c) \(2 + 3 + 6 + 11 + 18 + 27 + 38 + ... + 402\)
+d) \(768 + 384 + 192 + 96 + ... + 3\)
+
+**Opgave 38**
+Op 12 juni 2005 is in het Noord-Hollandse dorp Limmen het wereldrecord bierkratten stapelen verbeterd. Bij dit record werden in totaal 63 365 kratten gestapeld. Dat waren er 9370 meer dan bij het oude record. De bovenste laag bestond uit één krat, de laag daaronder bestond uit vier kratten, laag drie bestond uit negen kratten, enzovoort.
+*(Plaatje: Strip van twee personen bij een piramide van kratten. Persoon 1: "O, heel goed... Ja, die kunnen nog daarboven!")*
+Bij deze situatie hoort de vergelijking \(\sum_{k=1}^{n} k^2 = 63 365\).
+a) Licht dit toe en bereken \(n\). Wat betekent het antwoord?
+De gebruikte kratten hebben een lengte van 40 cm, een breedte van 30 cm en een hoogte van 25 cm. In een krat gaan 24 flesjes, elk met een inhoud van 33 cL.
+b) Hoe hoog was de stapel in Limmen? En hoeveel m² was het grondvlak van het bouwwerk?
+c) Hoeveel liter bier gaat er in totaal in de flesjes die in de kratten passen?
+In juni 2011 heeft Limmen het wereldrecord bierkratten stapelen moeten afstaan aan het Noord-Duitse plaatsje Satow, waar in totaal 105995 kratten werden gebruikt. Het stapelproces was anders dan in Limmen: in Satow bestond de bovenste laag uit één krat, de laag daaronder uit negen kratten, laag drie bestond uit vijfentwintig kratten, enzovoort.
+d) Welke vergelijking hoort bij deze situatie?
+e) Hoe hoog was de stapel in Satow? En hoeveel m² was het grondvlak van het bouwwerk? Gebruik dat de kratten in Satow een lengte van 40 cm hadden, terwijl de breedte en hoogte beide 30 cm waren.
+
+**Opgave 39**
+Gegeven is de recursieve formule \(u_n = u_{n-1} + 6\) met \(u_0 = 20\).
+a) Schrijf de eerste 5 termen van de rij op.
+De rij is ook te noteren met de directe formule \(u_n = a + bn\).
+b) Geef \(a\) en \(b\).
+c) Gebruik de directe formule van vraag b om \(u_{25}\) te berekenen.
+
+**Opgave 40**
+Gegeven is de rij 13, 18, 23, 28, 33, ...
+a) Waarom is dit een rekenkundige rij?
+b) Stel de recursieve en de directe formule van de rij op.
+c) Bereken de 50e term van de rij.
+d) De hoeveelste term van de rij is gelijk aan 633?
+
+**Opgave 41**
+Gegeven is de rij \(u_n = u_{n-1} - 7\) met \(u_0 = 1023\).
+a) De hoeveelste term van de rij is gelijk aan 246?
+b) Hoeveel positieve termen heeft de rij?
+
+**Opgave 42**
+Van de rekenkundige rijen \(v_n\) en \(u_n\) is gegeven \(u_5 = 85\), \(u_8 = 124\), \(v_5 = 440\) en \(v_8 = 404\).
+Bereken vanaf welke \(n\) geldt \(v_n < u_n\).
+
+**Opgave 43**
+De manier waarop de zevenjarige Gauss de getallen 1 tot en met 100 optelde komt op het volgende neer.
+1 + 2 + 3 + ... + 99 + 100  *(De getallen van klein naar groot.)*
+100 + 99 + ... + 3 + 2 + 1  *(De getallen van groot naar klein.)*
+101 + 101 + 101 + ... + 101 + 101 + *(Optellen geeft 100 keer het getal 101.)*
+a) Licht toe dat \(1 + 2 + 3 + ... + 99 + 100 = \frac{1}{2} \cdot 100 \cdot 101\).
+b) Bereken \(1 + 2 + 3 + 4 + ... + 49 + 50\) op de manier van Gauss.
+
+**Opgave 44**
+Bereken.
+a) \(\sum_{k=0}^{50} (3k + 4)\)
+b) \(\sum_{k=0}^{40} (100 - 2k)\)
+c) \(\sum_{k=5}^{30} (6k - 12)\)
+d) \(\sum_{k=12}^{36} (150 - 3k)\)
+
+**Opgave 45**
+a) Bereken \(12 + 16 + 20 + 24 + ... + 152\).
+b) Bereken de som van de positieve termen van de rij 100, 97, 94, 91, 88, ...
+c) Bereken de som van de eerste 25 termen van de rij \(u_n = u_{n-1} + 7\) met \(u_0 = 18\).
+
+**Opgave 46**
+Bij het langebaanschaatsen wordt de 10 km gereden in 25 rondjes van 400 meter.
+a) Bob begint met een rondje van 28,62 seconden. Vervolgens rijdt hij elke ronde 0,15 seconde langzamer dan de voorafgaande ronde. Bereken zijn eindtijd.
+b) Sven begint met een rondje van 31,76 seconden. Vervolgens rijdt hij elke ronde 0,12 seconde sneller dan de voorafgaande ronde. Bereken de eindtijd van Sven.
+
+**Opgave 47**
+Van een rekenkundige rij is de eerste term 20 en is de som van de eerste 30 termen gelijk aan 2340. Hieruit volgt de vergelijking \(15(40 + 29v) = 2340\), waarin \(v\) het constante verschil van de rij is.
+a) Licht de vergelijking toe.
+b) Bereken \(v\).
+c) Bereken de som van de eerste 50 termen van de rij.
+
+**Opgave 48**
+Een skiër gaat met toenemende snelheid een helling af. De afstanden die hij elke volgende seconde aflegt, vormen een rekenkundige rij. In de eerste seconde legt hij 4 meter af. Na twaalf seconden heeft hij in totaal 147 meter afgelegd. Hoeveel meter heeft hij na acht seconden afgelegd?
+
+**Opgave 49**
+Van de rekenkundige rij \(u_n\) is gegeven \(\sum_{k=5}^{14} u_k = 535\) en \(\sum_{k=20}^{24} u_k = 580\).
+Bereken \(\sum_{k=0}^{10} u_k\).
+
+**Opgave 50**
+Je kunt bij de rekenkundige rij \(u_n = 7n + 1\) de directe formule opstellen van \(\sum_{k=0}^{n} u_k\). Je krijgt \(\sum_{k=0}^{n} u_k = 3\frac{1}{2}n^2 + 4\frac{1}{2}n + 1\).
+a) Toon aan dat deze formule juist is.
+b) Vanaf welke \(n\) is \(\sum_{k=0}^{n} u_k > 1000\)?
+
+**Opgave 51**
+Gegeven is de rij \(u_n = 4n + 12\).
+a) Stel de directe formule op van \(\sum_{k=0}^{n} u_k\).
+b) Vanaf welke \(n\) is \(\sum_{k=0}^{n} u_k > 500\)?
+
+**Opgave 52**
+Van een rekenkundige rij met beginterm \(u_0\) is \(u_{12} = 26\) en \(u_{20} = 38\).
+a) Bereken de som van de eerste 20 termen.
+b) Vanaf welke \(n\) is \(\sum_{k=0}^{n} u_k > 1200\)?
+
+**Opgave 53**
+De opgaven 50b, 51b en 52b lijken erg op opgave 33b. Licht toe dat de aanpak met de directe formule van de somrij niet werkt bij opgave 33b.
+
+**Opgave 54**
+Victor heeft een nieuwe baan. Hij begint in december 2015 met een maandsalaris van 2500 euro. In zijn contract staat dat dit bedrag elke maand met 12 euro wordt verhoogd.
+a) In welke maand van welk jaar is zijn maandsalaris 2800 euro?
+b) Hoeveel euro is zijn totale salaris in de periode tot en met december 2018?
+c) In welke maand van welk jaar overtreft het totale salaris voor het eerst de één miljoen euro?
+
+**Opgave 55**
+Elise is in training voor de Zevenheuvelenloop. Eén keer per week gaat ze trainen. Ze houdt het volgende trainingsschema aan.
+De eerste week legt ze een afstand van 5 km af, dus \(u_0 = 5\).
+Elke week loopt ze 200 meter meer dan de week ervoor.
+Zo ontstaat de rij \(u_n\) van de per week gelopen afstand in km.
+a) Na hoeveel weken traint ze voor het eerst meer dan 10 km in een week?
+b) Na hoeveel weken overtreft de totale door Elise afgelegde afstand voor het eerst de 250 km?
+
+**Opgave 56**
+Uit een vliegtuig valt een voorwerp. De eerste seconde is de valafstand 4,9 meter, de tweede seconde valt het voorwerp 14,7 meter, de derde seconde 24,5 meter, enzovoort. De valafstanden per seconde vormen een rekenkundige rij \(u_n\).
+a) Hoeveel meter is het voorwerp in de eerste zes seconden gevallen?
+b) Het vliegtuig vliegt op een hoogte van 1960 meter. Na hoeveel seconden treft het voorwerp de grond?
+
+**Opgave 57**
+Bij elke rij kun je een verschilrij maken. De verschilrij van de rij \(u_n\) geven we aan met \(\Delta u_n\) en er geldt \(\Delta u_n = u_{n+1} - u_n\).
+Toon aan dat de verschilrij van de kwadratische rij \(u_n = an^2 + bn + c\) een rekenkundige rij is.
+
+---
+
+**Paragraaf 2.4 Meetkundige rijen**
+
+**Opgave 58**
+Gegeven is de recursieve formule \(u_n = 1,5 \cdot u_{n-1}\) met \(u_0 = 400\).
+a) Schrijf de eerste vijf termen van de rij op.
+De rij is ook te noteren in de vorm \(u_n = a \cdot b^n\).
+b) Welke getallen zijn \(a\) en \(b\)?
+
+**Opgave 59**
+Gegeven is de rij 1250, 1500, 1800, 2160, 2592, ...
+a) Waarom is dit een meetkundige rij?
+b) Stel de recursieve formule en de directe formule op van de rij.
+c) Vanaf de hoeveelste term zijn de termen groter dan 15 000?
+
+**Opgave 60**
+Van een meetkundige rij is \(u_3 = 54\) en \(u_{10} = 118098\).
+Stel de directe formule van \(u_n\) op.
+
+**Opgave 61**
+Van een rij is \(u_3 = 16\) en \(u_8 = 16384\).
+a) Neem aan dat \(u_n\) een rekenkundige rij is. Stel de directe formule van \(u_n\) op.
+b) Neem aan dat \(u_n\) een meetkundige rij is. Stel de directe formule van \(u_n\) op.
+
+**Opgave 62**
+Met wat voor soort groei heeft een meetkundige rij te maken? En een rekenkundige rij?
+
+**Opgave 63**
+Gegeven is het vierkant \(ABCD\) met zijde 12 cm. In het vierkant wordt een kleiner vierkant \(PQRS\) getekend zo, dat \(AP = BQ = CR = DS = \frac{1}{3}AB\). Op dezelfde manier wordt in vierkant \(PQRS\) een kleiner vierkant \(KLMN\) getekend. Dus \(PK = \frac{1}{3}PQ\). Zie figuur 2.7. Dit proces wordt voortdurend herhaald. De lengten van de zijden van de opeenvolgende vierkanten vormen de meetkundige rij \(u_n\) met \(r = \frac{\sqrt{80}}{12}\). Hierbij hoort \(n = 0\) bij vierkant \(ABCD\).
+*(Figuur 2.7 toont een groot vierkant ABCD met daarin een gedraaid vierkant PQRS, en daarin weer een kleiner vierkant, etc. Punten zijn gemarkeerd.)*
+a) Toon aan dat de genoemde factor \(\frac{\sqrt{80}}{12}\) juist is.
+b) Stel de directe formule op van de rij \(u_n\).
+c) Van hoeveel van deze vierkanten zijn de zijden langer dan 1 cm?
+d) De oppervlakten van de vierkanten vormen de rij \(v_n\). Stel de directe formule op van de rij \(v_n\).
+e) Van hoeveel van deze vierkanten is de oppervlakte meer dan 1 mm²?
+
+**Opgave 64**
+Gegeven is de meetkundige rij \(u_n = 15 \cdot 3^n\). We vragen ons af wat de som \(S_{10}\) van de eerste 11 termen is.
+\(S_{10} = 15 + 45 + 135 + ... + 295245 + 885735\).
+We vermenigvuldigen \(S_{10}\) met de factor van de meetkundige rij, dus met 3. Je krijgt
+\(3 \cdot S_{10} = 45 + 135 + ... + 295245 + 885735 + 2657205\)
+\(-2 \cdot S_{10} = 15 + 0 + 0 + ... + 0 + 0 - 2657205\)
+Bereken \(S_{10}\).
+
+**Opgave 65**
+In de theorie op bladzijde 81 is de formule \(S_n = \frac{u_0 - u_{n+1}}{1 - r}\) voor de som van de eerste \(n+1\) termen van meetkundige rij \(u_n = u_0 \cdot r^n\) voor het algemene geval afgeleid. Op bladzijde 74 is de formule \(S_n = \frac{1}{2}(n+1)(u_0 + u_n)\) slechts aangetoond voor de som \(S_{28}\) bij de rekenkundige rij \(u_n = 3n + 1\). Leid ook de formule \(S_n = \frac{1}{2}(n+1)(u_0 + u_n)\) af voor het algemene geval.
+
+**Opgave 66**
+a) Bereken de som van de eerste twaalf termen van de rij \(u_n = 0,001 \cdot 2^n\) met beginterm \(u_0\).
+b) Bereken \(\sum_{k=0}^{20} 100 \cdot 0,8^k\) in twee decimalen nauwkeurig.
+c) Bereken \(\sum_{k=5}^{18} 200 \cdot 1,1^k\) in gehele nauwkeurig.
+d) Gegeven is de rij \(u_n = 0,75 \cdot u_{n-1}\) met \(u_0 = 600\). Bereken in één decimaal nauwkeurig de som van de eerste vijftien termen van de rij.
+
+**Opgave 67**
+Bereken in drie decimalen nauwkeurig.
+a) \(2000 + 3000 + 4500 + 6750 + ... + 34171,875\)
+b) \(1,06 + 1,06^2 + 1,06^3 + 1,06^4 + ... + 1,06^{12}\)
+c) \(1 + 1,5 + 1,5^2 + 1,5^3 + ... + 1,5^{20}\)
+d) \(1,2 - 1,2^2 + 1,2^3 - 1,2^4 + ... - 1,2^{24}\)
+
+**Opgave 68**
+De Coca-Cola Company had in 1995 een omzet van 11,3 miljard dollar. Sindsdien nam de omzet per jaar met 7,4% toe. Bereken de totale omzet in de periode van 1995 tot en met 2015.
+
+**Opgave 69**
+Jan heeft een kamerplant gekocht. De plant is dan 18 cm hoog. De eerste week groeit de plant 5,2 cm. Elke volgende week is de toename van de hoogte 80% van de toename van de voorafgaande week.
+a) Hoeveel mm is de plant in de achtste week gegroeid?
+b) Hoeveel mm is de plant in de eerste acht weken in totaal gegroeid?
+c) Bereken in mm nauwkeurig de hoogte van de plant na tien weken.
+
+**Opgave 70**
+Gegeven is de rij \(u_n = 18 \cdot 0,4^n\).
+a) Toon aan dat \(\sum_{k=0}^{n} u_k = 30 - 12 \cdot 0,4^n\).
+b) Vanaf welke \(n\) is \(\sum_{k=0}^{n} u_k > 29,99\)?
+
+**Opgave 71**
+Gegeven is de rij \(u_n = 10000 \cdot 0,6^n\).
+a) De formule van \(\sum_{k=0}^{n} u_k\) is van de vorm \(\sum_{k=0}^{n} u_k = a + b \cdot c^n\). Bereken \(a, b\) en \(c\).
+b) Vanaf welke \(n\) is \(\sum_{k=0}^{n} u_k > 24999\)?
+
+**Opgave 72**
+Een atleet is in training voor de marathon van New York. Eén keer per week doet hij een duurloop. Hij kiest hierbij het volgende trainingsprogramma.
+- Begin met een duurloop van 20 km, dus \(u_0 = 20\).
+- Verhoog elke week de af te leggen afstand met 10%, dus \(u_1 = 22\).
+a) Stel de directe formule op van \(u_n\).
+b) Onderzoek bij de hoeveelste duurloop hij voor het eerst meer dan 42 km aflegt. Hoeveel km heeft hij dan in totaal in zijn duurlopen afgelegd?
+c) Schrijf de totale afstand \(T\) in km van de duurlopen in de vorm \(T = a + b \cdot c^n\) en bereken na hoeveel duurlopen hij voor het eerst in totaal meer dan 400 km heeft afgelegd.
+
+**Opgave 73**
+Gegeven zijn de rijen \(u_n\): 100, 115, 130, 145, 160, ... en \(v_n\): 10, 15, 22,5, 33,75, 50,625, ...
+Er geldt \(S_n = \sum_{k=0}^{n} u_k\) en \(T_n = \sum_{k=0}^{n} v_k\).
+a) Druk \(S_n\) en \(T_n\) uit in \(n\).
+b) Vanaf welke \(n\) is \(T_n > S_n\)?
+
+**Opgave 74**
+Bij elke rij kun je een verschilrij maken. De verschilrij van de rij \(u_n\) geven we aan met \(\Delta u_n\) en er geldt \(\Delta u_n = u_{n+1} - u_n\).
+Toon aan dat de verschilrij van een meetkundige rij weer een meetkundige rij is.
+
+**Opgave 75**
+Bereken.
+a) \(400 + 300 + 225 + 168,75 + 126,5625 + ...\)
+b) \(1 - \frac{1}{2} + \frac{1}{4} - \frac{1}{8} + \frac{1}{16} - \frac{1}{32} + ...\)
+c) de som van de meetkundige rij \(u_n = 40 \cdot 0,9^n\)
+d) de som van de meetkundige rij \(u_n = 500 \cdot (\frac{2}{3})^n\)
+
+**Opgave 76**
+Floris gebruikt de formule \(S = \frac{u_0}{1 - r}\) om \(3 + 6 + 12 + 24 + 48 + ...\) te berekenen. Geef commentaar.
+
+**Opgave 77**
+Een heimachine slaat een betonnen paal in de grond. Bij de eerste klap gaat de paal 200 cm de grond in. Bij elke volgende klap gaat de paal 20% minder ver de grond in dan bij de voorgaande klap. Hoe ver kan de heimachine de paal maximaal de grond in slaan?
+
+**Opgave 78**
+Peter laat een bal vallen van 135 cm hoogte. De bal komt bij het stuiteren telkens terug tot 70% van de vorige hoogte. Hoeveel cm heeft de bal in totaal afgelegd als hij is uitgestuiterd?
+
+**Opgave 79**
+Bungeejumpen is een sport voor waaghalzen. Je springt van een brug af aan een lang elastiek. Juist voordat je het wateroppervlak bereikt, is het elastiek maximaal uitgerekt, waarna je weer terugveert. Vervolgens val je weer naar beneden, enzovoort. Ga ervan uit dat het elastiek bij de eerste val 40 meter uitrekt. Neem verder aan dat je bij het terugveren telkens een afstand van 40% van de vorige val overbrugt en dat je bij het opnieuw vallen 75% van de zojuist teruggeveerde afstand overbrugt. Bereken hoeveel meter de bungeejumper in totaal aflegt.
+
+**Opgave 80**
+Gegeven is de stapel van 8 kubussen in figuur 2.8. De ribbe van de onderste kubus is 6 cm. Vier hoekpunten van de tweede kubus vallen samen met de middens van de onderste kubus. Enzovoort. De ribben van de opeenvolgende kubussen vormen een meetkundige rij.
+*(Figuur 2.8 toont een piramide van 8 gekleurde kubussen op elkaar. De onderste is blauw en het grootst, daarna geel, rood, groen, etc.)*
+a) Bereken in mm nauwkeurig de hoogte van de stapel in de figuur.
+Hoe ver je ook doorgaat met stapelen, de hoogte van de gehele stapel komt niet boven een grenswaarde.
+b) Bereken deze grenswaarde in mm nauwkeurig.
+c) De totale inhoud van de stapel kubussen heeft ook een grenswaarde. Bereken deze grenswaarde in mm³ nauwkeurig.
+
+---
+
+**Diagnostische toets**
+
+*Paragraaf 2.1 Het binomium van Newton*
+
+**Opgave 1**
+Op hoeveel manieren kun je in figuur 2.9 het woord TOETS lezen?
+*(Figuur 2.9 toont een driehoek van blokjes met letters erin. Bovenaan staat T, daaronder O O, daaronder E E E, dan T T T T, dan S S S S S. Je kunt van boven naar beneden lezen.)*
+
+**Opgave 2**
+Bekijk de herleiding van \((2a - b)^{14}\).
+a) Hoeveel termen heeft de herleiding?
+b) Bereken de vijfde en de dertiende term van de herleiding.
+
+**Opgave 3**
+Bereken de coëfficiënt van \(a^8\) in de herleiding van
+a) \((a^2 - 1)^{10}\)
+b) \((\frac{1}{2}a^2 + 4)^{10}\)
+
+**Opgave 4**
+Bereken de coëfficiënt van \(p^4q^3r^2\) in de herleiding van
+a) \((p + q - r)^9\)
+b) \((2p - q + 5r)^9\)
+
+*Paragraaf 2.2 Recursieve formules*
+
+**Opgave 5**
+Gegeven zijn de rijen \(u_n = 1\frac{1}{2}u_{n-1} + n \cdot \sqrt{n}\) met \(u_0 = 8\) en \(v_n = \frac{v_{n-1}}{n} + n^3\) met \(v_0 = 0\).
+a) Bereken van beide rijen de vierde en de negende term.
+b) Voor welke waarden van \(n\) is \(u_n < v_n\)?
+c) Vanaf welke \(n\) is \(u_n - v_n > 2000\)?
+
+**Opgave 6**
+Vincent heeft op 1 januari 2015 van zijn vader 6000 euro geleend. Hij betaalt 4,5% rente per jaar en lost vanaf 1 januari 2016 ieder jaar 500 euro af.
+a) Stel een recursieve formule op voor zijn restschuld.
+b) Bereken de restschuld als hij 6000 euro heeft betaald.
+c) Hoeveel moet hij in totaal terugbetalen?
+
+**Opgave 7**
+Gegeven is de rij \(u_n = \frac{1}{2}n^2 + 4n + 3\).
+a) Bereken \(\sum_{k=5}^{25} u_k\).
+b) Vanaf welke \(n\) is \(\sum_{k=0}^{n} u_k > 2000\)?
+
+*Paragraaf 2.3 Rekenkundige rijen*
+
+**Opgave 8**
+Gegeven is de rij 25, 32, 39, 46, 53, ...
+a) Geef de recursieve en de directe formule van de rij.
+b) De hoeveelste term van de rij is 130?
+
+**Opgave 9**
+Bereken.
+a) \(18 + 30 + 42 + 54 + ... + 150\)
+b) \(180 + 172 + 164 + 156 + ... + 100\)
+
+**Opgave 10**
+Gegeven is de rij \(u_n = 8n - 5\).
+a) Bereken de som van de eerste dertig termen.
+b) Bereken \(\sum_{k=10}^{25} u_k\).
+c) \(\sum_{k=0}^{n} u_k = an^2 + bn + c\). Bereken \(a, b\) en \(c\).
+d) Vanaf welke \(n\) is \(\sum_{k=0}^{n} u_k > 5000\)?
+
+**Opgave 11**
+Op 1 januari 2015 begint mevrouw Andriesse met een nieuwe baan. Haar bruto maandsalaris is dan €2750. In haar contract staat dat dit bedrag maandelijks met €10 wordt verhoogd.
+a) Hoeveel is het salaris van mevrouw Andriesse in januari 2025?
+b) Hoeveel salaris heeft zij tot en met december 2024 ontvangen?
+c) Vanaf welke maand van welk jaar heeft zij in totaal meer dan een half miljoen euro aan salaris ontvangen?
+
+*Paragraaf 2.4 Meetkundige rijen*
+
+**Opgave 12**
+Gegeven is de rij \(u_n\): 800, 1000, 1250, 1562,5, 1953,125, ...
+a) Geef een recursieve en een directe formule van de rij.
+b) Vanaf de hoeveelste term is \(u_n > 20 000\)?
+
+**Opgave 13**
+Gegeven is de meetkundige rij \(u_n = 100 \cdot 1,08^n\).
+a) Bereken \(\sum_{k=0}^{10} u_k\).
+b) Bereken in twee decimalen nauwkeurig de som van de eerste vijftien termen.
+
+**Opgave 14**
+a) Bereken \(5 + 20 + 80 + 320 + 1280 + ... + 1310720\).
+b) Bereken in drie decimalen nauwkeurig \(1,15 + 1,15^2 + 1,15^3 + ... + 1,15^{20}\).
+
+**Opgave 15**
+Roos blaast een ballon op. Na de eerste keer blazen zit er 500 cm³ lucht in de ballon. Bij elke volgende keer blazen is de hoeveelheid lucht die Roos in de ballon blaast 75% van de vorige keer.
+a) Hoeveel lucht blaast Roos in de ballon bij de vierde keer blazen?
+b) De hoeveelheid lucht die Roos per keer in de ballon blaast zijn termen van de rij \(u_n\). Er geldt \(\sum_{k=0}^{n} u_k = a + b \cdot c^n\). Bereken \(a, b\) en \(c\).
+c) Na hoeveel keer blazen zit er voor het eerst meer dan 1700 cm³ in de ballon?

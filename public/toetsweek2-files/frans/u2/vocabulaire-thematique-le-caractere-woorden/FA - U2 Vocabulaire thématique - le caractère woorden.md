@@ -1,0 +1,10 @@
+doux, douce = zacht
+honnête = eerlijk
+sympathique = aardig
+généreux, généreuse = gul
+franc, franche = openhartig
+lâche = laf
+méchant = gemeen
+patient = geduldig
+hésitant = aarzelend
+courageux, courageuse = moedig

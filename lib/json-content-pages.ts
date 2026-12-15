@@ -105,7 +105,7 @@ export function getLocalContentForSubject(subjectName: string): Array<{ id: stri
     const files = fs.readdirSync(subjectPath);
 
     return files
-      .filter(file => file.endsWith('.json'))
+      .filter(file => file.endsWith('.json') && file !== 'subject.json')
       .map(file => {
         const filePath = path.join('subjects', matchingFolder.name, file);
         const id = file.replace('.json', '');

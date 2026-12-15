@@ -1,0 +1,57 @@
+{
+  "id": "engels-leiden-lijst-geheel-bladzijde-11",
+  "title": "Leiden lijst (geheel) - Bladzijde 11",
+  "description": "9 kaarten",
+  "subject": "engels",
+  "subjectName": "Engels",
+  "chapterId": "leiden-lijst-geheel",
+  "chapterTitle": "Leiden lijst (geheel)",
+  "paragraphId": "bladzijde-11",
+  "cards": [
+    {
+      "id": "c-1",
+      "term": "to make clear",
+      "definition": "duidelijk maken"
+    },
+    {
+      "id": "c-2",
+      "term": "to prove",
+      "definition": "bewijzen"
+    },
+    {
+      "id": "c-3",
+      "term": "to point out",
+      "definition": "wijzen op"
+    },
+    {
+      "id": "c-4",
+      "term": "to illustrate",
+      "definition": "illustreren"
+    },
+    {
+      "id": "c-5",
+      "term": "to give examples",
+      "definition": "voorbeelden geven"
+    },
+    {
+      "id": "c-6",
+      "term": "to show",
+      "definition": "aantonen"
+    },
+    {
+      "id": "c-7",
+      "term": "to emphasise",
+      "definition": "benadrukken"
+    },
+    {
+      "id": "c-8",
+      "term": "to highlight",
+      "definition": "uitlichten"
+    },
+    {
+      "id": "c-9",
+      "term": "to stress",
+      "definition": "benadrukken"
+    }
+  ]
+}

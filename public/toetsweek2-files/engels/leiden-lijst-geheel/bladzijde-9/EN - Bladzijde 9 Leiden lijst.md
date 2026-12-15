@@ -1,0 +1,14 @@
+once = zodra / toen eenmaal / ooit
+once upon a time = op een keer … er was eens …
+present / present-day = nu / tegenwoordig / vandaag de dag
+today = tegenwoordig / vandaag de dag
+until = totdat
+after all = tenslotte
+as a result = daarom
+consequently = met als gevolg
+hence = daarom / zodoende
+in short = kortom
+so = dus / daarom
+that's why = daarom
+therefore = daarom
+thus = zo / op die manier / samenvattend

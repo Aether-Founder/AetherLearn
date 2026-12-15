@@ -1,0 +1,67 @@
+{
+  "sourceDir": "Scheikunde",
+  "chapters": [
+    {
+      "id": "h1",
+      "title": "H1",
+      "order": 1,
+      "paragraphs": [
+        {
+          "id": "h1-document",
+          "title": "Document",
+          "files": [
+            "H1.docx"
+          ]
+        },
+        {
+          "id": "h1-tekst",
+          "title": "Tekst",
+          "files": [
+            "H1.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "title": "H2",
+      "order": 2,
+      "paragraphs": [
+        {
+          "id": "h2-document",
+          "title": "Document",
+          "files": [
+            "H2.docx"
+          ]
+        },
+        {
+          "id": "h2-tekst",
+          "title": "Tekst",
+          "files": [
+            "H2.txt"
+          ]
+        }
+      ]
+    }
+  ],
+  "learnpages": [
+    {
+      "src": "Scheikunde/H1.txt",
+      "id": "scheikunde-h1-microstructuren",
+      "title": "H1 - Microstructuren",
+      "subject": "Scheikunde",
+      "description": "Planner en uitleg bij H1 Microstructuren",
+      "dir": "h1",
+      "chapter": "h1"
+    },
+    {
+      "src": "Scheikunde/H2.txt",
+      "id": "scheikunde-h2",
+      "title": "H2",
+      "subject": "Scheikunde",
+      "description": "Leerstof bij H2",
+      "dir": "h2",
+      "chapter": "h2"
+    }
+  ]
+}
