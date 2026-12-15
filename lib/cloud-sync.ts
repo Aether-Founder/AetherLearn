@@ -449,3 +449,147 @@ export async function deletePlannerTask(id: string): Promise<void> {
   if (!userId || !id || !UUID_RE.test(String(id))) return;
   await table('tasks').delete().eq('id', String(id)).eq('user_id', userId);
 }
+
+// ─── Agenda events (replaces aether_agenda_events localStorage) ─────────────
+// agenda_events.id is TEXT — client-generated ids (incl. non-UUID fallbacks)
+// sync as-is. Full StoredAgendaEvent payload lives in `data`; title/event_type/
+// start_date are indexed columns. `updated_at` is embedded in data for merges.
+
+export async function fetchAgendaEvents(): Promise<any[] | null> {
+  const userId = await getUserId();
+  if (!userId) return null;
+
+  const { data, error } = await table('agenda_events')
+    .select('id, data, updated_at')
+    .eq('user_id', userId)
+    .order('start_date', { ascending: true });
+
+  if (error) return null;
+  // Return the embedded payloads; callers normalize like localStorage rows.
+  return (data || []).map((row: any) => ({
+    ...(row.data ?? {}),
+    id: row.id,
+    cloudUpdatedAt: row.updated_at,
+  }));
+}
+
+export async function upsertAgendaEvent(event: any): Promise<void> {
+  const userId = await getUserId();
+  if (!userId || !event?.id) return;
+
+  const toIso = (value: any) =>
+    value instanceof Date ? value.toISOString() : value ? new Date(value).toISOString() : null;
+
+  const payload = {
+    id: String(event.id),
+    title: event.title ?? '',
+    description: event.description,
+    location: event.location,
+    startDate: toIso(event.startDate),
+    endDate: toIso(event.endDate),
+    allDay: Boolean(event.allDay),
+    eventType: event.eventType ?? 'other',
+    color: event.color ?? 'blue',
+    recurrence: event.recurrence ?? 'none',
+    updated_at: new Date().toISOString(),
+  };
+
+  await table('agenda_events').upsert(
+    {
+      id: payload.id,
+      user_id: userId,
+      title: payload.title,
+      event_type: payload.eventType,
+      start_date: payload.startDate,
+      data: payload,
+      updated_at: payload.updated_at,
+    },
+    { onConflict: 'id' }
+  );
+}
+
+export async function deleteAgendaEvent(id: string): Promise<void> {
+  const userId = await getUserId();
+  if (!userId || !id) return;
+  await table('agenda_events').delete().eq('id', String(id)).eq('user_id', userId);
+}
+
+// ─── Test planning items (replaces aether_tests + aether_study_plans) ───────
+// data = { test: {...}, plan: {...} | null }. TEXT id — 'test_<ts>' ids sync.
+
+export async function fetchTestItems(): Promise<any[] | null> {
+  const userId = await getUserId();
+  if (!userId) return null;
+
+  const { data, error } = await table('test_items')
+    .select('*')
+    .eq('user_id', userId)
+    .order('test_date', { ascending: true });
+
+  if (error) return null;
+  return data || [];
+}
+
+export async function upsertTestItem(test: any, plan?: any): Promise<void> {
+  const userId = await getUserId();
+  if (!userId || !test?.id) return;
+
+  await table('test_items').upsert(
+    {
+      id: String(test.id),
+      user_id: userId,
+      title: test.subject ?? 'Test',
+      test_date: test.date || null,
+      data: { test, plan: plan ?? null },
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'id' }
+  );
+}
+
+export async function deleteTestItem(id: string): Promise<void> {
+  const userId = await getUserId();
+  if (!userId || !id) return;
+  await table('test_items').delete().eq('id', String(id)).eq('user_id', userId);
+}
+
+// ─── Error log entries (replaces aether_foutenlogboek localStorage) ─────────
+// NOTE: distinct from the error_log table (auto quiz telemetry). TEXT id —
+// 'fout_<ts>' fallback ids sync as-is. Full entry payload lives in data.
+
+export async function fetchErrorEntries(): Promise<any[] | null> {
+  const userId = await getUserId();
+  if (!userId) return null;
+
+  const { data, error } = await table('error_entries')
+    .select('*')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false });
+
+  if (error) return null;
+  return (data || []).map((row: any) => ({ ...(row.data ?? {}), id: row.id }));
+}
+
+export async function upsertErrorEntry(entry: any): Promise<void> {
+  const userId = await getUserId();
+  if (!userId || !entry?.id) return;
+
+  await table('error_entries').upsert(
+    {
+      id: String(entry.id),
+      user_id: userId,
+      title: entry.question || entry.topic || null,
+      status: entry.status ?? 'new',
+      data: entry,
+      created_at: entry.created_at ?? new Date().toISOString(),
+      updated_at: entry.updated_at ?? new Date().toISOString(),
+    },
+    { onConflict: 'id' }
+  );
+}
+
+export async function deleteErrorEntry(id: string): Promise<void> {
+  const userId = await getUserId();
+  if (!userId || !id) return;
+  await table('error_entries').delete().eq('id', String(id)).eq('user_id', userId);
+}

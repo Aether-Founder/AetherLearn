@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Plus, Calendar, Clock, Target, AlertTriangle, CheckCircle2, Trash2, Edit } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
+import { fetchTestItems, upsertTestItem, deleteTestItem } from '@/lib/cloud-sync';
 
 interface Test {
   id: string;
@@ -43,6 +44,36 @@ export default function TestPlanningPage() {
   useEffect(() => {
     loadTests();
     loadStudyPlans();
+
+    // Merge cloud test items — remote wins on id collision.
+    fetchTestItems().then((rows) => {
+      if (!rows?.length) return;
+
+      const remoteTests = new Map<string, Test>();
+      const remotePlans = new Map<string, StudyPlan>();
+
+      for (const row of rows) {
+        const payload = row?.data;
+        if (payload?.test?.id) remoteTests.set(payload.test.id, payload.test);
+        if (payload?.plan?.testId) remotePlans.set(payload.plan.testId, payload.plan);
+      }
+
+      if (remoteTests.size > 0) {
+        setTests((prev) => {
+          const byId = new Map(prev.map((test) => [test.id, test]));
+          for (const [id, test] of remoteTests) byId.set(id, test);
+          return Array.from(byId.values());
+        });
+      }
+
+      if (remotePlans.size > 0) {
+        setStudyPlans((prev) => {
+          const byTestId = new Map(prev.map((plan) => [plan.testId, plan]));
+          for (const [testId, plan] of remotePlans) byTestId.set(testId, plan);
+          return Array.from(byTestId.values());
+        });
+      }
+    });
   }, []);
 
   const loadTests = () => {
@@ -124,6 +155,11 @@ export default function TestPlanningPage() {
     setTests(updatedTests);
     saveTests(updatedTests);
 
+    const plan = editingId
+      ? studyPlans.find((p) => p.testId === newTest.id) ?? null
+      : buildStudyPlan(newTest);
+    void upsertTestItem(newTest, plan);
+
     // Generate study plan for new test
     if (!editingId) {
       generateStudyPlan(newTest);
@@ -133,6 +169,7 @@ export default function TestPlanningPage() {
   };
 
   const deleteTest = (id: string) => {
+    void deleteTestItem(id);
     const updated = tests.filter((test) => test.id !== id);
     setTests(updated);
     saveTests(updated);
@@ -144,33 +181,45 @@ export default function TestPlanningPage() {
   };
 
   const toggleComplete = (id: string) => {
-    const updated = tests.map((test) =>
-      test.id === id ? { ...test, completed: !test.completed } : test
-    );
+    const target = tests.find((test) => test.id === id);
+    if (!target) return;
+
+    const updatedTest = { ...target, completed: !target.completed };
+    const updated = tests.map((test) => (test.id === id ? updatedTest : test));
     setTests(updated);
     saveTests(updated);
+    void upsertTestItem(updatedTest, studyPlans.find((p) => p.testId === id) ?? null);
   };
 
-  const generateStudyPlan = (test: Test) => {
+  const buildStudyPlan = (test: Test): StudyPlan | null => {
     const today = new Date();
     const testDate = new Date(test.date);
     const daysUntilTest = Math.ceil((testDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
 
-    if (daysUntilTest <= 0) return;
+    if (daysUntilTest <= 0) return null;
 
     // Calculate daily study requirement based on mastery and time
     const dailyMinutes = Math.max(30, Math.min(120, 60 + (daysUntilTest < 7 ? 30 : 0)));
 
-    const plan: StudyPlan = {
+    return {
       testId: test.id,
       dailyMinutes,
       prioritySubjects: [test.subject],
       completedDays: 0,
       totalDays: daysUntilTest,
     };
+  };
 
-    setStudyPlans((prev) => [...prev, plan]);
-    saveStudyPlans([...studyPlans, plan]);
+  const generateStudyPlan = (test: Test) => {
+    const plan = buildStudyPlan(test);
+    if (!plan) return;
+
+    setStudyPlans((prev) => {
+      const next = [...prev.filter((p) => p.testId !== test.id), plan];
+      saveStudyPlans(next);
+      return next;
+    });
+    void upsertTestItem(test, plan);
   };
 
   const calculateReadiness = (test: Test, plan?: StudyPlan): number => {

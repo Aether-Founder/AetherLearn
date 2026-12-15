@@ -6,6 +6,7 @@ import { AppShell, PageHeader } from '@/components/AppShell';
 import { CheckCircle2, Clock3, Filter, Plus, Trash2, X } from 'lucide-react';
 import { logActivity } from '@/lib/activity';
 import { useTranslation } from '@/lib/useTranslation';
+import { fetchErrorEntries, upsertErrorEntry, deleteErrorEntry } from '@/lib/cloud-sync';
 
 type FoutStatus = 'new' | 'learning' | 'reviewing' | 'mastered';
 
@@ -169,8 +170,28 @@ export default function FoutenlogboekPage() {
   const [formError, setFormError] = useState('');
 
   useEffect(() => {
-    setEntries(loadEntries());
+    const local = loadEntries();
+    setEntries(local);
     setLoaded(true);
+
+    // Merge cloud entries — remote wins on id collision.
+    fetchErrorEntries().then((remote) => {
+      if (!remote?.length) return;
+      setEntries((previous) => {
+        const byId = new Map(previous.map((entry) => [entry.id, entry]));
+        for (const row of remote) {
+          const remoteEntry = normalizeEntry(row);
+          if (!remoteEntry) continue;
+          const localEntry = byId.get(remoteEntry.id);
+          const remoteTime = new Date(remoteEntry.updated_at).getTime();
+          const localTime = localEntry ? new Date(localEntry.updated_at).getTime() : 0;
+          if (!localEntry || remoteTime >= localTime) {
+            byId.set(remoteEntry.id, remoteEntry);
+          }
+        }
+        return Array.from(byId.values());
+      });
+    });
   }, []);
 
   useEffect(() => {
@@ -224,6 +245,7 @@ export default function FoutenlogboekPage() {
     };
 
     setEntries((previous) => [entry, ...previous]);
+    void upsertErrorEntry(entry);
     logActivity({
       type: 'foutenlogboek_nieuw',
       label: entry.question || entry.topic || t('errlog_new_error_label'),
@@ -232,16 +254,14 @@ export default function FoutenlogboekPage() {
   };
 
   const updateStatus = (id: string, status: FoutStatus) => {
+    const now = new Date().toISOString();
     setEntries((previous) =>
-      previous.map((entry) =>
-        entry.id === id
-          ? {
-              ...entry,
-              status,
-              updated_at: new Date().toISOString(),
-            }
-          : entry
-      )
+      previous.map((entry) => {
+        if (entry.id !== id) return entry;
+        const updated = { ...entry, status, updated_at: now };
+        void upsertErrorEntry(updated);
+        return updated;
+      })
     );
 
     const entry = entries.find((current) => current.id === id);
@@ -254,6 +274,7 @@ export default function FoutenlogboekPage() {
 
   const deleteEntry = (id: string) => {
     setEntries((previous) => previous.filter((entry) => entry.id !== id));
+    void deleteErrorEntry(id);
   };
 
   return (

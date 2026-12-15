@@ -16,6 +16,7 @@ import {
 import { AppShell, PageHeader } from '@/components/AppShell';
 import { motion } from 'framer-motion';
 import { useTranslation } from '@/lib/useTranslation';
+import { fetchAgendaEvents, upsertAgendaEvent, deleteAgendaEvent } from '@/lib/cloud-sync';
 
 type AgendaView = 'month' | 'week' | 'workweek' | 'day' | 'agenda' | 'year';
 type AgendaEventType = 'lesson' | 'homework' | 'exam' | 'other';
@@ -471,7 +472,23 @@ export default function AgendaPage() {
 
   useEffect(() => {
     const loadAllEvents = async () => {
-      const userEvents = loadStoredEvents();
+      let userEvents = loadStoredEvents();
+
+      // Merge cloud agenda events — remote wins on id collision.
+      try {
+        const remote = await fetchAgendaEvents();
+        if (remote?.length) {
+          const byId = new Map(userEvents.map((event) => [event.id, event]));
+          for (const row of remote) {
+            const remoteEvent = normalizeStoredEvent(row);
+            if (!remoteEvent) continue;
+            byId.set(remoteEvent.id, remoteEvent);
+          }
+          userEvents = Array.from(byId.values());
+        }
+      } catch (error) {
+        console.error('Error loading cloud agenda events:', error);
+      }
 
       // Load homework as events
       try {
@@ -656,6 +673,8 @@ export default function AgendaPage() {
       recurrence: form.recurrence,
     };
 
+    void upsertAgendaEvent(agendaEvent);
+
     setEvents((previous) => {
       if (editingId) {
         return previous
@@ -674,6 +693,7 @@ export default function AgendaPage() {
   const deleteEvent = () => {
     if (!editingId) return;
 
+    void deleteAgendaEvent(editingId);
     setEvents((previous) => previous.filter((event) => event.id !== editingId));
     closeModal();
   };
