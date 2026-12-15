@@ -19,6 +19,7 @@ import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
+import { normalizeMathDelimiters } from '@/lib/markdown-math';
 
 const supabase = browserClient as any;
 
@@ -138,7 +139,7 @@ export default function LessenPage() {
         return (
           <div className="prose prose-sm dark:prose-invert max-w-none">
             <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]}>
-              {block.content || ''}
+              {normalizeMathDelimiters(block.content || '')}
             </ReactMarkdown>
           </div>
         );
@@ -164,7 +165,7 @@ export default function LessenPage() {
                             remarkPlugins={[remarkGfm, remarkMath]}
                             rehypePlugins={[rehypeKatex]}
                           >
-                            {answer.answer}
+                            {normalizeMathDelimiters(answer.answer)}
                           </ReactMarkdown>
                         </div>
                       </div>

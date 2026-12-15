@@ -4,7 +4,9 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import 'katex/dist/katex.min.css';
 import { cn } from '@/lib/utils';
+import { normalizeMathDelimiters } from '@/lib/markdown-math';
 
 interface MarkdownRendererProps {
   children: string;
@@ -186,7 +188,7 @@ export function MarkdownRenderer({ children, className }: MarkdownRendererProps)
         ),
       }}
     >
-      {children}
+      {normalizeMathDelimiters(children)}
     </ReactMarkdown>
   );
 }

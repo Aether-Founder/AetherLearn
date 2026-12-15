@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
+import { normalizeMathDelimiters } from '@/lib/markdown-math';
 
 interface FlashcardProps {
   id: string;
@@ -33,7 +34,7 @@ export default function Flashcard({ id, question, answer }: FlashcardProps) {
         <div className="flex-1">
           <div className="font-serif text-lg leading-relaxed text-foreground">
             <ReactMarkdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
-              {question}
+              {normalizeMathDelimiters(question)}
             </ReactMarkdown>
           </div>
         </div>
@@ -47,7 +48,7 @@ export default function Flashcard({ id, question, answer }: FlashcardProps) {
         <div className="px-6 pb-6">
           <div className="font-serif text-base leading-relaxed text-muted-foreground">
             <ReactMarkdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
-              {answer}
+              {normalizeMathDelimiters(answer)}
             </ReactMarkdown>
           </div>
         </div>
