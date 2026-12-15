@@ -5,6 +5,7 @@ import type { KeyboardEvent } from 'react';
 import { AppShell, PageHeader } from '@/components/AppShell';
 import { Check, Inbox as InboxIcon, Plus, Trash2 } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
+import { fetchInboxItems, upsertInboxItem, deleteInboxItem } from '@/lib/cloud-sync';
 
 type InboxItem = {
   id: string;
@@ -95,7 +96,27 @@ export default function InboxPage() {
 
   useEffect(() => {
     setIsMounted(true);
-    setItems(loadLocalItems());
+    const local = loadLocalItems();
+    setItems(local);
+
+    // Merge cloud items (remote wins on id collision / newer updated_at).
+    fetchInboxItems().then((remote) => {
+      if (!remote?.length) return;
+      setItems((previous) => {
+        const byId = new Map(previous.map((item) => [item.id, item]));
+        for (const row of remote) {
+          const remoteItem = normalizeItem(row);
+          if (!remoteItem) continue;
+          const local = byId.get(remoteItem.id);
+          const remoteTime = new Date(remoteItem.updated_at).getTime();
+          const localTime = local ? new Date(local.updated_at).getTime() : 0;
+          if (!local || remoteTime >= localTime) {
+            byId.set(remoteItem.id, remoteItem);
+          }
+        }
+        return Array.from(byId.values());
+      });
+    });
   }, []);
 
   useEffect(() => {
@@ -118,6 +139,7 @@ export default function InboxPage() {
     };
 
     setItems((previous) => [item, ...previous]);
+    void upsertInboxItem(item);
     setNewItem('');
   };
 
@@ -129,25 +151,29 @@ export default function InboxPage() {
   };
 
   const toggleComplete = (id: string) => {
+    const now = new Date().toISOString();
     setItems((previous) =>
-      previous.map((item) =>
-        item.id === id
-          ? {
-              ...item,
-              completed: !item.completed,
-              updated_at: new Date().toISOString(),
-            }
-          : item
-      )
+      previous.map((item) => {
+        if (item.id !== id) return item;
+        const updated = { ...item, completed: !item.completed, updated_at: now };
+        void upsertInboxItem(updated);
+        return updated;
+      })
     );
   };
 
   const deleteItem = (id: string) => {
     setItems((previous) => previous.filter((item) => item.id !== id));
+    void deleteInboxItem(id);
   };
 
   const clearCompleted = () => {
-    setItems((previous) => previous.filter((item) => !item.completed));
+    setItems((previous) => {
+      for (const item of previous) {
+        if (item.completed) void deleteInboxItem(item.id);
+      }
+      return previous.filter((item) => !item.completed);
+    });
   };
 
   const activeItems = useMemo(() => items.filter((item) => !item.completed), [items]);

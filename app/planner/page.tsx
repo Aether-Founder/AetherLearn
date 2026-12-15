@@ -6,6 +6,7 @@ import { AppShell, PageHeader } from '@/components/AppShell';
 import { CalendarDays, Plus, Trash2, X } from 'lucide-react';
 import { logActivity } from '@/lib/activity';
 import { useTranslation } from '@/lib/useTranslation';
+import { fetchPlannerTasks, upsertPlannerTask, deletePlannerTask } from '@/lib/cloud-sync';
 
 type PlannerStatus = 'todo' | 'in_progress' | 'review' | 'done';
 
@@ -154,8 +155,28 @@ export default function PlannerPage() {
   const [formError, setFormError] = useState('');
 
   useEffect(() => {
-    setTasks(loadTasks());
+    const local = loadTasks();
+    setTasks(local);
     setLoaded(true);
+
+    // Merge cloud tasks (remote wins on id collision / newer updated_at).
+    fetchPlannerTasks().then((remote) => {
+      if (!remote?.length) return;
+      setTasks((previous) => {
+        const byId = new Map(previous.map((task) => [task.id, task]));
+        for (const row of remote) {
+          const remoteTask = normalizeTask(row);
+          if (!remoteTask) continue;
+          const localTask = byId.get(remoteTask.id);
+          const remoteTime = new Date(remoteTask.updated_at).getTime();
+          const localTime = localTask ? new Date(localTask.updated_at).getTime() : 0;
+          if (!localTask || remoteTime >= localTime) {
+            byId.set(remoteTask.id, remoteTask);
+          }
+        }
+        return Array.from(byId.values());
+      });
+    });
   }, []);
 
   useEffect(() => {
@@ -215,6 +236,7 @@ export default function PlannerPage() {
     };
 
     setTasks((previous) => [task, ...previous]);
+    void upsertPlannerTask(task);
     logActivity({
       type: 'planner_taak_aangemaakt',
       label: task.title,
@@ -223,21 +245,20 @@ export default function PlannerPage() {
   };
 
   const updateStatus = (id: string, status: PlannerStatus) => {
+    const now = new Date().toISOString();
     setTasks((previous) =>
-      previous.map((task) =>
-        task.id === id
-          ? {
-              ...task,
-              status,
-              updated_at: new Date().toISOString(),
-            }
-          : task
-      )
+      previous.map((task) => {
+        if (task.id !== id) return task;
+        const updated = { ...task, status, updated_at: now };
+        void upsertPlannerTask(updated);
+        return updated;
+      })
     );
   };
 
   const deleteTask = (id: string) => {
     setTasks((previous) => previous.filter((task) => task.id !== id));
+    void deletePlannerTask(id);
   };
 
   return (

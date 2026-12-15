@@ -351,3 +351,101 @@ export async function deleteLessonNote(id: string): Promise<void> {
   if (!userId || !id) return;
   await table('lesson_notes').delete().eq('id', String(id)).eq('user_id', userId);
 }
+
+// ─── Inbox items (replaces aether_inbox_items localStorage) ─────────────────
+// inbox.id is UUID — client-generated ids that are not UUIDs stay local-only.
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export async function fetchInboxItems(): Promise<any[] | null> {
+  const userId = await getUserId();
+  if (!userId) return null;
+
+  const { data, error } = await table('inbox')
+    .select('*')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false });
+
+  if (error) return null;
+  return data || [];
+}
+
+export async function upsertInboxItem(item: any): Promise<void> {
+  const userId = await getUserId();
+  if (!userId || !item?.id || !UUID_RE.test(String(item.id))) return;
+
+  await table('inbox').upsert(
+    {
+      id: String(item.id),
+      user_id: userId,
+      content: item.content ?? '',
+      completed: Boolean(item.completed),
+      created_at: item.created_at ?? new Date().toISOString(),
+      updated_at: item.updated_at ?? new Date().toISOString(),
+    },
+    { onConflict: 'id' }
+  );
+}
+
+export async function deleteInboxItem(id: string): Promise<void> {
+  const userId = await getUserId();
+  if (!userId || !id || !UUID_RE.test(String(id))) return;
+  await table('inbox').delete().eq('id', String(id)).eq('user_id', userId);
+}
+
+// ─── Planner tasks (replaces aether_planner_tasks localStorage) ─────────────
+// tasks.priority CHECK is low/medium/high — the UI uses 'normal', mapped to
+// 'medium' on write and back on read. estimate/tags need migration 041.
+
+export async function fetchPlannerTasks(): Promise<any[] | null> {
+  const userId = await getUserId();
+  if (!userId) return null;
+
+  const { data, error } = await table('tasks')
+    .select('*')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false });
+
+  if (error) return null;
+  return (data || []).map((row: any) => ({
+    id: row.id,
+    title: row.title,
+    description: row.description ?? '',
+    status: row.status,
+    priority: row.priority === 'medium' ? 'normal' : row.priority,
+    estimate: row.estimate ?? '',
+    due_date: row.due_date ?? '',
+    tags: row.tags ?? '',
+    created_at: row.created_at,
+    updated_at: row.updated_at,
+  }));
+}
+
+export async function upsertPlannerTask(task: any): Promise<void> {
+  const userId = await getUserId();
+  if (!userId || !task?.id || !UUID_RE.test(String(task.id))) return;
+
+  await table('tasks').upsert(
+    {
+      id: String(task.id),
+      user_id: userId,
+      title: task.title ?? '',
+      description: task.description ?? null,
+      status: task.status ?? 'todo',
+      priority: task.priority === 'normal' ? 'medium' : task.priority ?? 'medium',
+      due_date: task.due_date || null,
+      subject: task.subject ?? null,
+      estimate: task.estimate ?? null,
+      tags: task.tags ?? null,
+      created_at: task.created_at ?? new Date().toISOString(),
+      updated_at: task.updated_at ?? new Date().toISOString(),
+    },
+    { onConflict: 'id' }
+  );
+}
+
+export async function deletePlannerTask(id: string): Promise<void> {
+  const userId = await getUserId();
+  if (!userId || !id || !UUID_RE.test(String(id))) return;
+  await table('tasks').delete().eq('id', String(id)).eq('user_id', userId);
+}
