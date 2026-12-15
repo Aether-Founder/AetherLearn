@@ -36,12 +36,15 @@ export async function POST(request: NextRequest) {
 
     const { data, error } = await supabase
       .from('study_set_progress')
-      .upsert({
-        study_set_id: studySetId,
-        user_id: user.id,
-        progress,
-        updated_at: new Date().toISOString(),
-      })
+      .upsert(
+        {
+          study_set_id: studySetId,
+          user_id: user.id,
+          progress,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: 'study_set_id,user_id' }
+      )
       .select();
 
     if (error) throw error;
