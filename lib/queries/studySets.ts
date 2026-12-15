@@ -164,7 +164,8 @@ export async function get_flashcards_by_study_set(studySetId: string) {
     .from('flashcards')
     .select('*')
     .eq('study_set_id', studySetId)
-    .order('order_index');
+    .order('order_index')
+    .limit(2000);
 
   return { data, error };
 }

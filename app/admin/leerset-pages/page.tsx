@@ -16,13 +16,10 @@ import {
 } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Plus, Edit2, Trash2, Eye, FileText, FolderOpen } from 'lucide-react';
-import { supabase as browserClient } from '@/lib/supabase/client';
 import { useFilesystem } from '@/hooks/useFilesystem';
 import { ButtonConfig } from '@/types/filesystem';
 import ConfirmDialog from '@/components/ConfirmDialog';
 import { useTranslation } from '@/lib/useTranslation';
-
-const supabase = browserClient as any;
 
 interface LeersetPage {
   id: string;
@@ -63,13 +60,10 @@ export default function AdminLeersetPages() {
 
   const fetchPages = async () => {
     try {
-      const { data, error } = await supabase
-        .from('leerset_pages')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
-      setPages(data || []);
+      const res = await fetch('/api/admin/leerset-pages');
+      const payload = await res.json();
+      if (!res.ok) throw new Error(payload?.error || 'Failed to fetch leerset pages');
+      setPages(payload.pages || []);
     } catch (error) {
       console.error('Failed to fetch leerset pages:', error);
     } finally {
@@ -127,34 +121,35 @@ export default function AdminLeersetPages() {
         : undefined;
 
       if (editingPage) {
-        const { error } = await supabase
-          .from('leerset_pages')
-          .update({
+        const res = await fetch('/api/admin/leerset-pages', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: editingPage.id,
             title: formData.title,
             description: formData.description,
             content,
-            button_config: buttonConfig,
-            updated_at: new Date().toISOString(),
-          })
-          .eq('id', editingPage.id);
-
-        if (error) throw error;
+            button_config: buttonConfig ?? null,
+          }),
+        });
+        const payload = await res.json();
+        if (!res.ok) throw new Error(payload?.error || 'Update failed');
       } else {
-        const { data, error } = await supabase
-          .from('leerset_pages')
-          .insert({
+        const res = await fetch('/api/admin/leerset-pages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
             title: formData.title,
             description: formData.description,
             content,
-            button_config: buttonConfig,
-          })
-          .select()
-          .single();
-
-        if (error) throw error;
+            button_config: buttonConfig ?? null,
+          }),
+        });
+        const payload = await res.json();
+        if (!res.ok) throw new Error(payload?.error || 'Create failed');
 
         // Store created page info for button dialog
-        setCreatedPageId(data.id);
+        setCreatedPageId(payload.page.id);
         setCreatedPagePath(`/leerset/${formData.title.toLowerCase().replace(/\s+/g, '-')}`);
 
         // Create filesystem node
@@ -192,8 +187,11 @@ export default function AdminLeersetPages() {
     if (!pageToDelete) return;
 
     try {
-      const { error } = await supabase.from('leerset_pages').delete().eq('id', pageToDelete.id);
-      if (error) throw error;
+      const res = await fetch(`/api/admin/leerset-pages?id=${encodeURIComponent(pageToDelete.id)}`, {
+        method: 'DELETE',
+      });
+      const payload = await res.json();
+      if (!res.ok) throw new Error(payload?.error || 'Delete failed');
       fetchPages();
       setShowDeleteDialog(false);
       setPageToDelete(null);

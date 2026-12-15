@@ -175,16 +175,26 @@ export async function fetchSupabaseLearningSets(): Promise<LearningSet[]> {
 
     let cardRows: unknown[] = [];
 
-    try {
-      const { data: cards, error: cardsError } = await supabase
-        .from('cards')
-        .select('id,deck_id,question,answer');
+    const deckIds = decks
+      .map((d) => (d as Record<string, unknown>).id)
+      .filter((id): id is string => typeof id === 'string' && id.length > 0);
 
-      if (!cardsError && Array.isArray(cards)) {
-        cardRows = cards;
+    if (deckIds.length > 0) {
+      try {
+        // Scope to the user's decks and cap the payload — previously this
+        // fetched every card row in the table unbounded.
+        const { data: cards, error: cardsError } = await supabase
+          .from('cards')
+          .select('id,deck_id,question,answer')
+          .in('deck_id', deckIds)
+          .limit(10000);
+
+        if (!cardsError && Array.isArray(cards)) {
+          cardRows = cards;
+        }
+      } catch {
+        cardRows = [];
       }
-    } catch {
-      cardRows = [];
     }
 
     const cardsByDeck = new Map<string, LearningCard[]>();

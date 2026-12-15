@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import { AppShell, PageHeader } from '@/components/AppShell';
-import { supabase as browserClient } from '@/lib/supabase/client';
 import { useTranslation } from '@/lib/useTranslation';
 import { useUser } from '@/hooks/useAuth';
 import { useRouter } from 'next/navigation';
@@ -17,8 +16,6 @@ import {
   DialogTitle,
   DialogFooter,
 } from '@/components/ui/dialog';
-
-const supabase = browserClient as any;
 
 type Lesson = {
   id: string;
@@ -60,13 +57,10 @@ export default function AdminLessonsPage() {
 
   const loadLessons = async () => {
     try {
-      const { data, error } = await supabase
-        .from('lessons')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
-      setLessons(data || []);
+      const res = await fetch('/api/admin/lesson-entries');
+      const payload = await res.json();
+      if (!res.ok) throw new Error(payload?.error || 'Failed to load lessons');
+      setLessons(payload.lessons || []);
     } catch (error) {
       console.error('Failed to load lessons:', error);
     } finally {
@@ -96,8 +90,11 @@ export default function AdminLessonsPage() {
     if (!confirm(t('admin_delete_lesson_confirm'))) return;
 
     try {
-      const { error } = await supabase.from('lessons').delete().eq('id', id);
-      if (error) throw error;
+      const res = await fetch(`/api/admin/lesson-entries?id=${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+      });
+      const payload = await res.json();
+      if (!res.ok) throw new Error(payload?.error || 'Delete failed');
       await loadLessons();
     } catch (error) {
       console.error('Failed to delete lesson:', error);
@@ -114,16 +111,13 @@ export default function AdminLessonsPage() {
         content: JSON.parse(formData.content),
       };
 
-      if (editingLesson) {
-        const { error } = await supabase
-          .from('lessons')
-          .update(lessonData)
-          .eq('id', editingLesson.id);
-        if (error) throw error;
-      } else {
-        const { error } = await supabase.from('lessons').insert([lessonData]);
-        if (error) throw error;
-      }
+      const res = await fetch('/api/admin/lesson-entries', {
+        method: editingLesson ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(editingLesson ? { id: editingLesson.id, ...lessonData } : lessonData),
+      });
+      const payload = await res.json();
+      if (!res.ok) throw new Error(payload?.error || 'Save failed');
 
       setShowDialog(false);
       await loadLessons();

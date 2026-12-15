@@ -148,7 +148,8 @@ export default function DecksPage() {
       .from('flashcards')
       .select('*')
       .eq('study_set_id', setId)
-      .order('order_index', { ascending: true });
+      .order('order_index', { ascending: true })
+      .limit(2000);
 
     if (error) {
       console.error('Failed to fetch cards:', error);
