@@ -1,5 +1,20 @@
 # Routing & Naming Cleanup — Implementation Plan
 
+> **Each phase has its own file** in `docs/routing-cleanup/` documenting every
+> change: what was changed, why, and what was there before. This file is the
+> index + golden rules; the phase files are the detailed log.
+
+| Phase | File | Scope |
+|---|---|---|
+| 0 | [PHASE-0.md](routing-cleanup/PHASE-0.md) | Safety net (done) |
+| 1 | [PHASE-1.md](routing-cleanup/PHASE-1.md) | Dead/demo/dev routes |
+| 2 | [PHASE-2.md](routing-cleanup/PHASE-2.md) | Study sets consolidation |
+| 3 | [PHASE-3.md](routing-cleanup/PHASE-3.md) | Test systems (5 -> 1) |
+| 4 | [PHASE-4.md](routing-cleanup/PHASE-4.md) | Quiz/study-mode surfaces |
+| 5 | [PHASE-5.md](routing-cleanup/PHASE-5.md) | Analytics cluster |
+| 6 | [PHASE-6.md](routing-cleanup/PHASE-6.md) | Content & learning paths |
+| 7 | [PHASE-7.md](routing-cleanup/PHASE-7.md) | Naming sweep + merge |
+
 Goal: one canonical name per feature, one table pair per data type, legacy
 routes become redirects. Every change is a separate commit, reversible via
 git, with a checkpoint tag/branch before each phase.
