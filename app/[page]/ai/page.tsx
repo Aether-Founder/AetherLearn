@@ -1,6 +1,9 @@
 import { promises as fs } from 'fs';
+import { cookies } from 'next/headers';
+import { notFound } from 'next/navigation';
 import { resolveContentJsonPath } from '@/lib/content-page';
 import { getServerT } from '@/lib/i18n-server';
+import { ADMIN_SESSION_COOKIE, isValidAdminSession } from '@/lib/admin-auth';
 
 export async function generateMetadata({ params }: { params: { page: string } }) {
   const t = await getServerT();
@@ -44,6 +47,13 @@ function jsonToHtml(data: any, indent = 0): string {
 
 export default async function AIContentPage({ params }: { params: { page: string } }) {
   const { page } = params;
+
+  // Dev/admin-only debug renderer — 404 for regular production visitors.
+  const isAdmin = isValidAdminSession(cookies().get(ADMIN_SESSION_COOKIE)?.value);
+  if (process.env.NODE_ENV !== 'development' && !isAdmin) {
+    notFound();
+  }
+
   const t = await getServerT();
 
   // Strict allowlist: only '<slug>.json' inside content/ — no traversal.
