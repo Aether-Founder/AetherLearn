@@ -48,3 +48,9 @@ tmp_i18n/
 .claude/
 nul
 %TEMP%*
+
+# Local-only pages (not for repo)
+app/project-roadmap/
+
+# TypeScript incremental build cache
+tsconfig.tsbuildinfo
