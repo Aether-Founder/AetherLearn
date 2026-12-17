@@ -154,56 +154,29 @@ export default function AdminArtisanPage() {
       const parsedJson = JSON.parse(resultJson);
       const validatedFlashcards = flashcardsArraySchema.parse(parsedJson);
 
-      // Create deck
-      const { data: deckData, error: deckError } = await supabase
-        .from('decks')
-        .insert({
-          user_id: selectedItem.user_id,
-          name: `Artisan: ${selectedItem.file_name}`,
-          description: t('admin_deck_auto_desc'),
-        })
-        .select()
-        .single();
+      // Server-side delivery: creates study_set + flashcards and updates the
+      // queue item atomically (admin session cookie auth).
+      const response = await fetch('/api/admin/artisan/deliver', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          queueItemId: selectedItem.id,
+          userId: selectedItem.user_id,
+          fileName: selectedItem.file_name,
+          cards: validatedFlashcards,
+        }),
+      });
 
-      if (deckError) {
-        toast.error(t('admin_deck_create_failed'));
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        toast.error(err.error || t('admin_deck_create_failed'));
         setProcessing(false);
         return;
       }
 
-      // Insert cards
-      const cards = validatedFlashcards.map((card) => ({
-        deck_id: deckData.id,
-        front: card.front,
-        back: card.back,
-        source_text: card.source_text || null,
-      }));
-
-      const { error: cardsError } = await supabase.from('cards').insert(cards);
-
-      if (cardsError) {
-        toast.error(t('admin_cards_add_failed'));
-        setProcessing(false);
-        return;
-      }
-
-      // Update queue
-      const { error: updateError } = await supabase
-        .from('artisan_queue')
-        .update({
-          status: 'completed',
-          result_deck_id: deckData.id,
-          card_count: validatedFlashcards.length,
-        })
-        .eq('id', selectedItem.id);
-
-      if (updateError) {
-        toast.error(t('admin_queue_update_failed'));
-      } else {
-        toast.success(t('admin_result_delivered'));
-        setShowResultModal(false);
-        await fetchQueue();
-      }
+      toast.success(t('admin_result_delivered'));
+      setShowResultModal(false);
+      await fetchQueue();
     } catch (error) {
       toast.error(t('admin_invalid_json'));
     }

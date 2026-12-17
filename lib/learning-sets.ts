@@ -164,29 +164,31 @@ export async function fetchSupabaseLearningSets(): Promise<LearningSet[]> {
   }
 
   try {
-    const { data: decks, error: decksError } = await supabase
-      .from('decks')
-      .select('id,name,description,created_at')
+    // Canonical schema: study_sets + flashcards (migration 045 unified the
+    // legacy decks/cards path into these tables).
+    const { data: sets, error: setsError } = await supabase
+      .from('study_sets')
+      .select('id,title,description,created_at')
       .order('created_at', { ascending: false });
 
-    if (decksError || !Array.isArray(decks)) {
-      return [];
-    }
+    const setsRows = (setsError || !Array.isArray(sets) ? [] : sets) as Record<
+      string,
+      unknown
+    >[];
 
     let cardRows: unknown[] = [];
 
-    const deckIds = decks
-      .map((d) => (d as Record<string, unknown>).id)
+    const setIds = setsRows
+      .map((s) => s.id)
       .filter((id): id is string => typeof id === 'string' && id.length > 0);
 
-    if (deckIds.length > 0) {
+    if (setIds.length > 0) {
       try {
-        // Scope to the user's decks and cap the payload — previously this
-        // fetched every card row in the table unbounded.
+        // Scope to the user's sets and cap the payload.
         const { data: cards, error: cardsError } = await supabase
-          .from('cards')
-          .select('id,deck_id,question,answer')
-          .in('deck_id', deckIds)
+          .from('flashcards')
+          .select('id,study_set_id,question,answer')
+          .in('study_set_id', setIds)
           .limit(10000);
 
         if (!cardsError && Array.isArray(cards)) {
@@ -197,35 +199,45 @@ export async function fetchSupabaseLearningSets(): Promise<LearningSet[]> {
       }
     }
 
-    const cardsByDeck = new Map<string, LearningCard[]>();
+    const cardsBySetId = new Map<string, LearningCard[]>();
 
     for (const rawCard of cardRows) {
       if (!rawCard || typeof rawCard !== 'object') continue;
 
       const record = rawCard as Record<string, unknown>;
-      const deckId = typeof record.deck_id === 'string' ? record.deck_id : '';
+      const setId =
+        typeof record.study_set_id === 'string'
+          ? record.study_set_id
+          : typeof record.deck_id === 'string'
+            ? record.deck_id
+            : '';
       const card = normalizeCard(record);
 
-      if (!deckId || !card) continue;
+      if (!setId || !card) continue;
 
-      const existing = cardsByDeck.get(deckId) ?? [];
+      const existing = cardsBySetId.get(setId) ?? [];
       existing.push(card);
-      cardsByDeck.set(deckId, existing);
+      cardsBySetId.set(setId, existing);
     }
 
-    return decks.map((deck) => {
-      const record = deck as Record<string, unknown>;
+    return setsRows.map((record) => {
+      const title =
+        typeof record.title === 'string' && record.title
+          ? record.title
+          : typeof record.name === 'string'
+            ? record.name
+            : 'Leerset';
 
       return {
         id: typeof record.id === 'string' ? record.id : '',
-        title: typeof record.name === 'string' ? record.name : 'Leerset',
+        title,
         description:
           typeof record.description === 'string' && record.description
             ? record.description
             : undefined,
         createdAt:
           typeof record.created_at === 'string' ? record.created_at : undefined,
-        cards: cardsByDeck.get(String(record.id)) ?? [],
+        cards: cardsBySetId.get(String(record.id)) ?? [],
         source: 'remote',
       };
     });
@@ -253,8 +265,11 @@ export async function createSupabaseLearningSet(
   }
 
   const payload: Record<string, unknown> = {
-    name: set.title,
+    title: set.title,
     description: set.description ?? null,
+    slug: `set-${set.id}`,
+    content_json: { source: 'learning-sets' },
+    is_public: false,
   };
 
   if (userId) {
@@ -262,7 +277,7 @@ export async function createSupabaseLearningSet(
   }
 
   const { data, error } = await supabase
-    .from('decks')
+    .from('study_sets')
     .insert(payload)
     .select('id')
     .single();
@@ -271,19 +286,21 @@ export async function createSupabaseLearningSet(
     return null;
   }
 
-  const deckId = (data as { id: string }).id;
+  const setId = (data as { id: string }).id;
 
   if (set.cards.length > 0) {
-    const rows = set.cards.map((card) => ({
-      deck_id: deckId,
+    const rows = set.cards.map((card, index) => ({
+      study_set_id: setId,
       question: card.question,
       answer: card.answer,
+      number: '',
+      order_index: index,
     }));
 
-    await supabase.from('cards').insert(rows);
+    await supabase.from('flashcards').insert(rows);
   }
 
-  return deckId;
+  return setId;
 }
 
 export async function loadAllLearningSets(): Promise<LearningSet[]> {

@@ -1,6 +1,7 @@
 # Phase 2 — Study Sets: One Name, One Schema
 
-**Status:** 🔄 IN PROGRESS — 2.1–2.4 done, 2.6 pending decision
+**Status:** ✅ COMPLETE — 2.1–2.6 done (2.6 staged: code repointed + data
+migration SQL written; table drop deferred to a later decision)
 **Checkpoint after:** `checkpoint/post-phase-2`
 
 Canonical decision: **`/study-sets`** is the public name (the navbar already
@@ -83,25 +84,44 @@ worth breaking every shared study link.
 
 ---
 
-## Change 2.6 — DATA MIGRATION (flagged, highest risk)
+## Change 2.6 — DATA MIGRATION — ✅ DONE (staged)
 
 **What was there before:** two live schemas —
-`decks`/`cards` (migration 039 superset) written by `lib/learning-sets.ts`
-(`fetchSupabaseLearningSets`, `createSupabaseLearningSet`), and
-`study_sets`/`flashcards` written by the decks/study-sets pages and
-`lib/queries/studySets.ts`.
+`decks`/`cards` (migration 039) written by `lib/learning-sets.ts` and the
+admin artisan page, and `study_sets`/`flashcards` (migration 001) written by
+`StudySetEditorView`, `lib/queries/studySets.ts`, `/library`, and the
+`/study/[deck_id]/[mode]` player. Same feature, split-brain data.
 
-**What changed:** one-time migration script copies `decks`+`cards` rows into
-`study_sets`+`flashcards` (id mapping preserved), then `decks`/`cards` code
-paths are removed and migration 039's `decks`/`cards` tables dropped in a
-later migration. Feature flag `NEXT_PUBLIC_UNIFIED_STUDY_SETS` gates the
-switch so both paths work during transition.
+**User decision:** canonical naming is **study sets contain flashcards** —
+no "deck"/"cards" naming going forward (internal variable names remain for
+the Phase 7 naming sweep).
 
-**Why:** two schemas for one feature = permanent double-maintenance and
-data split across tables.
+**What changed:**
+1. `supabase/migrations/045_unify_study_sets.sql` — idempotent copy:
+   `decks`→`study_sets` (id preserved, slug `deck-<id>`, `content_json`
+   marks `migrated_from: decks`), `cards`→`flashcards` (`question`/`answer`
+   fall back to legacy `front`/`back`; `order_index` backfilled;
+   `source_text` preserved in `metadata`). `decks.user_id IS NULL` rows are
+   skipped (`study_sets.user_id` is NOT NULL). `ON CONFLICT DO NOTHING` makes
+   re-runs safe. **`decks`/`cards` tables are NOT dropped** — drop is a
+   separate later decision.
+2. `lib/learning-sets.ts` — `fetchSupabaseLearningSets` now reads
+   `study_sets`+`flashcards` (also finally scopes the card query to the
+   user's set ids); `createSupabaseLearningSet` writes
+   `study_sets`+`flashcards`. LocalStorage merge behavior unchanged.
+3. `app/admin/artisan/page.tsx` + new `app/api/admin/artisan/deliver` —
+   the last `decks`/`cards` writer rewired to a service-role API route that
+   creates the study set + flashcards server-side (also fixes the RLS
+   write-denial that would have broken artisan delivery anyway).
 
-**Risk controls:** dry-run script first (counts only), backup table
-`decks_legacy_backup` created before drop, feature flag rollback = flip env
-var, never run during active study sessions.
+**Deviation from plan:** no feature flag — the redirects (2.1–2.3) already
+consolidated all traffic on `/study-sets`, and migration 045 is idempotent,
+so the code repoint ships atomically. Rollback = revert the commit; the old
+tables still exist untouched.
 
-**Revert:** flag off + restore from `decks_legacy_backup`.
+**Why:** one schema for one feature; progress/stats/sharing now read one
+place; artisan results appear in `/study-sets/[id]` and `/study/` player.
+
+**Revert:** `git revert <commit>` — old tables and old code path both intact.
+Data written to canonical tables after the switch stays there (it IS the
+canonical schema now).
