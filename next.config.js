@@ -100,6 +100,13 @@ const nextConfig = {
     redirects.push(
       { source: '/create/leerlijst/:path*', destination: '/create/learning-list/:path*', permanent: true },
       { source: '/edit/leerlijst/:path*', destination: '/edit/learning-list/:path*', permanent: true },
+      // Study-set consolidation: /study-sets is canonical (phase 2).
+      { source: '/decks', destination: '/study-sets', permanent: true },
+      { source: '/decks/:path*', destination: '/study-sets/:path*', permanent: true },
+      { source: '/create/learning-list', destination: '/study-sets/create', permanent: true },
+      { source: '/create/learning-list/:path*', destination: '/study-sets/create/:path*', permanent: true },
+      { source: '/edit/learning-list/:id', destination: '/study-sets/edit/:id', permanent: true },
+      { source: '/edit/learning-list/:path*', destination: '/study-sets/edit/:path*', permanent: true },
       { source: '/subjects/:subjectId/begripskaarten/:path*', destination: '/subjects/:subjectId/concept-cards/:path*', permanent: true },
       { source: '/subjects/:subjectId/formulekaarten/:path*', destination: '/subjects/:subjectId/formula-cards/:path*', permanent: true },
       { source: '/subjects/:subjectId/bronnen', destination: '/subjects/:subjectId/sources', permanent: true },

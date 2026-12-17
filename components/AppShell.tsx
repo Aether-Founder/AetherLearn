@@ -199,7 +199,7 @@ function QuickCreateMenu() {
       {open && (
         <div className="absolute right-0 top-full z-40 mt-2 w-48 rounded-md border border-border bg-background p-1 shadow-xl">
           <Link
-            href="/create/learning-list"
+            href="/study-sets/create"
             onClick={() => setOpen(false)}
             className="flex items-center gap-2 rounded-[6px] px-3 py-2 text-xs transition-colors hover:bg-secondary hover:text-foreground text-muted-foreground"
           >

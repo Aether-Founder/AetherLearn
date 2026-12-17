@@ -708,7 +708,7 @@ export default function Home() {
                   {t('home_create_new_desc')}
                 </p>
                 <Link
-                  href="/create/learning-list"
+                  href="/study-sets/create"
                   className="mt-4 h-9 w-full rounded-md bg-primary text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 inline-flex items-center justify-center gap-2"
                 >
                   <Plus className="h-4 w-4" />

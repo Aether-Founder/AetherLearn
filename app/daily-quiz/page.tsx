@@ -83,7 +83,7 @@ export default function DailyQuizPage() {
             </p>
 
             <Link
-              href="/create/learning-list"
+              href="/study-sets/create"
               className="mt-6 inline-flex h-10 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90"
             >
               {t('set_new')}

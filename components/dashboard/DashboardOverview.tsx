@@ -740,7 +740,7 @@ export default function DashboardOverview() {
                   {t('comp_new_task')}
                 </Link>
 
-                <Link href="/decks/create" className={outlineActionClass}>
+                <Link href="/study-sets/create" className={outlineActionClass}>
                   <FilePlus2 className="mr-2 h-4 w-4" />
                   {t('comp_new_set')}
                 </Link>
@@ -1156,7 +1156,7 @@ export default function DashboardOverview() {
               </Link>
 
               <Link
-                href="/decks/create"
+                href="/study-sets/create"
                 className="flex items-center justify-between rounded-lg border border-border bg-background/70 p-4 transition-colors hover:bg-secondary/30"
               >
                 <span className="text-sm font-medium">{t('comp_create_set')}</span>

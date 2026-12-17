@@ -1,7 +1,6 @@
 # Phase 2 — Study Sets: One Name, One Schema
 
-**Status:** planned — steps 2.1–2.5 are redirects/deletes (safe);
-step 2.6 is the only data migration in the whole plan (flagged, last).
+**Status:** 🔄 IN PROGRESS — 2.1–2.4 done, 2.6 pending decision
 **Checkpoint after:** `checkpoint/post-phase-2`
 
 Canonical decision: **`/study-sets`** is the public name (the navbar already
@@ -10,7 +9,7 @@ Canonical tables (step 2.6): `study_sets`/`flashcards`.
 
 ---
 
-## Change 2.1 — Redirect `/decks*` -> `/study-sets*`
+## Change 2.1 — Redirect `/decks*` -> `/study-sets*` — ✅ DONE
 
 **What was there before:** three parallel page trees:
 - `/decks` — flashcard deck browser (752 lines), tables `decks`/`cards`
@@ -18,23 +17,29 @@ Canonical tables (step 2.6): `study_sets`/`flashcards`.
 - `/create/learning-list`, `/edit/learning-list/[id]` — wrappers around
   `CreateLearningSetForm`
 
-**What changed:** `next.config.js` `redirects()` gains:
-`/decks` -> `/study-sets`, `/decks/create` -> `/study-sets/create`,
-`/decks/edit/:id` -> `/study-sets/edit/:id`.
+**What changed:** `next.config.js` `redirects()` gained permanent redirects
+(`/decks`, `/decks/:path*` -> `/study-sets...`, `/create/learning-list*`,
+`/edit/learning-list/:id`). Verified live: all return 308 to the correct
+target. All internal links updated (`AppShell`, `DashboardOverview`,
+`daily-quiz`, `page.tsx`, `study-sets/page.tsx` now point at
+`/study-sets/create` directly).
 
 **Why:** users currently see two different "deck/set" products with
 different names, schemas, and behaviors. One canonical surface.
 
-**Revert:** remove the redirect entries; `git revert`.
+**Revert:** `git revert <commit>`.
 
 ---
 
-## Change 2.2 — Delete `app/decks/**`
+## Change 2.2 — Delete `app/decks/**` — ✅ DONE
 
 **What was there before:** `app/decks/page.tsx`, `app/decks/create/page.tsx`,
 `app/decks/edit/[id]/page.tsx` — the `decks`/`cards` implementation.
 
-**What changed:** pages deleted *after* 2.1 redirects verified locally.
+**What changed:** `git rm -r app/decks` after redirects verified (308s
+confirmed on dev server). `tsc --noEmit` clean — no broken imports.
+NOTE: `lib/learning-sets.ts` (decks/cards data layer) still exists — it is
+removed in step 2.6, not here.
 
 **Why:** dead code once redirects carry traffic; keeping it invites drift.
 
@@ -43,17 +48,16 @@ are restored later).
 
 ---
 
-## Change 2.3 — Redirect `/create|edit/learning-list` -> `/study-sets`
+## Change 2.3 — Redirect `/create|edit/learning-list` -> `/study-sets` — ✅ DONE
 
 **What was there before:** `app/create/learning-list/page.tsx` (14-line
 wrapper) and `app/edit/learning-list/[id]/page.tsx` (90 lines) — a third
 create/edit path for the same learning-set concept.
 
-**What changed:** redirects to `/study-sets/create` and
-`/study-sets/edit/:id`; pages deleted after verification.
+**What changed:** redirects added + `git rm -r` both directories.
+`CreateLearningSetForm` component kept — only routes consolidated.
 
-**Why:** third duplicate entry point; `CreateLearningSetForm` component
-itself is kept — only the routes consolidate.
+**Why:** third duplicate entry point.
 
 **Revert:** `git revert`.
 
