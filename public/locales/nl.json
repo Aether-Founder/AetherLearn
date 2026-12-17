@@ -2370,7 +2370,7 @@
   "study_no_answer": "(geen antwoord)",
   "study_finish": "Afronden",
   "quiz_sets_description": "Alle leersets, gesorteerd op laatst bestudeerd.",
-  "quiz_sets_title": "Quiz een leerset",,
+  "quiz_sets_title": "Quiz een leerset",
   "quiz_no_sets": "Geen leersets beschikbaar",
   "quiz_no_sets_desc": "Maak eerst een leerset met kaarten om te beginnen.",
   "quiz_last_studied": "Laatst bestudeerd: {date}",
