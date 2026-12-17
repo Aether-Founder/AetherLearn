@@ -1,7 +1,6 @@
 # Phase 5 — Analytics & Progress Cluster
 
-**Status:** 🔄 IN PROGRESS — 5.1–5.3 done (outcome differed from plan);
-5.4 decision pending; 5.5 pending 5.4
+**Status:** ✅ DONE — 5.1–5.5 complete
 **Checkpoint after:** `checkpoint/post-phase-5`
 
 ---
@@ -41,21 +40,55 @@ canonical was wrong.
 
 ---
 
-## Change 5.4 — `/dashboard` vs `/` canonical home — ⏳ DECISION PENDING
+## Change 5.4 — `/dashboard` canonical logged-in home — ✅ DONE
 
-**What was there before:** `/` (app/page.tsx), `/dashboard` (view toggle
-full/minimal), `/landing` (marketing). Three entry surfaces.
+**What was there before:** `/` (app/page.tsx, 739-line subject-browser
+homepage), `/dashboard` (full/minimal view toggle), `/landing` (marketing).
+Three entry surfaces. `/` already redirected guests → `/landing`.
 
-**What changed:** TBD — decide canonical logged-in home.
+**Decision (user-approved, Option A):** professional SaaS split —
+`/dashboard` = logged-in home, `/` = smart entry redirect,
+`/landing` = guest marketing.
 
-**Why:** three "home" pages is the most visible duplication in the app.
+**What changed:**
+- `app/page.tsx` → 23-line redirect shell: authed → `/dashboard`,
+  guest → `/landing` (same `useUser` pattern as before)
+- Old homepage preserved at `archive/pages/home-classic/page.tsx`
+  (subject chips, stats, hidden-subject prefs, `GradeOnboardingModal`
+  — modal also lives on `/subjects`, so onboarding is not lost)
+- `app/dashboard/page.tsx` → added guest guard (`useUser`): guests
+  hitting `/dashboard` directly redirect to `/landing`
+- `components/AppShell.tsx` → logo `href="/"` → `"/dashboard"` (×2,
+  desktop + mobile) — AppShell is authed chrome, skips redirect hop
+- `app/(auth)/login|register` → `useRedirectIfAuthenticated('/dashboard')`
+- `middleware.ts` → logged-in users on auth pages redirect `/` → `/dashboard`
+- Footer, `not-found`, `/exam/subjects` back-links keep `href="/"` —
+  correct, since `/` smart-routes by auth state
+
+**Why:** one canonical home per audience; `/` remains the universal
+entry that routes correctly for both.
+
+**Verified:** `/`, `/dashboard`, `/today`, `/landing` all 200;
+`tsc --noEmit` clean; ESLint 0 errors.
+
+**Revert:** `git revert`.
 
 ---
 
-## Change 5.5 — `/today` stays, gets linked
+## Change 5.5 — `/today` stays, gets linked — ✅ DONE
 
-**What was there before:** `/today` (507 lines) — daily briefing; cloud-backed.
+**What was there before:** `/today` (507 lines) — daily briefing;
+cloud-backed. **Nothing in the app linked to it** (grep-verified).
 
-**What changed:** pending 5.4 — ensure canonical home links to `/today`.
+**What changed:**
+- `DashboardOverview` quick-actions: added `/today` link first in the
+  list (`today_title` i18n key — "Today"/"Vandaag")
+- `MinimalDashboard`: added `/today` outline button between
+  "Start learning" and "Daily quiz" (`CalendarDays` icon)
 
-**Why:** distinct purpose (daily actionable briefing) — keep, just connect.
+**Why:** distinct purpose (daily actionable briefing) — keep, now
+reachable from the canonical home in both dashboard views.
+
+**Verified:** `/today` 200; typecheck/lint clean.
+
+**Revert:** `git revert`.

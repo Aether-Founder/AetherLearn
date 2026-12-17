@@ -17,7 +17,7 @@ import { useTranslation } from '@/lib/useTranslation';
 import { OnboardingPreferences } from '@/components/onboarding/OnboardingPreferences';
 
 export default function RegisterPage() {
-  useRedirectIfAuthenticated();
+  useRedirectIfAuthenticated('/dashboard');
   const { t } = useTranslation();
 
   const router = useRouter();

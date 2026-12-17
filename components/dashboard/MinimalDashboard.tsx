@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AppShell } from '@/components/AppShell';
-import { BookOpen, Sparkles } from 'lucide-react';
+import { BookOpen, CalendarDays, Sparkles } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
 
 export default function MinimalDashboard() {
@@ -51,6 +51,14 @@ export default function MinimalDashboard() {
             >
               <BookOpen className="mr-2 h-5 w-5" />
               {t('comp_start_learning')}
+            </Link>
+
+            <Link
+              href="/today"
+              className="inline-flex h-14 items-center justify-center rounded-xl border border-border bg-background px-6 text-base font-medium text-foreground shadow-sm transition-colors hover:bg-secondary"
+            >
+              <CalendarDays className="mr-2 h-5 w-5" />
+              {t('today_title')}
             </Link>
 
             <Link

@@ -148,3 +148,4 @@ Checkpoint: `git tag checkpoint/post-phase-7` → merge `feature/routing-cleanup
 | 2026-12-17 | P4.1 | `6f71659` | `/quiz/daily` engine merged into `/daily-quiz` (+ study-set quiz grid → `/study/[id]/test`); `/quiz/*` deleted, redirects added | `git revert 6f71659` |
 | 2026-12-17 | P4.2 | `b8912da` | `/active-recall`, `/spaced-repetition`, `/study-modes`, `/analytics/fsrs` archived to `archive/pages/` + redirects | `git revert b8912da` |
 | 2026-12-17 | P5.1–5.3 | (this commit) | `/analytics`, `/graph` (mock data) archived → `/statistics`; `/study` → `/study-sets`; nav dedup | `git revert` |
+| 2026-12-17 | P5.4–5.5 | (this commit) | `/` → smart redirect (authed→`/dashboard`, guest→`/landing`); old homepage → `archive/pages/home-classic/`; `/dashboard` guest guard; logo/auth-redirect retargeted; `/today` linked from both dashboards | `git revert` |

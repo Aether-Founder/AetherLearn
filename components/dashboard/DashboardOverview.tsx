@@ -1140,6 +1140,14 @@ export default function DashboardOverview() {
 
             <div className="space-y-3">
               <Link
+                href="/today"
+                className="flex items-center justify-between rounded-lg border border-border bg-background/70 p-4 transition-colors hover:bg-secondary/30"
+              >
+                <span className="text-sm font-medium">{t('today_title')}</span>
+                <ArrowRight className="h-4 w-4 text-muted-foreground" />
+              </Link>
+
+              <Link
                 href="/agenda?new=1"
                 className="flex items-center justify-between rounded-lg border border-border bg-background/70 p-4 transition-colors hover:bg-secondary/30"
               >

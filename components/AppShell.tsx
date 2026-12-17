@@ -429,7 +429,7 @@ export function AppShell({
           <div className="flex h-full max-w-[1920px] w-full items-center justify-center gap-3">
             <div className="flex items-center gap-2.5">
               <MobileNavigation />
-              <Link href="/" className="flex items-center gap-1">
+              <Link href="/dashboard" className="flex items-center gap-1">
                 <Image
                   src="/assets/favicon.png"
                   alt={t('logo_alt')}
@@ -502,7 +502,7 @@ export function AppShell({
       {!hideFooter && (
         <footer className={`border-t border-border${isMetalBg ? ' relative z-10' : ''}`}>
           <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-8 text-xs text-muted-foreground w-full max-w-[1920px] mx-auto">
-            <Link href="/" className="flex items-center gap-1">
+            <Link href="/dashboard" className="flex items-center gap-1">
               <Image
                 src="/assets/favicon.png"
                 alt=""

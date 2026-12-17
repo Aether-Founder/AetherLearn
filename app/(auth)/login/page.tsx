@@ -16,7 +16,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
 
 function LoginPageContent() {
-  useRedirectIfAuthenticated();
+  useRedirectIfAuthenticated('/dashboard');
   const { t } = useTranslation();
 
   const router = useRouter();

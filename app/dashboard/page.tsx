@@ -1,17 +1,27 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import MinimalDashboard from '@/components/dashboard/MinimalDashboard';
 import DashboardOverview from '@/components/dashboard/DashboardOverview';
 import { Monitor, Layout } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
+import { useUser } from '@/hooks/useAuth';
 
 export const dynamic = 'force-dynamic';
 
 export default function DashboardPage() {
   const { t } = useTranslation();
+  const { user, loading: userLoading } = useUser();
+  const router = useRouter();
   const [view, setView] = useState<'full' | 'minimal'>('full');
   const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    if (!userLoading && !user) {
+      router.replace('/landing');
+    }
+  }, [user, userLoading, router]);
 
   useEffect(() => {
     setMounted(true);
@@ -27,7 +37,7 @@ export default function DashboardPage() {
     localStorage.setItem('aether_dashboard_view', newView);
   };
 
-  if (!mounted) {
+  if (!mounted || userLoading || !user) {
     return null;
   }
 
