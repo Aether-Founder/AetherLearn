@@ -102,5 +102,12 @@ Still open:
   (generated from `supabase/migrations/*`, all DDL guarded). Apply once
   in Supabase Dashboard → SQL Editor. After it runs, re-run the
   PostgREST sweep to confirm 404s are gone.
+- **Status (2026-12-18): APPLIED ✅** — run via
+  `CATCHUP_missing_schema_allerrors.sql` (per-statement exception
+  guards; finished with 0 errors). PostgREST sweep confirms all 35
+  previously-missing tables now respond. Storage buckets are NOT
+  covered by SQL — create manually in Dashboard → Storage:
+  `avatars` (public), `artisan-inbox` (private), `bronnen` (public).
 - **Also missing:** the generic `increment()` RPC (defined in the
   catch-up script — code calls it, no migration ever defined it).
+  Included in the applied run.

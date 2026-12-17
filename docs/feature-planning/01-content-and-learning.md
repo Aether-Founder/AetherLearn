@@ -169,9 +169,15 @@ Discussed heavily — **largely exists already** after Phase 3:
 
 ## 4. Open questions for the owner
 
-- Which study direction / first 3–5 books for the launch niche?
+- ~~Which study direction / first 3–5 books for the launch niche?~~
+  **Answered (2026-12-18):** launch titles are *Shoe Dog* (Phil Knight),
+  *Atomic Habits* (James Clear), and the *Steve Jobs* biography
+  (Walter Isaacson). Global audience, English-first.
 - Pricing: monthly vs. yearly push (yearly recommended in discussion)?
 - Does "official content" live in `study_sets` with a flag, or a new
   `book_packages` table?
-- Artisan pipeline: which LLM provider(s), and is human review required
-  before delivery?
+- ~~Artisan pipeline: which LLM provider(s), and is human review required
+  before delivery?~~ **Answered (2026-12-18):** the Artisan worker runs
+  on the owner's laptop via a Supabase queue; the owner reviews and
+  publishes results **manually** — no automated review gate needed in
+  the app. LLM provider choice is irrelevant (owner supplies it).
