@@ -1751,7 +1751,7 @@ CREATE TABLE IF NOT EXISTS public.learning_paths (
   educational_level TEXT NOT NULL CHECK (educational_level IN ('middle-school', 'high-school', 'university', 'professional')),
   estimated_hours INT,
   skill_tags TEXT[] DEFAULT ARRAY[]::TEXT[],
-  prerequisite_path_ids UUID[] DEFAULT ARRAY[]::UUID[] REFERENCES public.learning_paths(id),
+  prerequisite_path_ids UUID[] DEFAULT ARRAY[]::UUID[],
   is_certified BOOLEAN DEFAULT FALSE,
   certification_body VARCHAR(255),
   created_by UUID REFERENCES public.users(id),
