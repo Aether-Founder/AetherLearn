@@ -15,7 +15,7 @@ export function MobileBottomNav() {
     { href: '/', icon: Home, label: t('nav_home') },
     { href: '/calendar', icon: Calendar, label: t('nav_calendar') },
     { href: '/study', icon: BookOpen, label: t('nav_study') },
-    { href: '/analytics', icon: BarChart3, label: t('nav_analytics') },
+    { href: '/statistics', icon: BarChart3, label: t('nav_statistics') },
     { href: '/profile', icon: User, label: t('nav_profile') },
   ];
 

@@ -137,7 +137,16 @@ const nextConfig = {
       { source: '/spaced-repetition/:path*', destination: '/daily-quiz', permanent: true },
       { source: '/study-modes', destination: '/study-sets', permanent: true },
       { source: '/study-modes/:path*', destination: '/study-sets', permanent: true },
-      { source: '/analytics/fsrs', destination: '/analytics', permanent: true }
+      { source: '/analytics/fsrs', destination: '/statistics', permanent: true },
+      // Analytics cleanup (phase 5): /analytics and /graph were mock-data
+      // demo pages — archived to archive/pages/. /statistics is canonical.
+      { source: '/analytics', destination: '/statistics', permanent: true },
+      { source: '/analytics/:path*', destination: '/statistics', permanent: true },
+      { source: '/graph', destination: '/statistics', permanent: true },
+      { source: '/graph/:path*', destination: '/statistics', permanent: true },
+      // /study has no index page — the player lives at /study/[deck_id]/[mode].
+      // Exact match only: '/study/:path*' must NOT redirect (it's the player).
+      { source: '/study', destination: '/study-sets', permanent: true }
     );
     return redirects;
   },

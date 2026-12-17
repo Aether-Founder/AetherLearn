@@ -19,7 +19,6 @@ export function MobileNavigation() {
     { href: '/calendar', icon: Calendar, label: t('calendar_title') },
     { href: '/agenda', icon: Calendar, label: t('nav_agenda') },
     { href: '/study', icon: BookOpen, label: t('shell_nav_study') },
-    { href: '/analytics', icon: BarChart3, label: 'Analytics' },
     { href: '/statistics', icon: BarChart3, label: t('nav_statistics') },
     { href: '/profile', icon: User, label: t('profile_title') },
     { href: '/settings', icon: Settings, label: t('nav_settings') },
