@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ChevronRight, Plus, BookOpen } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
 import { AuthModal } from '@/components/AuthModal';
-import { TestWeekWizard } from '@/components/TestWeekWizard';
+import { TestWeekWizard } from './TestWeekWizard';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 

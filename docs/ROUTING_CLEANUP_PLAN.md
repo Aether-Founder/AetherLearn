@@ -153,3 +153,4 @@ Checkpoint: `git tag checkpoint/post-phase-7` → merge `feature/routing-cleanup
 | 2026-12-17 | P6.2 | (this commit) | `/lesson-notes` → `archive/pages/lesson-notes/` + redirect → `/notes`; journaling revival idea → `docs/feature-planning/01` §2.9 | `git revert` |
 | 2026-12-17 | P6.3 | (this commit) | `/library` (public set marketplace) → `/study-sets/explore`; explore link added on `/study-sets`; i18n updated | `git revert` |
 | 2026-12-17 | P6.4 | (this commit) | `/subjects/scheikunde/binas` → `/binas` (subject-agnostic viewer promoted to top-level) | `git revert` |
+| 2026-12-17 | P7 | (this commit) | `/admin/testweek2` → `/admin/exam-content`; `AppShell.tsx.backup` deleted; orphaned `HomePageClient`/`TestWeekWizard` → `archive/components/`; `DB_RECONCILIATION.md` item 4 marked resolved; `/toetsweek2`→`/toetsweek` deferred (flag still on) | `git revert` |

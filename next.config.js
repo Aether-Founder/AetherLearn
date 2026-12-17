@@ -165,7 +165,11 @@ const nextConfig = {
       // Binas viewer (phase 6.4): viewer is subject-agnostic — canonical
       // top-level route, subject-scoped path redirects.
       { source: '/subjects/scheikunde/binas', destination: '/binas', permanent: true },
-      { source: '/subjects/scheikunde/binas/:path*', destination: '/binas', permanent: true }
+      { source: '/subjects/scheikunde/binas/:path*', destination: '/binas', permanent: true },
+      // Naming sweep (phase 7): admin exam-content manager renamed to
+      // English; internal API/lib names (testweek2) intentionally kept.
+      { source: '/admin/testweek2', destination: '/admin/exam-content', permanent: true },
+      { source: '/admin/testweek2/:path*', destination: '/admin/exam-content/:path*', permanent: true }
     );
     return redirects;
   },

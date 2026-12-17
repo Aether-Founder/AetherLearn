@@ -81,9 +81,11 @@ Resolved since this doc was written:
 
 Still open:
 
-- **Item 4 (dual study-set schemas):** DEFERRED — `decks`/`cards` and
-  `study_sets`/`flashcards` are each referenced by ~15 pages/components;
-  consolidation is a dedicated refactor, not a migration fix. Migration 039's
-  superset `decks`/`cards` schema keeps both paths writable meanwhile.
-- **New migrations to apply in Supabase:** 041, 042, 043, 044 (039/040 pending
-  from before).
+- ~~**Item 4 (dual study-set schemas):**~~ **RESOLVED (routing Phase 2.6,
+  commit `3435d91`, migration `045_unify_study_sets.sql`)** — canonical
+  schema is `study_sets`/`flashcards`; `decks`/`cards` data copied over
+  (old tables intentionally NOT dropped). `lib/learning-sets.ts`
+  repointed; browser-side artisan deck/cards writes replaced by the
+  service-role route `/api/admin/artisan/deliver`.
+- **New migrations to apply in Supabase:** 039, 040, 041, 042, 043, 044,
+  045 — all pending in the SQL Editor queue.

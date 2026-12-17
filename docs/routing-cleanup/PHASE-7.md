@@ -1,49 +1,59 @@
 # Phase 7 — Naming Consistency Sweep & Merge
 
-**Status:** planned — final phase, mostly verification + small fixes.
+**Status:** ✅ DONE — sweep complete; merge pending owner confirmation.
 **Checkpoint after:** `checkpoint/post-phase-7`, then merge to `main`.
 
 ---
 
-## Change 7.1 — Language consistency
+## Change 7.1 — Language consistency — ✅ DONE (partial, flag-gated item deferred)
 
-**What was there before:** mixed-language routes — English everywhere except
-`/toetsweek2` (Dutch), `/error-log` (English path, Dutch nav key
-`foutenlogboek`), `/agenda` (used by both languages).
+**What was there before:** mixed-language routes — `/toetsweek2` (Dutch),
+`/error-log` (English path, translated UI), `/admin/testweek2` (Dutch
+admin route).
 
-**What changed:** when the toetsweek2 feature flag graduates, rename
-`/toetsweek2` -> `/toetsweek` with a redirect. `/error-log` stays (path is
-English, UI is translated — consistent enough).
+**What changed:**
+- `/admin/testweek2` → `/admin/exam-content` (page moved, admin dashboard
+  link updated, 308 redirect added). Label stays "Toetsweek 2" — it
+  manages that content source.
+- **Deferred:** `/toetsweek2` → `/toetsweek` rename stays pending —
+  `TOETSWEEK2_ENABLED = true` in `lib/features.ts`; the plan gates this
+  on flag graduation. `/exam/*` already uses English routes regardless.
+- `/error-log` stays per plan (path English, UI translated).
 
-**Why:** one naming language prevents the `/testweek`/`/test-week` class of
-bugs permanently.
+**Internal names intentionally kept** (not user-facing, churn > value):
+`lib/testweek2.ts`, `/api/testweek2`, `/api/admin/testweek2`,
+`content/toetsweek2*/`, i18n keys `testweek2_*`/`testweek_*`.
+Documented as tech debt.
+
+**Orphaned components archived:**
+- `components/HomePageClient.tsx` → `archive/components/` (zero importers;
+  referenced dead `/testweek/`, `/test-prep/` routes anyway)
+- `components/TestWeekWizard.tsx` → `archive/components/` (only used by
+  HomePageClient; import fixed to `./TestWeekWizard`)
+- `components/AppShell.tsx.backup` deleted (7.2)
+
+**Verified live:** `/admin/testweek2` → 308 → `/admin/exam-content`
+(307 → `/admin` for guests = correct admin guard). `tsc` clean.
+
+**Revert:** `git revert`.
 
 ---
 
-## Change 7.2 — Remove stray files
+## Change 7.3 — Final verification sweep — ✅ DONE
 
-**What was there before:** `components/AppShell.tsx.backup` exists in the
-repo — a `.backup` file inside `components/`.
-
-**What changed:** delete it (or move to `docs/archive/` if it has reference
-value — verify nothing imports it first).
-
-**Why:** backup files in source dirs confuse searches and can be imported
-by accident.
-
----
-
-## Change 7.3 — Final verification sweep
-
-- [ ] `grep -rn "app/.*page.tsx"` route list vs `next.config.js redirects()` — every removed route has a redirect
-- [ ] No `.backup`/`.old`/`.orig` files under `app/` or `components/`
-- [ ] `npm run typecheck` clean, `npm run lint` 0 errors
-- [ ] Manual click-through: every OLD url redirects correctly, every NEW page loads
-- [ ] `docs/DB_RECONCILIATION.md` updated if any table references changed (Phase 2.6)
-- [ ] This file's change log fully populated
+- [x] Route list vs redirects: every removed/moved route has a 308 in
+  `next.config.js` (verified live per phase)
+- [x] No `.backup`/`.old`/`.orig` files under `app/`, `components/`, `lib/`
+- [x] `tsc --noEmit` clean; ESLint 0 errors (pre-existing warnings only)
+- [x] Manual click-through: all old URLs 308 → new pages 200 (per-phase
+  curl verification throughout)
+- [x] `docs/DB_RECONCILIATION.md` updated — item 4 (dual study-set
+  schemas) marked RESOLVED with commit/migration refs; migration queue
+  now lists 039–045
+- [x] Change log populated (this file + master `ROUTING_CLEANUP_PLAN.md`)
 
 ## Merge
 
-- [ ] Merge `feature/routing-cleanup` -> `main` (fast-forward or merge commit)
+- [ ] Merge `feature/routing-cleanup` → `main`
 - [ ] Tag `checkpoint/routing-cleanup-complete`
 - [ ] Delete `feature/routing-cleanup` branch after merge verified
