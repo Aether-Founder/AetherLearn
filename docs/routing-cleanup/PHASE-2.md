@@ -59,18 +59,19 @@ itself is kept — only the routes consolidate.
 
 ---
 
-## Change 2.4 — Study player URL decision
+## Change 2.4 — Study player URL decision — ✅ DECIDED: Option A
 
 **What was there before:** `/study/[deck_id]/[mode]` — the study-session
-player, parameterized by deck id + mode. It sits outside both `/decks` and
-`/study-sets` namespaces.
+player, parameterized by deck id + mode.
 
-**What changed (decision required):** either keep `/study/...` as the single
-player route for both systems, or move to `/study-sets/[id]/study/[mode]`
-with a redirect. **Decision needed before implementing.**
+**Decision (user-approved):** keep `/study/[deck_id]/[mode]` as the single
+player route for both systems. No redirect, no move.
 
-**Why:** the player is shared infrastructure; its URL should not imply it
-belongs to the `decks` system specifically.
+**Why:** zero breakage for existing study links/bookmarks; `/study/` is
+already clean and doesn't leak which table backs it; REST purity wasn't
+worth breaking every shared study link.
+
+**What changed:** nothing in code — decision recorded only.
 
 ---
 
