@@ -84,7 +84,7 @@ const nextConfig = {
       ['lessen', 'lessons'],
       ['notities', 'notes'],
       ['statistieken', 'statistics'],
-      ['studie-modi', 'study-modes'],
+      ['studie-modi', 'study-sets'],
       ['toets-planning', 'exam'],
       ['toetsweekvoorbereiding', 'exam'],
       ['toetsweek', 'exam/schedule'],
@@ -128,7 +128,16 @@ const nextConfig = {
       // Quiz consolidation (phase 4): /daily-quiz is canonical — it now hosts
       // the daily quiz engine plus study-set quiz entry points.
       { source: '/quiz/daily', destination: '/daily-quiz', permanent: true },
-      { source: '/quiz/:path*', destination: '/daily-quiz', permanent: true }
+      { source: '/quiz/:path*', destination: '/daily-quiz', permanent: true },
+      // Practice-surface archive (phase 4.2): standalone recall/SR/mode
+      // pages moved to archive/pages/ — quiz + stats live on real pages.
+      { source: '/active-recall', destination: '/daily-quiz', permanent: true },
+      { source: '/active-recall/:path*', destination: '/daily-quiz', permanent: true },
+      { source: '/spaced-repetition', destination: '/daily-quiz', permanent: true },
+      { source: '/spaced-repetition/:path*', destination: '/daily-quiz', permanent: true },
+      { source: '/study-modes', destination: '/study-sets', permanent: true },
+      { source: '/study-modes/:path*', destination: '/study-sets', permanent: true },
+      { source: '/analytics/fsrs', destination: '/analytics', permanent: true }
     );
     return redirects;
   },

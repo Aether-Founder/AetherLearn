@@ -1,6 +1,6 @@
 # Phase 4 — Quiz / Study-Mode Surfaces
 
-**Status:** 🔄 IN PROGRESS — 4.1 done; 4.2 pending decision
+**Status:** ✅ COMPLETE — 4.1 + 4.2 done
 **Checkpoint after:** `checkpoint/post-phase-4`
 
 ---
@@ -42,22 +42,43 @@ over from the engine file).
 
 ---
 
-## Change 4.2 — Regroup practice surfaces (no deletion)
+## Change 4.2 — Archive standalone practice pages — ✅ DONE
 
-**What was there before:** four top-level routes that are related but
-differently-purposed:
+**Redesign decision (user-approved, supersedes original plan):** instead of
+regrouping under tabs or a `/practice/` namespace, the user judged these
+pages to have **no real benefit** — quiz features, stats, and study modes
+belong on the real pages (study sets, post-study results). All four pages
+were **archived, not deleted**: code moved to `archive/pages/` where it is
+preserved but produces no routes.
+
+**What was there before:** four orphaned top-level routes (no nav links —
+only `/statistics` and `/today` linked to `/spaced-repetition`):
 - `/active-recall` — self-test/recall engine
 - `/spaced-repetition` — FSRS scheduling UI
 - `/study-modes` — mode picker/launcher
-- `/analytics/fsrs` — FSRS statistics (already correctly nested)
+- `/analytics/fsrs` — FSRS statistics page (the `/analytics` dashboard
+  itself stays)
 
-**What changed:** NOT consolidation — these are distinct features. The fix
-is information architecture: either move them under a shared namespace
-(`/practice/active-recall`, `/practice/spaced-repetition`,
-`/practice/modes`) with redirects, or present them as tabs inside
-`/study-modes`. **Decision needed on which IA the product wants.**
+**What changed:**
+- `git mv` all four `page.tsx` files to `archive/pages/{active-recall,
+  spaced-repetition, study-modes, analytics-fsrs}/` — history preserved,
+  code recoverable, zero routes emitted.
+- Redirects: `/active-recall*` + `/spaced-repetition*` → `/daily-quiz`
+  (quiz features live there now), `/study-modes*` → `/study-sets`
+  (study modes live inside the study player `/study/[id]/[mode]`),
+  `/analytics/fsrs` → `/analytics`.
+- Live links updated: `/statistics` and `/today` now link `/daily-quiz`.
+- Legacy Dutch pair retargeted: `studie-modi` → `/study-sets`.
 
-**Why:** five scattered quiz-ish routes at top level look unprofessional
-and undiscoverable; grouping clarifies the mental model.
+**Why:** one less layer of duplicate surfaces; the functionality the user
+actually needs (quiz modes, stats) lives where the content lives.
 
-**Revert:** `git revert`.
+**Verified:** all four old paths 308 to targets; `/analytics` still 200;
+`tsc --noEmit` clean (archived files still compile).
+
+**Revert:** `git revert` — or copy pages back from `archive/pages/` into
+`app/` to restore any route individually.
+
+**Future note:** if FSRS review or recall practice is wanted later, the
+archived code is the starting point — integrate it into `/study-sets/[id]`
+post-study flow or `/analytics` rather than resurrecting top-level routes.

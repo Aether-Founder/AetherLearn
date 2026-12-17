@@ -238,7 +238,7 @@ export default function StatistiekenPage() {
               </div>
             </Link>
             <Link
-              href="/spaced-repetition"
+              href="/daily-quiz"
               className="flex items-center gap-3 p-4 rounded-lg border border-border hover:border-primary/30 hover:bg-secondary/50 transition-colors"
             >
               <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-muted flex items-center justify-center">

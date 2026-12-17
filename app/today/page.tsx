@@ -316,7 +316,7 @@ export default function VandaagPage() {
                 <span className="text-xs opacity-70">{stats.dueReviews} {t('today_reviews')}</span>
               </Button>
             </Link>
-            <Link href="/spaced-repetition">
+            <Link href="/daily-quiz">
               <Button variant="outline" className="w-full h-auto py-6 flex flex-col gap-2">
                 <Target className="h-6 w-6" />
                 <span>Spaced Repetition</span>
