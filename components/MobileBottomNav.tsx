@@ -8,7 +8,7 @@ import { useTranslation } from '@/lib/useTranslation';
 
 export function MobileBottomNav() {
   const pathname = usePathname();
-  const isMetalBg = pathname?.startsWith('/toetsweek2');
+  const isMetalBg = pathname?.startsWith('/exam/subjects') || pathname?.startsWith('/exam/study');
   const { t } = useTranslation();
 
   const navItems = [

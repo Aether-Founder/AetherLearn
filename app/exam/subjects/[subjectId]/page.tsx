@@ -3,19 +3,18 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { ArrowLeft, Folder } from 'lucide-react';
+import { ArrowLeft, Download, Eye, Folder } from 'lucide-react';
 import { GlowLink } from '@/components/GlowLink';
 import { ToetsweekMetalBg } from '@/components/ToetsweekMetalBg';
 import { AppShell, PageHeader } from '@/components/AppShell';
 import { getSubjectDutchName } from '@/lib/subject-i18n';
-import type { TestWeekChapter, TestWeekSubject } from '@/lib/testweek2';
+import type { TestWeekSubject } from '@/lib/testweek2';
 
-export default function TestWeek2ChapterPage() {
+export default function TestWeek2SubjectPage() {
   const params = useParams();
   const subjectId = decodeURIComponent(String(params.subjectId));
-  const chapterId = decodeURIComponent(String(params.chapterId));
+  const dateLocale = 'nl-NL';
   const [subject, setSubject] = useState<TestWeekSubject | null>(null);
-  const [chapter, setChapter] = useState<TestWeekChapter | null>(null);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
@@ -24,33 +23,28 @@ export default function TestWeek2ChapterPage() {
       .then((data) => {
         const found = (data.subjects || []).find((s: TestWeekSubject) => s.id === subjectId);
         setSubject(found || null);
-        setChapter(found?.chapters.find((c: TestWeekChapter) => c.id === chapterId) || null);
       })
-      .catch(() => {
-        setSubject(null);
-        setChapter(null);
-      })
+      .catch(() => setSubject(null))
       .finally(() => setLoaded(true));
-  }, [subjectId, chapterId]);
+  }, [subjectId]);
 
-  const subjectName = subject
+  const displayName = subject
     ? getSubjectDutchName({ name: subject.name, slug: subject.slug, id: subject.id })
     : subjectId;
-
-  const chapterDescription = [subjectName, chapter?.description].filter(Boolean).join(' - ');
-  const chapterLearnPages = (subject?.learnPages || []).filter(
-    (p) => !p.chapterId || p.chapterId === chapterId
-  );
 
   return (
     <AppShell>
       <ToetsweekMetalBg>
       <PageHeader
-        title={chapter?.title || chapterId}
-        description={chapterDescription || undefined}
+        title={displayName}
+        description={
+          subject?.testDate
+            ? `Toets op ${new Date(`${subject.testDate}T12:00:00`).toLocaleDateString(dateLocale, { day: 'numeric', month: 'long' })}`
+            : undefined
+        }
         action={
           <Link
-            href={`/toetsweek2/${subjectId}`}
+            href="/exam/subjects"
             className="mt-2 p-2 text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-md hover:bg-secondary/50 flex-shrink-0 inline-flex items-center justify-center"
             title="Terug"
             aria-label="Terug"
@@ -76,51 +70,30 @@ export default function TestWeek2ChapterPage() {
               </div>
             ))}
           </div>
-        ) : !chapter ? (
+        ) : !subject ? (
           <p className="text-sm text-muted-foreground">Niet gevonden.</p>
         ) : (
           <>
-            {chapter.paragraphs.length > 0 && (
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {chapter.paragraphs.map((paragraph) => (
-                  <GlowLink
-                    key={paragraph.id}
-                    href={`/toetsweek2/${subjectId}/${chapterId}/${paragraph.id}`}
-                    className="rounded-xl border border-border bg-card p-5"
-                  >
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2 font-semibold">
-                        <Folder className="h-4 w-4 shrink-0 text-muted-foreground" />
-                        <span className="truncate">
-                          {paragraph.number && (
-                            <span className="mr-2 text-muted-foreground">{paragraph.number}</span>
-                          )}
-                          {paragraph.title}
-                        </span>
-                      </div>
-                    </div>
-                  </GlowLink>
-                ))}
-              </div>
-            )}
-
-            {chapter.learnsets.length > 0 && (
+            {subject.chapters.length > 0 && (
               <section>
                 <h2 className="mb-4 text-lg font-semibold text-foreground">
-                  Leersets
+                  Mappen
                 </h2>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {chapter.learnsets.map((set) => (
+                  {subject.chapters.map((chapter) => (
                     <GlowLink
-                      key={set.id}
-                      href={set.url || '/study-sets'}
+                      key={chapter.id}
+                      href={`/exam/subjects/${subject.id}/${chapter.id}`}
                       className="rounded-xl border border-border bg-card p-5"
                     >
                       <div className="min-w-0">
-                        <div className="font-semibold truncate">{set.title}</div>
-                        {set.description && (
+                        <div className="flex items-center gap-2 font-semibold">
+                          <Folder className="h-4 w-4 shrink-0 text-muted-foreground" />
+                          <span className="truncate">{chapter.title}</span>
+                        </div>
+                        {chapter.description && (
                           <div className="mt-1 text-sm text-muted-foreground line-clamp-2">
-                            {set.description}
+                            {chapter.description}
                           </div>
                         )}
                       </div>
@@ -130,24 +103,47 @@ export default function TestWeek2ChapterPage() {
               </section>
             )}
 
-            {chapterLearnPages.length > 0 && (
+            {subject.subjectFiles.length > 0 && (
               <section>
                 <h2 className="mb-4 text-lg font-semibold text-foreground">
-                  Leerpagina's
+                  Vakbestanden
                 </h2>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {chapterLearnPages.map((page) => (
-                    <GlowLink
-                      key={page.id}
-                      href={page.url}
-                      className="rounded-xl border border-border bg-card p-5"
+                <ul className="flex flex-wrap gap-2">
+                  {subject.subjectFiles.map((file) => (
+                    <li
+                      key={file.url}
+                      className="inline-flex w-fit max-w-full items-center gap-1 rounded-lg border border-border bg-card px-3 py-2"
                     >
-                      <div className="min-w-0">
-                        <div className="font-semibold truncate">{page.title}</div>
-                      </div>
-                    </GlowLink>
+                      <a
+                        href={file.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="max-w-[16rem] truncate text-sm hover:underline"
+                      >
+                        {file.name}
+                      </a>
+                      <a
+                        href={file.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground"
+                        title="Voorbeeld"
+                        aria-label="Voorbeeld"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                      </a>
+                      <a
+                        href={file.url}
+                        download={file.name}
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground"
+                        title="Downloaden"
+                        aria-label="Downloaden"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                      </a>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </section>
             )}
           </>

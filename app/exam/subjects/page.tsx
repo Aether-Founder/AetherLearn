@@ -115,7 +115,7 @@ export default function TestWeek2Page() {
             {visible.map((subject) => (
               <GlowLink
                 key={subject.id}
-                href={`/toetsweek2/${subject.id}`}
+                href={`/exam/subjects/${subject.id}`}
                 onContextMenu={(e) => {
                   e.preventDefault();
                   hideSubject(subject.id);

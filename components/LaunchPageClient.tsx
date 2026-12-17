@@ -18,7 +18,7 @@ const collectionCards = [
   {
     titleKey: 'launch_card_testprep',
     descKey: 'launch_card_testprep_desc',
-    href: '/test-prep',
+    href: '/exam',
   },
   {
     titleKey: 'launch_card_testweekplanning',

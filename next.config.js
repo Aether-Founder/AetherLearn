@@ -85,9 +85,9 @@ const nextConfig = {
       ['notities', 'notes'],
       ['statistieken', 'statistics'],
       ['studie-modi', 'study-modes'],
-      ['toets-planning', 'test-planning'],
-      ['toetsweekvoorbereiding', 'test-prep'],
-      ['toetsweek', 'test-week'],
+      ['toets-planning', 'exam'],
+      ['toetsweekvoorbereiding', 'exam'],
+      ['toetsweek', 'exam/schedule'],
       ['toegankelijkheid', 'accessibility'],
       ['vakken', 'subjects'],
       ['vandaag', 'today'],
@@ -110,7 +110,21 @@ const nextConfig = {
       { source: '/subjects/:subjectId/begripskaarten/:path*', destination: '/subjects/:subjectId/concept-cards/:path*', permanent: true },
       { source: '/subjects/:subjectId/formulekaarten/:path*', destination: '/subjects/:subjectId/formula-cards/:path*', permanent: true },
       { source: '/subjects/:subjectId/bronnen', destination: '/subjects/:subjectId/sources', permanent: true },
-      { source: '/admin/bronnen', destination: '/admin/sources', permanent: true }
+      { source: '/admin/bronnen', destination: '/admin/sources', permanent: true },
+      // Exam consolidation (phase 3): /exam is canonical. Order matters —
+      // the study-set player rule must precede the subjects catch-all.
+      { source: '/toetsweek2/study/:path*', destination: '/exam/study/:path*', permanent: true },
+      { source: '/toetsweek2', destination: '/exam/subjects', permanent: true },
+      { source: '/toetsweek2/:path*', destination: '/exam/subjects/:path*', permanent: true },
+      { source: '/test-planning', destination: '/exam', permanent: true },
+      { source: '/test-week', destination: '/exam/schedule', permanent: true },
+      // /test-week/[page] was an alias of /[page] — preserve the content path.
+      { source: '/test-week/:path*', destination: '/:path*', permanent: true },
+      // /test-prep/[page] and /test-week/[page] were aliases of /[page].
+      { source: '/test-prep', destination: '/exam', permanent: true },
+      { source: '/test-prep/:path*', destination: '/:path*', permanent: true },
+      { source: '/testweek', destination: '/exam', permanent: true },
+      { source: '/testweek/:path*', destination: '/exam', permanent: true }
     );
     return redirects;
   },

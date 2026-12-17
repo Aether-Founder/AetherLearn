@@ -1,71 +1,131 @@
-# Phase 3 — Test / Exam Systems: Five -> One
+# Phase 3 — Exam Systems: Five -> One (`/exam` namespace)
 
-**Status:** planned — step 3.1 is safe (pure rename); 3.2–3.4 need product
-decisions before code changes.
+**Status:** ✅ COMPLETE
 **Checkpoint after:** `checkpoint/post-phase-3`
 
-Canonical candidate: `/toetsweek2` (richest, newest, feature-flagged).
-Rename to `/toetsweek` when the flag graduates to permanent.
+## Redesign decision (user-approved, supersedes original plan)
+
+The original plan proposed `/toetsweek` as canonical. The user redirected:
+the app must be **English-first**, everything exam-related lives under a
+single **`/exam`** namespace, and — like `/study-sets/[id]` — **the personal
+exam is the ID-addressed entity**: `/exam/[id]`. Subject content nests under
+`/exam/subjects/[subjectId]/...`.
+
+Final structure:
+
+| Route | Purpose | Was |
+|---|---|---|
+| `/exam` | My exams dashboard (test_items list + plans) | `/test-planning` |
+| `/exam/[id]` | Single exam detail (NEW page) | — |
+| `/exam/schedule` | Exam countdown + study-moment planner | `/test-week` |
+| `/exam/study-plan` | All study plans overview (NEW page) | — |
+| `/exam/subjects` | Subject exam-prep catalog (test dates, chapters) | `/toetsweek2` |
+| `/exam/subjects/[subjectId]/...` | Chapter/paragraph content tree | `/toetsweek2/[subjectId]/...` |
+| `/exam/study/[setId]` | Study-session player for a subject set | `/toetsweek2/study/[setId]` |
+
+Data layer unchanged: `test_items` table (migration 043), `content/toetsweek2*`
+files, `/api/testweek2`, `/api/tw2-study-set`, `/api/admin/testweek2`,
+`app/admin/testweek2` keep their names — route paths only were renamed
+(internal identifiers are Phase 7 scope).
 
 ---
 
-## Change 3.1 — Kill the `/testweek` vs `/test-week` collision
+## Change 3.1 — Route moves (all via `git mv` / fs move, history preserved)
 
-**What was there before:** two routes one letter apart doing similar things:
-- `/test-week` + `/test-week/[page]` — client page, exam countdown +
-  study-moment planner (`Exam`, `StudyMoment` types)
-- `/testweek/[id]` — separate implementation (202 lines)
+**What was there before:** five overlapping test surfaces —
+`/toetsweek2` tree (real content feature), `/test-planning` (personal exams),
+`/test-week` (scheduler), `/test-prep` (alias of `/[page]` + dead
+`HomePageClient` landing), `/testweek/[id]` (**dead page** — fetched
+`/api/testweeks/[id]`, an API route that never existed).
 
-**What changed:** pick `/test-week` as canonical; `redirects()` maps
-`/testweek/:id` -> `/test-week/:id`; `app/testweek/` deleted after
-verification. Any functional gaps in `/test-week/[id]` are ported first.
+**What changed:**
+- `app/toetsweek2/page.tsx` → `app/exam/subjects/page.tsx`
+- `app/toetsweek2/[subjectId]/**` → `app/exam/subjects/[subjectId]/**`
+- `app/toetsweek2/study/[setId]` → `app/exam/study/[setId]`
+- `app/test-planning/page.tsx` → `app/exam/page.tsx`
+- `app/test-week/page.tsx` → `app/exam/schedule/page.tsx`
+- `app/test-prep/**`, `app/testweek/**`, `app/test-week/[page]` deleted
+- All internal `/toetsweek2*` links rewritten to `/exam/subjects*` /
+  `/exam/study/*` (sed pass over `app/exam/`).
 
-**Why:** near-identical route names are a maintenance trap — easy to edit
-the wrong one, confusing for users and search engines.
+**Why:** one English `/exam` namespace; dead routes removed.
+
+**Revert:** `git revert` restores pages; redirects keep old links working
+regardless.
+
+---
+
+## Change 3.2 — Redirects (`next.config.js`)
+
+**What changed:**
+- `/toetsweek2/study/:path*` → `/exam/study/:path*` (ordered BEFORE the
+  subjects catch-all)
+- `/toetsweek2` + `/:path*` → `/exam/subjects` + `/:path*`
+- `/test-planning` → `/exam`
+- `/test-week` → `/exam/schedule`; `/test-week/:path*` → `/:path*`
+  (the `[page]` child was an alias of the generic content renderer)
+- `/test-prep` → `/exam`; `/test-prep/:path*` → `/:path*` (same alias)
+- `/testweek` + `/:path*` → `/exam` (dead page anyway)
+- Legacy Dutch pairs retargeted: `toets-planning`→`exam`,
+  `toetsweekvoorbereiding`→`exam`, `toetsweek`→`exam/schedule`
+  (redirect destinations must be final — Next does not chain them)
+
+**Verified live:** all old paths return 308 to correct targets; all new
+routes return 200.
 
 **Revert:** `git revert`.
 
 ---
 
-## Change 3.2 — `/test-planning` decision
+## Change 3.3 — NEW `/exam/[id]` detail page
 
-**What was there before:** `/test-planning` — simple upcoming-test list with
-auto-generated study plan; now cloud-synced to `test_items` (migration 043,
-commit `6f5d783`). Agenda also renders these tests as events from
-`aether_tests` localStorage.
+**What was there before:** exam cards on the dashboard were dead-ends —
+edit/delete only via the list's modal; no shareable URL per exam.
 
-**What changed (DECISION NEEDED):** either
-(a) keep `/test-planning` as the lightweight planner and link it from
-`/toetsweek2`, or
-(b) redirect `/test-planning` -> `/toetsweek2` and migrate `test_items`
-data into the canonical system's schema.
+**What changed:** `app/exam/[id]/page.tsx` — loads the exam from
+`test_items` (remote) with `aether_tests` localStorage fallback; renders
+date, countdown, type, target grade, readiness bar, study plan progress,
+risk level, actual grade; delete button (cloud + local cleanup). Each card
+subject on `/exam` now links to `/exam/[id]`.
 
-**Why:** five test surfaces fragment the feature; user data exists in
-`test_items` so the choice affects a real migration.
+**Why:** user requirement — personal exams addressable by ID like
+`/study-sets/[id]`.
 
----
-
-## Change 3.3 — `/test-prep` decision
-
-**What was there before:** `/test-prep` + `/test-prep/[page]` — server
-component loading `getContentFiles()` and rendering `HomePageClient`;
-content-driven prep pages.
-
-**What changed (DECISION NEEDED):** fold under `/toetsweek2/...` structure
-or redirect to it. Depends on whether its content files overlap the
-toetsweek2 content pipeline.
+**Revert:** `git revert` (page is additive; list links removed with it).
 
 ---
 
-## Change 3.4 — `/test-week` remainder decision
+## Change 3.4 — NEW `/exam/study-plan` overview + `/exam` sub-nav
 
-**What was there before:** after 3.1, `/test-week` + `/test-week/[page]`
-remain — exam list, study moments, mastery/confidence tracking.
+**What changed:** `app/exam/study-plan/page.tsx` lists every generated
+study plan (remote `test_items.data.plan` merged with localStorage
+`aether_study_plans`), each linking to `/exam/[testId]`. `/exam` dashboard
+gained a sub-nav strip linking Schedule / Study plan / Exam subjects.
 
-**What changed (DECISION NEEDED):** merge study-moment logic into
-`/toetsweek2` (which already has per-subject/chapter/paragraph depth) or
-keep `/test-week` as the "exam scheduler" and clearly differentiate nav
-labels: *Exam planning* vs *Toetsweek browsing*.
+**Why:** the plan data existed but had no overview surface; the sub-nav
+makes the new namespace discoverable.
 
-**Why:** the end state should be ONE test feature area, not five routes
-with overlapping purposes.
+**Revert:** `git revert`.
+
+---
+
+## Change 3.5 — English-first labels + nav updates
+
+**What changed:**
+- `app/page.tsx` homepage button `/toetsweek2` → `/exam/subjects`
+- `AppShell`, `MobileBottomNav`, `GuestBanner` metal-bg check:
+  `/toetsweek2` → `/exam/subjects` + `/exam/study`
+- `components/LaunchPageClient.tsx` card `/test-prep` → `/exam`
+- `lib/features.ts` comment updated
+- `en.json`: `testweek2_btn` "Toetsweek 2"→"Exam subjects",
+  `testweek2_title`→"Exam prep — what to learn", `tw2_admin_*` strings
+  de-Dutched. `nl.json` untouched (correctly Dutch).
+
+**Known leftovers (Phase 7 scope):** i18n KEYS still named `testweek2_*`/
+`tw2_*`/`testweek_*`, `lib/testweek2.ts`, `/api/testweek2`,
+`/api/tw2-study-set`, `content/toetsweek2*`, `public/toetsweek2-files`,
+`HomePageClient`/`TestWeekWizard` components (now unreferenced —
+`/api/testweeks` never existed), `test_weeks`/`test_week_subjects` tables
+(migration 003, unused by any live route).
+
+**Revert:** `git revert`.

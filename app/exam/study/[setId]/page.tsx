@@ -76,8 +76,8 @@ export default function Tw2StudySetPage() {
   }, [setId]);
 
   const backHref = remoteSet
-    ? `/toetsweek2/${remoteSet.subject}/${remoteSet.chapterId}`
-    : '/toetsweek2';
+    ? `/exam/subjects/${remoteSet.subject}/${remoteSet.chapterId}`
+    : '/exam/subjects';
 
   return (
     <AppShell>

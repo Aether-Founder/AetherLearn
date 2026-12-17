@@ -482,7 +482,7 @@ export default function Home() {
             </div>
             <div className="relative flex justify-center px-6 py-12">
               <GlowLink
-                href="/toetsweek2"
+                href="/exam/subjects"
                 className="glow-card-sm relative inline-flex h-20 items-center overflow-hidden rounded-2xl border border-white/25 bg-gradient-to-b from-white/[0.03] to-white/[0.01] px-14 text-xl font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-1px_0_rgba(255,255,255,0.08),0_12px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur-lg transition-transform hover:scale-[1.03]"
               >
                 {/* Shimmer disabled — re-enable by uncommenting:

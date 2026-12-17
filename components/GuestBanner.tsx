@@ -17,7 +17,7 @@ export function GuestBanner() {
   if (loading || user) return null;
   if (HIDDEN_PREFIXES.some((prefix) => pathname?.startsWith(prefix))) return null;
 
-  const isMetalBg = pathname?.startsWith('/toetsweek2');
+  const isMetalBg = pathname?.startsWith('/exam/subjects') || pathname?.startsWith('/exam/study');
 
   return (
     <div className={cn(

@@ -331,7 +331,7 @@ export function AppShell({
   hideFooter?: boolean;
 }) {
   const pathname = usePathname();
-  const isMetalBg = pathname?.startsWith('/toetsweek2');
+  const isMetalBg = pathname?.startsWith('/exam/subjects') || pathname?.startsWith('/exam/study');
   const chromeBg = isMetalBg ? 'bg-transparent' : 'bg-background';
   const { user } = useUser();
   const { profile } = useUserProfile();

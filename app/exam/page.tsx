@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { AppShell, PageHeader } from '@/components/AppShell';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -292,6 +293,18 @@ export default function TestPlanningPage() {
         actionPosition="right"
       />
 
+      <div className="mt-4 flex flex-wrap gap-2 text-sm">
+        <Link href="/exam/schedule" className="rounded-md border border-border px-3 py-1.5 text-muted-foreground transition-colors hover:bg-secondary/50 hover:text-foreground">
+          {t('testweek_title')}
+        </Link>
+        <Link href="/exam/study-plan" className="rounded-md border border-border px-3 py-1.5 text-muted-foreground transition-colors hover:bg-secondary/50 hover:text-foreground">
+          {t('exam_study_plan')}
+        </Link>
+        <Link href="/exam/subjects" className="rounded-md border border-border px-3 py-1.5 text-muted-foreground transition-colors hover:bg-secondary/50 hover:text-foreground">
+          {t('testweek2_btn')}
+        </Link>
+      </div>
+
       <div className="mt-10">
         {sortedTests.length === 0 ? (
           <div className="rounded-xl border border-dashed border-border p-12 text-center">
@@ -328,7 +341,9 @@ export default function TestPlanningPage() {
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
                         <h3 className={`font-semibold text-lg ${test.completed ? 'line-through text-muted-foreground' : ''}`}>
-                          {test.subject}
+                          <Link href={`/exam/${test.id}`} className="hover:underline">
+                            {test.subject}
+                          </Link>
                         </h3>
                         <span className={`px-2 py-0.5 rounded text-xs font-medium ${getTestTypeColor(test.type)}`}>
                           {test.type === 'retake'
