@@ -143,4 +143,4 @@ Checkpoint: `git tag checkpoint/post-phase-7` → merge `feature/routing-cleanup
 | — | plan created | (this commit) | — | — |
 | 2026-12-15 | P1 | `04bedc4` | `/binas-preview`, `/molten-metal` deleted; `/[page]/ai`, `/[page]/raw` gated | `git revert 04bedc4` |
 | 2026-12-15 | P2.1–2.4 | `caa83b0` | `/decks*`, `/create/learning-list*`, `/edit/learning-list*` → redirects to `/study-sets*`; `app/decks/**` deleted | `git revert caa83b0` |
-| 2026-12-15 | P2.6 | `5c79a7d` | data layer: `decks`/`cards` → `study_sets`/`flashcards` (migration 045, tables kept); artisan deliver → `/api/admin/artisan/deliver` | `git revert 5c79a7d` |
+| 2026-12-17 | P2.6 | `3435d91` | data layer: `decks`/`cards` → `study_sets`/`flashcards` (migration 045, tables kept); artisan deliver → `/api/admin/artisan/deliver` | `git revert 3435d91` |
