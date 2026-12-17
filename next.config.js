@@ -124,7 +124,11 @@ const nextConfig = {
       { source: '/test-prep', destination: '/exam', permanent: true },
       { source: '/test-prep/:path*', destination: '/:path*', permanent: true },
       { source: '/testweek', destination: '/exam', permanent: true },
-      { source: '/testweek/:path*', destination: '/exam', permanent: true }
+      { source: '/testweek/:path*', destination: '/exam', permanent: true },
+      // Quiz consolidation (phase 4): /daily-quiz is canonical — it now hosts
+      // the daily quiz engine plus study-set quiz entry points.
+      { source: '/quiz/daily', destination: '/daily-quiz', permanent: true },
+      { source: '/quiz/:path*', destination: '/daily-quiz', permanent: true }
     );
     return redirects;
   },

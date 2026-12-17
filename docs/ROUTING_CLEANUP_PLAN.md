@@ -144,4 +144,5 @@ Checkpoint: `git tag checkpoint/post-phase-7` → merge `feature/routing-cleanup
 | 2026-12-15 | P1 | `04bedc4` | `/binas-preview`, `/molten-metal` deleted; `/[page]/ai`, `/[page]/raw` gated | `git revert 04bedc4` |
 | 2026-12-15 | P2.1–2.4 | `caa83b0` | `/decks*`, `/create/learning-list*`, `/edit/learning-list*` → redirects to `/study-sets*`; `app/decks/**` deleted | `git revert caa83b0` |
 | 2026-12-17 | P2.6 | `3435d91` | data layer: `decks`/`cards` → `study_sets`/`flashcards` (migration 045, tables kept); artisan deliver → `/api/admin/artisan/deliver` | `git revert 3435d91` |
-| 2026-12-17 | P3 | (this commit) | `/toetsweek2*`→`/exam/subjects*`, `/test-planning`→`/exam`, `/test-week`→`/exam/schedule`; NEW `/exam/[id]`, `/exam/study-plan`; deleted `/test-prep`, `/testweek` | `git revert` + `checkpoint/post-phase-3` |
+| 2026-12-17 | P3 | `75cae50` | `/toetsweek2*`→`/exam/subjects*`, `/test-planning`→`/exam`, `/test-week`→`/exam/schedule`; NEW `/exam/[id]`, `/exam/study-plan`; deleted `/test-prep`, `/testweek` | `git revert 75cae50` |
+| 2026-12-17 | P4.1 | (this commit) | `/quiz/daily` engine merged into `/daily-quiz` (+ study-set quiz grid → `/study/[id]/test`); `/quiz/*` deleted, redirects added | `git revert` |

@@ -1,27 +1,44 @@
 # Phase 4 — Quiz / Study-Mode Surfaces
 
-**Status:** planned
+**Status:** 🔄 IN PROGRESS — 4.1 done; 4.2 pending decision
 **Checkpoint after:** `checkpoint/post-phase-4`
 
 ---
 
-## Change 4.1 — Merge `/daily-quiz` + `/quiz/daily`
+## Change 4.1 — Merge `/daily-quiz` + `/quiz/daily` — ✅ DONE
 
-**What was there before:** two separate daily-quiz implementations:
-- `/daily-quiz` (137 lines) — linked from the AppShell "more" menu
-  (`{ href: '/daily-quiz' }` in `components/AppShell.tsx:468`)
-- `/quiz/daily` (806 lines) — larger implementation; its error logging was
-  fixed earlier to write `error_log` instead of nonexistent `foutenlogboek`
+**Redesign decision (user-approved, supersedes original plan):** the
+original plan picked `/quiz/daily` as canonical. The user preferred
+**`/daily-quiz`** — reasoning: there is only ONE quiz type, so a `/quiz/`
+namespace is unnecessary; and quiz already exists as a study mode inside
+`/study/[deck_id]/[mode]` (`mcq`, `write`, `test`).
 
-**What changed:** canonical route = `/quiz/daily`. `redirects()` maps
-`/daily-quiz` -> `/quiz/daily`. Any unique logic/UI in `/daily-quiz` is
-ported into `/quiz/daily` first. Nav href updated. `/daily-quiz` page
-deleted after verification.
+**What was there before:**
+- `/daily-quiz` (137 lines) — study-set picker linking to
+  `/study-sets/[id]` (the flipper, not a quiz mode)
+- `/quiz/daily` (806 lines) — the real quiz engine: curated
+  `daily_quiz_questions` (8 types), `daily_quiz_sessions` scoring,
+  confidence/hint/time tracking, auto error-logging to `error_log`
 
-**Why:** identical feature name in two places; the 806-line version is the
-more complete one.
+**What changed:**
+- `/daily-quiz` now hosts the full engine (ported from `/quiz/daily`)
+  PLUS a "Quiz a study set" grid on the landing view. Set cards link to
+  `/study/[id]/test` (the quiz study mode) for remote sets, falling back
+  to `/study-sets/[id]` for local-only sets that have no `study_sets` row.
+- `/quiz/daily` + `/quiz/:path*` → 301 redirect to `/daily-quiz`;
+  `app/quiz/` deleted. The `/quiz/` namespace is gone.
+- References updated: `app/statistics/page.tsx`, `app/today/page.tsx`
+  now link `/daily-quiz` (AppShell nav already did).
+- New i18n key `quiz_sets_title` added (en + nl).
 
-**Revert:** `git revert` (redirect keeps old link working regardless).
+**Why:** one quiz URL; quiz-as-study-mode was already built into the
+player — the picker now actually uses it.
+
+**Verified:** `/quiz/daily` → 308 `/daily-quiz`; `/daily-quiz` → 200;
+`tsc --noEmit` clean; ESLint 0 errors (2 pre-existing warnings carried
+over from the engine file).
+
+**Revert:** `git revert` (redirect keeps old links working regardless).
 
 ---
 

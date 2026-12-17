@@ -309,7 +309,7 @@ export default function VandaagPage() {
         <div className="lg:col-span-2 space-y-6">
           {/* Quick Actions */}
           <div className="grid gap-4 sm:grid-cols-3">
-            <Link href="/quiz/daily">
+            <Link href="/daily-quiz">
               <Button className="w-full h-auto py-6 flex flex-col gap-2">
                 <Brain className="h-6 w-6" />
                 <span>Start Daily Quiz</span>

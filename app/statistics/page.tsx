@@ -224,7 +224,7 @@ export default function StatistiekenPage() {
         <Panel title={t('stats_quick_actions')}>
           <div className="grid gap-3 sm:grid-cols-3">
             <Link
-              href="/quiz/daily"
+              href="/daily-quiz"
               className="flex items-center gap-3 p-4 rounded-lg border border-border hover:border-primary/30 hover:bg-secondary/50 transition-colors"
             >
               <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-muted flex items-center justify-center">

@@ -2369,6 +2369,7 @@
   "study_no_answer": "(no answer)",
   "study_finish": "Finish",
   "quiz_sets_description": "All study sets, sorted by last studied.",
+  "quiz_sets_title": "Quiz a study set",,
   "quiz_no_sets": "No study sets available",
   "quiz_no_sets_desc": "Create a study set with cards first to get started.",
   "quiz_last_studied": "Last studied: {date}",
