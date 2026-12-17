@@ -681,44 +681,6 @@ ALTER TABLE public.users
   ADD COLUMN IF NOT EXISTS avatar_url TEXT;
 
 -- ================================================================
--- SOURCE: supabase/migrations/011_create_avatars_bucket.sql
--- ================================================================
--- ============================================================================
--- Create avatars storage bucket
--- ============================================================================
--- Note: This needs to be run in Supabase SQL Editor as it creates storage buckets
--- which are not standard SQL tables
-
--- Create the avatars bucket
-INSERT INTO storage.buckets (id, name, public) 
-VALUES ('avatars', 'avatars', true)
-ON CONFLICT (id) DO NOTHING;
-
--- Allow authenticated users to upload avatars
-DROP POLICY IF EXISTS "Users can upload avatars" ON storage;
-CREATE POLICY "Users can upload avatars" ON storage.objects FOR INSERT
-  TO authenticated
-  WITH CHECK (bucket_id = 'avatars' AND auth.uid()::text = (storage.foldername(name))[1]);
-
--- Allow users to view their own avatars
-DROP POLICY IF EXISTS "Users can view avatars" ON storage;
-CREATE POLICY "Users can view avatars" ON storage.objects FOR SELECT
-  TO authenticated
-  USING (bucket_id = 'avatars');
-
--- Allow users to update their own avatars
-DROP POLICY IF EXISTS "Users can update avatars" ON storage;
-CREATE POLICY "Users can update avatars" ON storage.objects FOR UPDATE
-  TO authenticated
-  WITH CHECK (bucket_id = 'avatars' AND auth.uid()::text = (storage.foldername(name))[1]);
-
--- Allow users to delete their own avatars
-DROP POLICY IF EXISTS "Users can delete avatars" ON storage;
-CREATE POLICY "Users can delete avatars" ON storage.objects FOR DELETE
-  TO authenticated
-  USING (bucket_id = 'avatars' AND auth.uid()::text = (storage.foldername(name))[1]);
-
--- ================================================================
 -- SOURCE: supabase/migrations/012_artisan_queue.sql
 -- ================================================================
 -- Artisan AI Queue Table
@@ -778,52 +740,6 @@ CREATE POLICY "Users can insert own artisan queue" ON artisan_queue FOR INSERT
 -- For now, we'll allow service role to manage
 DROP POLICY IF EXISTS "Service role can manage artisan queue" ON artisan_queue;
 CREATE POLICY "Service role can manage artisan queue" ON artisan_queue FOR ALL
-  USING (auth.role() = 'service_role');
-
--- ================================================================
--- SOURCE: supabase/migrations/013_create_artisan_inbox_bucket.sql
--- ================================================================
--- Create artisan-inbox storage bucket for AI file uploads
--- This is a private bucket where users upload heavy files for processing
--- Founder downloads locally, processes, then purges the original file
-
-INSERT INTO storage.buckets (id, name, public)
-VALUES ('artisan-inbox', 'artisan-inbox', false)
-ON CONFLICT (id) DO NOTHING;
-
--- NOTE: RLS on storage.objects is already enabled by Supabase on hosted
--- projects, and the table is owned by supabase_storage_admin — running
--- ALTER TABLE ... ENABLE ROW LEVEL SECURITY here fails with
--- "must be owner of table objects" (SQLSTATE 42501). It is intentionally
--- omitted. Only the policies below are needed.
-
--- Users can upload to artisan-inbox
-DROP POLICY IF EXISTS "Users can upload to artisan-inbox" ON storage;
-CREATE POLICY "Users can upload to artisan-inbox" ON storage.objects FOR INSERT
-  WITH CHECK (
-    bucket_id = 'artisan-inbox' 
-    AND auth.uid()::text = (storage.foldername(name))[1]
-  );
-
--- Users can view their own files
-DROP POLICY IF EXISTS "Users can view own artisan-inbox files" ON storage;
-CREATE POLICY "Users can view own artisan-inbox files" ON storage.objects FOR SELECT
-  USING (
-    bucket_id = 'artisan-inbox'
-    AND auth.uid()::text = (storage.foldername(name))[1]
-  );
-
--- Users can delete their own files
-DROP POLICY IF EXISTS "Users can delete own artisan-inbox files" ON storage;
-CREATE POLICY "Users can delete own artisan-inbox files" ON storage.objects FOR DELETE
-  USING (
-    bucket_id = 'artisan-inbox'
-    AND auth.uid()::text = (storage.foldername(name))[1]
-  );
-
--- Service role (admin) can do everything
-DROP POLICY IF EXISTS "Service role full access artisan-inbox" ON storage;
-CREATE POLICY "Service role full access artisan-inbox" ON storage.objects FOR ALL
   USING (auth.role() = 'service_role');
 
 -- ================================================================
@@ -2272,36 +2188,6 @@ COMMENT ON COLUMN public.study_sets.source_language IS 'Language of the source c
 -- ============================================================================
 
 -- ================================================================
--- SOURCE: supabase/migrations/035_bronnen_bucket.sql
--- ================================================================
--- Create bronnen storage bucket for subject resource files (PDFs, videos, etc.)
--- Public bucket: files are downloadable/previewable by anyone with the link
---
--- NOTE: storage.objects is managed by Supabase and already has RLS enabled,
--- so no ALTER TABLE is needed (it fails with "must be owner of table objects").
-
-INSERT INTO storage.buckets (id, name, public)
-VALUES ('bronnen', 'bronnen', true)
-ON CONFLICT (id) DO NOTHING;
-
--- Anyone can read/list public bronnen files
-DROP POLICY IF EXISTS "Public read bronnen" ON storage;
-CREATE POLICY "Public read bronnen" ON storage.objects FOR SELECT
-  USING (bucket_id = 'bronnen');
-
--- Authenticated users can upload/update/delete bronnen files
-DROP POLICY IF EXISTS "Authenticated upload bronnen" ON storage;
-CREATE POLICY "Authenticated upload bronnen" ON storage.objects FOR INSERT
-  WITH CHECK (bucket_id = 'bronnen' AND auth.role() = 'authenticated');
-
-DROP POLICY IF EXISTS "Authenticated update bronnen" ON storage;
-CREATE POLICY "Authenticated update bronnen" ON storage.objects FOR UPDATE
-  USING (bucket_id = 'bronnen' AND auth.role() = 'authenticated');
-
-DROP POLICY IF EXISTS "Authenticated delete bronnen" ON storage;
-CREATE POLICY "Authenticated delete bronnen" ON storage.objects FOR DELETE
-  USING (bucket_id = 'bronnen' AND auth.role() = 'authenticated');
--- ================================================================
 -- SOURCE: supabase/migrations/036_english_schema_names.sql
 -- ================================================================
 -- ============================================================================
@@ -2933,32 +2819,6 @@ CREATE POLICY "Authenticated users can read leerset pages" ON public.leerset_pag
 -- Intentionally no INSERT/UPDATE/DELETE policies: service-role only.
 
 -- ================================================================
--- SOURCE: supabase/migrations/040_bronnen_bucket_lockdown.sql
--- ================================================================
--- ============================================================================
--- Migration 040: Lock down 'bronnen' bucket writes
---
--- Migration 035 allowed ANY authenticated user to INSERT/UPDATE/DELETE any
--- object in the public 'bronnen' bucket. Because object paths are
--- '{subjectId}/{file}' (no per-user ownership segment), one user could
--- overwrite or delete files uploaded for any subject.
---
--- Fix: remove all user-level write policies. Reads stay public (bucket is
--- public by design — BronntenPanel serves files via getPublicUrl).
--- Writes now go exclusively through the service role, i.e. the admin API
--- route app/api/admin/bronnen/route.ts which is guarded by the admin
--- session cookie (same pattern as admin_settings in migration 037).
--- ============================================================================
-
-DROP POLICY IF EXISTS "Authenticated upload bronnen" ON storage.objects;
-DROP POLICY IF EXISTS "Authenticated update bronnen" ON storage.objects;
-DROP POLICY IF EXISTS "Authenticated delete bronnen" ON storage.objects;
-
--- No replacement policies: authenticated/anon clients can SELECT (public
--- read policy from 035 remains) but cannot write. Service role bypasses
--- RLS and is used by the admin API route.
-
--- ================================================================
 -- SOURCE: supabase/migrations/041_planner_task_extras.sql
 -- ================================================================
 -- ============================================================================
@@ -3145,6 +3005,16 @@ FROM public.cards c
 WHERE COALESCE(NULLIF(c.question, ''), c.front) IS NOT NULL
   AND EXISTS (SELECT 1 FROM public.study_sets s WHERE s.id = c.deck_id)
 ON CONFLICT (id) DO NOTHING;
+
+-- ================================================================
+-- STORAGE BUCKETS — SKIPPED in SQL
+-- The storage schema is not reachable from the SQL Editor on this
+-- project. Create the 3 buckets manually instead:
+--   Dashboard -> Storage -> New bucket:
+--     avatars       (public)
+--     artisan-inbox (private)
+--     bronnen       (public)
+-- ================================================================
 
 -- ============================================================================
 -- increment(): generic RPC used by lib/queries/studySets.ts
