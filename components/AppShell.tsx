@@ -500,7 +500,7 @@ export function AppShell({
       <MobileBottomNav />
 
       {!hideFooter && (
-        <footer className={`border-t border-border hidden md:block${isMetalBg ? ' relative z-10' : ''}`}>
+        <footer className={`border-t border-border${isMetalBg ? ' relative z-10' : ''}`}>
           <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-8 text-xs text-muted-foreground w-full max-w-[1920px] mx-auto">
             <Link href="/" className="flex items-center gap-1">
               <Image
