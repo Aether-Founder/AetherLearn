@@ -2690,18 +2690,22 @@ CREATE TABLE IF NOT EXISTS public.subject_analytics (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX IF NOT EXISTS idx_subject_analytics_user
-  ON public.subject_analytics(user_id);
-CREATE INDEX IF NOT EXISTS idx_subject_analytics_subject
-  ON public.subject_analytics(subject_id);
-
-ALTER TABLE public.subject_analytics ENABLE ROW LEVEL SECURITY;
-
-DROP POLICY IF EXISTS "Users manage own subject analytics" ON public.subject_analytics;
-DROP POLICY IF EXISTS "Users manage own subject analytics" ON public.subject_analytics;
-CREATE POLICY "Users manage own subject analytics" ON public.subject_analytics FOR ALL
-  USING (auth.uid() = user_id)
-  WITH CHECK (auth.uid() = user_id);
+-- On the live DB subject_analytics already exists as a VIEW, so indexes,
+-- RLS and policies cannot be applied. Only apply them when it is a table.
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname = 'public' AND c.relname = 'subject_analytics' AND c.relkind = 'r'
+  ) THEN
+    EXECUTE 'CREATE INDEX IF NOT EXISTS idx_subject_analytics_user ON public.subject_analytics(user_id)';
+    EXECUTE 'CREATE INDEX IF NOT EXISTS idx_subject_analytics_subject ON public.subject_analytics(subject_id)';
+    EXECUTE 'ALTER TABLE public.subject_analytics ENABLE ROW LEVEL SECURITY';
+    EXECUTE 'DROP POLICY IF EXISTS "Users manage own subject analytics" ON public.subject_analytics';
+    EXECUTE 'CREATE POLICY "Users manage own subject analytics" ON public.subject_analytics FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id)';
+  END IF;
+END $$;
 
 -- ─── decks + cards (admin/artisan deliver, lib/learning-sets legacy sync) ──
 -- Three divergent call sites exist (see docs/DB_RECONCILIATION.md):
