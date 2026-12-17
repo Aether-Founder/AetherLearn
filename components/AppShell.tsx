@@ -440,7 +440,7 @@ export function AppShell({
                 />
                 <div className="hidden sm:block flex flex-col">
                   <span className="font-display text-2xl font-semibold tracking-tight leading-none">
-                    {t('brand')}
+                    Aether
                   </span>
                   <span className="font-display text-sm font-medium tracking-tight leading-none" style={{ paddingTop: '8px' }}>
                     Learn
@@ -513,7 +513,7 @@ export function AppShell({
               />
               <div className="hidden sm:block flex flex-col">
                 <span className="font-display text-2xl font-semibold tracking-tight leading-none">
-                  {t('brand')}
+                  Aether
                 </span>
                 <span className="font-display text-sm font-medium tracking-tight leading-none" style={{ paddingTop: '8px' }}>
                   Learn

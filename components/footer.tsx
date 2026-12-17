@@ -19,7 +19,7 @@ export function Footer() {
         />
         <div className="flex flex-col items-start">
           <span className="font-display text-2xl font-semibold tracking-tight leading-none">
-            {t('brand')}
+            Aether
           </span>
           <span className="font-display text-sm font-medium tracking-tight leading-none">
             Learn

@@ -63,9 +63,11 @@ class I18n {
         return;
       }
 
-      // Client-side: Try to load from localStorage first
+      // Client-side: Try to load from localStorage first.
+      // v2: invalid locale JSON once cached {} here and showed raw keys
+      // until manual cache clear — version bump ignores poisoned caches.
       try {
-        const cached = localStorage.getItem('i18n_translations');
+        const cached = localStorage.getItem('i18n_translations_v2');
         if (cached) {
           const parsed = JSON.parse(cached);
           if (parsed && typeof parsed === 'object') {
@@ -111,10 +113,14 @@ class I18n {
 
       // Cache in localStorage
       try {
-        localStorage.setItem('i18n_translations', JSON.stringify(this.translations));
+        localStorage.setItem('i18n_translations_v2', JSON.stringify(this.translations));
       } catch {
         /* storage unavailable */
       }
+
+      // Re-render subscribers: the background fetch may have replaced a
+      // stale/poisoned cache after the initial paint.
+      this.notifyChange();
     } catch (error) {
       console.error('Failed to fetch translations:', error);
     }
