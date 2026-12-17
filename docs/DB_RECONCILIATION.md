@@ -87,5 +87,20 @@ Still open:
   (old tables intentionally NOT dropped). `lib/learning-sets.ts`
   repointed; browser-side artisan deck/cards writes replaced by the
   service-role route `/api/admin/artisan/deliver`.
-- **New migrations to apply in Supabase:** 039, 040, 041, 042, 043, 044,
-  045 — all pending in the SQL Editor queue.
+- **Live-schema audit (2026-12-18, PostgREST sweep against
+  `zbppznuwwcjdbdbkexyq`):** the project only ever received a SUBSET of
+  migrations — ~12 tables exist; **35+ are missing** (`decks`, `cards`,
+  `inbox`, `tasks`, `workspace_items`, `agenda_events`, `test_items`,
+  `error_entries`, `user_profiles`, `books`, `grades`, `groups`,
+  `lessons`, `ai_usage`, `embeddings`, `deck_ratings`, `user_settings`,
+  `user_templates`, …) plus missing columns on existing tables
+  (`study_sets` clone/rating cols, `users` i18n/gamification cols).
+  Cloud sync for inbox/planner/agenda/test-planning/error-log is dead
+  in production until fixed.
+- **Fix:** `supabase/CATCHUP_missing_schema.sql` — consolidated,
+  idempotent replay of every migration that creates missing objects
+  (generated from `supabase/migrations/*`, all DDL guarded). Apply once
+  in Supabase Dashboard → SQL Editor. After it runs, re-run the
+  PostgREST sweep to confirm 404s are gone.
+- **Also missing:** the generic `increment()` RPC (defined in the
+  catch-up script — code calls it, no migration ever defined it).
