@@ -65,7 +65,34 @@ Leave it running while you want uploads to be pulled down automatically.
 
 ```bash
 npm run status
+# or: node dist/index.js jobs [limit]
 ```
+
+`jobs` lists the most recent queue rows (status, retries, errors) **and**
+the files sitting in `workspace/inbox/` waiting for you to process them.
+
+### Mark a job as processing
+
+When you start working on a downloaded file, tell the queue so the user
+sees "processing" instead of "downloaded":
+
+```bash
+node dist/index.js processing <job-id | id-prefix | file-name>
+```
+
+### Retry a failed job
+
+Failed jobs keep their `error_message`. Requeue one, or all of them:
+
+```bash
+node dist/index.js retry <job-id | file-name>
+node dist/index.js retry --all
+```
+
+The job goes back to `pending` with `retry_count + 1` and the daemon
+picks it up on the next poll/realtime event. Note: if the cloud file was
+already purged before the failure, the retry fails at download — the
+error message will say the object is missing.
 
 Displays a formatted table of all queue items grouped by status.
 
