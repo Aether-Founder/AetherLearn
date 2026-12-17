@@ -146,7 +146,26 @@ const nextConfig = {
       { source: '/graph/:path*', destination: '/statistics', permanent: true },
       // /study has no index page — the player lives at /study/[deck_id]/[mode].
       // Exact match only: '/study/:path*' must NOT redirect (it's the player).
-      { source: '/study', destination: '/study-sets', permanent: true }
+      { source: '/study', destination: '/study-sets', permanent: true },
+      // Lesson URL consolidation (phase 6.1): /subjects/[subjectId]/[pageId]
+      // is canonical — it renders registry lessons, chapter browsers, and
+      // subject-scoped JSON learn pages. /learn ignored subjectId entirely.
+      { source: '/learn/:subjectId/:pageId', destination: '/subjects/:subjectId/:pageId', permanent: true },
+      { source: '/learn/:subjectId', destination: '/subjects/:subjectId', permanent: true },
+      { source: '/learn/:path*', destination: '/subjects', permanent: true },
+      // Lesson-notes archive (phase 6.2): orphaned page merged conceptually
+      // into /notes. Data (lesson_notes table) untouched — see
+      // docs/feature-planning for the journaling revival idea.
+      { source: '/lesson-notes', destination: '/notes', permanent: true },
+      { source: '/lesson-notes/:path*', destination: '/notes', permanent: true },
+      // Library rename (phase 6.3): /library was actually a public
+      // study-set marketplace — canonical home is /study-sets/explore.
+      { source: '/library', destination: '/study-sets/explore', permanent: true },
+      { source: '/library/:path*', destination: '/study-sets/explore', permanent: true },
+      // Binas viewer (phase 6.4): viewer is subject-agnostic — canonical
+      // top-level route, subject-scoped path redirects.
+      { source: '/subjects/scheikunde/binas', destination: '/binas', permanent: true },
+      { source: '/subjects/scheikunde/binas/:path*', destination: '/binas', permanent: true }
     );
     return redirects;
   },

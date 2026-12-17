@@ -132,6 +132,24 @@ Discussed heavily — **largely exists already** after Phase 3:
   `/library` + public study sets partially cover this.
 - YouTube book-explainer channel — marketing, not app code.
 
+### 2.9 Daily learning journal (revival idea — archived `/lesson-notes`)
+
+- **Idea (owner, 2026-12):** a lightweight per-lesson journal — each day,
+  the student writes a few short notes per lesson: what was learned,
+  what the homework was, quick reflections. Pairs naturally with the
+  `/today` daily briefing and `/exam` planning.
+- **Prior art in codebase:** `/lesson-notes` was archived in routing
+  Phase 6.2 (orphaned page, moved to `archive/pages/lesson-notes/`).
+  It already had the right shape: per-lesson notes + a questions list
+  (pending/answered), localStorage cache + Supabase `lesson_notes`
+  table via `lib/cloud-sync.ts` (`fetchLessonNotes`, `upsertLessonNote`,
+  `deleteLessonNote`). The `lesson_notes` table and sync functions still
+  exist — revival is UI work, not a data rebuild.
+- **Why it could be useful:** closes the learn → reflect → plan loop;
+  feeds `/today` ("yesterday you noted X") and spaced-repetition error
+  review. Cheap to rebuild better than the archived version was.
+- **Status:** ❌ not built — candidate for a future phase.
+
 ---
 
 ## 3. Gap summary — what to build, in suggested order

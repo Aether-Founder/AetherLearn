@@ -31,7 +31,7 @@ interface StudySet {
   };
 }
 
-export default function BibliotheekPage() {
+export default function StudySetsExplorePage() {
   const { t } = useTranslation();
   const { user } = useAuth();
   const router = useRouter();

@@ -252,7 +252,7 @@ export function loadTestWeekSubjects(options?: { includeHidden?: boolean }): Tes
         id: pageId,
         title: meta.title,
         chapterId: meta.chapterId,
-        url: `/learn/${entry.id}/${pageId}`,
+        url: `/subjects/${entry.id}/${pageId}`,
       };
     });
 

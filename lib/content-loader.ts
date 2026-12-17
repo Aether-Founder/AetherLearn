@@ -122,6 +122,35 @@ function resolveSubjectDir(subjectId: string): string {
   return path.join(subjectsDir, subjectId);
 }
 
+/**
+ * Check whether a learn page (`<pageId>.json`) exists anywhere inside a
+ * subject's content folder (subject root or nested chapter folders).
+ * Used by /subjects/[subjectId]/[chapterId] to render unregistered JSON
+ * learn pages that are not in the content-pages registry.
+ */
+export function subjectHasLearnPage(subjectId: string, pageId: string): boolean {
+  if (!/^[a-zA-Z0-9_-]+$/.test(pageId)) return false;
+  const subjectDir = resolveSubjectDir(subjectId);
+  const findPage = (dir: string, depth: number): boolean => {
+    if (depth < 0) return false;
+    let entries: fs.Dirent[];
+    try {
+      entries = fs.readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return false;
+    }
+    for (const entry of entries) {
+      if (entry.isDirectory()) {
+        if (findPage(path.join(dir, entry.name), depth - 1)) return true;
+      } else if (entry.name === `${pageId}.json`) {
+        return true;
+      }
+    }
+    return false;
+  };
+  return findPage(subjectDir, 4);
+}
+
 export async function loadAllSubjects(): Promise<Subject[]> {
   try {
     const indexPath = path.join(CONTENT_DIR, 'subjects', 'index.json');

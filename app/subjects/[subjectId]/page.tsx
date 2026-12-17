@@ -221,7 +221,7 @@ export default async function SubjectDetailPage({ params }: { params: { subjectI
               {localContentPages.map((page) => (
                 <Link
                   key={page.id}
-                  href={`/learn/${encodedSubjectId}/${page.id}`}
+                  href={`/subjects/${encodedSubjectId}/${page.id}`}
                   className="rounded-xl border border-border bg-card p-5 transition-colors hover:bg-secondary/40"
                 >
                   <div className="min-w-0">

@@ -2,6 +2,7 @@ import {
   loadSubject,
   loadChapters,
   loadParagraphs,
+  subjectHasLearnPage,
   type Paragraph,
 } from '@/lib/content-loader';
 import { AppShell, PageHeader } from '@/components/AppShell';
@@ -38,6 +39,11 @@ export default async function ChapterDetailPage({
     : decodedSubjectId;
 
   if (!subject || !chapter) {
+    // Not a structured chapter — maybe an unregistered JSON learn page
+    // living in this subject's content folder (e.g. TOETSWEEK2 pages).
+    if (subjectHasLearnPage(decodedSubjectId, chapterId)) {
+      return <JsonLessonPage params={{ page: chapterId }} />;
+    }
     return (
       <AppShell>
         <div className="text-center py-20">

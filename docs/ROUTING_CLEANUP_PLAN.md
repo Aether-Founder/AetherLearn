@@ -149,3 +149,7 @@ Checkpoint: `git tag checkpoint/post-phase-7` → merge `feature/routing-cleanup
 | 2026-12-17 | P4.2 | `b8912da` | `/active-recall`, `/spaced-repetition`, `/study-modes`, `/analytics/fsrs` archived to `archive/pages/` + redirects | `git revert b8912da` |
 | 2026-12-17 | P5.1–5.3 | (this commit) | `/analytics`, `/graph` (mock data) archived → `/statistics`; `/study` → `/study-sets`; nav dedup | `git revert` |
 | 2026-12-17 | P5.4–5.5 | (this commit) | `/` → smart redirect (authed→`/dashboard`, guest→`/landing`); old homepage → `archive/pages/home-classic/`; `/dashboard` guest guard; logo/auth-redirect retargeted; `/today` linked from both dashboards | `git revert` |
+| 2026-12-17 | P6.1 | (this commit) | `/learn/:sid/:pid` → `/subjects/:sid/:pid`; `app/learn/` deleted; `subjectHasLearnPage` fallback added to chapter route (all subject learn pages now resolve); link sources retargeted | `git revert` |
+| 2026-12-17 | P6.2 | (this commit) | `/lesson-notes` → `archive/pages/lesson-notes/` + redirect → `/notes`; journaling revival idea → `docs/feature-planning/01` §2.9 | `git revert` |
+| 2026-12-17 | P6.3 | (this commit) | `/library` (public set marketplace) → `/study-sets/explore`; explore link added on `/study-sets`; i18n updated | `git revert` |
+| 2026-12-17 | P6.4 | (this commit) | `/subjects/scheikunde/binas` → `/binas` (subject-agnostic viewer promoted to top-level) | `git revert` |
