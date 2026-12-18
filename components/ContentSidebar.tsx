@@ -176,8 +176,8 @@ export function ContentSidebar({ sections, pageTitle, className = "", hidden = f
           </h2>
         </div>
 
-        {/* Scrollable nav — takes all remaining height, scrollbar hidden */}
-        <nav className="overflow-y-auto overscroll-contain scrollbar-hide" style={{ maxHeight: 'calc(100vh - 8rem)' }}>
+        {/* Nav stretches the full height of the page content */}
+        <nav className="overflow-y-auto overscroll-contain scrollbar-hide">
           <div className="space-y-1 px-2 pb-4">
             <div className="w-full text-left px-3 py-2 rounded-md text-[13px] font-medium text-foreground select-none cursor-default">
               <span className="inline">
