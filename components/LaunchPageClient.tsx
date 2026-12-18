@@ -18,12 +18,12 @@ const collectionCards = [
   {
     titleKey: 'launch_card_testprep',
     descKey: 'launch_card_testprep_desc',
-    href: '/exam',
+    href: '/exam/subjects',
   },
   {
     titleKey: 'launch_card_testweekplanning',
     descKey: 'launch_card_testweekplanning_desc',
-    href: '/toetsweekplanning',
+    href: '/exam',
   },
   {
     titleKey: 'launch_card_calendar',
@@ -40,7 +40,7 @@ const collectionCards = [
 export function LaunchPageClient({ contentFiles }: LaunchPageClientProps) {
   const { t } = useTranslation();
   const subjectCount = contentFiles.filter(
-    (content) => content.pageName !== 'toetsweekplanning'
+    (content) => content.pageName !== 'toetsweekplanning' && content.pageName !== 'exam'
   ).length;
 
   return (

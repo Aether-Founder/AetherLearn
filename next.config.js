@@ -87,6 +87,7 @@ const nextConfig = {
       ['studie-modi', 'study-sets'],
       ['toets-planning', 'exam'],
       ['toetsweekvoorbereiding', 'exam'],
+      ['toetsweekplanning', 'exam'],
       ['toetsweek', 'exam/schedule'],
       ['toegankelijkheid', 'accessibility'],
       ['vakken', 'subjects'],

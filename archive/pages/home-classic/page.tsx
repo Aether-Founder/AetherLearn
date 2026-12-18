@@ -14,7 +14,6 @@ import { useTranslation } from "@/lib/useTranslation";
 import { getSubjectDisplayName } from "@/lib/subject-i18n";
 import MoltenMetal from "@/components/MoltenMetal";
 import { GlowLink } from "@/components/GlowLink";
-import { TOETSWEEK2_ENABLED } from "@/lib/features";
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
@@ -448,7 +447,7 @@ export default function Home() {
             </div>
           </section>
 
-          {TOETSWEEK2_ENABLED && (
+          {true && (
           <div className="relative -mx-6 overflow-hidden">
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
               <MoltenMetal
