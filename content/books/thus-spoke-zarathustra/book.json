@@ -1,0 +1,27 @@
+{
+  "id": "thus-spoke-zarathustra",
+  "slug": "thus-spoke-zarathustra",
+  "title": "Thus Spoke Zarathustra",
+  "author": "Friedrich Nietzsche",
+  "description": "The philosophy of the Übermensch — God is dead, and we must create our own meaning.",
+  "topic": "philosophy",
+  "languages": [
+    "en"
+  ],
+  "formats": [
+    "concise",
+    "detailed"
+  ],
+  "readingTime": {
+    "concise": 15,
+    "detailed": 45
+  },
+  "cover": {
+    "type": "html",
+    "html": "<div style=\"width: 100%; height: 100%; background: var(--background); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1rem; color: var(--foreground); font-family: 'Cormorant Garamond', Georgia, serif; box-sizing: border-box; overflow: hidden;\"><link href=\"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap\" rel=\"stylesheet\"><div style=\"font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; text-align: center; line-height: 1.2;\">Thus Spoke Zarathustra</div><div style=\"font-size: 0.875rem; font-weight: 400; opacity: 0.9;\">Friedrich Nietzsche</div></div>"
+  },
+  "collections": [
+    "philosophy"
+  ],
+  "chapters": []
+}

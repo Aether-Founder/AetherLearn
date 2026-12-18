@@ -1,0 +1,28 @@
+{
+  "id": "the-4-hour-workweek",
+  "slug": "the-4-hour-workweek",
+  "title": "The 4-Hour Workweek",
+  "author": "Tim Ferriss",
+  "description": "The lifestyle-design manifesto: automate, outsource, and escape the 9-to-5 — controversial but influential.",
+  "topic": "productivity",
+  "languages": [
+    "en"
+  ],
+  "formats": [
+    "concise",
+    "detailed"
+  ],
+  "readingTime": {
+    "concise": 15,
+    "detailed": 45
+  },
+  "cover": {
+    "type": "html",
+    "html": "<div style=\"width: 100%; height: 100%; background: var(--background); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1rem; color: var(--foreground); font-family: 'Cormorant Garamond', Georgia, serif; box-sizing: border-box; overflow: hidden;\"><link href=\"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap\" rel=\"stylesheet\"><div style=\"font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; text-align: center; line-height: 1.2;\">The 4-Hour Workweek</div><div style=\"font-size: 0.875rem; font-weight: 400; opacity: 0.9;\">Tim Ferriss</div></div>"
+  },
+  "collections": [
+    "productivity",
+    "self-improvement"
+  ],
+  "chapters": []
+}

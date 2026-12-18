@@ -1,0 +1,28 @@
+{
+  "id": "the-simple-path-to-wealth",
+  "slug": "the-simple-path-to-wealth",
+  "title": "The Simple Path to Wealth",
+  "author": "JL Collins",
+  "description": "The lucid guide to index fund investing and financial independence — the book Bogleheads recommend most.",
+  "topic": "finance",
+  "languages": [
+    "en"
+  ],
+  "formats": [
+    "concise",
+    "detailed"
+  ],
+  "readingTime": {
+    "concise": 15,
+    "detailed": 45
+  },
+  "cover": {
+    "type": "html",
+    "html": "<div style=\"width: 100%; height: 100%; background: var(--background); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1rem; color: var(--foreground); font-family: 'Cormorant Garamond', Georgia, serif; box-sizing: border-box; overflow: hidden;\"><link href=\"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap\" rel=\"stylesheet\"><div style=\"font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; text-align: center; line-height: 1.2;\">The Simple Path to Wealth</div><div style=\"font-size: 0.875rem; font-weight: 400; opacity: 0.9;\">JL Collins</div></div>"
+  },
+  "collections": [
+    "finance",
+    "self-improvement"
+  ],
+  "chapters": []
+}
