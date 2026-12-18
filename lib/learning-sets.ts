@@ -12,6 +12,7 @@ export interface LearningSet {
   createdAt?: string;
   updatedAt?: string;
   source?: 'local' | 'remote';
+  isPublic?: boolean;
 }
 
 const STORAGE_KEY = 'aether_learning_sets';
@@ -168,7 +169,7 @@ export async function fetchSupabaseLearningSets(): Promise<LearningSet[]> {
     // legacy decks/cards path into these tables).
     const { data: sets, error: setsError } = await supabase
       .from('study_sets')
-      .select('id,title,description,created_at')
+      .select('id,title,description,created_at,is_public')
       .order('created_at', { ascending: false });
 
     const setsRows = (setsError || !Array.isArray(sets) ? [] : sets) as Record<
@@ -239,6 +240,7 @@ export async function fetchSupabaseLearningSets(): Promise<LearningSet[]> {
           typeof record.created_at === 'string' ? record.created_at : undefined,
         cards: cardsBySetId.get(String(record.id)) ?? [],
         source: 'remote',
+        isPublic: record.is_public === true,
       };
     });
   } catch {

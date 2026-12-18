@@ -693,12 +693,10 @@ export interface Database {
       };
       clone_study_set: {
         Args: {
-          source_deck_id: string;
-          target_user_id: string;
+          original_deck_id: string;
+          new_user_id: string;
         };
-        Returns: {
-          id: string;
-        };
+        Returns: string;
       };
     };
     Enums: {

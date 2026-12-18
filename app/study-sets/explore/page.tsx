@@ -108,8 +108,8 @@ export default function StudySetsExplorePage() {
     try {
       // Call the clone function
       const { data, error } = await supabase.rpc('clone_study_set', {
-        source_deck_id: deckId,
-        target_user_id: user.id,
+        original_deck_id: deckId,
+        new_user_id: user.id,
       });
 
       if (error) throw error;

@@ -54,3 +54,4 @@ app/project-roadmap/
 
 # TypeScript incremental build cache
 tsconfig.tsbuildinfo
+supabase/.temp/

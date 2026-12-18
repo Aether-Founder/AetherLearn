@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { AppShell, PageHeader } from '@/components/AppShell';
-import { ArrowLeft, ChevronLeft, ChevronRight, Shuffle } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Shuffle, Share2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { getLearningSetById, type LearningCard, type LearningSet } from '@/lib/learning-sets';
 import { useTranslation } from '@/lib/useTranslation';
 
@@ -32,6 +33,7 @@ export default function StudySetPage() {
   const [loaded, setLoaded] = useState(false);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -76,6 +78,17 @@ export default function StudySetPage() {
 
     setFlipped(false);
     setIndex((previous) => (previous + 1) % cards.length);
+  };
+
+  const handleShare = async () => {
+    const url = `${window.location.origin}/study-sets/shared/${id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareCopied(true);
+      setTimeout(() => setShareCopied(false), 2000);
+    } catch {
+      window.prompt(t('share_copy_prompt'), url);
+    }
   };
 
   const handleShuffle = () => {
@@ -123,13 +136,26 @@ export default function StudySetPage() {
         title={set.title}
         description={set.description ?? t('set_default_description')}
         action={
-          <Link
-            href="/study-sets"
-            className="inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-3 text-sm font-medium shadow-sm transition-colors hover:bg-secondary"
-          >
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            {t('set_back')}
-          </Link>
+          <div className="flex items-center gap-2">
+            {set.isPublic && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleShare}
+            >
+              <Share2 className="mr-2 h-4 w-4" />
+              {shareCopied ? t('share_copied') : t('share_button')}
+            </Button>
+            )}
+            <Link
+              href="/study-sets"
+              className="inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-3 text-sm font-medium shadow-sm transition-colors hover:bg-secondary"
+            >
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              {t('set_back')}
+            </Link>
+          </div>
         }
       />
 

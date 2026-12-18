@@ -5,6 +5,7 @@ import { AppShell, PageHeader } from '@/components/AppShell';
 import { Panel } from '@/components/ui-kit';
 import { supabase as browserClient } from '@/lib/supabase/client';
 import { useTranslation } from '@/lib/useTranslation';
+import { useGamificationEnabled } from '@/hooks/useGamificationEnabled';
 import { Clock, Flame, BookOpen, Target, Calendar, Brain, AlertTriangle } from 'lucide-react';
 import Link from 'next/link';
 
@@ -12,6 +13,7 @@ const supabase = browserClient as any;
 
 export default function StatistiekenPage() {
   const { t } = useTranslation();
+  const gamificationEnabled = useGamificationEnabled();
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({
     totalMinutes: 0,
@@ -323,6 +325,7 @@ export default function StatistiekenPage() {
               </div>
             </div>
           </Panel>
+          {gamificationEnabled && (
           <Panel>
             <div className="flex items-center gap-3">
               <Flame className="h-5 w-5 text-orange-500" />
@@ -336,6 +339,7 @@ export default function StatistiekenPage() {
               </div>
             </div>
           </Panel>
+          )}
           <Panel>
             <div className="flex items-center gap-3">
               <Target className="h-5 w-5 text-primary" />

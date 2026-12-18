@@ -7,26 +7,21 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Plus, Calendar, Clock, Target, AlertTriangle, CheckCircle2, Trash2, Edit } from 'lucide-react';
+import { Plus, Calendar, Clock, Target, AlertTriangle, CheckCircle2, Trash2, Edit, MapPin } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
 import { fetchTestItems, upsertTestItem, deleteTestItem } from '@/lib/cloud-sync';
+import { buildStudyPlan, type StudyPlan } from '@/lib/study-plan';
 
 interface Test {
   id: string;
   subject: string;
   date: string;
+  time?: string;
+  location?: string;
   type: 'normal' | 'retake' | 'exam';
   requiredGrade?: number;
   completed: boolean;
   actualGrade?: number;
-}
-
-interface StudyPlan {
-  testId: string;
-  dailyMinutes: number;
-  prioritySubjects: string[];
-  completedDays: number;
-  totalDays: number;
 }
 
 export default function TestPlanningPage() {
@@ -38,6 +33,8 @@ export default function TestPlanningPage() {
   const [form, setForm] = useState({
     subject: '',
     date: '',
+    time: '',
+    location: '',
     type: 'normal' as 'normal' | 'retake' | 'exam',
     requiredGrade: '',
   });
@@ -120,6 +117,8 @@ export default function TestPlanningPage() {
     setForm({
       subject: '',
       date: '',
+      time: '',
+      location: '',
       type: 'normal',
       requiredGrade: '',
     });
@@ -131,6 +130,8 @@ export default function TestPlanningPage() {
     setForm({
       subject: test.subject,
       date: test.date,
+      time: test.time || '',
+      location: test.location || '',
       type: test.type,
       requiredGrade: test.requiredGrade?.toString() || '',
     });
@@ -144,6 +145,8 @@ export default function TestPlanningPage() {
       id: editingId || `test_${Date.now()}`,
       subject: form.subject,
       date: form.date,
+      time: form.time || undefined,
+      location: form.location || undefined,
       type: form.type,
       requiredGrade: form.requiredGrade ? parseFloat(form.requiredGrade) : undefined,
       completed: false,
@@ -190,25 +193,6 @@ export default function TestPlanningPage() {
     setTests(updated);
     saveTests(updated);
     void upsertTestItem(updatedTest, studyPlans.find((p) => p.testId === id) ?? null);
-  };
-
-  const buildStudyPlan = (test: Test): StudyPlan | null => {
-    const today = new Date();
-    const testDate = new Date(test.date);
-    const daysUntilTest = Math.ceil((testDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-
-    if (daysUntilTest <= 0) return null;
-
-    // Calculate daily study requirement based on mastery and time
-    const dailyMinutes = Math.max(30, Math.min(120, 60 + (daysUntilTest < 7 ? 30 : 0)));
-
-    return {
-      testId: test.id,
-      dailyMinutes,
-      prioritySubjects: [test.subject],
-      completedDays: 0,
-      totalDays: daysUntilTest,
-    };
   };
 
   const generateStudyPlan = (test: Test) => {
@@ -362,7 +346,14 @@ export default function TestPlanningPage() {
                         <div className="flex items-center gap-1">
                           <Calendar className="h-3 w-3" />
                           {new Date(test.date).toLocaleDateString(currentLanguage === 'nl' ? 'nl-NL' : 'en-US')}
+                          {test.time && ` · ${test.time}`}
                         </div>
+                        {test.location && (
+                          <div className="flex items-center gap-1">
+                            <MapPin className="h-3 w-3" />
+                            {test.location}
+                          </div>
+                        )}
                         {daysUntil >= 0 && (
                           <div className="flex items-center gap-1">
                             <Clock className="h-3 w-3" />
@@ -481,6 +472,26 @@ export default function TestPlanningPage() {
                 onChange={(e) => setForm({ ...form, date: e.target.value })}
                 required
               />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <Label htmlFor="time">{t('exam_field_time')}</Label>
+                <Input
+                  id="time"
+                  type="time"
+                  value={form.time}
+                  onChange={(e) => setForm({ ...form, time: e.target.value })}
+                />
+              </div>
+              <div>
+                <Label htmlFor="location">{t('exam_field_location')}</Label>
+                <Input
+                  id="location"
+                  value={form.location}
+                  onChange={(e) => setForm({ ...form, location: e.target.value })}
+                  placeholder={t('exam_field_location_placeholder')}
+                />
+              </div>
             </div>
             <div>
               <Label htmlFor="type">{t('exam_field_type')}</Label>

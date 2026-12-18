@@ -3,28 +3,23 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
-import { ArrowLeft, Calendar, Clock, Target, AlertTriangle, CheckCircle2, Trash2, BookOpen } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, Target, AlertTriangle, CheckCircle2, Trash2, BookOpen, MapPin, RefreshCw } from 'lucide-react';
 import { AppShell, PageHeader } from '@/components/AppShell';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/lib/useTranslation';
-import { fetchTestItems, deleteTestItem } from '@/lib/cloud-sync';
+import { fetchTestItems, deleteTestItem, upsertTestItem } from '@/lib/cloud-sync';
+import { buildStudyPlan, type StudyPlan } from '@/lib/study-plan';
 
 interface Test {
   id: string;
   subject: string;
   date: string;
+  time?: string;
+  location?: string;
   type: 'normal' | 'retake' | 'exam';
   requiredGrade?: number;
   completed: boolean;
   actualGrade?: number;
-}
-
-interface StudyPlan {
-  testId: string;
-  dailyMinutes: number;
-  prioritySubjects: string[];
-  completedDays: number;
-  totalDays: number;
 }
 
 export default function ExamDetailPage() {
@@ -95,6 +90,22 @@ export default function ExamDetailPage() {
       // local cleanup is best-effort
     }
     router.push('/exam');
+  };
+
+  const handleRegeneratePlan = () => {
+    if (!test) return;
+    const next = buildStudyPlan(test);
+    if (!next) return;
+    setPlan(next);
+    try {
+      const plansRaw = localStorage.getItem('aether_study_plans');
+      const plans: StudyPlan[] = plansRaw ? JSON.parse(plansRaw) : [];
+      const merged = [...plans.filter((p) => p.testId !== test.id), next];
+      localStorage.setItem('aether_study_plans', JSON.stringify(merged));
+    } catch {
+      // local cleanup is best-effort
+    }
+    void upsertTestItem(test, next);
   };
 
   if (!loaded) {
@@ -192,7 +203,14 @@ export default function ExamDetailPage() {
             <div className="flex items-center gap-1">
               <Calendar className="h-4 w-4" />
               {new Date(test.date).toLocaleDateString(dateLocale)}
+              {test.time && ` · ${test.time}`}
             </div>
+            {test.location && (
+              <div className="flex items-center gap-1">
+                <MapPin className="h-4 w-4" />
+                {test.location}
+              </div>
+            )}
             {daysUntil >= 0 && !test.completed && (
               <div className="flex items-center gap-1">
                 <Clock className="h-4 w-4" />
@@ -226,14 +244,35 @@ export default function ExamDetailPage() {
           </div>
         )}
 
+        {!test.completed && !plan && (
+          <div className="rounded-xl border border-border bg-card p-6">
+            <div className="flex items-center justify-between">
+              <span className="flex items-center gap-2 font-medium">
+                <BookOpen className="h-4 w-4" /> {t('exam_study_plan')}
+              </span>
+              <Button type="button" variant="outline" size="sm" onClick={handleRegeneratePlan}>
+                <RefreshCw className="mr-1 h-3.5 w-3.5" />
+                {t('exam_generate_plan')}
+              </Button>
+            </div>
+            <p className="mt-2 text-sm text-muted-foreground">{t('exam_no_plan')}</p>
+          </div>
+        )}
+
         {plan && !test.completed && (
           <div className="rounded-xl border border-border bg-card p-6">
             <div className="mb-3 flex items-center justify-between">
               <span className="flex items-center gap-2 font-medium">
                 <BookOpen className="h-4 w-4" /> {t('exam_study_plan')}
               </span>
-              <span className="text-xs text-muted-foreground">
-                {t('exam_days_count', undefined, { completed: plan.completedDays, total: plan.totalDays })}
+              <span className="flex items-center gap-3">
+                <span className="text-xs text-muted-foreground">
+                  {t('exam_days_count', undefined, { completed: plan.completedDays, total: plan.totalDays })}
+                </span>
+                <Button type="button" variant="ghost" size="sm" onClick={handleRegeneratePlan}>
+                  <RefreshCw className="mr-1 h-3.5 w-3.5" />
+                  {t('exam_regenerate_plan')}
+                </Button>
               </span>
             </div>
             <div className="text-sm text-muted-foreground">

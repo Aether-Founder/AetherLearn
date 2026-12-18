@@ -19,6 +19,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
+import { useGamificationEnabled } from '@/hooks/useGamificationEnabled';
 import { getSubjectDisplayName } from '@/lib/subject-i18n';
 
 type Recurrence = 'none' | 'daily' | 'weekly' | 'biweekly' | 'monthly' | 'yearly';
@@ -454,6 +455,7 @@ function getActivityChart(entries: ActivityEntry[], now: Date) {
 
 export default function DashboardOverview() {
   const { t, currentLanguage } = useTranslation();
+  const gamificationEnabled = useGamificationEnabled();
   const [mounted, setMounted] = useState(false);
   const [dataLoaded, setDataLoaded] = useState(false);
   const [now, setNow] = useState(() => new Date());
@@ -822,6 +824,7 @@ export default function DashboardOverview() {
             </div>
           </Link>
 
+          {gamificationEnabled && (
           <Link href="#studie-trend" className={`${cardClass} transition-colors hover:bg-secondary/20`}>
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-muted-foreground">Streak</span>
@@ -842,6 +845,7 @@ export default function DashboardOverview() {
               </p>
             </div>
           </Link>
+          )}
 
           <Link href="/planner" className={`${cardClass} transition-colors hover:bg-secondary/20`}>
             <div className="flex items-center justify-between">
@@ -1017,10 +1021,12 @@ export default function DashboardOverview() {
                 </span>
               </div>
 
+              {gamificationEnabled && (
               <div className="flex items-center justify-between rounded-lg bg-secondary/40 px-4 py-3">
                 <span className="text-sm text-muted-foreground">Streak</span>
                 <span className="text-sm font-semibold">{t('comp_days', undefined, { days: stats.streakDays })}</span>
               </div>
+              )}
             </div>
           </section>
         </div>

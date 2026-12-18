@@ -16,6 +16,7 @@ import {
 import Link from 'next/link';
 import { supabase as browserClient } from '@/lib/supabase/client';
 import { useTranslation } from '@/lib/useTranslation';
+import { useGamificationEnabled } from '@/hooks/useGamificationEnabled';
 
 const supabase = browserClient as any;
 
@@ -53,6 +54,7 @@ type Recommendation = {
 
 export default function VandaagPage() {
   const { t } = useTranslation();
+  const gamificationEnabled = useGamificationEnabled();
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState<DashboardStats>({
     totalMinutes: 0,
@@ -478,6 +480,7 @@ export default function VandaagPage() {
                 {formatMinutes(stats.totalMinutes)}
               </p>
             </div>
+            {gamificationEnabled && (
             <div className="rounded-xl border border-border bg-card p-5">
               <div className="flex items-center gap-3 mb-2">
                 <Flame className="h-5 w-5 text-orange-500" />
@@ -485,6 +488,7 @@ export default function VandaagPage() {
               </div>
               <p className="font-display text-2xl font-semibold">{stats.streak} {t('today_days', undefined, { count: stats.streak })}</p>
             </div>
+            )}
             <div className="rounded-xl border border-border bg-card p-5">
               <div className="flex items-center gap-3 mb-2">
                 <TrendingUp className="h-5 w-5 text-green-500" />
