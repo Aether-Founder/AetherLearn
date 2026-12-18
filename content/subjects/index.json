@@ -1,0 +1,96 @@
+{
+  "version": "1.0",
+  "lastUpdated": "2026-01-01",
+  "subjects": [
+    {
+      "id": "biology",
+      "name": "Biology",
+      "slug": "biology",
+      "color": "#22c55e",
+      "icon": "leaf",
+      "level": "high-school",
+      "chapters": []
+    },
+    {
+      "id": "chemistry",
+      "name": "Chemistry",
+      "slug": "chemistry",
+      "color": "#10b981",
+      "icon": "flask",
+      "level": "high-school",
+      "chapters": []
+    },
+    {
+      "id": "physics",
+      "name": "Physics",
+      "slug": "physics",
+      "color": "#3b82f6",
+      "icon": "atom",
+      "level": "high-school",
+      "chapters": []
+    },
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "slug": "mathematics",
+      "color": "#4361EE",
+      "icon": "sigma",
+      "level": "high-school",
+      "chapters": []
+    },
+    {
+      "id": "economics",
+      "name": "Economics",
+      "slug": "economics",
+      "color": "#f59e0b",
+      "icon": "trending-up",
+      "level": "high-school",
+      "chapters": []
+    },
+    {
+      "id": "psychology",
+      "name": "Psychology",
+      "slug": "psychology",
+      "color": "#a855f7",
+      "icon": "brain",
+      "level": "high-school",
+      "chapters": []
+    },
+    {
+      "id": "computer-science",
+      "name": "Computer Science",
+      "slug": "computer-science",
+      "color": "#06b6d4",
+      "icon": "code",
+      "level": "high-school",
+      "chapters": []
+    },
+    {
+      "id": "history",
+      "name": "History",
+      "slug": "history",
+      "color": "#b45309",
+      "icon": "landmark",
+      "level": "high-school",
+      "chapters": []
+    },
+    {
+      "id": "geography",
+      "name": "Geography",
+      "slug": "geography",
+      "color": "#14b8a6",
+      "icon": "globe",
+      "level": "high-school",
+      "chapters": []
+    },
+    {
+      "id": "english",
+      "name": "English",
+      "slug": "english",
+      "color": "#ef4444",
+      "icon": "book-open",
+      "level": "high-school",
+      "chapters": []
+    }
+  ]
+}

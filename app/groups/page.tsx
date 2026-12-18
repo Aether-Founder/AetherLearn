@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { AppShell, PageHeader } from '@/components/AppShell';
 import { PrimaryButton } from '@/components/ui-kit';
 import {
@@ -31,6 +32,7 @@ type Group = {
 export default function GroepenPage() {
   const { t } = useTranslation();
   const [groups, setGroups] = useState<Group[]>([]);
+  const [myGroupIds, setMyGroupIds] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
   const [showDialog, setShowDialog] = useState(false);
   const [formData, setFormData] = useState({
@@ -60,7 +62,48 @@ export default function GroepenPage() {
     } else {
       setGroups(data || []);
     }
+
+    const { data: memberships } = await supabase
+      .from('group_members')
+      .select('group_id')
+      .eq('user_id', user.id);
+    setMyGroupIds(new Set((memberships || []).map((m: any) => m.group_id)));
     setLoading(false);
+  };
+
+  const toggleMembership = async (group: Group, join: boolean) => {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return;
+
+    if (join) {
+      const { error } = await supabase
+        .from('group_members')
+        .insert({ group_id: group.id, user_id: user.id, role: 'member' });
+      if (!error) {
+        setMyGroupIds((prev) => new Set(prev).add(group.id));
+        setGroups((prev) =>
+          prev.map((g) => (g.id === group.id ? { ...g, member_count: (g.member_count ?? 0) + 1 } : g))
+        );
+      }
+    } else {
+      const { error } = await supabase
+        .from('group_members')
+        .delete()
+        .eq('group_id', group.id)
+        .eq('user_id', user.id);
+      if (!error) {
+        setMyGroupIds((prev) => {
+          const next = new Set(prev);
+          next.delete(group.id);
+          return next;
+        });
+        setGroups((prev) =>
+          prev.map((g) => (g.id === group.id ? { ...g, member_count: Math.max((g.member_count ?? 1) - 1, 0) } : g))
+        );
+      }
+    }
   };
 
   const handleCreateGroup = async () => {
@@ -108,10 +151,18 @@ export default function GroepenPage() {
         title={t('groups_title')}
         description={t('groups_description')}
         action={
-          <PrimaryButton onClick={() => setShowDialog(true)}>
-            <Plus className="mr-2 h-4 w-4" />
-            {t('groups_create')}
-          </PrimaryButton>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/leaderboard"
+              className="rounded-md border border-border px-4 py-2 text-sm hover:bg-secondary transition-colors"
+            >
+              {t('groups_leaderboard', 'Leaderboard')}
+            </Link>
+            <PrimaryButton onClick={() => setShowDialog(true)}>
+              <Plus className="mr-2 h-4 w-4" />
+              {t('groups_create')}
+            </PrimaryButton>
+          </div>
         }
       />
 
@@ -127,9 +178,10 @@ export default function GroepenPage() {
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {groups.map((group) => (
-              <div
+              <Link
                 key={group.id}
-                className="rounded-lg border border-border bg-card p-6 hover:border-foreground/30 transition-colors cursor-pointer"
+                href={`/groups/${group.id}`}
+                className="rounded-lg border border-border bg-card p-6 hover:border-foreground/30 transition-colors block"
               >
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex items-center gap-2">
@@ -149,11 +201,23 @@ export default function GroepenPage() {
                     {group.description}
                   </p>
                 )}
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <Users className="h-3.5 w-3.5" />
-                  <span>{t('groups_members', undefined, { n: group.member_count })}</span>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <Users className="h-3.5 w-3.5" />
+                    <span>{t('groups_members', undefined, { n: group.member_count ?? 0 })}</span>
+                  </div>
+                  <Button
+                    size="sm"
+                    variant={myGroupIds.has(group.id) ? 'outline' : 'default'}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      toggleMembership(group, !myGroupIds.has(group.id));
+                    }}
+                  >
+                    {myGroupIds.has(group.id) ? t('groups_leave', 'Leave') : t('groups_join', 'Join')}
+                  </Button>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         )}

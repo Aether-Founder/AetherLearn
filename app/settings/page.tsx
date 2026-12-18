@@ -216,6 +216,7 @@ export default function InstellingenPage() {
     text: string;
   } | null>(null);
   const [gamificationEnabled, setGamificationEnabled] = useState(false);
+  const [showOnLeaderboard, setShowOnLeaderboard] = useState(false);
   const [showPasswordDialog, setShowPasswordDialog] = useState(false);
   const [passwordForm, setPasswordForm] = useState({
     currentPassword: '',
@@ -258,6 +259,7 @@ export default function InstellingenPage() {
       setAvatarUrl(profileData.avatar_url || '');
       setAvatarPreview(profileData.avatar_url || '');
       setGamificationEnabled(profileData.gamification_enabled || false);
+      setShowOnLeaderboard((profileData as any).show_on_leaderboard || false);
       
       // Load new internationalization preferences (if they exist after migration)
       setLanguageCode(profileData.language_code || 'nl');
@@ -338,6 +340,7 @@ export default function InstellingenPage() {
           grade_confirmed_year: gradeYear,
           avatar_url: avatarUrl,
           gamification_enabled: gamificationEnabled,
+          show_on_leaderboard: showOnLeaderboard,
           updated_at: new Date().toISOString(),
         })
         .eq('id', user?.id);
@@ -357,6 +360,7 @@ export default function InstellingenPage() {
         grade_confirmed_year: gradeYear,
         avatar_url: avatarUrl,
         gamification_enabled: gamificationEnabled,
+        show_on_leaderboard: showOnLeaderboard,
       });
     } catch (error) {
       console.error('Failed to save settings:', error);
@@ -768,6 +772,21 @@ export default function InstellingenPage() {
                   </div>
                   <p className="text-xs text-zinc-600 mt-1">
                     {t('settings_gamification_desc')}
+                  </p>
+                  <div className="flex items-center gap-3 mt-3">
+                    <input
+                      type="checkbox"
+                      id="leaderboard-toggle"
+                      checked={showOnLeaderboard}
+                      onChange={(e) => setShowOnLeaderboard(e.target.checked)}
+                      className="w-5 h-5 rounded border-zinc-700 bg-zinc-800 text-amber-500 focus:ring-amber-500 focus:ring-offset-zinc-900"
+                    />
+                    <label htmlFor="leaderboard-toggle" className="text-sm text-zinc-400">
+                      {t('settings_leaderboard_toggle', 'Show me on leaderboards')}
+                    </label>
+                  </div>
+                  <p className="text-xs text-zinc-600 mt-1">
+                    {t('settings_leaderboard_desc', 'Let other students see your name and streaks on leaderboards. Requires gamification to be on.')}
                   </p>
                 </Field>
               </div>
