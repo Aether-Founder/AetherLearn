@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/dialog';
 import { supabase as browserClient } from '@/lib/supabase/client';
 import { useTranslation } from '@/lib/useTranslation';
+import { LANGUAGE_REGISTRY } from '@/lib/i18n-config';
 import { useTheme } from 'next-themes';
 import { openThemePicker } from '@/components/ThemeSelectionModal';
 import { useNavbarPreferences } from '@/hooks/useNavbarPreferences';
@@ -262,7 +263,10 @@ export default function InstellingenPage() {
       setShowOnLeaderboard((profileData as any).show_on_leaderboard || false);
       
       // Load new internationalization preferences (if they exist after migration)
-      setLanguageCode(profileData.language_code || 'nl');
+      const savedLang = profileData.language_code;
+      setLanguageCode(
+        savedLang && LANGUAGE_REGISTRY.some((l) => l.code === savedLang) ? savedLang : 'en'
+      );
       setEducationalLevel(profileData.educational_level || 'middle-school');
       setCountryCode(profileData.country_code || '');
     }
@@ -858,25 +862,11 @@ export default function InstellingenPage() {
                     onChange={(e) => setLanguageCode(e.target.value)}
                     className={inputClass}
                   >
-                    <option value="nl">Nederlands</option>
-                    <option value="en">English</option>
-                    <option value="es">Español</option>
-                    <option value="fr">Français</option>
-                    <option value="de">Deutsch</option>
-                    <option value="pt">Português</option>
-                    <option value="ru">Русский</option>
-                    <option value="zh">中文</option>
-                    <option value="ja">日本語</option>
-                    <option value="ko">한국어</option>
-                    <option value="ar">العربية</option>
-                    <option value="hi">हिन्दी</option>
-                    <option value="it">Italiano</option>
-                    <option value="tr">Türkçe</option>
-                    <option value="id">Bahasa Indonesia</option>
-                    <option value="vi">Tiếng Việt</option>
-                    <option value="th">ไทย</option>
-                    <option value="pl">Polski</option>
-                    <option value="uk">Українська</option>
+                    {LANGUAGE_REGISTRY.map((lang) => (
+                      <option key={lang.code} value={lang.code}>
+                        {lang.nativeName}
+                      </option>
+                    ))}
                   </select>
                   <p className="text-xs text-muted-foreground mt-1">
                     {t('settings_language_desc')}

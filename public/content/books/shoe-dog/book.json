@@ -1,0 +1,117 @@
+{
+  "id": "shoe-dog",
+  "slug": "shoe-dog",
+  "title": "Shoe Dog",
+  "author": "Phil Knight",
+  "description": "The authorized memoir of the founder of Nike — the risks he took, the mistakes he made, and the improbable journey that built one of the world's most iconic brands.",
+  "topic": "business",
+  "languages": ["en"],
+  "formats": ["concise", "detailed"],
+  "readingTime": {
+    "concise": 15,
+    "detailed": 45
+  },
+  "cover": {
+    "type": "html",
+    "html": "<div style=\"width: 100%; height: 100%; background: var(--background); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1rem; color: var(--foreground); font-family: 'Cormorant Garamond', Georgia, serif; box-sizing: border-box; overflow: hidden;\"><link href=\"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap\" rel=\"stylesheet\"><div style=\"font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; text-align: center; line-height: 1.2;\">Shoe Dog</div><div style=\"font-size: 0.875rem; font-weight: 400; opacity: 0.9;\">Phil Knight</div></div>"
+  },
+  "collections": ["business", "entrepreneurship", "essential"],
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "order": 1,
+      "title": "The Boy from Oregon",
+      "keyConcepts": ["origins", "athletics", "early influences"],
+      "learningOutcomes": [
+        "Understand Phil Knight's early life and the experiences that shaped his worldview",
+        "Recognize how childhood interests can seed a business career"
+      ],
+      "summaries": {
+        "en": {
+          "concise": "Phil Knight grew up in Oregon, the son of a newspaperman, selling newspapers and running track. His early life was unremarkable — good grades, mediocre athletics — but it instilled discipline and a love of running that would define his life.",
+          "detailed": "Phil Knight's childhood in suburban Portland was comfortable but uneventful. The son of a journalist father and homemaker mother, he was an average student who discovered running in high school — not as a champion, but as someone who simply enjoyed the discipline of training. After graduating, he attended the University of Oregon on a track scholarship, where he met figures like Bill Bowerman, the legendary track coach who would become his mentor and business partner. Knight's early years reveal a recurring theme: he was never the most talented person in the room, but he was persistent, observant, and willing to work harder than anyone else. These qualities — more than raw talent — would later become the foundation of Nike."
+        }
+      }
+    },
+    {
+      "id": "chapter-2",
+      "order": 2,
+      "title": "Selling Shoes and Finding Japan",
+      "keyConcepts": ["first venture", "Japan", "Onitsuka Tiger"],
+      "learningOutcomes": [
+        "Describe how Knight's first business idea emerged from a world tour",
+        "Explain the significance of the Blue Ribbon Sports distribution deal"
+      ],
+      "summaries": {
+        "en": {
+          "concise": "After business school, Knight took a job at Price Waterhouse, hated it, and traveled the world. In Japan he discovered Onitsuka Tiger running shoes — cheap, high-quality, and unknown in America. He convinced the company to let him distribute them in the US.",
+          "detailed": "Knight's first career was in accounting, which he despised. A trip around the world in 1962 changed everything: in Kobe, Japan, he discovered Onitsuka Tiger athletic shoes — technically superior to anything American runners could buy, at a fraction of the price. Back home, he pitched the idea to his former coach Bill Bowerman, who was already experimenting with shoe prototypes in his garage. Knight borrowed $50 from his father and started Blue Ribbon Sports in 1964, selling Tiger shoes out of the trunk of his car at track meets. The partnership with Onitsuka was fragile from the start — Knight was essentially an unauthorized middleman — but it gave him something priceless: an insider's view of how shoes were made and sold, and proof that a small company could compete with giants."
+        }
+      }
+    },
+    {
+      "id": "chapter-3",
+      "order": 3,
+      "title": "Going It Alone",
+      "keyConcepts": ["Nike founding", "rebranding", "sweat equity"],
+      "learningOutcomes": [
+        "Trace the transition from distributor to shoe manufacturer",
+        "Understand the risks of cutting ties with a supplier"
+      ],
+      "summaries": {
+        "en": {
+          "concise": "When Onitsuka tried to cut Knight out, he and Bowerman designed their own shoe — the Cortez — and founded Nike in 1971. The name came from the Greek goddess of victory; the swoosh cost $35.",
+          "detailed": "The Onitsuka relationship collapsed in the early 1970s when the Japanese company attempted to bypass Knight and deal directly with US retailers. Rather than fold, Knight and Bowerman bet everything on their own designs. Working out of Bowerman's garage and a garage-turned-factory in Oregon, they created the Cortez, then the waffle-sole Moon Shoe inspired by Bowerman's waffle iron. In 1971 they incorporated as Nike — named after the Greek goddess of victory — and paid a graphic design student $35 for the swoosh that became one of the most recognizable logos in history. The early years were brutal: shoes arrived late, quality was inconsistent, and cash flow was a constant crisis. But each crisis forced process improvements that would later scale into a global supply chain."
+        }
+      }
+    },
+    {
+      "id": "chapter-4",
+      "order": 4,
+      "title": "The Marketing Machine",
+      "keyConcepts": ["endorsements", "advertising", "brand identity"],
+      "learningOutcomes": [
+        "Explain how Nike built its brand through athlete endorsements",
+        "Analyze the impact of the 'Just Do It' campaign"
+      ],
+      "summaries": {
+        "en": {
+          "concise": "Nike's rise was powered by revolutionary marketing: signing Michael Jordan, Steve Prefontaine, and later a generation of stars, plus campaigns like 'Just Do It' that sold emotion, not shoes.",
+          "detailed": "Knight understood early that Nike wasn't selling shoes — it was selling aspiration. The company signed athletes the establishment ignored: distance runners, underdogs, and eventually Michael Jordan, whose 1984 Air Jordan launch created the modern sneaker culture. Marketing campaigns like 'Just Do It' (1988) and the Wieden+Kennedy 'boilerplate' ads bypassed product features entirely to tap into universal human themes — determination, sacrifice, transcendence. Knight's personal style was deliberately anti-establishment: he dressed down, spoke plainly, and cultivated an image of the rebel entrepreneur even as the company went public in 1980. This authenticity, combined with relentless product innovation (Air technology, visible air cushioning), made Nike both the performance leader and the cultural brand."
+        }
+      }
+    },
+    {
+      "id": "chapter-5",
+      "order": 5,
+      "title": "Going Public and Growing Up",
+      "keyConcepts": ["IPO", "corporate challenges", "succession"],
+      "learningOutcomes": [
+        "Describe the pressures that came with Nike's public listing",
+        "Understand the founder's struggle to stay relevant and let go"
+      ],
+      "summaries": {
+        "en": {
+          "concise": "Nike's 1980 IPO made Knight wealthy but transformed the company. Through the 90s it faced labor controversies, competition from Reebok, and growth pains — while Knight gradually handed over control.",
+          "detailed": "Going public in 1980 changed everything: suddenly there were shareholders, analysts, and quarterly earnings to manage. The 1990s brought a near-death experience — Reebok's Step technology nearly destroyed Nike's running business, forcing a total product reinvention. The company also faced sustained criticism over sweatshop labor in Asian factories, which Knight initially dismissed before the company was forced to confront and reform its supply chain. Meanwhile, Nike's global expansion created management challenges Knight was ill-suited to handle — he was a product-and-brand leader, not an operations executive. He eventually recruited professional managers and, in 2000, stepped down as CEO, remaining as chairman until 2016. The later chapters are a meditation on what founders owe their companies — and what they owe themselves."
+        }
+      }
+    },
+    {
+      "id": "chapter-6",
+      "order": 6,
+      "title": "Legacy",
+      "keyConcepts": ["reflection", "philanthropy", "founder lessons"],
+      "learningOutcomes": [
+        "Summarize Knight's reflections on building Nike",
+        "Extract transferable lessons for aspiring entrepreneurs"
+      ],
+      "summaries": {
+        "en": {
+          "concise": "In retirement, Knight reflects on Nike's improbable journey: the luck, the timing, the people, and the relentless focus on quality and story that turned a shoe import idea into a global icon.",
+          "detailed": "The final chapters are Knight looking back with unusual candor. He admits how much was luck — the right place, the right time, the right partners — while insisting that persistence and authenticity were the controllable ingredients. He reflects on Nike's failures as much as its triumphs: the near-bankruptcy years, the brand crises, the moments he almost quit. He also writes movingly about his father, whose values of honesty and hard work permeated everything, and about Bowerman, whose creativity and stubbornness made the whole thing possible. The book closes not with triumphalism but with gratitude — and a simple lesson: the best companies are built by people who refuse to stop, tell the truth, and remember why they started."
+        }
+      }
+    }
+  ]
+}

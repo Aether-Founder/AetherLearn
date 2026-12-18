@@ -88,7 +88,7 @@ export default function TestWeek2Page() {
     <AppShell>
       <ToetsweekMetalBg>
       <PageHeader
-        title="Toetsweek 2"
+        title="Exam week"
         action={
           <Link
             href="/"

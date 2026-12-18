@@ -1,0 +1,117 @@
+{
+  "id": "steve-jobs",
+  "slug": "steve-jobs",
+  "title": "Steve Jobs",
+  "author": "Walter Isaacson",
+  "description": "The definitive biography of Apple co-founder Steve Jobs — based on over forty interviews with Jobs, family, friends, and rivals, revealing the man behind the myth.",
+  "topic": "business",
+  "languages": ["en"],
+  "formats": ["concise", "detailed"],
+  "readingTime": {
+    "concise": 18,
+    "detailed": 55
+  },
+  "cover": {
+    "type": "html",
+    "html": "<div style=\"width: 100%; height: 100%; background: var(--background); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1rem; color: var(--foreground); font-family: 'Cormorant Garamond', Georgia, serif; box-sizing: border-box; overflow: hidden;\"><link href=\"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap\" rel=\"stylesheet\"><div style=\"font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; text-align: center; line-height: 1.2;\">Steve Jobs</div><div style=\"font-size: 0.875rem; font-weight: 400; opacity: 0.9;\">Walter Isaacson</div></div>"
+  },
+  "collections": ["business", "essential"],
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "order": 1,
+      "title": "Childhood and Dropping Out",
+      "keyConcepts": ["adoption", "counterculture", "early influences"],
+      "learningOutcomes": [
+        "Describe Jobs' unusual upbringing and its effect on his personality",
+        "Explain how counterculture shaped his aesthetic and worldview"
+      ],
+      "summaries": {
+        "en": {
+          "concise": "Jobs was adopted by Paul and Clara Jobs, grew up in Mountain View amid the counterculture, dropped out of Reed College, slept on floors, and audited classes that fascinated him — typography, Zen Buddhism.",
+          "detailed": "Steven Paul Jobs was born in 1955 and adopted by Paul and Clara Jobs, a machinist and an accountant who instilled in him a love of electronics and an intolerance for mediocrity. Raised in the 1960s-70s counterculture of the Bay Area, he experimented with drugs, dropped out of Reed College after one semester, but continued auditing classes — most importantly a calligraphy course that later influenced the Mac's typography. He slept on a dorm floor, scavenged for food, and attended Zen meditation sessions. These years formed the paradox at the core of his character: a man who rejected institutional authority yet demanded perfection in everything he touched. The calligraphy class became unexpectedly crucial — Jobs insisted on beautiful fonts because 'it's going to be on a computer screen.'"
+        }
+      }
+    },
+    {
+      "id": "chapter-2",
+      "order": 2,
+      "title": "Apple and the Garage",
+      "keyConcepts": ["Apple founding", "Wozniak", "early products"],
+      "learningOutcomes": [
+        "Explain how Jobs and Wozniak founded Apple",
+        "Describe the Apple I and II and their market impact"
+      ],
+      "summaries": {
+        "en": {
+          "concise": "Jobs convinced Wozniak to sell computers; the Apple I and II launched from a garage in 1976-77. Jobs handled business and marketing while Wozniak built the hardware — a division of labor that defined the company.",
+          "detailed": "In 1976, Jobs persuaded his old friend Steve Wozniak — a brilliant but shy engineer — to turn Woz's computer designs into a business. The Apple I, hand-built in the Jobs family garage, sold through the Byte Shop for $666.66. The Apple II (1977) was a phenomenon: it was the first mass-market personal computer with color graphics and an open architecture, selling hundreds of thousands of units. Jobs, only 21, became the public face — driving sales, courting investors (including Mike Markkula, who helped structure the company), and obsessing over product presentation and retail packaging. The early Apple culture was chaotic and countercultural: the company almost died multiple times, Jobs was nearly fired, and Wozniak briefly left to pursue other projects. But the garage-to-IPO story became Silicon Valley's founding myth."
+        }
+      }
+    },
+    {
+      "id": "chapter-3",
+      "order": 3,
+      "title": "Lisa, Macintosh, and the Fall",
+      "keyConcepts": ["product failures", "Macintosh", "power struggle"],
+      "learningOutcomes": [
+        "Analyze why the Lisa project failed and what it taught Jobs",
+        "Understand the Macintosh's development and Jobs' conflict with the board"
+      ],
+      "summaries": {
+        "en": {
+          "concise": "Jobs was stripped of the Lisa project, then led the Macintosh team with fanatical focus — creating a computer years ahead of its time but priced too high. Boardroom conflict led to his 1985 ouster.",
+          "detailed": "After the Apple III and Lisa disappointments, Jobs was pushed out of the Lisa division and given the Macintosh project — a small, dedicated team he ran like a startup within Apple, complete with its own campus and pirate flag. The Macintosh (1984) was revolutionary: a graphical user interface, mouse, and WYSIWYG design, introduced with the legendary '1984' Super Bowl ad. But it was expensive ($2,495), had limited software, and flopped commercially at first. Meanwhile, Jobs clashed with CEO John Sculley and the board over strategy — he wanted to control the company's direction; they wanted professional management. In 1985, the board forced him out. He left a broken man who had just lost the company he founded, but also left behind the Macintosh, which would eventually change computing forever."
+        }
+      }
+    },
+    {
+      "id": "chapter-4",
+      "order": 4,
+      "title": "NeXT and Pixar",
+      "keyConcepts": ["exile years", "NeXT", "Pixar", "return"],
+      "learningOutcomes": [
+        "Describe Jobs' activities during his Apple exile",
+        "Explain how NeXT and Pixar prepared him for his return"
+      ],
+      "summaries": {
+        "en": {
+          "concise": "After leaving Apple, Jobs founded NeXT (expensive workstations that failed commercially but perfected his management style) and bought Pixar (which became the world's most successful animation studio).",
+          "detailed": "Jobs' wilderness years were paradoxically his most productive. At NeXT, he built a computer that was technically superb but commercially doomed — yet the experience refined his exacting management style: small teams, weekly reviews, and obsession with both engineering and design. At Pixar, he bought the struggling computer graphics division from George Lucas for $5 million and transformed it into the studio behind Toy Story and the modern animation industry. He also married Laurene Powell, had children, and slowly rebuilt. By the late 1990s, Apple was floundering, and the company bought NeXT — not for the hardware, but for the operating system and, crucially, for Jobs himself. His return in 1997 marked the beginning of Apple's greatest era."
+        }
+      }
+    },
+    {
+      "id": "chapter-5",
+      "order": 5,
+      "title": "The Second Act",
+        "keyConcepts": ["iMac", "iPod", "iPhone", "design philosophy"],
+      "learningOutcomes": [
+        "Trace Apple's revival through the iMac, iPod, and iPhone",
+        "Explain Jobs' design philosophy of simplicity and focus"
+      ],
+      "summaries": {
+        "en": {
+          "concise": "Back at Apple, Jobs killed dozens of products, launched the translucent iMac (1998), the iPod + iTunes (2001), and the iPhone (2007) — each a category-defining hit built on radical simplicity.",
+          "detailed": "Jobs returned to a company near bankruptcy. His first act was subtraction: he cut Apple's product line from dozens to a 2x2 grid (consumer/pro, desktop/laptop) and declared 'focus means saying no.' The iMac (1998) — translucent, USB-only, 'insanely great' — revived the brand. The iPod and iTunes Store (2001) created the legal music-download market. The iPhone (2007) merged phone, iPod, and internet communicator into one device and effectively created the smartphone era. Each product followed his philosophy: insanely great design, vertical integration (hardware + software + services), and the willingness to cannibalize your own products before competitors do. By 2011, Apple had become the world's most valuable company."
+        }
+      }
+    },
+    {
+      "id": "chapter-6",
+      "order": 6,
+      "title": "The Final Years and Death",
+      "keyConcepts": ["illness", "legacy", "reflection"],
+      "learningOutcomes": [
+        "Describe how Jobs faced his pancreatic cancer diagnosis",
+        "Evaluate Jobs' legacy and the lessons of his life"
+      ],
+      "summaries": {
+        "en": {
+          "concise": "Diagnosed with a rare pancreatic cancer in 2003, Jobs initially refused treatment, later had surgery, and died in 2011 — having transformed multiple industries and become a cultural icon.",
+          "detailed": "In 2003, Jobs was diagnosed with a rare form of pancreatic cancer. His response was characteristically complex: he delayed surgery for nine months, preferring alternative medicine, then had a successful operation — only to later reject further conventional treatment in favor of a specialized diet. He continued working throughout his illness, launching the iPad (2010) and overseeing the transition to cloud services. He died on October 5, 2011, at age 56, with Apple having just become the first company to reach $350 billion in market value. Isaacson's portrait is deliberately unflattering — Jobs was cruel to colleagues, a difficult father, and a man who pushed people beyond their limits — yet it also captures the obsessive focus and aesthetic conviction that made him historically consequential. His legacy: the personal computer, the smartphone, digital animation, and the template for the modern tech CEO."
+        }
+      }
+    }
+  ]
+}

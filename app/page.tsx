@@ -49,6 +49,9 @@ function Chip({
   );
 }
 
+// Exam-week promo section on the main page — set to true to re-enable.
+const SHOW_EXAM_WEEK_SECTION = false;
+
 export default function Home() {
   const [subject, setSubject] = useState("All subjects");
   const [query, setQuery] = useState("");
@@ -439,15 +442,16 @@ export default function Home() {
                   </button>
                 </div>
               )}
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-                {totalDue > 0
-                  ? t('home_due_cards', undefined, { count: totalDue })
-                  : t('home_no_due_cards')}
-              </p>
             </div>
           </section>
 
-          {true && (
+          {totalDue > 0 && (
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+              {t('home_due_cards', undefined, { count: totalDue })}
+            </p>
+          )}
+
+          {SHOW_EXAM_WEEK_SECTION && (
           <div className="relative -mx-6 overflow-hidden">
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
               <MoltenMetal
