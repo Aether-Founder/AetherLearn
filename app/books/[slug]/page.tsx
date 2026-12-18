@@ -76,20 +76,28 @@ export default function BookDetailPage() {
         const bookmarkedBookIds = JSON.parse(localStorage.getItem('book-bookmarks') || '[]');
         setIsBookmarked(bookmarkedBookIds.includes(bookData.id));
 
-        // Load user data (progress)
+        // Load user data (progress). user_book_progress.book_id is a UUID FK to
+        // public.books — resolve the catalog row by slug first.
         const { data } = await supabase.auth.getUser();
         const user = data?.user;
         if (user) {
-          // Load reading progress
-          const { data: progressData } = await (supabase as any)
-            .from('user_book_progress')
-            .select('progress_percent')
-            .eq('user_id', user.id)
-            .eq('book_id', bookData.id)
-            .single();
+          const { data: bookRow } = await (supabase as any)
+            .from('books')
+            .select('id')
+            .eq('slug', slug)
+            .maybeSingle();
 
-          if (progressData) {
-            setProgress(progressData.progress_percent || 0);
+          if (bookRow?.id) {
+            const { data: progressData } = await (supabase as any)
+              .from('user_book_progress')
+              .select('progress_percent')
+              .eq('user_id', user.id)
+              .eq('book_id', bookRow.id)
+              .maybeSingle();
+
+            if (progressData) {
+              setProgress(progressData.progress_percent || 0);
+            }
           }
         }
 

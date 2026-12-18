@@ -165,11 +165,20 @@ export async function fetchSupabaseLearningSets(): Promise<LearningSet[]> {
   }
 
   try {
+    // Remote sets are per-account: scope to the signed-in user. Guests and
+    // signed-out sessions get localStorage sets only.
+    const { data: authData } = await supabase.auth.getUser();
+    const userId = authData?.user?.id;
+    if (!userId) {
+      return [];
+    }
+
     // Canonical schema: study_sets + flashcards (migration 045 unified the
     // legacy decks/cards path into these tables).
     const { data: sets, error: setsError } = await supabase
       .from('study_sets')
       .select('id,title,description,created_at,is_public')
+      .eq('user_id', userId)
       .order('created_at', { ascending: false });
 
     const setsRows = (setsError || !Array.isArray(sets) ? [] : sets) as Record<
@@ -264,6 +273,11 @@ export async function createSupabaseLearningSet(
     userId = data?.user?.id ?? null;
   } catch {
     userId = null;
+  }
+
+  // study_sets.user_id is NOT NULL — guests cannot persist remotely.
+  if (!userId) {
+    return null;
   }
 
   const payload: Record<string, unknown> = {
