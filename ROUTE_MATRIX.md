@@ -43,18 +43,17 @@ This document covers all pages and features in the application, organized by cat
 
 ## Core Pages
 
-### `/` (Home)
+### `/` (Home / Main page)
 - **Type**: Page
-- **Authentication**: Public (redirects to dashboard if logged in)
-- **Purpose**: Landing page with interactive greeting
+- **Authentication**: Public (guests redirected to `/landing`, logged-in users see the app home)
+- **Purpose**: Main page — subject grid, stats, streaks, greeting. This is the canonical logged-in home (aka "dashboard" in UX terms)
 - **File**: `app/page.tsx`
 
 ### `/dashboard`
-- **Type**: Page
-- **Authentication**: Required
-- **Purpose**: Main dashboard with daily stats and navigation
+- **Type**: Redirect
+- **Authentication**: —
+- **Purpose**: Retired — redirects to `/` (the main page above)
 - **File**: `app/dashboard/page.tsx`
-- **Features**: Daily statistics, quick navigation, greeting
 
 ### `/today` (Today)
 - **Type**: Page
