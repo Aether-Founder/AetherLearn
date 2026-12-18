@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { getBookBySlug } from '@/lib/books/catalog';
 import { setBookBookmark } from '@/lib/cloud-sync';
 import { loadBookContent } from '@/lib/books/content';
+import { BookAnnotationsLayer } from '@/components/books/BookAnnotationsLayer';
+import { getBookRowId } from '@/lib/books/annotations';
 import { Book as BookData, Chapter } from '@/lib/books/types';
 import { AppShell } from '@/components/AppShell';
 import { ContentSidebar } from '@/components/ContentSidebar';
@@ -182,6 +184,8 @@ export default function BookReaderPage() {
   const [selectedFormat, setSelectedFormat] = useState<'original' | 'concise' | 'detailed'>('original');
   const [layoutMode, setLayoutMode] = useState<'scroll' | 'flip'>('scroll');
   const [currentPage, setCurrentPage] = useState(0);
+  const [bookRowId, setBookRowId] = useState<string | null>(null);
+  const contentRef = useRef<HTMLDivElement | null>(null);
   const progressiveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { bookmarks, toggleBookmark } = useBookSlugBookmark(slug, book?.title || 'Book');
@@ -198,6 +202,31 @@ export default function BookReaderPage() {
     const wordsPerMinute = 200;
     return Math.ceil(totalWords / wordsPerMinute);
   }, [chapters, selectedLanguage, selectedFormat]);
+
+  // Languages actually present in content.json (summaries are keyed by lang).
+  // Falls back to book.json metadata when content hasn't loaded yet.
+  const contentLanguages = useMemo(() => {
+    const langs = new Set<string>();
+    for (const ch of chapters) {
+      for (const lang of Object.keys(ch.summaries || {})) langs.add(lang);
+    }
+    const arr = Array.from(langs);
+    if (arr.length === 0) return book?.languages ?? ['en'];
+    return arr.sort((a, b) => (a === 'en' ? -1 : b === 'en' ? 1 : a.localeCompare(b)));
+  }, [chapters, book]);
+
+  // Keep selectedLanguage valid for the detected content languages
+  useEffect(() => {
+    if (contentLanguages.length > 0 && !contentLanguages.includes(selectedLanguage)) {
+      setSelectedLanguage(contentLanguages[0]);
+    }
+  }, [contentLanguages, selectedLanguage]);
+
+  const chapterTitles = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const ch of chapters) map[ch.id] = ch.title;
+    return map;
+  }, [chapters]);
 
   const handleNextPage = useCallback(() => {
     setCurrentPage((prev) => {
@@ -355,6 +384,9 @@ export default function BookReaderPage() {
           return;
         }
         setBook(bookData);
+        void getBookRowId(slug).then((id) => {
+          if (!cancelled) setBookRowId(id);
+        });
 
         // Set available modes based on book configuration
         const modes = getVisibleModes(bookData);
@@ -494,14 +526,14 @@ export default function BookReaderPage() {
                   </select>
                 )}
 
-                {/* Language dropdown - only show if book has multiple languages */}
-                {book?.languages && book.languages.length > 1 && (
+                {/* Language dropdown - languages detected from content.json */}
+                {contentLanguages.length > 1 && (
                   <select
                     value={selectedLanguage}
                     onChange={(e) => setSelectedLanguage(e.target.value)}
                     className="px-2 py-1 text-xs border border-border rounded bg-background focus:outline-none focus:ring-2 focus:ring-primary/20"
                   >
-                    {book?.languages.map((lang) => (
+                    {contentLanguages.map((lang) => (
                       <option key={lang} value={lang}>
                         {lang === 'en' ? 'English' : lang === 'nl' ? 'Dutch' : lang.toUpperCase()}
                       </option>
@@ -718,7 +750,7 @@ export default function BookReaderPage() {
 
             {/* Main content */}
             <div className="flex-1 min-w-0 py-8 sm:py-10 transition-all duration-300 ease-in-out">
-              <div className={`mx-auto transition-all duration-300 ease-in-out ${focusMode ? 'max-w-5xl' : 'max-w-[900px]'} px-0 sm:px-2 lg:px-4`} style={{ fontSize: `${fontSize}px`, lineHeight: '1.6' }}>
+              <div ref={contentRef} className={`mx-auto transition-all duration-300 ease-in-out ${focusMode ? 'max-w-5xl' : 'max-w-[900px]'} px-0 sm:px-2 lg:px-4`} style={{ fontSize: `${fontSize}px`, lineHeight: '1.6' }}>
                 {showSkeleton ? (
                   <ContentSkeleton />
                 ) : (
@@ -768,6 +800,11 @@ export default function BookReaderPage() {
         )}
       </main>
       {layoutMode === 'scroll' && <ScrollToTop />}
+      <BookAnnotationsLayer
+        bookRowId={bookRowId}
+        containerRef={contentRef}
+        chapterTitles={chapterTitles}
+      />
     </AppShell>
   );
 }

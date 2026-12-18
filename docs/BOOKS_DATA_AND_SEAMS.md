@@ -28,8 +28,29 @@ commit → run the catalog sync (below) so progress/highlights can reference the
 Requires `SUPABASE_SERVICE_ROLE_KEY` in env (service role bypasses the
 admin-only RLS policy on `books`). Until the key is set the route returns 503.
 
-`app/books/[slug]` now resolves `slug → books.id` before querying
+**No service key available yet** (`.env_for_vercel` holds a placeholder), so a
+SQL seed was generated instead: `supabase/seeds/books_catalog_seed.sql` — run it
+once in the SQL Editor to populate all 13 books (idempotent upsert on slug).
+
+`app/books/[slug]` resolves `slug → books.id` before querying
 `user_book_progress` (previously passed the slug into a UUID FK — silently broken).
+
+### Content format per book
+
+- `book.json` — catalog metadata (title, author, languages, formats, cover…).
+- `content.json` — chapters; each chapter has `summaries` keyed by language
+  (`en`, `nl`, … optional) × format (`concise`, `detailed`). The read page
+  detects available languages from these keys — add a language by adding its
+  summaries to the JSON, no code change needed.
+
+### Highlights & sticky notes (read page)
+
+`/books/[slug]/read` has a selection-highlight popover (5 colors + optional
+note) and a slide-over panel for highlights + free-form sticky notes per
+chapter/book. Persisted per-user in `book_highlights` / `book_notes` via
+`lib/books/annotations.ts`; requires sign-in (RLS: own rows only). Visual marks
+are applied to the DOM as `<mark>` scoped per chapter; selections spanning
+markup still save but may not render a mark (listed in panel regardless).
 
 ### Study sets: Supabase is authoritative per account
 
