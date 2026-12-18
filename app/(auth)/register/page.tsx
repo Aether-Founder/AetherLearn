@@ -17,7 +17,7 @@ import { useTranslation } from '@/lib/useTranslation';
 import { OnboardingPreferences } from '@/components/onboarding/OnboardingPreferences';
 
 export default function RegisterPage() {
-  useRedirectIfAuthenticated('/dashboard');
+  useRedirectIfAuthenticated('/');
   const { t } = useTranslation();
 
   const router = useRouter();
@@ -107,7 +107,7 @@ export default function RegisterPage() {
         {/* Show onboarding after successful registration */}
         {showOnboarding ? (
           <OnboardingPreferences
-            onComplete={() => router.push('/subjects')}
+            onComplete={() => router.push('/')}
             skipUrl="/subjects"
           />
         ) : (
