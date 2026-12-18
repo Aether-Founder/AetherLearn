@@ -13,7 +13,7 @@ import type {
   TestWeekLearnPage,
   TestWeekParagraph,
   TestWeekSubject,
-} from '@/lib/testweek2';
+} from '@/lib/examweek';
 
 export default function TestWeek2ParagraphPage() {
   const params = useParams();
@@ -28,7 +28,7 @@ export default function TestWeek2ParagraphPage() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    fetch('/api/testweek2')
+    fetch('/api/examweek')
       .then((res) => (res.ok ? res.json() : { subjects: [] }))
       .then((data) => {
         const subject = (data.subjects || []).find(

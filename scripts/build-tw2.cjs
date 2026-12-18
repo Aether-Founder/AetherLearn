@@ -1,13 +1,13 @@
 /**
  * Deterministic TW2 content builder.
  *
- * Reads declarative specs from content/toetsweek2/specs/{subjectId}.json and
+ * Reads declarative specs from content/archive/exam-week/specs/{subjectId}.json and
  * regenerates ALL generated content identically:
- *   - content/toetsweek2/{subjectId}/chapters/**  (chapter.json, paragraphs, learning-sets)
- *   - public/toetsweek2-files/{subjectId}/**      (copied source files)
- *   - content/toetsweek2/{subjectId}/study-sets/{id}.json  (study sets parsed from .md files)
+ *   - content/archive/exam-week/{subjectId}/chapters/**  (chapter.json, paragraphs, learning-sets)
+ *   - public/examweek-files/{subjectId}/**      (copied source files)
+ *   - content/archive/exam-week/{subjectId}/study-sets/{id}.json  (study sets parsed from .md files)
  *   - content/subjects/{subjectId}/{pageId}.json  (learnpage JSONs from .txt/.docx)
- *   - content/toetsweek2/learnpages.json          (manifest of TW2 learnpages only)
+ *   - content/archive/exam-week/learnpages.json          (manifest of TW2 learnpages only)
  *
  * Usage:
  *   TW2_SRC="C:\path\to\source" node scripts/build-tw2.cjs
@@ -22,10 +22,10 @@ const JSZip = require('jszip');
 
 const SRC = process.env.TW2_SRC || 'C:\\Users\\Mohammed\\Documents\\2026-2027\\0. AA TW2';
 const REPO = path.join(__dirname, '..');
-const SPECS_DIR = path.join(REPO, 'content', 'archive', 'toetsweek2', 'specs');
-const TW2_CONTENT = path.join(REPO, 'content', 'archive', 'toetsweek2');
+const SPECS_DIR = path.join(REPO, 'content', 'archive', 'exam-week', 'specs');
+const TW2_CONTENT = path.join(REPO, 'content', 'archive', 'exam-week');
 const SUBJECTS_CONTENT = path.join(REPO, 'content', 'archive', 'subjects');
-const TW2_FILES = path.join(REPO, 'public', 'toetsweek2-files');
+const TW2_FILES = path.join(REPO, 'public', 'examweek-files');
 const MANIFEST_PATH = path.join(TW2_CONTENT, 'learnpages.json');
 
 const slugify = (s) =>
@@ -228,7 +228,7 @@ function mdToCards(text) {
           id: setId,
           title,
           description: `${cards.length} kaarten`,
-          url: `/toetsweek2/study/${setId}`,
+          url: `/exam/study/${setId}`,
         });
       }
     }

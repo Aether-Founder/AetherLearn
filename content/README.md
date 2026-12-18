@@ -49,7 +49,7 @@ content/
 ├── content-pages.json                    # Learn-page registry (jsonPath → file)
 └── archive/                              # Legacy Dutch content (kept, not deleted)
     ├── subjects/                          # Former Dutch school subjects
-    ├── toetsweek2/ + toetsweek2.json      # Dutch exam-week content
+    ├── toetsweek2/ + exam-week.json      # Dutch exam-week content
     ├── old/                               # Legacy JSON dumps
     ├── 2026-2027/                         # School-year leftovers
     ├── research/                          # Research posts

@@ -12,13 +12,13 @@ import {
   createId,
   type LocalStudySet,
 } from '@/components/learning-platform/StandaloneLearningPlatform';
-import type { Tw2StudySet } from '@/lib/tw2-study-sets';
+import type { ExamWeekStudySet } from '@/lib/examweek-study-sets';
 
-export default function Tw2StudySetPage() {
+export default function ExamWeekStudySetPage() {
   const params = useParams();
   const setId = decodeURIComponent(String(params.setId));
 
-  const [remoteSet, setRemoteSet] = useState<Tw2StudySet | null>(null);
+  const [remoteSet, setRemoteSet] = useState<ExamWeekStudySet | null>(null);
   const [localSetId, setLocalSetId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [missing, setMissing] = useState(false);
@@ -26,9 +26,9 @@ export default function Tw2StudySetPage() {
   useEffect(() => {
     let active = true;
 
-    fetch(`/api/tw2-study-set/${encodeURIComponent(setId)}`)
+    fetch(`/api/examweek/study-set/${encodeURIComponent(setId)}`)
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: Tw2StudySet | null) => {
+      .then((data: ExamWeekStudySet | null) => {
         if (!active) return;
         if (!data) {
           setMissing(true);

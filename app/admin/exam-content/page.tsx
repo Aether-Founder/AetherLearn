@@ -8,7 +8,7 @@ import { Save, Eye, EyeOff } from 'lucide-react';
 import { AppShell, PageHeader } from '@/components/AppShell';
 import { useTranslation } from '@/lib/useTranslation';
 import { getSubjectDisplayName } from '@/lib/subject-i18n';
-import type { TestWeekSubject, TestWeekOverrides } from '@/lib/testweek2';
+import type { TestWeekSubject, TestWeekOverrides } from '@/lib/examweek';
 
 interface AdminData {
   subjects: TestWeekSubject[];
@@ -28,14 +28,14 @@ export default function AdminTestWeek2Page() {
 
   const loadData = async () => {
     try {
-      const response = await fetch('/api/admin/testweek2');
+      const response = await fetch('/api/admin/exam-content');
       if (response.ok) {
         const data: AdminData = await response.json();
         setSubjects(data.subjects || []);
         setOverrides(data.overrides || { subjects: {} });
       }
     } catch (error) {
-      console.error('Error loading testweek2 admin data:', error);
+      console.error('Error loading examweek admin data:', error);
     } finally {
       setLoading(false);
     }
@@ -53,7 +53,7 @@ export default function AdminTestWeek2Page() {
   const handleSave = async () => {
     setSaving(true);
     try {
-      const response = await fetch('/api/admin/testweek2', {
+      const response = await fetch('/api/admin/exam-content', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ subjects: overrides.subjects }),
@@ -62,9 +62,9 @@ export default function AdminTestWeek2Page() {
         const data = await response.json().catch(() => ({}));
         throw new Error(data.error || 'Failed to save');
       }
-      alert(t('tw2_admin_saved'));
+      alert(t('examweek_admin_saved'));
     } catch (error) {
-      console.error('Error saving testweek2 overrides:', error);
+      console.error('Error saving examweek overrides:', error);
       alert(t('admin_save_failed', undefined, { error: String(error) }));
     } finally {
       setSaving(false);
@@ -77,13 +77,13 @@ export default function AdminTestWeek2Page() {
   return (
     <AppShell>
       <PageHeader
-        title={t('tw2_admin_title')}
-        description={t('tw2_admin_subtitle')}
+        title={t('examweek_admin_title')}
+        description={t('examweek_admin_subtitle')}
       />
 
       <div className="mb-4 flex items-center justify-between">
         <p className="text-sm text-muted-foreground">
-          {t('tw2_admin_count', undefined, { count: subjects.length })}
+          {t('examweek_admin_count', undefined, { count: subjects.length })}
         </p>
         <Button onClick={handleSave} disabled={saving}>
           <Save className="mr-2 h-4 w-4" /> {saving ? t('saving') : t('save')}
@@ -109,7 +109,7 @@ export default function AdminTestWeek2Page() {
                         )}
                       </CardTitle>
                       <p className="mt-0.5 text-xs text-muted-foreground">
-                        {t('tw2_admin_elements_count', undefined, {
+                        {t('examweek_admin_elements_count', undefined, {
                           elements: subject.chapters.length,
                           paragraphs: paragraphCount(subject),
                         })}
@@ -119,7 +119,7 @@ export default function AdminTestWeek2Page() {
                       variant="ghost"
                       size="sm"
                       onClick={() => updateOverride(subject.id, { hidden: !hidden })}
-                      title={hidden ? t('tw2_admin_show') : t('tw2_admin_hide')}
+                      title={hidden ? t('examweek_admin_show') : t('examweek_admin_hide')}
                     >
                       {hidden ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </Button>
@@ -127,7 +127,7 @@ export default function AdminTestWeek2Page() {
                 </CardHeader>
                 <CardContent>
                   <label className="block text-xs text-muted-foreground">
-                    {t('tw2_admin_test_date_label')}
+                    {t('examweek_admin_test_date_label')}
                     <Input
                       type="date"
                       className="mt-1"

@@ -3,12 +3,12 @@ import path from 'path';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
 const SUBJECTS_DIR = path.join(CONTENT_DIR, 'archive', 'subjects');
-const TESTWEEK_DIR = path.join(CONTENT_DIR, 'archive', 'toetsweek2');
-const OVERRIDES_FILE = path.join(CONTENT_DIR, 'archive', 'toetsweek2.json');
-const LEARNPAGES_FILE = path.join(CONTENT_DIR, 'archive', 'toetsweek2', 'learnpages.json');
-const FILES_DIR = path.join(process.cwd(), 'public', 'toetsweek2-files');
+const TESTWEEK_DIR = path.join(CONTENT_DIR, 'archive', 'exam-week');
+const OVERRIDES_FILE = path.join(CONTENT_DIR, 'archive', 'exam-week.json');
+const LEARNPAGES_FILE = path.join(CONTENT_DIR, 'archive', 'exam-week', 'learnpages.json');
+const FILES_DIR = path.join(process.cwd(), 'public', 'examweek-files');
 
-// Subjects that never appear on /toetsweek2.
+// Subjects that never appear on /examweek.
 const EXCLUDED_SUBJECT_IDS = new Set([
   'lichamelijke-opvoeding',
   'mentoraat',
@@ -81,7 +81,7 @@ export function readOverrides(): TestWeekOverrides {
 }
 
 // TW2 learnpages: only pages generated from TOETSWEEK 2 source material
-// (listed in content/toetsweek2/learnpages.json). Old subject JSON content
+// (listed in content/archive/exam-week/learnpages.json). Old subject JSON content
 // is intentionally excluded.
 function readLearnPagesManifest(): Record<string, string[]> {
   try {
@@ -196,7 +196,7 @@ export function loadTestWeekSubjects(options?: { includeHidden?: boolean }): Tes
               : undefined,
             files: listFiles(
               path.join(FILES_DIR, entry.id, chapterEntry.name, paraId),
-              `/toetsweek2-files/${entry.id}/${chapterEntry.name}/${paraId}`
+              `/examweek-files/${entry.id}/${chapterEntry.name}/${paraId}`
             ),
           });
         } catch {
@@ -244,7 +244,7 @@ export function loadTestWeekSubjects(options?: { includeHidden?: boolean }): Tes
     chapters.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'nl'));
 
     // JSON learn pages for this subject: ONLY pages generated from TW2
-    // source material (manifest in content/toetsweek2/learnpages.json).
+    // source material (manifest in content/archive/exam-week/learnpages.json).
     const slug = entry.slug || entry.id;
     const learnPages: TestWeekLearnPage[] = (learnPagesManifest[slug] || []).map((pageId) => {
       const meta = readLearnPageMeta(slug, pageId);
@@ -261,7 +261,7 @@ export function loadTestWeekSubjects(options?: { includeHidden?: boolean }): Tes
       name: entry.name,
       slug,
       testDate: override.testDate || undefined,
-      subjectFiles: listFiles(path.join(FILES_DIR, entry.id), `/toetsweek2-files/${entry.id}`),
+      subjectFiles: listFiles(path.join(FILES_DIR, entry.id), `/examweek-files/${entry.id}`),
       learnPages,
       chapters,
     });

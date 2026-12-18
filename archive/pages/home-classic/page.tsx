@@ -487,7 +487,7 @@ export default function Home() {
                 {/* Shimmer disabled — re-enable by uncommenting:
                 <span className="tw2-shimmer" aria-hidden="true" />
                 */}
-                <span className="relative z-10">{t('testweek2_btn')}</span>
+                <span className="relative z-10">{t('examweek_btn')}</span>
               </GlowLink>
             </div>
           </div>

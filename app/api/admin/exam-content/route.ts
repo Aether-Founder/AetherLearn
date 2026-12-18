@@ -2,11 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 import { ADMIN_SESSION_COOKIE, isValidAdminSession } from '@/lib/admin-auth';
-import { loadTestWeekSubjects, readOverrides, TestWeekOverrides } from '@/lib/testweek2';
+import { loadTestWeekSubjects, readOverrides, TestWeekOverrides } from '@/lib/examweek';
 
 export const dynamic = 'force-dynamic';
 
-const OVERRIDES_FILE = path.join(process.cwd(), 'content', 'toetsweek2.json');
+const OVERRIDES_FILE = path.join(process.cwd(), 'content', 'exam-week.json');
 
 function unauthorized() {
   return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
     const overrides = readOverrides();
     return NextResponse.json({ subjects: all, overrides });
   } catch (error) {
-    console.error('Error loading testweek2 admin data:', error);
+    console.error('Error loading examweek admin data:', error);
     return NextResponse.json({ error: 'Failed to load subjects' }, { status: 500 });
   }
 }
@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
     fs.writeFileSync(OVERRIDES_FILE, JSON.stringify({ subjects: clean }, null, 2) + '\n', 'utf-8');
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Error saving testweek2 overrides:', error);
+    console.error('Error saving examweek overrides:', error);
     return NextResponse.json({ error: 'Failed to save subjects' }, { status: 500 });
   }
 }

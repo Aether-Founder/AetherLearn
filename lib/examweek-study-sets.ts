@@ -1,13 +1,13 @@
 import fs from 'fs';
 import path from 'path';
 
-export interface Tw2StudyCard {
+export interface ExamWeekStudyCard {
   id: string;
   term: string;
   definition: string;
 }
 
-export interface Tw2StudySet {
+export interface ExamWeekStudySet {
   id: string;
   title: string;
   description?: string;
@@ -16,25 +16,25 @@ export interface Tw2StudySet {
   chapterId: string;
   chapterTitle?: string;
   paragraphId?: string;
-  cards: Tw2StudyCard[];
+  cards: ExamWeekStudyCard[];
 }
 
-const TW2_DIR = path.join(process.cwd(), 'content', 'archive', 'toetsweek2');
+const EXAM_WEEK_DIR = path.join(process.cwd(), 'content', 'archive', 'exam-week');
 
-let cache: Map<string, Tw2StudySet> | null = null;
+let cache: Map<string, ExamWeekStudySet> | null = null;
 
-function loadAll(): Map<string, Tw2StudySet> {
+function loadAll(): Map<string, ExamWeekStudySet> {
   if (cache) return cache;
-  const map = new Map<string, Tw2StudySet>();
-  if (!fs.existsSync(TW2_DIR)) return map;
-  for (const subjectDir of fs.readdirSync(TW2_DIR)) {
-    const setsDir = path.join(TW2_DIR, subjectDir, 'study-sets');
+  const map = new Map<string, ExamWeekStudySet>();
+  if (!fs.existsSync(EXAM_WEEK_DIR)) return map;
+  for (const subjectDir of fs.readdirSync(EXAM_WEEK_DIR)) {
+    const setsDir = path.join(EXAM_WEEK_DIR, subjectDir, 'study-sets');
     if (!fs.existsSync(setsDir)) continue;
     for (const file of fs.readdirSync(setsDir)) {
       if (!file.endsWith('.json')) continue;
       try {
         const data = JSON.parse(fs.readFileSync(path.join(setsDir, file), 'utf-8'));
-        if (data?.id) map.set(data.id, data as Tw2StudySet);
+        if (data?.id) map.set(data.id, data as ExamWeekStudySet);
       } catch {
         // skip malformed files
       }
@@ -44,6 +44,6 @@ function loadAll(): Map<string, Tw2StudySet> {
   return map;
 }
 
-export function getTw2StudySet(id: string): Tw2StudySet | null {
+export function getExamWeekStudySet(id: string): ExamWeekStudySet | null {
   return loadAll().get(id) ?? null;
 }

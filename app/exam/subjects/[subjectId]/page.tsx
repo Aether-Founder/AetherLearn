@@ -8,7 +8,7 @@ import { GlowLink } from '@/components/GlowLink';
 import { ToetsweekMetalBg } from '@/components/ToetsweekMetalBg';
 import { AppShell, PageHeader } from '@/components/AppShell';
 import { getSubjectDutchName } from '@/lib/subject-i18n';
-import type { TestWeekSubject } from '@/lib/testweek2';
+import type { TestWeekSubject } from '@/lib/examweek';
 
 export default function TestWeek2SubjectPage() {
   const params = useParams();
@@ -18,7 +18,7 @@ export default function TestWeek2SubjectPage() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    fetch('/api/testweek2')
+    fetch('/api/examweek')
       .then((res) => (res.ok ? res.json() : { subjects: [] }))
       .then((data) => {
         const found = (data.subjects || []).find((s: TestWeekSubject) => s.id === subjectId);

@@ -7,7 +7,7 @@ paragraphs, learning sets and files that admins add for the test week.
 ## Structure
 
 ```
-content/toetsweek2/{subject-id}/
+content/archive/exam-week/{subject-id}/
   chapters/
     {chapter-id}/
       chapter.json            # { "id", "title", "order", "description"? }
@@ -21,20 +21,20 @@ content/toetsweek2/{subject-id}/
 - Subjects `lichamelijke-opvoeding`, `mentoraat` and `decanaat` are excluded.
 - `learning-sets/*.json`: `url` is optional — when set, the button links
   there; otherwise it falls back to `/study-sets`.
-- Local files (PDFs etc.) go in `public/toetsweek2-files/{subject-id}/...`
+- Local files (PDFs etc.) go in `public/examweek-files/{subject-id}/...`
   (see that folder's README.txt).
 - Per-subject test dates / hiding are managed at `/admin/testweek2`
-  (stored in `content/toetsweek2.json`).
+  (stored in `content/archive/exam-week.json`).
 
 ## Specs & reproducible builds
 
-Everything under `content/toetsweek2/{subject-id}/`,
-`public/toetsweek2-files/{subject-id}/`, the TW2 learnpage JSONs in
+Everything under `content/archive/exam-week/{subject-id}/`,
+`public/examweek-files/{subject-id}/`, the TW2 learnpage JSONs in
 `content/subjects/{subject-id}/`, and `learnpages.json` are **generated** —
 do not edit them by hand. Edit the spec instead:
 
 ```
-content/toetsweek2/specs/{subject-id}.json
+content/archive/exam-week/specs/{subject-id}.json
 ```
 
 Spec format:
@@ -63,7 +63,7 @@ Spec format:
 ```
 
 - `files`/`subjectFiles`/`learnpages.src` are paths **relative to the source
-  folder**; files are copied into `public/toetsweek2-files/{subject-id}/`
+  folder**; files are copied into `public/examweek-files/{subject-id}/`
   preserving their basename (paragraph files land under
   `{chapter-id}/{paragraph-id}/`).
 - `learnpages[].src` ending in `.txt` is converted to a textbook learnpage
@@ -77,7 +77,7 @@ Spec format:
   "Oefensets" button → `/study-sets`.
 - Every paragraph `.md` file (word lists on `term = definition` lines) is
   also converted into a **study set**: cards are written to
-  `content/toetsweek2/{subject-id}/study-sets/{set-id}.json`, a learnset
+  `content/archive/exam-week/{subject-id}/study-sets/{set-id}.json`, a learnset
   button (`/toetsweek2/study/{set-id}`) is added to the chapter's
   `learning-sets/`, and the set opens in the full learning platform
   (flashcards, learning, MCQ, writing, test modes). Set ids are

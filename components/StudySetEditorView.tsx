@@ -26,6 +26,7 @@ import {
   X,
 } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
+import { parseCardsFromText } from '@/lib/study-import';
 
 const supabase = browserClient as any;
 
@@ -141,38 +142,14 @@ export function StudySetEditorView({
 
   const handleImportTextParse = () => {
     if (!importText.trim()) return;
-    const lines = importText.split('\n');
-    const newCards: StudyCardItem[] = [];
+    const parsed = parseCardsFromText(importText);
+    if (parsed.length === 0) return;
 
-    for (const line of lines) {
-      if (!line.trim()) continue;
-      let term = '';
-      let definition = '';
-
-      if (line.includes('\t')) {
-        const parts = line.split('\t');
-        term = parts[0]?.trim() || '';
-        definition = parts.slice(1).join('\t').trim() || '';
-      } else if (line.includes(';')) {
-        const parts = line.split(';');
-        term = parts[0]?.trim() || '';
-        definition = parts.slice(1).join(';').trim() || '';
-      } else if (line.includes(',')) {
-        const parts = line.split(',');
-        term = parts[0]?.trim() || '';
-        definition = parts.slice(1).join(',').trim() || '';
-      } else if (line.includes('-')) {
-        const parts = line.split('-');
-        term = parts[0]?.trim() || '';
-        definition = parts.slice(1).join('-').trim() || '';
-      } else {
-        term = line.trim();
-      }
-
-      if (term || definition) {
-        newCards.push({ id: crypto.randomUUID(), term, definition });
-      }
-    }
+    const newCards: StudyCardItem[] = parsed.map((c) => ({
+      id: crypto.randomUUID(),
+      term: c.term,
+      definition: c.definition,
+    }));
 
     if (newCards.length > 0) {
       setCards((prev) => {
@@ -622,10 +599,29 @@ export function StudySetEditorView({
             <p className="text-xs text-muted-foreground">
               {t('shell_import_desc')}
             </p>
+            <div className="flex items-center gap-3">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium hover:bg-secondary transition-colors">
+                <input
+                  type="file"
+                  accept=".txt,.csv,text/plain,text/csv"
+                  className="hidden"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    setImportText(await file.text());
+                    e.target.value = '';
+                  }}
+                />
+                {t('shell_import_file', 'Upload .txt / .csv')}
+              </label>
+              <span className="text-[11px] text-muted-foreground">
+                {t('shell_import_formats', 'Anki & Quizlet: export as Text (.txt) or CSV, then paste or upload. For .apkg, use Anki → File → Export → Notes in Plain Text.')}
+              </span>
+            </div>
             <Textarea
               value={importText}
               onChange={(e) => setImportText(e.target.value)}
-              placeholder={`Term 1\tDefinitie 1\nTerm 2\tDefinitie 2\nTerm 3;Definitie 3`}
+              placeholder={`Term 1\tDefinition 1\nTerm 2\tDefinition 2\nTerm 3;Definition 3`}
               rows={8}
               className="font-mono text-xs"
             />

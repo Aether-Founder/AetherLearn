@@ -7,7 +7,7 @@ import { GlowLink } from '@/components/GlowLink';
 import { ToetsweekMetalBg } from '@/components/ToetsweekMetalBg';
 import { AppShell, PageHeader } from '@/components/AppShell';
 import { getSubjectDutchName } from '@/lib/subject-i18n';
-import type { TestWeekSubject } from '@/lib/testweek2';
+import type { TestWeekSubject } from '@/lib/examweek';
 
 const HIDDEN_KEY = 'aether_tw2_hidden_subjects';
 
@@ -38,7 +38,7 @@ export default function TestWeek2Page() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    fetch('/api/testweek2')
+    fetch('/api/examweek')
       .then((res) => (res.ok ? res.json() : { subjects: [] }))
       .then((data) => setSubjects(data.subjects || []))
       .catch(() => setSubjects([]))

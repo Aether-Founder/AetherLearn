@@ -21,8 +21,8 @@ admin route).
 - `/error-log` stays per plan (path English, UI translated).
 
 **Internal names intentionally kept** (not user-facing, churn > value):
-`lib/testweek2.ts`, `/api/testweek2`, `/api/admin/testweek2`,
-`content/toetsweek2*/`, i18n keys `testweek2_*`/`testweek_*`.
+`lib/testweek2.ts`, `/api/examweek`, `/api/admin/exam-content`,
+`content/archive/exam-week*/`, i18n keys `testweek2_*`/`testweek_*`.
 Documented as tech debt.
 
 **Orphaned components archived:**

@@ -23,8 +23,8 @@ Final structure:
 | `/exam/subjects/[subjectId]/...` | Chapter/paragraph content tree | `/toetsweek2/[subjectId]/...` |
 | `/exam/study/[setId]` | Study-session player for a subject set | `/toetsweek2/study/[setId]` |
 
-Data layer unchanged: `test_items` table (migration 043), `content/toetsweek2*`
-files, `/api/testweek2`, `/api/tw2-study-set`, `/api/admin/testweek2`,
+Data layer unchanged: `test_items` table (migration 043), `content/archive/exam-week*`
+files, `/api/examweek`, `/api/tw2-study-set`, `/api/admin/exam-content`,
 `app/admin/testweek2` keep their names — route paths only were renamed
 (internal identifiers are Phase 7 scope).
 
@@ -122,8 +122,8 @@ makes the new namespace discoverable.
   de-Dutched. `nl.json` untouched (correctly Dutch).
 
 **Known leftovers (Phase 7 scope):** i18n KEYS still named `testweek2_*`/
-`tw2_*`/`testweek_*`, `lib/testweek2.ts`, `/api/testweek2`,
-`/api/tw2-study-set`, `content/toetsweek2*`, `public/toetsweek2-files`,
+`tw2_*`/`testweek_*`, `lib/testweek2.ts`, `/api/examweek`,
+`/api/tw2-study-set`, `content/archive/exam-week*`, `public/examweek-files`,
 `HomePageClient`/`TestWeekWizard` components (now unreferenced —
 `/api/testweeks` never existed), `test_weeks`/`test_week_subjects` tables
 (migration 003, unused by any live route).

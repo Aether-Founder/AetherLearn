@@ -285,7 +285,7 @@ export default function TestPlanningPage() {
           {t('exam_study_plan')}
         </Link>
         <Link href="/exam/subjects" className="rounded-md border border-border px-3 py-1.5 text-muted-foreground transition-colors hover:bg-secondary/50 hover:text-foreground">
-          {t('testweek2_btn')}
+          {t('examweek_btn')}
         </Link>
       </div>
 
