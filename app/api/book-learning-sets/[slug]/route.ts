@@ -8,8 +8,7 @@ export async function GET(
 ) {
   try {
     const slug = params.slug;
-    const bookLearningSetsDir = path.join(process.cwd(), 'content', 'book-learning-sets');
-    const filePath = path.join(bookLearningSetsDir, `${slug}.json`);
+    const filePath = path.join(process.cwd(), 'content', 'books', slug, 'study-sets.json');
 
     if (!fs.existsSync(filePath)) {
       return NextResponse.json({ error: 'Learning set not found' }, { status: 404 });

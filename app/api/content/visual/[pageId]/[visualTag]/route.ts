@@ -19,7 +19,7 @@ export async function GET(
   // Then check in content/{pageId}/visuals/{visualTag}.html (same directory as JSON)
   const possiblePaths = [
     path.join(process.cwd(), 'content', pageId, 'visuals', `${visualTag}.html`),
-    path.join(process.cwd(), 'content', 'visuals', pageId, `${visualTag}.html`),
+    path.join(process.cwd(), 'content', 'archive', 'visuals', pageId, `${visualTag}.html`),
     path.join(process.cwd(), 'public', 'visuals', pageId, `${visualTag}.html`),
   ];
 

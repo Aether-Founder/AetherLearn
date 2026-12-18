@@ -2,10 +2,10 @@ import fs from 'fs';
 import path from 'path';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
-const SUBJECTS_DIR = path.join(CONTENT_DIR, 'subjects');
-const TESTWEEK_DIR = path.join(CONTENT_DIR, 'toetsweek2');
-const OVERRIDES_FILE = path.join(CONTENT_DIR, 'toetsweek2.json');
-const LEARNPAGES_FILE = path.join(CONTENT_DIR, 'toetsweek2', 'learnpages.json');
+const SUBJECTS_DIR = path.join(CONTENT_DIR, 'archive', 'subjects');
+const TESTWEEK_DIR = path.join(CONTENT_DIR, 'archive', 'toetsweek2');
+const OVERRIDES_FILE = path.join(CONTENT_DIR, 'archive', 'toetsweek2.json');
+const LEARNPAGES_FILE = path.join(CONTENT_DIR, 'archive', 'toetsweek2', 'learnpages.json');
 const FILES_DIR = path.join(process.cwd(), 'public', 'toetsweek2-files');
 
 // Subjects that never appear on /toetsweek2.

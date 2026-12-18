@@ -12,7 +12,7 @@ export async function GET(
     const { slug } = await params;
 
     // Load the research index to find the post
-    const indexPath = path.join(CONTENT_DIR, 'research', 'index.json');
+    const indexPath = path.join(CONTENT_DIR, 'archive', 'research', 'index.json');
     const indexContent = fs.readFileSync(indexPath, 'utf-8');
     const indexData = JSON.parse(indexContent);
 
@@ -27,7 +27,7 @@ export async function GET(
     }
 
     // Load the full post content
-    const postPath = path.join(CONTENT_DIR, 'research', 'posts', `${postMeta.id}.json`);
+    const postPath = path.join(CONTENT_DIR, 'archive', 'research', 'posts', `${postMeta.id}.json`);
     const postContent = fs.readFileSync(postPath, 'utf-8');
     const postData = JSON.parse(postContent);
 

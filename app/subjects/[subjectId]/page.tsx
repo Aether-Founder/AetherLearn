@@ -20,7 +20,7 @@ export default async function SubjectDetailPage({ params }: { params: { subjectI
 
   // Try to load from old JSON format first (e.g., aardrijkskunde-h5.json)
   let oldJsonContent = null;
-  const oldJsonPath = path.join(process.cwd(), 'content', 'old', `${subjectId}-h5.json`);
+  const oldJsonPath = path.join(process.cwd(), 'content', 'archive', 'old', `${subjectId}-h5.json`);
   if (fs.existsSync(oldJsonPath)) {
     const oldJsonFile = fs.readFileSync(oldJsonPath, 'utf-8');
     oldJsonContent = JSON.parse(oldJsonFile);

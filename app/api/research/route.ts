@@ -6,7 +6,7 @@ const CONTENT_DIR = path.join(process.cwd(), 'content');
 
 export async function GET() {
   try {
-    const indexPath = path.join(CONTENT_DIR, 'research', 'index.json');
+    const indexPath = path.join(CONTENT_DIR, 'archive', 'research', 'index.json');
     const indexContent = fs.readFileSync(indexPath, 'utf-8');
     const indexData = JSON.parse(indexContent);
 

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node scripts/start-dev.js",
     "dev-original": "next dev",
-    "build": "next build && node scripts/fix-next-assets.js",
+    "build": "node scripts/copy-books-to-public.js && next build && node scripts/fix-next-assets.js",
     "start": "next start -p 4422",
     "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
     "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx --fix",

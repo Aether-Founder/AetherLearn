@@ -19,7 +19,7 @@ export interface Tw2StudySet {
   cards: Tw2StudyCard[];
 }
 
-const TW2_DIR = path.join(process.cwd(), 'content', 'toetsweek2');
+const TW2_DIR = path.join(process.cwd(), 'content', 'archive', 'toetsweek2');
 
 let cache: Map<string, Tw2StudySet> | null = null;
 

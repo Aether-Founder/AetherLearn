@@ -36,22 +36,29 @@ Supabase is used exclusively for user-specific data:
 
 ```
 content/
-├── subjects/
-│   ├── index.json                          # Master index of all subjects
+├── books/                                # International book library (EN-first)
+│   └── {book-slug}/
+│       ├── book.json                      # Catalog metadata
+│       ├── content.json                   # Chapters + summaries per language
+│       └── study-sets.json                # Flashcard study set for the book
+├── subjects/                             # International subjects (EN slugs)
+│   ├── index.json                         # Master index of all subjects
 │   └── {subject-id}/
-│       ├── subject.json                     # Subject metadata
-│       └── chapters/
-│           ├── {chapter-id}/
-│           │   ├── chapter.json             # Chapter metadata
-│           │   ├── learning-sets/
-│           │   │   └── {learning-set-id}.json
-│           │   ├── quizzes/
-│           │   │   └── {quiz-id}.json
-│           │   ├── summaries/
-│           │   │   └── {summary-id}.json
-│           │   └── practice-tests/
-│           │       └── {practice-test-id}.json
+│       ├── subject.json                   # Subject metadata
+│       └── chapters/ ...                  # chapter/learning-set/quiz content
+├── content-pages.json                    # Learn-page registry (jsonPath → file)
+└── archive/                              # Legacy Dutch content (kept, not deleted)
+    ├── subjects/                          # Former Dutch school subjects
+    ├── toetsweek2/ + toetsweek2.json      # Dutch exam-week content
+    ├── old/                               # Legacy JSON dumps
+    ├── 2026-2027/                         # School-year leftovers
+    ├── research/                          # Research posts
+    └── visuals/                           # Standalone visual HTML files
 ```
+
+Note: `content/books/` is mirrored to `public/content/books/` at build time
+(`scripts/copy-books-to-public.js`, wired into `npm run build`) because the
+client fetches book JSON via `/content/books/...` URLs.
 
 ## File Formats
 

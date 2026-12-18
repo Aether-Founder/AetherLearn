@@ -19,7 +19,7 @@ export async function GET(_req: NextRequest, { params }: { params: { page: strin
   // If not found, try looking in content/subjects/ directory (recursive,
   // learnpages may live in chapter subfolders like subjects/natuurkunde/h2/)
   if (!filePath || !fs.existsSync(filePath)) {
-    const subjectsDir = path.join(process.cwd(), 'content', 'subjects');
+    const subjectsDirs = [path.join(process.cwd(), 'content', 'subjects'), path.join(process.cwd(), 'content', 'archive', 'subjects')];
     const findPage = (dir: string, depth: number): string | null => {
       if (!fs.existsSync(dir) || depth < 0) return null;
       for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -31,7 +31,10 @@ export async function GET(_req: NextRequest, { params }: { params: { page: strin
       }
       return null;
     };
-    filePath = findPage(subjectsDir, 3) || filePath;
+    for (const dir of subjectsDirs) {
+      filePath = findPage(dir, 3) || filePath;
+      if (filePath && fs.existsSync(filePath)) break;
+    }
   }
 
   if (!filePath || !fs.existsSync(filePath)) {

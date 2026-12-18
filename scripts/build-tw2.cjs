@@ -22,9 +22,9 @@ const JSZip = require('jszip');
 
 const SRC = process.env.TW2_SRC || 'C:\\Users\\Mohammed\\Documents\\2026-2027\\0. AA TW2';
 const REPO = path.join(__dirname, '..');
-const SPECS_DIR = path.join(REPO, 'content', 'toetsweek2', 'specs');
-const TW2_CONTENT = path.join(REPO, 'content', 'toetsweek2');
-const SUBJECTS_CONTENT = path.join(REPO, 'content', 'subjects');
+const SPECS_DIR = path.join(REPO, 'content', 'archive', 'toetsweek2', 'specs');
+const TW2_CONTENT = path.join(REPO, 'content', 'archive', 'toetsweek2');
+const SUBJECTS_CONTENT = path.join(REPO, 'content', 'archive', 'subjects');
 const TW2_FILES = path.join(REPO, 'public', 'toetsweek2-files');
 const MANIFEST_PATH = path.join(TW2_CONTENT, 'learnpages.json');
 
