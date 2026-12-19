@@ -33,7 +33,9 @@ export function MobileNavigation() {
           <nav className="flex flex-col gap-4 mt-8">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const isActive = pathname === item.href || pathname.startsWith(item.href + '/');
+              // /calendar permanently redirects to /agenda — treat them as the same page
+              const effectiveHref = item.href === '/calendar' ? '/agenda' : item.href;
+              const isActive = pathname === effectiveHref || pathname.startsWith(effectiveHref + '/');
 
               return (
                 <Link

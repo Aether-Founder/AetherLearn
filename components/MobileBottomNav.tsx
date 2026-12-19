@@ -25,9 +25,11 @@ export function MobileBottomNav() {
       <div className="flex items-center justify-around h-16 px-1">
         {navItems.map((item) => {
           const Icon = item.icon;
-          const isActive = item.href === '/'
+          // /calendar permanently redirects to /agenda — treat them as the same page
+          const effectiveHref = item.href === '/calendar' ? '/agenda' : item.href;
+          const isActive = effectiveHref === '/'
             ? pathname === '/'
-            : pathname === item.href || pathname.startsWith(item.href + '/');
+            : pathname === effectiveHref || pathname.startsWith(effectiveHref + '/');
 
           return (
             <Link
