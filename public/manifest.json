@@ -1,6 +1,6 @@
 {
   "name": "AetherLearn",
-  "short_name": "Aether",
+  "short_name": "AetherLearn",
   "description": "De AetherLearn-app",
   "start_url": "/",
   "display": "standalone",

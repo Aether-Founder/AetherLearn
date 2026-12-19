@@ -20,7 +20,7 @@ export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDemo, setActiveDemo] = useState('flashcards');
   const [demoAnimating, setDemoAnimating] = useState(false);
-  const [indicatorPosition, setIndicatorPosition] = useState({ top: 0, height: 0 });
+  const [indicatorPosition, setIndicatorPosition] = useState({ left: 0, top: 0, width: 0, height: 0 });
   const demoContainerRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const heroContentRef = useRef<HTMLDivElement>(null);
@@ -116,12 +116,11 @@ export default function LandingPage() {
       const container = demoContainerRef.current;
       
       if (activeButton && container) {
-        const containerRect = container.getBoundingClientRect();
-        const buttonRect = activeButton.getBoundingClientRect();
-        
         setIndicatorPosition({
-          top: buttonRect.top - containerRect.top,
-          height: buttonRect.height,
+          left: activeButton.offsetLeft,
+          top: activeButton.offsetTop,
+          width: activeButton.offsetWidth,
+          height: activeButton.offsetHeight,
         });
       }
     };
@@ -192,10 +191,10 @@ export default function LandingPage() {
         .demo-indicator {
           position: absolute;
           left: 0;
-          right: 0;
+          top: 0;
           background: white;
           border-radius: 0.5rem;
-          transition: top 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          transition: top 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1), left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
           z-index: 0;
           box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
         }
@@ -328,16 +327,18 @@ export default function LandingPage() {
           </p>
 
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
-            {/* Vertical Navigation */}
+            {/* Tab Navigation — horizontal scrollable pills on mobile, vertical list on desktop */}
             <div 
               ref={demoContainerRef}
-              className="relative flex flex-col gap-2 w-full lg:w-48 lg:flex-shrink-0"
+              className="relative flex flex-row gap-2 w-full overflow-x-auto lg:flex-col lg:w-48 lg:flex-shrink-0 lg:overflow-visible"
             >
               {/* Sliding Indicator */}
               <div 
                 className="demo-indicator"
                 style={{
+                  left: indicatorPosition.left,
                   top: indicatorPosition.top,
+                  width: indicatorPosition.width,
                   height: indicatorPosition.height,
                 }}
               />
@@ -347,7 +348,7 @@ export default function LandingPage() {
                   key={option.id}
                   data-demo={option.id}
                   onClick={() => handleDemoChange(option.id)}
-                  className={`demo-button relative z-10 text-left px-4 py-3 rounded-lg transition-all ${
+                  className={`demo-button relative z-10 shrink-0 whitespace-nowrap text-left px-4 py-3 rounded-lg transition-all lg:shrink ${
                     activeDemo === option.id
                       ? 'text-black font-medium'
                       : 'text-muted-foreground hover:text-foreground'
