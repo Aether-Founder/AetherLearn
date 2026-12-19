@@ -250,6 +250,7 @@ export function StudySetEditorView({
       const localCards: LocalCard[] = validCards.map((card) => ({
         question: card.term.trim(),
         answer: card.definition.trim(),
+        imageUrl: card.imageUrl || undefined,
         tags: card.imageUrl ? ['image'] : undefined,
       }));
 
@@ -278,6 +279,7 @@ export function StudySetEditorView({
             id: card.id,
             question: card.term.trim(),
             answer: card.definition.trim(),
+            imageUrl: card.imageUrl || undefined,
           })),
           createdAt: localStudySet.created_at,
           updatedAt: localStudySet.updated_at,

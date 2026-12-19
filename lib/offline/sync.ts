@@ -48,6 +48,8 @@ export class SyncManager {
       }
 
       console.log('Sync completed');
+      // Quota check after syncing — only evicts verified-safe data
+      await OfflineStorage.maybeEvictStorage();
     } catch (error) {
       console.error('Sync failed:', error);
     } finally {

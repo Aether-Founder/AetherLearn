@@ -36,6 +36,7 @@ export function syncStudySetToPlatform(set: LearningSet): string | null {
         id: card.id,
         term: card.question,
         definition: card.answer,
+        image: card.imageUrl,
         attempts: prev?.attempts ?? 0,
         correct: prev?.correct ?? 0,
         starred: prev?.starred ?? false,

@@ -2,6 +2,7 @@ export interface LearningCard {
   id: string;
   question: string;
   answer: string;
+  imageUrl?: string;
 }
 
 export interface LearningSet {
@@ -60,12 +61,24 @@ function normalizeCard(raw: unknown): LearningCard | null {
           ? record.back.trim()
           : '';
 
+  const imageUrl = (() => {
+    const meta = record.metadata;
+    if (meta && typeof meta === 'object') {
+      const url = (meta as Record<string, unknown>).imageUrl;
+      if (typeof url === 'string' && url) return url;
+    }
+    if (typeof record.imageUrl === 'string' && record.imageUrl) return record.imageUrl;
+    if (typeof record.image === 'string' && record.image) return record.image;
+    return undefined;
+  })();
+
   if (!question && !answer) return null;
 
   return {
     id: typeof record.id === 'string' && record.id ? record.id : createLearningCardId(),
     question,
     answer,
+    imageUrl,
   };
 }
 
@@ -157,11 +170,11 @@ async function getSupabaseClient(): Promise<any | null> {
   }
 }
 
-export async function fetchSupabaseLearningSets(): Promise<LearningSet[]> {
+export async function fetchSupabaseLearningSets(): Promise<LearningSet[] | null> {
   const supabase = await getSupabaseClient();
 
   if (!supabase) {
-    return [];
+    return null;
   }
 
   try {
@@ -170,7 +183,7 @@ export async function fetchSupabaseLearningSets(): Promise<LearningSet[]> {
     const { data: authData } = await supabase.auth.getUser();
     const userId = authData?.user?.id;
     if (!userId) {
-      return [];
+      return null;
     }
 
     // Canonical schema: study_sets + flashcards (migration 045 unified the
@@ -197,7 +210,7 @@ export async function fetchSupabaseLearningSets(): Promise<LearningSet[]> {
         // Scope to the user's sets and cap the payload.
         const { data: cards, error: cardsError } = await supabase
           .from('flashcards')
-          .select('id,study_set_id,question,answer')
+          .select('id,study_set_id,question,answer,metadata')
           .in('study_set_id', setIds)
           .limit(10000);
 
@@ -253,7 +266,7 @@ export async function fetchSupabaseLearningSets(): Promise<LearningSet[]> {
       };
     });
   } catch {
-    return [];
+    return null;
   }
 }
 
@@ -319,14 +332,51 @@ export async function createSupabaseLearningSet(
   return setId;
 }
 
+const REMOTE_CACHE_KEY = 'aether_remote_sets_cache';
+
+function loadCachedRemoteSets(): LearningSet[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(REMOTE_CACHE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as { sets?: LearningSet[] };
+    return Array.isArray(parsed?.sets) ? parsed.sets : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCachedRemoteSets(sets: LearningSet[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(
+      REMOTE_CACHE_KEY,
+      JSON.stringify({ fetchedAt: new Date().toISOString(), sets })
+    );
+  } catch {
+    // Cache is best-effort
+  }
+}
+
 export async function loadAllLearningSets(): Promise<LearningSet[]> {
   const localSets = loadLocalLearningSets();
-  let remoteSets: LearningSet[] = [];
+  let remoteSets: LearningSet[] | null = null;
 
-  try {
-    remoteSets = await fetchSupabaseLearningSets();
-  } catch {
-    remoteSets = [];
+  const online = typeof navigator === 'undefined' || navigator.onLine;
+  if (online) {
+    try {
+      remoteSets = await fetchSupabaseLearningSets();
+      if (remoteSets !== null) {
+        saveCachedRemoteSets(remoteSets);
+      }
+    } catch {
+      remoteSets = null;
+    }
+  }
+
+  // Offline or fetch failure: fall back to the last synced remote snapshot
+  if (remoteSets === null) {
+    remoteSets = loadCachedRemoteSets();
   }
 
   const map = new Map<string, LearningSet>();

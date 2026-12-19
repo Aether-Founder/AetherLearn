@@ -5,6 +5,7 @@
  */
 
 import { Book, BookCatalog } from './types';
+import { OfflineStorage } from '@/lib/offline/storage';
 
 let catalogCache: BookCatalog | null = null;
 
@@ -23,10 +24,18 @@ export async function loadBookCatalog(): Promise<BookCatalog> {
     if (response.ok) {
       const catalog: BookCatalog = await response.json();
       catalogCache = catalog;
+      void OfflineStorage.cacheContent('book-catalog', catalog);
       return catalog;
     }
   } catch (error) {
     console.error('Error loading book catalog:', error);
+  }
+
+  // Offline fallback: last successfully fetched catalog
+  const cached = await OfflineStorage.getCachedContent<BookCatalog>('book-catalog');
+  if (cached?.books?.length) {
+    catalogCache = cached;
+    return cached;
   }
 
   return { version: '1.0', books: [] };
@@ -39,12 +48,16 @@ export async function loadBookMetadata(slug: string): Promise<Book | null> {
   try {
     const response = await fetch(`/content/books/${slug}/book.json`);
     if (!response.ok) {
-      return null;
+      return OfflineStorage.getCachedContent<Book>(`book-content:${slug}`);
     }
-    
+
     const book: Book = await response.json();
+    // Same key as lib/books/content.ts — one cached copy serves both
+    void OfflineStorage.cacheContent(`book-content:${slug}`, book);
     return book;
   } catch (error) {
+    const cached = await OfflineStorage.getCachedContent<Book>(`book-content:${slug}`);
+    if (cached) return cached;
     console.error(`Error loading book metadata for ${slug}:`, error);
     return null;
   }

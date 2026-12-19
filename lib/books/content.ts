@@ -4,11 +4,15 @@
  */
 
 import { Book, Chapter } from './types';
+import { OfflineStorage } from '@/lib/offline/storage';
 
 const contentCache: Map<string, Chapter[]> = new Map();
+const CONTENT_KEY_PREFIX = 'book-content:';
 
 /**
- * Load book chapters from book.json
+ * Load book chapters from book.json.
+ * Online: fetch fresh, then persist a copy to IndexedDB (offline cache).
+ * Offline/failure: fall back to the persisted copy before the overview stub.
  */
 export async function loadBookContent(slug: string, fallbackBook?: Book): Promise<Chapter[] | null> {
   // Check cache first
@@ -19,18 +23,36 @@ export async function loadBookContent(slug: string, fallbackBook?: Book): Promis
   try {
     const response = await fetch(`/content/books/${slug}/book.json`);
     if (!response.ok) {
-      return fallbackBook ? createOverviewChapters(fallbackBook) : null;
+      return (await loadFromOfflineCache(slug)) ?? (fallbackBook ? createOverviewChapters(fallbackBook) : null);
     }
-    
+
     const book: Book = await response.json();
     const chapters = book.chapters || [];
     contentCache.set(slug, chapters);
+    // Persist for offline use — fire and forget
+    void OfflineStorage.cacheContent(`${CONTENT_KEY_PREFIX}${slug}`, book);
     return chapters;
   } catch (error) {
+    const offline = await loadFromOfflineCache(slug);
+    if (offline) return offline;
     if (fallbackBook) return createOverviewChapters(fallbackBook);
     console.error(`Error loading book content for ${slug}:`, error);
     return null;
   }
+}
+
+async function loadFromOfflineCache(slug: string): Promise<Chapter[] | null> {
+  try {
+    const book = await OfflineStorage.getCachedContent<Book>(`${CONTENT_KEY_PREFIX}${slug}`);
+    const chapters = book?.chapters;
+    if (Array.isArray(chapters) && chapters.length > 0) {
+      contentCache.set(slug, chapters);
+      return chapters;
+    }
+  } catch {
+    // ignore
+  }
+  return null;
 }
 
 function createOverviewChapters(book: Book): Chapter[] {

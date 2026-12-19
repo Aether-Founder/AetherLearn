@@ -21,6 +21,36 @@ import { useContentCache } from '@/hooks/useContentCache';
 
 const supabase = browserClient as any;
 
+// Tombstones: items deleted locally whose remote delete may not have
+// completed yet (offline). Processed on the next successful sync.
+const TOMBSTONE_KEY = 'aether_notes_tombstones';
+
+function getTombstones(): Set<string> {
+  try {
+    const raw = localStorage.getItem(TOMBSTONE_KEY);
+    const parsed = raw ? (JSON.parse(raw) as string[]) : [];
+    return new Set(Array.isArray(parsed) ? parsed : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function addTombstone(id: string): void {
+  const set = getTombstones();
+  set.add(id);
+  try {
+    localStorage.setItem(TOMBSTONE_KEY, JSON.stringify([...set]));
+  } catch {}
+}
+
+function removeTombstone(id: string): void {
+  const set = getTombstones();
+  if (!set.delete(id)) return;
+  try {
+    localStorage.setItem(TOMBSTONE_KEY, JSON.stringify([...set]));
+  } catch {}
+}
+
 const DEFAULT_SUBJECTS = [
   'Aardrijkskunde',
   'Bewegen, Sport en Maatschappij',
@@ -194,6 +224,7 @@ function TreeItem({
   const remove = async () => {
     if (confirm(t('notes_delete_confirm', undefined, { name: item.name }))) {
       useWorkspaceStore.getState().deleteItemOptimistic(item.id);
+      addTombstone(item.id);
       await supabase.from('workspace_items').delete().eq('id', item.id);
     }
     setMenuOpen(false);
@@ -426,7 +457,54 @@ function WorkspaceSidebar() {
           .eq('user_id', user.id)
           .order('order_index');
         if (!error && data) {
-          setItems(data);
+          // Merge remote with local-first state: local items that are newer
+          // or missing remotely (created/edited offline) win and get pushed
+          // back up; tombstoned ids stay deleted.
+          const remoteItems = data as WorkspaceItem[];
+          const localItems = useWorkspaceStore.getState().items ?? [];
+          const tombstones = getTombstones();
+          const remoteById = new Map(remoteItems.map((i) => [i.id, i]));
+
+          const merged: WorkspaceItem[] = remoteItems.filter((i) => !tombstones.has(i.id));
+          const toUpsert: WorkspaceItem[] = [];
+
+          for (const local of localItems) {
+            if (tombstones.has(local.id)) continue;
+            const remote = remoteById.get(local.id);
+            const localNewer =
+              remote &&
+              new Date(local.updated_at).getTime() > new Date(remote.updated_at).getTime();
+            if (!remote || localNewer) {
+              toUpsert.push(local);
+              const idx = merged.findIndex((i) => i.id === local.id);
+              if (idx >= 0) merged[idx] = local;
+              else merged.push(local);
+            }
+          }
+
+          merged.sort((a, b) => a.order_index - b.order_index);
+          setItems(merged);
+
+          // Best-effort push of local winners + pending deletes. Anything
+          // that fails stays local and is retried on the next sync.
+          for (const itemToPush of toUpsert) {
+            try {
+              await supabase.from('workspace_items').upsert({ ...itemToPush });
+            } catch {
+              // stays local
+            }
+          }
+          for (const tombId of tombstones) {
+            try {
+              const { error: delError } = await supabase
+                .from('workspace_items')
+                .delete()
+                .eq('id', tombId);
+              if (!delError) removeTombstone(tombId);
+            } catch {
+              // stays tombstoned, retried next sync
+            }
+          }
 
           // Create default subject folders only for the first workspace if they don't exist
           if (workspaces.length === 1) {
@@ -470,6 +548,13 @@ function WorkspaceSidebar() {
       }
     }
     syncWorkspace();
+
+    // Re-sync when connectivity returns so offline edits reach Supabase
+    const onOnline = () => {
+      void syncWorkspace();
+    };
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
   }, [setItems, setLoading, createItemOptimistic, workspaces, currentWorkspaceId]);
 
   const handleCreateWorkspace = () => {
