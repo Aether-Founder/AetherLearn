@@ -528,7 +528,7 @@ export function StudySetEditorView({
               }`}
             >
               {/* Card Row Top Header */}
-              <div className="flex items-center justify-between border-b border-border/40 pb-3 mb-4">
+              <div className="mb-3 flex items-center justify-between">
                 <span className="text-sm font-semibold text-muted-foreground">{cardNum}</span>
                 <div className="flex items-center gap-3">
                   <button
@@ -565,6 +565,9 @@ export function StudySetEditorView({
               <div className="grid gap-4 sm:grid-cols-[1fr_1fr_auto]">
                 {/* Term Box */}
                 <div className="space-y-1.5">
+                  <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase px-1">
+                    {t('lp_term')}
+                  </p>
                   <div className="rounded-lg border border-border/60 bg-background/50 p-3 min-h-[85px] transition-all focus-within:border-primary/50 focus-within:bg-background">
                     <Textarea
                       value={card.term}
@@ -574,13 +577,13 @@ export function StudySetEditorView({
                       className="w-full resize-none border-none bg-transparent p-0 text-sm placeholder:text-muted-foreground/50 focus-visible:ring-0 focus-visible:ring-offset-0"
                     />
                   </div>
-                  <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase px-1">
-                    {t('lp_term')}
-                  </p>
                 </div>
 
                 {/* Definition Box */}
                 <div className="space-y-1.5">
+                  <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase px-1">
+                    {t('lp_definition')}
+                  </p>
                   <div className="rounded-lg border border-border/60 bg-background/50 p-3 min-h-[85px] transition-all focus-within:border-primary/50 focus-within:bg-background">
                     <Textarea
                       value={card.definition}
@@ -590,9 +593,6 @@ export function StudySetEditorView({
                       className="w-full resize-none border-none bg-transparent p-0 text-sm placeholder:text-muted-foreground/50 focus-visible:ring-0 focus-visible:ring-offset-0"
                     />
                   </div>
-                  <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase px-1">
-                    {t('lp_definition')}
-                  </p>
                 </div>
 
                 {/* Image Upload Area */}
