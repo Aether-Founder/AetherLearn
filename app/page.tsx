@@ -589,33 +589,6 @@ export default function Home() {
                 </>
               )}
 
-              <div className="mt-12">
-                <SectionTitle
-                  action={
-                    <Link
-                      href="/lessons"
-                      className="text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-                    >
-                      {t('home_all_lessons')}
-                    </Link>
-                  }
-                >
-                  {t('home_recommended_lessons')}
-                </SectionTitle>
-                {dbSubjects.length === 0 ? (
-                  <div className="rounded-lg border border-dashed border-border p-10 text-center">
-                    <p className="text-sm text-muted-foreground">
-                      {t('home_no_subjects_lessons_hint')}
-                    </p>
-                  </div>
-                ) : (
-                  <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
-                    <div className="bg-background p-5 text-center text-sm text-muted-foreground">
-                      {t('home_no_lessons')}
-                    </div>
-                  </div>
-                )}
-              </div>
             </div>
 
             <aside className="space-y-10 lg:sticky lg:top-24 lg:self-start">
