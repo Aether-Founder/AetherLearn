@@ -6,12 +6,19 @@ export interface ImportedCard {
   definition: string;
 }
 
+export interface ImportParseOptions {
+  /** Separator between term and definition. 'auto' detects tab/;/comma per line. */
+  fieldSeparator?: string;
+  /** Separator between cards. 'auto' splits on newlines; anything else is a literal string. */
+  rowSeparator?: string;
+}
+
 const HEADER_WORDS = new Set([
   'word', 'term', 'front', 'question', 'prompt', 'begriff', 'term/front', 'term,definition',
 ]);
 const HEADER_DEFS = new Set(['definition', 'back', 'answer', 'definitie', 'definition/back']);
 
-/** Split one CSV-ish line respecting double quotes. */
+/** Split one line respecting double quotes; delimiter may be multi-char. */
 function splitDelimited(line: string, delimiter: string): string[] {
   const out: string[] = [];
   let cur = '';
@@ -31,9 +38,10 @@ function splitDelimited(line: string, delimiter: string): string[] {
       }
     } else if (ch === '"') {
       inQuotes = true;
-    } else if (ch === delimiter) {
+    } else if (delimiter.length > 0 && line.startsWith(delimiter, i)) {
       out.push(cur);
       cur = '';
+      i += delimiter.length - 1;
     } else {
       cur += ch;
     }
@@ -53,15 +61,33 @@ function isHeaderLine(term: string, definition: string): boolean {
   );
 }
 
+/** Resolve the effective field separator: explicit option, else auto-detect. */
+function resolveFieldSeparator(line: string, option?: string): string | null {
+  if (option && option !== 'auto') return option;
+  if (line.includes('\t')) return '\t';
+  if (line.includes(';')) return ';';
+  if (line.includes(',')) return ',';
+  return null;
+}
+
 /**
  * Parse pasted or uploaded text into term/definition pairs.
  * Supports: Anki .txt export (tab-separated, #-comment headers),
- * Quizlet CSV export, and ; / , separated lists.
+ * Quizlet CSV export, and ; / , / custom separated lists.
+ * `options.fieldSeparator` / `options.rowSeparator` override auto-detection;
+ * pass 'auto' or omit for default behavior.
  */
-export function parseCardsFromText(text: string): ImportedCard[] {
+export function parseCardsFromText(text: string, options?: ImportParseOptions): ImportedCard[] {
   const cards: ImportedCard[] = [];
+  const rowSep =
+    options?.rowSeparator && options.rowSeparator !== 'auto' && options.rowSeparator !== ''
+      ? options.rowSeparator
+      : '\n';
 
-  for (const rawLine of text.split(/\r?\n/)) {
+  const rawLines =
+    rowSep === '\n' ? text.split(/\r?\n/) : text.split(rowSep);
+
+  for (const rawLine of rawLines) {
     const line = rawLine.trim();
     if (!line) continue;
     // Anki export metadata comments (#separator:tab, #html:true, ...)
@@ -70,18 +96,11 @@ export function parseCardsFromText(text: string): ImportedCard[] {
     let term = '';
     let definition = '';
 
-    if (line.includes('\t')) {
-      const parts = splitDelimited(line, '\t');
+    const sep = resolveFieldSeparator(line, options?.fieldSeparator);
+    if (sep) {
+      const parts = splitDelimited(line, sep);
       term = parts[0]?.trim() || '';
-      definition = parts.slice(1).join('\t').trim() || '';
-    } else if (line.includes(';')) {
-      const parts = splitDelimited(line, ';');
-      term = parts[0]?.trim() || '';
-      definition = parts.slice(1).join(';').trim() || '';
-    } else if (line.includes(',')) {
-      const parts = splitDelimited(line, ',');
-      term = parts[0]?.trim() || '';
-      definition = parts.slice(1).join(',').trim() || '';
+      definition = parts.slice(1).join(sep).trim() || '';
     } else {
       term = line;
     }

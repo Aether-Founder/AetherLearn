@@ -76,6 +76,10 @@ export function StudySetEditorView({
   const [showSearchInput, setShowSearchInput] = useState(false);
   const [showImportDialog, setShowImportDialog] = useState(false);
   const [importText, setImportText] = useState('');
+  const [importFieldSep, setImportFieldSep] = useState('auto');
+  const [importFieldSepCustom, setImportFieldSepCustom] = useState('');
+  const [importRowSep, setImportRowSep] = useState('auto');
+  const [importRowSepCustom, setImportRowSepCustom] = useState('');
   const [showDiagramModal, setShowDiagramModal] = useState(false);
   const [showShortcutsModal, setShowShortcutsModal] = useState(false);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
@@ -142,7 +146,14 @@ export function StudySetEditorView({
 
   const handleImportTextParse = () => {
     if (!importText.trim()) return;
-    const parsed = parseCardsFromText(importText);
+    const fieldSep =
+      importFieldSep === 'custom' ? importFieldSepCustom.trim() : importFieldSep;
+    const rowSep =
+      importRowSep === 'custom' ? importRowSepCustom : importRowSep;
+    const parsed = parseCardsFromText(importText, {
+      fieldSeparator: fieldSep || 'auto',
+      rowSeparator: rowSep || 'auto',
+    });
     if (parsed.length === 0) return;
 
     const newCards: StudyCardItem[] = parsed.map((c) => ({
@@ -390,7 +401,7 @@ export function StudySetEditorView({
               aria-checked={suggestionsEnabled}
               onClick={() => setSuggestionsEnabled(!suggestionsEnabled)}
               className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                suggestionsEnabled ? 'bg-primary' : 'bg-muted'
+                suggestionsEnabled ? 'bg-blue-700' : 'bg-muted'
               }`}
             >
               <span
@@ -617,6 +628,57 @@ export function StudySetEditorView({
               <span className="text-[11px] text-muted-foreground">
                 {t('shell_import_formats', 'Anki & Quizlet: export as Text (.txt) or CSV, then paste or upload. For .apkg, use Anki → File → Export → Notes in Plain Text.')}
               </span>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <label className="text-[11px] font-medium text-muted-foreground">
+                  {t('shell_import_field_sep', 'Term ↔ definition separator')}
+                </label>
+                <select
+                  value={importFieldSep}
+                  onChange={(e) => setImportFieldSep(e.target.value)}
+                  className="h-8 w-full rounded-md border border-border bg-card px-2 text-xs"
+                >
+                  <option value="auto">{t('shell_import_sep_auto', 'Auto-detect')}</option>
+                  <option value={'\t'}>{t('shell_import_sep_tab', 'Tab')}</option>
+                  <option value=";">{t('shell_import_sep_semicolon', 'Semicolon (; )')}</option>
+                  <option value=",">{t('shell_import_sep_comma', 'Comma (, )')}</option>
+                  <option value="|">{t('shell_import_sep_pipe', 'Pipe (|)')}</option>
+                  <option value="::">::</option>
+                  <option value="custom">{t('shell_import_sep_custom', 'Custom…')}</option>
+                </select>
+                {importFieldSep === 'custom' && (
+                  <Input
+                    value={importFieldSepCustom}
+                    onChange={(e) => setImportFieldSepCustom(e.target.value)}
+                    placeholder={t('shell_import_sep_custom_ph', 'e.g. => or ---')}
+                    className="h-7 text-xs"
+                  />
+                )}
+              </div>
+              <div className="space-y-1">
+                <label className="text-[11px] font-medium text-muted-foreground">
+                  {t('shell_import_row_sep', 'New card separator')}
+                </label>
+                <select
+                  value={importRowSep}
+                  onChange={(e) => setImportRowSep(e.target.value)}
+                  className="h-8 w-full rounded-md border border-border bg-card px-2 text-xs"
+                >
+                  <option value="auto">{t('shell_import_row_auto', 'Each new line')}</option>
+                  <option value={'\n\n'}>{t('shell_import_row_blank', 'Blank line')}</option>
+                  <option value="|">{t('shell_import_row_pipe', 'Pipe (|) — single line')}</option>
+                  <option value="custom">{t('shell_import_sep_custom', 'Custom…')}</option>
+                </select>
+                {importRowSep === 'custom' && (
+                  <Input
+                    value={importRowSepCustom}
+                    onChange={(e) => setImportRowSepCustom(e.target.value)}
+                    placeholder={t('shell_import_sep_custom_ph', 'e.g. => or ---')}
+                    className="h-7 text-xs"
+                  />
+                )}
+              </div>
             </div>
             <Textarea
               value={importText}
