@@ -653,12 +653,12 @@ export default function BookReaderPage() {
           <div className="relative flex flex-col mt-0 max-w-[1400px] mx-auto px-0 sm:px-6 lg:px-8">
             <div className="flex-1 py-8 sm:py-10 min-w-0 transition-all duration-300 ease-in-out">
               {/* Flip Layout */}
-              <div className="flex flex-col items-center justify-center min-h-[50vh] sm:min-h-[600px] px-4">
+              <div className="flex flex-col items-center justify-center min-h-[calc(100vh-9rem)] px-4">
                 {showSkeleton ? (
                   <ContentSkeleton />
                 ) : (
                   <>
-                    <div className="relative w-full max-w-4xl bg-background border border-border rounded-lg shadow-lg p-5 sm:p-8 md:p-12 min-h-[60vh] sm:min-h-[500px]" style={{ fontSize: `${fontSize}px`, lineHeight: '1.6' }}>
+                    <div className="relative w-full max-w-4xl bg-background border border-border rounded-lg shadow-lg p-5 sm:p-8 md:p-12 min-h-[calc(100vh-13rem)]" style={{ fontSize: `${fontSize}px`, lineHeight: '1.6' }}>
                       <h2 className="font-display font-normal mb-6" style={{ fontSize: `${fontSize * 1.5}px` }}>
                         {chapters[currentPage]?.title || ''}
                       </h2>
