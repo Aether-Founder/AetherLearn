@@ -12,7 +12,8 @@ import { getLearningSetById, type LearningSet } from '@/lib/learning-sets';
 import { syncStudySetToPlatform } from '@/lib/study-set-platform-sync';
 import { useTranslation } from '@/lib/useTranslation';
 
-const VALID_MODES = ['flashcards', 'learning', 'writing', 'multiple-choice', 'test'];
+const GAME_MODES = ['match', 'blast', 'blocks', 'sprint', 'type-rush'];
+const VALID_MODES = ['flashcards', 'learning', 'writing', 'multiple-choice', 'test', 'games', ...GAME_MODES];
 
 export default function StudySetPracticePage() {
   const { t } = useTranslation();
@@ -22,6 +23,7 @@ export default function StudySetPracticePage() {
   const [remoteSet, setRemoteSet] = useState<LearningSet | null>(null);
   const [localSetId, setLocalSetId] = useState<string | null>(null);
   const [initialMode, setInitialMode] = useState<string | null>(null);
+  const [initialGame, setInitialGame] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [missing, setMissing] = useState(false);
 
@@ -34,7 +36,14 @@ export default function StudySetPracticePage() {
     }
 
     const modeParam = new URLSearchParams(window.location.search).get('mode');
-    setInitialMode(modeParam && VALID_MODES.includes(modeParam) ? modeParam : null);
+    if (modeParam === 'games') {
+      setInitialMode('games');
+    } else if (modeParam && GAME_MODES.includes(modeParam)) {
+      setInitialMode('games');
+      setInitialGame(modeParam);
+    } else {
+      setInitialMode(modeParam && VALID_MODES.includes(modeParam) ? modeParam : null);
+    }
 
     getLearningSetById(id)
       .then((result) => {
@@ -87,6 +96,7 @@ export default function StudySetPracticePage() {
           sourceSets={[]}
           autoSelectSetId={localSetId}
           initialMode={initialMode}
+          initialGame={initialGame}
           hideNavbar={true}
         />
       )}

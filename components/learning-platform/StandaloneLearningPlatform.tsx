@@ -33,6 +33,10 @@ import { LearnMode } from './modes/LearnMode';
 import { McqOnlyMode } from './modes/McqOnlyMode';
 import { WritingOnlyMode } from './modes/WritingOnlyMode';
 import { TestMode } from './modes/TestMode';
+import { STUDY_GAMES } from '@/lib/learning-platform/game-registry';
+import { filterPlayableTerms } from '@/lib/learning-platform/term-filters';
+import { RegisteredGameView } from './GameShell';
+import type { LearningMode } from '@/types/learning-platform';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -1415,7 +1419,7 @@ function SimpleFlashcard({ cards }: { cards: LocalCard[] }) {
 
 // ─── StudySetDetailPage ────────────────────────────────────────────────────────
 
-type StudyTab = 'flashcards' | 'learning' | 'writing' | 'multiple-choice' | 'test';
+type StudyTab = 'flashcards' | 'learning' | 'writing' | 'multiple-choice' | 'test' | 'games';
 
 interface StudySetDetailPageProps {
   set: LocalStudySet;
@@ -1423,16 +1427,47 @@ interface StudySetDetailPageProps {
   onDelete: () => void;
   onDuplicate: () => void;
   initialMode?: StudyTab;
+  initialGame?: LearningMode | null;
   focus?: boolean;
 }
 
-const VALID_TABS: StudyTab[] = ['flashcards', 'learning', 'writing', 'multiple-choice', 'test'];
+const VALID_TABS: StudyTab[] = ['flashcards', 'learning', 'writing', 'multiple-choice', 'test', 'games'];
 
-function StudySetDetailPage({ set, onBack, onDelete, onDuplicate, initialMode, focus }: StudySetDetailPageProps) {
+function GamesPicker({ onSelect }: { onSelect: (gameId: LearningMode) => void }) {
+  const { t } = useTranslation();
+  return (
+    <div className="space-y-4">
+      <h3 className="text-lg font-medium">{t('lp_games_pick', 'Choose a game')}</h3>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {STUDY_GAMES.map((game) => {
+          const Icon = game.icon;
+          return (
+            <button
+              key={game.id}
+              type="button"
+              onClick={() => onSelect(game.id)}
+              className="group flex flex-col items-center gap-3 rounded-2xl border border-border bg-gradient-to-br from-card to-secondary/40 p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30 hover:shadow-md"
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-background text-foreground shadow-sm transition-colors group-hover:bg-foreground group-hover:text-background">
+                <Icon className="h-7 w-7" />
+              </span>
+              <span className="text-center text-sm font-medium">
+                {t(game.labelKey, game.fallback)}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function StudySetDetailPage({ set, onBack, onDelete, onDuplicate, initialMode, initialGame, focus }: StudySetDetailPageProps) {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<StudyTab>(
     initialMode && VALID_TABS.includes(initialMode) ? initialMode : 'flashcards'
   );
+  const [activeGame, setActiveGame] = useState<LearningMode | null>(initialGame ?? null);
   const [storeReady, setStoreReady] = useState(false);
   const { init, studySet, setActiveMode, refreshPlayableTerms, saveSettingsToStorage } =
     useLearningPlatformStore();
@@ -1469,28 +1504,63 @@ function StudySetDetailPage({ set, onBack, onDelete, onDuplicate, initialMode, f
     setStoreReady(false);
     setTimeout(() => {
       refreshPlayableTerms();
+      if (initialGame) prepareAllTermsForGames();
       setStoreReady(true);
     }, 80);
     return () => setActiveMode(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally initializes the store once per set.id; init/refreshPlayableTerms/setActiveMode are stable store actions
   }, [set.id]);
 
+  // Games play with every term in the set — bypass daily limits and round
+  // length without touching the user's saved study settings.
+  const prepareAllTermsForGames = () => {
+    const { studySet: currentSet, settings } = useLearningPlatformStore.getState();
+    if (!currentSet) return;
+    useLearningPlatformStore.setState({
+      playableTerms: filterPlayableTerms(currentSet.terms, {
+        ...settings,
+        reviewMode: 'mix',
+        dailyNewLimit: Number.MAX_SAFE_INTEGER,
+        dailyReviewLimit: Number.MAX_SAFE_INTEGER,
+        roundLength: 'all',
+        studyStarredOnly: false,
+        selectedLearningSetIds: undefined,
+      }),
+    });
+  };
+
   const startMode = (tab: StudyTab) => {
     setActiveTab(tab);
+    setActiveGame(null);
     if (tab === 'flashcards') {
       setActiveMode(null);
       return;
     }
-    const modeMap: Record<StudyTab, string> = {
+    if (tab === 'games') {
+      prepareAllTermsForGames();
+      setActiveMode(null);
+      return;
+    }
+    const modeMap: Record<Exclude<StudyTab, 'flashcards' | 'games'>, string> = {
       learning: 'learn',
       writing: 'writing-only',
       'multiple-choice': 'multiple-choice-only',
       test: 'test',
-      flashcards: 'flashcard',
     };
     refreshPlayableTerms();
     saveSettingsToStorage();
     setActiveMode(modeMap[tab] as any);
+  };
+
+  const startGame = (gameId: LearningMode) => {
+    prepareAllTermsForGames();
+    setActiveMode(gameId);
+    setActiveGame(gameId);
+  };
+
+  const quitGame = () => {
+    setActiveGame(null);
+    setActiveMode(null);
   };
 
   const tabs: { id: StudyTab; label: string; hint: string }[] = [
@@ -1499,6 +1569,7 @@ function StudySetDetailPage({ set, onBack, onDelete, onDuplicate, initialMode, f
     { id: 'multiple-choice', label: t('lp_mode_mcq'), hint: t('lp_mode_mcq_hint') },
     { id: 'writing', label: t('lp_mode_write'), hint: t('lp_mode_write_hint') },
     { id: 'test', label: t('lp_mode_test'), hint: t('lp_mode_test_hint') },
+    { id: 'games', label: t('lp_mode_games', 'Games'), hint: t('lp_mode_games_hint', 'Playful practice minigames') },
   ];
 
   const masteredCount =
@@ -1524,6 +1595,12 @@ function StudySetDetailPage({ set, onBack, onDelete, onDuplicate, initialMode, f
             <WritingOnlyMode />
           )}
           {activeTab !== 'flashcards' && storeReady && activeTab === 'test' && <TestMode />}
+          {activeTab !== 'flashcards' && storeReady && activeTab === 'games' &&
+            (activeGame ? (
+              <RegisteredGameView gameId={activeGame} onQuit={quitGame} />
+            ) : (
+              <GamesPicker onSelect={startGame} />
+            ))}
         </div>
       </div>
     );
@@ -1596,6 +1673,12 @@ function StudySetDetailPage({ set, onBack, onDelete, onDuplicate, initialMode, f
               <WritingOnlyMode />
             )}
             {activeTab !== 'flashcards' && storeReady && activeTab === 'test' && <TestMode />}
+          {activeTab !== 'flashcards' && storeReady && activeTab === 'games' &&
+            (activeGame ? (
+              <RegisteredGameView gameId={activeGame} onQuit={quitGame} />
+            ) : (
+              <GamesPicker onSelect={startGame} />
+            ))}
           </div>
 
           {/* Term list (only for flashcards) */}
@@ -1704,12 +1787,14 @@ export function StandaloneLearningPlatform({
   sourceSets: _sourceSets,
   autoSelectSetId,
   initialMode,
+  initialGame,
   hideNavbar,
   focusMode,
 }: {
   sourceSets: SourceLearningSet[];
   autoSelectSetId?: string | null;
   initialMode?: string | null;
+  initialGame?: string | null;
   hideNavbar?: boolean;
   focusMode?: boolean;
 }) {
@@ -2022,6 +2107,7 @@ export function StandaloneLearningPlatform({
         <StudySetDetailPage
           set={selectedSet}
           initialMode={(initialMode as StudyTab | null) ?? undefined}
+          initialGame={(initialGame as LearningMode | null) ?? null}
           focus={focusMode === true}
           onBack={() => setScreen('library')}
           onDelete={() => {

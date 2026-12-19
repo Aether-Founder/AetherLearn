@@ -10,6 +10,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ClipboardCheck,
+  Gamepad2,
   GraduationCap,
   ListChecks,
   PenLine,
@@ -56,6 +57,7 @@ const MODES = [
   { mode: 'multiple-choice', icon: ListChecks, labelKey: 'set_mode_mcq', fallback: 'Multiple choice' },
   { mode: 'writing', icon: PenLine, labelKey: 'set_mode_write', fallback: 'Write' },
   { mode: 'test', icon: ClipboardCheck, labelKey: 'set_mode_test', fallback: 'Test' },
+  { mode: 'games', icon: Gamepad2, labelKey: 'set_mode_games', fallback: 'Games' },
 ] as const;
 
 /** Map platform MasteryStatus to the 3-tier display level. */
