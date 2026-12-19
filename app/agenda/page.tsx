@@ -470,6 +470,13 @@ export default function AgendaPage() {
   const [formError, setFormError] = useState('');
   const [isCalendarView, setIsCalendarView] = useState(true);
 
+  // Week view is the default on small screens — month view is too cramped there
+  useEffect(() => {
+    if (window.innerWidth < 768) {
+      setView('week');
+    }
+  }, []);
+
   useEffect(() => {
     const loadAllEvents = async () => {
       let userEvents = loadStoredEvents();
@@ -884,12 +891,12 @@ export default function AgendaPage() {
     return (
       <motion.div
         layout
-        className="pb-2"
+        className="overflow-x-auto pb-2"
         transition={{ duration: 0.3, ease: 'easeIn' }}
       >
         <motion.div
           layout
-          className="overflow-hidden rounded-xl border border-border bg-card shadow-sm"
+          className="min-w-[560px] overflow-hidden rounded-xl border border-border bg-card shadow-sm md:min-w-0"
           transition={{ duration: 0.3, ease: 'easeIn' }}
         >
           <div
@@ -1216,7 +1223,7 @@ export default function AgendaPage() {
       />
 
       <div className="mt-8 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 h-12">
+        <div className="flex flex-wrap items-center justify-between gap-3 min-h-12">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"

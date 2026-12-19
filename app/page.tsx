@@ -196,6 +196,12 @@ export default function Home() {
   const [dbSets, setDbSets] = useState<any[]>([]);
   const [loadingData, setLoadingData] = useState(true);
 
+  // Safety net: never let the skeleton hang forever if a request stalls
+  useEffect(() => {
+    const id = setTimeout(() => setLoadingData(false), 12000);
+    return () => clearTimeout(id);
+  }, []);
+
   // Load user's subjects and sets from database (for activity tracking)
   useEffect(() => {
     if (!user) return;

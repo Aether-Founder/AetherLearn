@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Home, Calendar, BookOpen, BarChart3, User, Settings, FileText } from 'lucide-react';
+import { Menu, GraduationCap, FileText, CalendarDays, Sparkles, BookOpen } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslation } from '@/lib/useTranslation';
@@ -14,16 +14,11 @@ export function MobileNavigation() {
   const { t } = useTranslation();
 
   const navItems = [
-    { href: '/', icon: Home, label: 'Home' },
-    { href: '/study-sets', icon: BookOpen, label: t('dashboard_study_sets') },
-    { href: '/calendar', icon: Calendar, label: t('calendar_title') },
-    { href: '/agenda', icon: Calendar, label: t('nav_agenda') },
-    { href: '/daily-quiz', icon: BookOpen, label: t('shell_nav_study') },
-    { href: '/statistics', icon: BarChart3, label: t('nav_statistics') },
-    { href: '/profile', icon: User, label: t('profile_title') },
-    { href: '/settings', icon: Settings, label: t('nav_settings') },
-    { href: '/subjects', icon: BookOpen, label: t('nav_subjects') },
+    { href: '/subjects', icon: GraduationCap, label: t('nav_subjects') },
     { href: '/notes', icon: FileText, label: t('nav_notes') },
+    { href: '/agenda', icon: CalendarDays, label: t('nav_agenda') },
+    { href: '/artisan', icon: Sparkles, label: t('nav_artisan') },
+    { href: '/books', icon: BookOpen, label: t('nav_books') },
   ];
 
   return (
@@ -38,7 +33,7 @@ export function MobileNavigation() {
           <nav className="flex flex-col gap-4 mt-8">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const isActive = pathname === item.href;
+              const isActive = pathname === item.href || pathname.startsWith(item.href + '/');
 
               return (
                 <Link

@@ -104,9 +104,14 @@ export async function updatePassword(newPassword: string) {
  * @returns User object or null
  */
 export async function getCurrentUser() {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Timeout guards against hung auth requests (e.g. stale env / offline)
+  // leaving loading states stuck forever.
+  const { data: { user } } = await Promise.race([
+    supabase.auth.getUser(),
+    new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error('Auth request timed out')), 10000)
+    ),
+  ]);
   return user;
 }
 

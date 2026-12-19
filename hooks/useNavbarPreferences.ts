@@ -43,7 +43,7 @@ const DEFAULT_VISIBILITY: NavVisibility = {
   settings: false,
   vandaag: false,
   admin: false,
-  research: true,
+  research: false,
   books: true,
 };
 
@@ -134,8 +134,9 @@ export function useNavbarPreferences() {
   };
 
   const getVisiblePages = (): NavPage[] => {
+    // 'research' stays reachable by URL but is intentionally not a navbar item
     return Object.entries(visibility)
-      .filter(([_, visible]) => visible)
+      .filter(([page, visible]) => visible && page !== 'research')
       .map(([page]) => page as NavPage);
   };
 

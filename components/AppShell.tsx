@@ -430,7 +430,6 @@ export function AppShell({
         <div className="flex h-16 justify-center px-6">
           <div className="flex h-full max-w-[1920px] w-full items-center justify-center gap-3">
             <div className="flex items-center gap-2.5">
-              {!isGuest && <MobileNavigation />}
               <Link href="/" className="flex items-center gap-1">
                 <Image
                   src="/assets/favicon.png"
@@ -440,6 +439,9 @@ export function AppShell({
                   className="h-4 w-4 rounded-md object-contain"
                   unoptimized
                 />
+                <div className="sm:hidden font-display text-lg font-semibold tracking-tight leading-none">
+                  AetherLearn
+                </div>
                 <div className="hidden sm:block flex flex-col">
                   <span className="font-display text-2xl font-semibold tracking-tight leading-none">
                     Aether
@@ -510,6 +512,7 @@ export function AppShell({
                 className="hidden w-52 xl:block"
                 showMoreResults={true}
               />
+              {!isGuest && <MobileNavigation />}
               <UserMenu />
             </div>
               </>
@@ -557,6 +560,14 @@ export function AppShell({
             </div>
           </div>
         </footer>
+      )}
+
+      {/* Spacer so the fixed mobile bottom dock never covers footer/content */}
+      {!isGuest && (
+        <div
+          aria-hidden="true"
+          className="h-[calc(4rem+env(safe-area-inset-bottom))] md:hidden"
+        />
       )}
     </div>
   );

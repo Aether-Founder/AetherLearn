@@ -804,7 +804,7 @@ export default function InstellingenPage() {
                   {t('settings_navbar_desc')}
                 </p>
                 <div className="grid gap-3 md:grid-cols-2">
-                  {Object.entries(PAGE_LABELS).map(([key, label]) => (
+                  {Object.entries(PAGE_LABELS).filter(([key]) => key !== 'research').map(([key, label]) => (
                     <label key={key} className="flex items-center gap-3 cursor-pointer">
                       <input
                         type="checkbox"
