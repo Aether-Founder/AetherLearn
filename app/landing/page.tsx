@@ -313,16 +313,6 @@ export default function LandingPage() {
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
-            <Button 
-              asChild 
-              size="lg" 
-              variant="outline" 
-              className="text-base hover:scale-102 active:scale-100 transition-transform duration-150"
-            >
-              <Link href="#demo">
-                {t('landing_cta_demo')}
-              </Link>
-            </Button>
           </div>
         </div>
       </section>

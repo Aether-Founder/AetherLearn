@@ -25,21 +25,21 @@ export function GuestBanner() {
       isMetalBg ? 'bg-transparent' : 'bg-background/95 backdrop-blur'
     )}>
       <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-center gap-3 px-4 py-3">
-        <span className="text-sm text-muted-foreground">{t('guest_banner_text')}</span>
+        <span className="text-sm text-muted-foreground">{t('guest_banner_text', "You're browsing as a guest.")}</span>
         <div className="flex items-center gap-2">
           <Link
             href="/login"
             className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-accent"
           >
             <LogIn className="h-4 w-4" />
-            {t('guest_login')}
+            {t('guest_login', 'Log in')}
           </Link>
           <Link
             href="/register"
             className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:opacity-90"
           >
             <UserPlus className="h-4 w-4" />
-            {t('guest_signup')}
+            {t('guest_signup', 'Sign up')}
           </Link>
         </div>
       </div>
