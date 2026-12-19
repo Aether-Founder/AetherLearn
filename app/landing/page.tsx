@@ -15,7 +15,7 @@ import { useTranslation } from '@/lib/useTranslation';
 import { DemoMockup } from '@/components/landing/DemoMockups';
 
 export default function LandingPage() {
-  const { t } = useTranslation();
+  const { t, translationsReady } = useTranslation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDemo, setActiveDemo] = useState('flashcards');
@@ -149,6 +149,70 @@ export default function LandingPage() {
     setTimeout(() => setDemoAnimating(false), 500);
   };
 
+  // While translations load, show skeletons — never raw i18n keys
+  if (!translationsReady) {
+    return (
+      <div className="min-h-screen bg-background">
+        <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur">
+          <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-2">
+              <img src="/icons/aetherlearn/icon-96x96.png" alt="" className="h-4 w-4" />
+              <span className="font-display text-xl font-semibold">AetherLearn</span>
+            </div>
+            <div className="hidden items-center gap-8 md:flex">
+              <span className="h-4 w-14 animate-pulse rounded bg-muted" />
+              <span className="h-8 w-24 animate-pulse rounded-md bg-muted" />
+            </div>
+          </div>
+        </nav>
+
+        <section className="px-4 pb-20 pt-40 md:pb-32 md:pt-56">
+          <div className="mx-auto max-w-4xl space-y-6 text-center">
+            <div className="mx-auto h-8 w-44 animate-pulse rounded-full bg-muted" />
+            <div className="mx-auto h-14 w-3/4 animate-pulse rounded-lg bg-muted md:h-20" />
+            <div className="mx-auto h-14 w-2/3 animate-pulse rounded-lg bg-muted md:h-20" />
+            <div className="mx-auto h-5 w-1/2 animate-pulse rounded bg-muted" />
+            <div className="mx-auto mt-8 h-12 w-48 animate-pulse rounded-md bg-muted" />
+          </div>
+        </section>
+
+        <section className="border-t border-border px-4 py-20 md:py-32">
+          <div className="mx-auto max-w-6xl">
+            <div className="mx-auto mb-16 h-10 w-72 animate-pulse rounded-lg bg-muted" />
+            <div className="flex flex-col gap-8 lg:flex-row">
+              <div className="hidden w-48 flex-col gap-2 lg:flex">
+                {Array.from({ length: 7 }).map((_, i) => (
+                  <div key={i} className="h-11 animate-pulse rounded-lg bg-muted" />
+                ))}
+              </div>
+              <div className="aspect-video flex-1 animate-pulse rounded-2xl bg-muted" />
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-border bg-secondary/20 px-4 py-20 md:py-32">
+          <div className="mx-auto max-w-2xl space-y-6">
+            <div className="mx-auto mb-12 h-10 w-64 animate-pulse rounded-lg bg-muted" />
+            {Array.from({ length: 5 }).map((_, i) => (
+              <div key={i} className="h-5 animate-pulse rounded bg-muted" style={{ width: `${85 - i * 8}%` }} />
+            ))}
+          </div>
+        </section>
+
+        <section className="border-t border-border px-4 py-20 md:py-32">
+          <div className="mx-auto max-w-2xl space-y-4 text-center">
+            <div className="mx-auto h-12 w-56 animate-pulse rounded-lg bg-muted" />
+            <div className="mx-auto h-5 w-2/3 animate-pulse rounded bg-muted" />
+            <div className="mx-auto mt-8 h-12 w-48 animate-pulse rounded-md bg-muted" />
+          </div>
+        </section>
+
+        <footer className="border-t border-border px-4 py-12">
+          <div className="mx-auto flex h-5 max-w-6xl animate-pulse rounded bg-muted" />
+        </footer>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background scrollbar-hide">

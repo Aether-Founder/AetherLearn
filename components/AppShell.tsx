@@ -337,7 +337,7 @@ export function AppShell({
   const { user, loading: userLoading } = useUser();
   const isGuest = !userLoading && !user;
   const { profile } = useUserProfile();
-  const { t } = useTranslation();
+  const { t, translationsReady } = useTranslation();
   const { visibility, PAGE_LABELS, PAGE_HREFS, getVisiblePages } = useNavbarPreferences();
   const [mounted, setMounted] = useState(false);
   const [overflowItems, setOverflowItems] = useState<Array<{ href: string; label: string }>>([]);
@@ -453,15 +453,24 @@ export function AppShell({
 
             {isGuest ? (
               <div className="ml-auto flex items-center gap-4">
-                <Link
-                  href="/login"
-                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {t('home_login', 'Log in')}
-                </Link>
-                <Button asChild size="sm">
-                  <Link href="/register">{t('landing_nav_signup', 'Sign up')}</Link>
-                </Button>
+                {translationsReady ? (
+                  <>
+                    <Link
+                      href="/login"
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {t('home_login', 'Log in')}
+                    </Link>
+                    <Button asChild size="sm">
+                      <Link href="/register">{t('landing_nav_signup', 'Sign up')}</Link>
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <span className="h-4 w-14 animate-pulse rounded bg-muted" />
+                    <span className="h-8 w-24 animate-pulse rounded-md bg-muted" />
+                  </>
+                )}
               </div>
             ) : (
               <>

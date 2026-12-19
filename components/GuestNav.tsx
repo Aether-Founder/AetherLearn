@@ -12,8 +12,15 @@ import { useTranslation } from '@/lib/useTranslation';
  * Fixed position; pages using it should add top padding (pt-16/pt-20).
  */
 export function GuestNav() {
-  const { t } = useTranslation();
+  const { t, translationsReady } = useTranslation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const linkSkeleton = (
+    <>
+      <span className="h-4 w-14 animate-pulse rounded bg-muted" />
+      <span className="h-8 w-24 animate-pulse rounded-md bg-muted" />
+    </>
+  );
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur">
@@ -29,15 +36,21 @@ export function GuestNav() {
           </Link>
 
           <div className="hidden md:flex items-center gap-8">
-            <Link
-              href="/login"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              {t('home_login', 'Log in')}
-            </Link>
-            <Button asChild size="sm">
-              <Link href="/register">{t('landing_nav_signup', 'Sign up')}</Link>
-            </Button>
+            {translationsReady ? (
+              <>
+                <Link
+                  href="/login"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {t('home_login', 'Log in')}
+                </Link>
+                <Button asChild size="sm">
+                  <Link href="/register">{t('landing_nav_signup', 'Sign up')}</Link>
+                </Button>
+              </>
+            ) : (
+              linkSkeleton
+            )}
           </div>
 
           <button
@@ -53,18 +66,27 @@ export function GuestNav() {
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-border bg-background p-4">
           <div className="flex flex-col gap-4">
-            <Link
-              href="/login"
-              className="text-sm text-muted-foreground hover:text-foreground"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              {t('home_login', 'Log in')}
-            </Link>
-            <Button asChild size="sm" className="w-full">
-              <Link href="/register" onClick={() => setMobileMenuOpen(false)}>
-                {t('landing_nav_signup', 'Sign up')}
-              </Link>
-            </Button>
+            {translationsReady ? (
+              <>
+                <Link
+                  href="/login"
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {t('home_login', 'Log in')}
+                </Link>
+                <Button asChild size="sm" className="w-full">
+                  <Link href="/register" onClick={() => setMobileMenuOpen(false)}>
+                    {t('landing_nav_signup', 'Sign up')}
+                  </Link>
+                </Button>
+              </>
+            ) : (
+              <>
+                <span className="h-4 w-14 animate-pulse rounded bg-muted" />
+                <span className="h-9 w-full animate-pulse rounded-md bg-muted" />
+              </>
+            )}
           </div>
         </div>
       )}

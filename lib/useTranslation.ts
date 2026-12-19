@@ -45,8 +45,11 @@ export function useTranslation() {
   }, [i18nInstance]);
 
   const t = (id: string, fallback?: string, params?: TParams) => {
-    if (!i18nInstance) return fallback ?? id;
-    return i18nInstance.t(id, fallback, params);
+    if (!i18nInstance) return fallback ?? '';
+    const text = i18nInstance.t(id, fallback, params);
+    // Never surface a raw i18n key in the UI — missing/loading translations
+    // render as empty (or the provided fallback) instead of the key itself.
+    return text === id ? '' : text;
   };
   const changeLanguage = (language: Language) => {
     if (i18nInstance) i18nInstance.setLanguage(language);
