@@ -58,7 +58,11 @@ describe('progress-store', () => {
     });
     it('supports fsrs algorithm', () => {
       const progress = applyTermProgress(undefined, 'term-1', true, false, 'fsrs');
-      expect(progress.intervalDays).toBeGreaterThan(0);
+      // Real FSRS: first review lands in a learning step — intervalDays may be 0,
+      // the schedule lives in nextReviewAt + the persisted fsrsCard snapshot.
+      expect(progress.fsrsCard).toBeDefined();
+      expect(progress.nextReviewAt).toBeInstanceOf(Date);
+      expect(progress.intervalDays).toBeGreaterThanOrEqual(0);
     });
   });
 

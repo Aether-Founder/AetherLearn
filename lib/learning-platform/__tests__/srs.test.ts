@@ -143,7 +143,59 @@ describe('srs', () => {
       expect(result.totalAttempts).toBe(1);
       expect(result.difficulty).toBeGreaterThanOrEqual(1);
       expect(result.difficulty).toBeLessThanOrEqual(10);
-      expect(result.intervalDays).toBeGreaterThan(0);
+      expect(result.intervalDays).toBeGreaterThanOrEqual(0);
+      expect(result.nextReviewAt!.getTime()).toBeGreaterThan(Date.now());
+    });
+
+    it('real FSRS: persists card snapshot and grows intervals across reviews', () => {
+      let p = defaultSrsProgress('t');
+      const intervals: number[] = [];
+      for (let i = 0; i < 4; i++) {
+        p = scheduleReview(p, 'good', 'fsrs');
+        intervals.push(p.intervalDays);
+        expect(p.fsrsCard).toBeDefined();
+        expect(p.fsrsCard!.stability).toBeGreaterThan(0);
+      }
+      // FSRS intervals should generally grow with consecutive successes
+      expect(intervals[intervals.length - 1]).toBeGreaterThan(intervals[0]);
+    });
+
+    it('real FSRS: again grade shortens the next interval vs good', () => {
+      const base = { ...defaultSrsProgress('t'), reviewCount: 3, intervalDays: 5 };
+      const good = scheduleReview(base, 'good', 'fsrs');
+      const again = scheduleReview(base, 'again', 'fsrs');
+      expect(again.intervalDays).toBeLessThan(good.intervalDays);
+      expect(again.lapseCount).toBe(1);
+    });
+
+    it('real FSRS: retrievability decays as the interval grows', () => {
+      // Card reviewed 10 days ago with high stability — recall should be < 1
+      const tenDaysAgo = new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString();
+      const p: UserTermProgress = {
+        ...defaultSrsProgress('t'),
+        totalAttempts: 5,
+        correctAttempts: 5,
+        reviewCount: 5,
+        intervalDays: 10,
+        stability: 20,
+        difficulty: 5,
+        nextReviewAt: new Date(Date.now() - 1000),
+        fsrsCard: {
+          due: tenDaysAgo,
+          stability: 20,
+          difficulty: 5,
+          scheduled_days: 10,
+          learning_steps: 0,
+          reps: 5,
+          lapses: 0,
+          state: 2, // Review
+          last_review: tenDaysAgo,
+          elapsed_days: 0,
+        },
+      };
+      const result = scheduleReview(p, 'good', 'fsrs');
+      expect(result.retrievability).toBeGreaterThan(0);
+      expect(result.retrievability).toBeLessThan(1);
     });
   });
 

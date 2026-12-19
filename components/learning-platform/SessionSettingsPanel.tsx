@@ -260,7 +260,7 @@ export function SessionSettingsPanel({ preset, onBack, onStart }: SessionSetting
             className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
           >
             <option value="sm2">SM-2</option>
-            <option value="fsrs">FSRS-like</option>
+            <option value="fsrs">FSRS</option>
           </select>
         </div>
 

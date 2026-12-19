@@ -112,6 +112,19 @@ export interface UserTermProgress {
   lastGrade?: ReviewGrade;
   suspended: boolean;
   buriedUntil?: Date;
+  /** Serialized ts-fsrs Card snapshot (real FSRS-6 scheduler state). */
+  fsrsCard?: {
+    due: string;
+    stability: number;
+    difficulty: number;
+    scheduled_days: number;
+    learning_steps: number;
+    reps: number;
+    lapses: number;
+    state: number;
+    last_review?: string;
+    elapsed_days: number;
+  };
   createdAt: Date;
   updatedAt: Date;
 }

@@ -5,7 +5,7 @@ describe('defaults', () => {
   it('exports a complete StudySettings object', () => {
     expect(defaultStudySettings.roundLength).toBe(20);
     expect(defaultStudySettings.smartGrading).toBe(true);
-    expect(defaultStudySettings.srsAlgorithm).toBe('sm2');
+    expect(defaultStudySettings.srsAlgorithm).toBe('fsrs');
     expect(defaultStudySettings.reviewMode).toBe('mix');
     expect(defaultStudySettings.enabledQuestionTypes).toEqual([
       'multiple-choice',

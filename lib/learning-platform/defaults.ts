@@ -11,7 +11,7 @@ export const defaultStudySettings: StudySettings = {
   reviewMode: 'mix',
   dailyNewLimit: 20,
   dailyReviewLimit: 100,
-  srsAlgorithm: 'sm2',
+  srsAlgorithm: 'fsrs',
   gradingIgnoreAccents: true,
   gradingIgnoreCase: true,
   gradingIgnorePunctuation: true,
