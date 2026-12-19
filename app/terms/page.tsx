@@ -1,11 +1,28 @@
 'use client';
 
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { AppShell, PageHeader } from '@/components/AppShell';
+import { PublicPageShell } from '@/components/PublicPageShell';
+import { useUser } from '@/hooks/useAuth';
+import { useTranslation } from '@/lib/useTranslation';
 import Link from 'next/link';
 
 export default function TermsPageEN() {
+  const { user } = useUser();
+  const { currentLanguage } = useTranslation();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (currentLanguage === 'nl') router.replace('/nl/terms');
+  }, [currentLanguage, router]);
+
+  if (currentLanguage === 'nl') return null;
+
+  const Shell = user ? AppShell : PublicPageShell;
+
   return (
-    <AppShell>
+    <Shell>
       <PageHeader 
         title="Terms of Service" 
         description="Read our terms of service and usage guidelines" 
@@ -84,6 +101,6 @@ export default function TermsPageEN() {
           </p>
         </section>
       </div>
-    </AppShell>
+    </Shell>
   );
 }

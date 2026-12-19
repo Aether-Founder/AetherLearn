@@ -1,10 +1,15 @@
 'use client';
 
 import { AppShell, PageHeader } from '@/components/AppShell';
+import { PublicPageShell } from '@/components/PublicPageShell';
+import { useUser } from '@/hooks/useAuth';
 
 export default function PrivacyPageNL() {
+  const { user } = useUser();
+  const Shell = user ? AppShell : PublicPageShell;
+
   return (
-    <AppShell>
+    <Shell>
       <PageHeader
         title="Privacybeleid"
         description="Lees hoe wij omgaan met je gegevens"
@@ -59,6 +64,6 @@ export default function PrivacyPageNL() {
           </p>
         </section>
       </div>
-    </AppShell>
+    </Shell>
   );
 }

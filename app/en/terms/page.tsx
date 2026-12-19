@@ -1,11 +1,16 @@
 'use client';
 
 import { AppShell, PageHeader } from '@/components/AppShell';
+import { PublicPageShell } from '@/components/PublicPageShell';
+import { useUser } from '@/hooks/useAuth';
 import Link from 'next/link';
 
 export default function TermsPageEN() {
+  const { user } = useUser();
+  const Shell = user ? AppShell : PublicPageShell;
+
   return (
-    <AppShell>
+    <Shell>
       <PageHeader 
         title="Terms of Service" 
         description="Read our terms of service and usage guidelines" 
@@ -84,6 +89,6 @@ export default function TermsPageEN() {
           </p>
         </section>
       </div>
-    </AppShell>
+    </Shell>
   );
 }

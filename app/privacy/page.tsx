@@ -1,10 +1,27 @@
 'use client';
 
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { AppShell, PageHeader } from '@/components/AppShell';
+import { PublicPageShell } from '@/components/PublicPageShell';
+import { useUser } from '@/hooks/useAuth';
+import { useTranslation } from '@/lib/useTranslation';
 
 export default function PrivacyPageEN() {
+  const { user } = useUser();
+  const { currentLanguage } = useTranslation();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (currentLanguage === 'nl') router.replace('/nl/privacy');
+  }, [currentLanguage, router]);
+
+  if (currentLanguage === 'nl') return null;
+
+  const Shell = user ? AppShell : PublicPageShell;
+
   return (
-    <AppShell>
+    <Shell>
       <PageHeader
         title="Privacy Policy"
         description="Learn how we handle your data"
@@ -59,6 +76,6 @@ export default function PrivacyPageEN() {
           </p>
         </section>
       </div>
-    </AppShell>
+    </Shell>
   );
 }

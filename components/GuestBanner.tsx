@@ -20,6 +20,7 @@ export function GuestBanner() {
   const isMetalBg = pathname?.startsWith('/exam/subjects') || pathname?.startsWith('/exam/study');
 
   return (
+    <>
     <div className={cn(
       'fixed inset-x-0 bottom-0 z-40 border-t border-border',
       isMetalBg ? 'bg-transparent' : 'bg-background/95 backdrop-blur'
@@ -44,5 +45,9 @@ export function GuestBanner() {
         </div>
       </div>
     </div>
+    {/* In-flow spacer: reserves the banner's height at the bottom of the
+        document so fixed positioning never covers page content. */}
+    <div aria-hidden className="h-24" />
+    </>
   );
 }
