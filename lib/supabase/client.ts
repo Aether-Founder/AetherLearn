@@ -53,6 +53,12 @@ function getBrowserConfig() {
 
   // Return early if env vars are missing (allows build to succeed)
   if (!url || !anonKey) {
+    console.error(
+      '❌ Supabase env vars missing:',
+      !url ? 'NEXT_PUBLIC_SUPABASE_URL' : '',
+      !anonKey ? 'NEXT_PUBLIC_SUPABASE_ANON_KEY' : '',
+      '— using placeholder client, auth/data will fail.'
+    );
     return { url: 'https://placeholder.supabase.co', anonKey: 'placeholder' };
   }
 
