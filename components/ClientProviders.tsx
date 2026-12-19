@@ -16,6 +16,14 @@ export function ClientProviders({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     SyncManager.init();
     import('@/lib/dev-commands').then((m) => m.registerDevCommands());
+
+    // Register the service worker in production only — in dev it would
+    // cache HMR assets and break hot reload.
+    if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch((err) => {
+        console.warn('Service worker registration failed:', err);
+      });
+    }
   }, []);
 
   return (

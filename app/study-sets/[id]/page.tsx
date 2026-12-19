@@ -20,7 +20,6 @@ import {
   X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import {
   getLearningSetById,
@@ -34,7 +33,6 @@ import { loadProgressStore } from '@/lib/learning-platform/progress-store';
 import type { MasteryStatus } from '@/types/learning-platform';
 import {
   getPlatformSetIdFor,
-  isPlatformCardStarred,
   syncStudySetToPlatform,
   togglePlatformCardStar,
 } from '@/lib/study-set-platform-sync';

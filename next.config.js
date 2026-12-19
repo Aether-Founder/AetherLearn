@@ -176,7 +176,10 @@ const nextConfig = {
   },
 };
 
-// PWA configuration for offline support and mobile responsiveness
+// PWA configuration for offline support and mobile responsiveness.
+// NOTE: the active service worker is the hand-written public/sw.js
+// (registered in ClientProviders). This next-pwa block stays disabled —
+// the plugin crashes `next build` on Next 14.2 (empty pages-manifest).
 let withPWA = (config) => config;
 try {
   // @ducanh2912/next-pwa emits an empty pages-manifest on Next 14.2, which
@@ -189,7 +192,9 @@ try {
     dest: 'public',
     register: true,
     skipWaiting: true,
-    disable: process.env.ENABLE_PWA !== '1',
+    // Dev servers must never run the SW (stale precache breaks HMR);
+    // production builds opt in via ENABLE_PWA=1.
+    disable: process.env.NODE_ENV === 'development' || process.env.ENABLE_PWA !== '1',
     buildExcludes: [/middleware-manifest-json$/],
     // public/binas holds ~413 MB of PDF chunks. Precached files are fully
     // downloaded on first visit, which saturated the network and left
@@ -198,6 +203,8 @@ try {
     publicExcludes: ['!noprecache/**/*', '!binas/**'],
     workboxOptions: {
       disableDevLogs: true,
+      navigateFallback: '/offline',
+      navigateFallbackDenylist: [/^\/api\//, /^\/_next\//, /\/binas\//, /\/content\//],
       runtimeCaching: [
         {
           // The Binas chunks are ~412 MiB in total. Caching them in the
