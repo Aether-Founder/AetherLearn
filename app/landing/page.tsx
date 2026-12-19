@@ -385,48 +385,18 @@ export default function LandingPage() {
           </h2>
           
           <div className="space-y-6 max-w-2xl mx-auto">
-            <div className="reveal flex gap-4" style={{ transitionDelay: '0ms' }}>
-              <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-              <p className="text-muted-foreground">
-                {t('landing_feature_1')}
-              </p>
-            </div>
-            <div className="reveal flex gap-4" style={{ transitionDelay: '70ms' }}>
-              <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-              <p className="text-muted-foreground">
-                {t('landing_feature_2')}
-              </p>
-            </div>
-            <div className="reveal flex gap-4" style={{ transitionDelay: '140ms' }}>
-              <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-              <p className="text-muted-foreground">
-                {t('landing_feature_3')}
-              </p>
-            </div>
-            <div className="reveal flex gap-4" style={{ transitionDelay: '210ms' }}>
-              <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-              <p className="text-muted-foreground">
-                {t('landing_feature_4')}
-              </p>
-            </div>
-            <div className="reveal flex gap-4" style={{ transitionDelay: '280ms' }}>
-              <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-              <p className="text-muted-foreground">
-                {t('landing_feature_5')}
-              </p>
-            </div>
-            <div className="reveal flex gap-4" style={{ transitionDelay: '350ms' }}>
-              <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-              <p className="text-muted-foreground">
-                {t('landing_feature_6')}
-              </p>
-            </div>
-            <div className="reveal flex gap-4" style={{ transitionDelay: '420ms' }}>
-              <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-              <p className="text-muted-foreground">
-                {t('landing_feature_7')}
-              </p>
-            </div>
+            {[1, 2, 4, 5, 7].map((featureNum, index) => (
+              <div
+                key={featureNum}
+                className="reveal flex gap-4"
+                style={{ transitionDelay: `${index * 70}ms` }}
+              >
+                <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
+                <p className="text-muted-foreground">
+                  {t(`landing_feature_${featureNum}`)}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
