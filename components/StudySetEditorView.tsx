@@ -84,6 +84,10 @@ export function StudySetEditorView({
   const [showShortcutsModal, setShowShortcutsModal] = useState(false);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
   const fileInputRefs = useRef<{ [key: string]: HTMLInputElement | null }>({});
+  const dragIndexRef = useRef<number | null>(null);
+  const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
+
+  const draftKey = `aether-study-set-draft:${initialSetId || 'new'}`;
 
   useEffect(() => {
     if (initialTitle) setTitle(initialTitle);
@@ -91,6 +95,43 @@ export function StudySetEditorView({
     if (initialIsPublic !== undefined) setIsPublic(initialIsPublic);
     if (initialCards && initialCards.length > 0) setCards(initialCards);
   }, [initialTitle, initialDescription, initialIsPublic, initialCards]);
+
+  // Restore unsaved draft once on mount (survives alt-tab / browser close)
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(draftKey);
+      if (!raw) return;
+      const draft = JSON.parse(raw);
+      if (typeof draft.title === 'string') setTitle(draft.title);
+      if (typeof draft.description === 'string') setDescription(draft.description);
+      if (typeof draft.isPublic === 'boolean') setIsPublic(draft.isPublic);
+      if (Array.isArray(draft.cards) && draft.cards.length > 0) setCards(draft.cards);
+    } catch {
+      // corrupted draft — ignore
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Autosave draft locally (debounced) so nothing is lost before hitting Save
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      try {
+        localStorage.setItem(
+          draftKey,
+          JSON.stringify({ title, description, isPublic, cards, savedAt: Date.now() })
+        );
+      } catch {
+        // storage full (e.g. large image dataURLs) — skip silently
+      }
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [title, description, isPublic, cards, draftKey]);
+
+  const clearDraft = () => {
+    try {
+      localStorage.removeItem(draftKey);
+    } catch {}
+  };
 
   const addCard = () => {
     setCards((prev) => [...prev, { id: crypto.randomUUID(), term: '', definition: '' }]);
@@ -120,6 +161,19 @@ export function StudySetEditorView({
         definition: card.term,
       }))
     );
+  };
+
+  const handleCardDrop = (targetIndex: number) => {
+    const from = dragIndexRef.current;
+    dragIndexRef.current = null;
+    setDragOverIndex(null);
+    if (from === null || from === targetIndex) return;
+    setCards((prev) => {
+      const next = [...prev];
+      const [moved] = next.splice(from, 1);
+      next.splice(targetIndex, 0, moved);
+      return next;
+    });
   };
 
   const handleClearAll = () => {
@@ -221,6 +275,7 @@ export function StudySetEditorView({
 
       if (!isOnline) {
         alert(t('shell_set_saved_offline'));
+        clearDraft();
         setSaving(false);
         if (onSaved && localStudySet.id) {
           onSaved(localStudySet.id);
@@ -297,6 +352,7 @@ export function StudySetEditorView({
         await OfflineStorage.markAsSynced('studySets', localStudySet.id!, newSet.id);
       }
 
+      clearDraft();
       if (onSaved && targetSetId) {
         onSaved(targetSetId);
       } else {
@@ -486,7 +542,23 @@ export function StudySetEditorView({
           return (
             <div
               key={card.id}
-              className="group rounded-xl border border-border/70 bg-card p-4 shadow-sm transition-all hover:border-border"
+              onDragOver={(e) => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+                if (dragOverIndex !== originalIndex) setDragOverIndex(originalIndex);
+              }}
+              onDragLeave={() => {
+                if (dragOverIndex === originalIndex) setDragOverIndex(null);
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                handleCardDrop(originalIndex);
+              }}
+              className={`group rounded-xl border bg-card p-4 shadow-sm transition-all ${
+                dragOverIndex === originalIndex
+                  ? 'border-primary/60 ring-2 ring-primary/30'
+                  : 'border-border/70 hover:border-border'
+              }`}
             >
               {/* Card Row Top Header */}
               <div className="flex items-center justify-between border-b border-border/40 pb-3 mb-4">
@@ -494,6 +566,16 @@ export function StudySetEditorView({
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
+                    draggable
+                    onDragStart={(e) => {
+                      dragIndexRef.current = originalIndex;
+                      e.dataTransfer.effectAllowed = 'move';
+                      e.dataTransfer.setData('text/plain', String(originalIndex));
+                    }}
+                    onDragEnd={() => {
+                      dragIndexRef.current = null;
+                      setDragOverIndex(null);
+                    }}
                     className="text-muted-foreground/50 hover:text-muted-foreground cursor-grab active:cursor-grabbing"
                     title={t('shell_drag')}
                   >
@@ -643,6 +725,7 @@ export function StudySetEditorView({
                   <option value={'\t'}>{t('shell_import_sep_tab', 'Tab')}</option>
                   <option value=";">{t('shell_import_sep_semicolon', 'Semicolon (; )')}</option>
                   <option value=",">{t('shell_import_sep_comma', 'Comma (, )')}</option>
+                  <option value="=">{t('shell_import_sep_equals', 'Equals (=)')}</option>
                   <option value="|">{t('shell_import_sep_pipe', 'Pipe (|)')}</option>
                   <option value="::">::</option>
                   <option value="custom">{t('shell_import_sep_custom', 'Custom…')}</option>
@@ -683,7 +766,7 @@ export function StudySetEditorView({
             <Textarea
               value={importText}
               onChange={(e) => setImportText(e.target.value)}
-              placeholder={`Term 1\tDefinition 1\nTerm 2\tDefinition 2\nTerm 3;Definition 3`}
+              placeholder={`Term = Definition\nTerm = Definition\nTerm = Definition`}
               rows={8}
               className="font-mono text-xs"
             />

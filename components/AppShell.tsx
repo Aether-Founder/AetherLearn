@@ -203,7 +203,7 @@ function QuickCreateMenu() {
             onClick={() => setOpen(false)}
             className="flex items-center gap-2 rounded-[6px] px-3 py-2 text-xs transition-colors hover:bg-secondary hover:text-foreground text-muted-foreground"
           >
-            <FilePlus2 className="h-4 w-4" />+ {t('shell_add_learning_list')}
+            <FilePlus2 className="h-4 w-4" /> {t('shell_add_study_set')}
           </Link>
           <button
             type="button"

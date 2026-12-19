@@ -67,6 +67,7 @@ function resolveFieldSeparator(line: string, option?: string): string | null {
   if (line.includes('\t')) return '\t';
   if (line.includes(';')) return ';';
   if (line.includes(',')) return ',';
+  if (line.includes('=')) return '=';
   return null;
 }
 
