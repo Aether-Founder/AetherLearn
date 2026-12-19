@@ -188,10 +188,13 @@ export async function isUsernameAvailable(username: string): Promise<boolean> {
 export async function signInWithProvider(
   provider: 'google' | 'github' | 'gitlab' | 'bitbucket'
 ) {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider,
     options: {
-      redirectTo: 'https://zbppznuwwcjdbdbkexyq.supabase.co/auth/v1/callback',
+      redirectTo: supabaseUrl
+        ? `${supabaseUrl}/auth/v1/callback`
+        : `${window.location.origin}/`,
     },
   });
 
