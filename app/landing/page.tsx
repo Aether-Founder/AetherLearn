@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from '@/lib/useTranslation';
+import { DemoMockup } from '@/components/landing/DemoMockups';
 
 export default function LandingPage() {
   const { t } = useTranslation();
@@ -149,7 +150,6 @@ export default function LandingPage() {
     setTimeout(() => setDemoAnimating(false), 500);
   };
 
-  const activeDemoLabel = demoOptions.find(o => o.id === activeDemo)?.label || '';
 
   return (
     <div className="min-h-screen bg-background scrollbar-hide">
@@ -327,11 +327,11 @@ export default function LandingPage() {
             {t('landing_demo_subtitle')}
           </p>
 
-          <div className="flex gap-8 items-start">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
             {/* Vertical Navigation */}
             <div 
               ref={demoContainerRef}
-              className="relative flex flex-col gap-2 w-48 flex-shrink-0"
+              className="relative flex flex-col gap-2 w-full lg:w-48 lg:flex-shrink-0"
             >
               {/* Sliding Indicator */}
               <div 
@@ -361,16 +361,16 @@ export default function LandingPage() {
             {/* Big Preview with Animation */}
             <div 
               ref={previewRef}
-              className={`flex-1 aspect-video bg-secondary rounded-2xl overflow-hidden flex items-center justify-center min-w-0 transition-all duration-300 ${
+              className={`flex-1 aspect-video bg-secondary rounded-2xl overflow-hidden flex items-stretch justify-center min-w-0 transition-all duration-300 ${
                 demoAnimating ? 'border-white/40 shadow-[0_0_40px_rgba(255,255,255,0.03)]' : ''
               }`}
             >
-              <div 
-                className={`text-muted-foreground text-center px-4 transition-all duration-300 ${
+              <div
+                className={`h-full w-full transition-all duration-300 ${
                   demoAnimating ? 'opacity-0 translate-y-1' : 'opacity-100 translate-y-0'
                 }`}
               >
-                {t('landing_demo_preview', undefined, { label: activeDemoLabel })}
+                <DemoMockup id={activeDemo} />
               </div>
             </div>
           </div>
