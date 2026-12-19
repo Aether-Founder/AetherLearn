@@ -118,6 +118,8 @@ let registered = false;
 
 export function registerDevCommands() {
   if (registered || typeof window === 'undefined') return;
+  const host = window.location.hostname;
+  if (host !== 'localhost' && host !== '127.0.0.1') return;
   registered = true;
 
   window.aether = { setLanguage, wipeAccount };
