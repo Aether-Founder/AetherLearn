@@ -7,6 +7,7 @@ import { getBookBySlug } from '@/lib/books/catalog';
 import { setBookBookmark } from '@/lib/cloud-sync';
 import { loadBookContent } from '@/lib/books/content';
 import { BookAnnotationsLayer } from '@/components/books/BookAnnotationsLayer';
+import { ChapterVideo } from '@/components/books/ChapterVideo';
 import { getBookRowId } from '@/lib/books/annotations';
 import { Book as BookData, Chapter } from '@/lib/books/types';
 import { AppShell } from '@/components/AppShell';
@@ -662,6 +663,9 @@ export default function BookReaderPage() {
                       <h2 className="font-display font-normal mb-6" style={{ fontSize: `${fontSize * 1.5}px` }}>
                         {chapters[currentPage]?.title || ''}
                       </h2>
+                      {chapters[currentPage]?.videoUrl && (
+                        <ChapterVideo videoUrl={chapters[currentPage].videoUrl} title={chapters[currentPage].title} />
+                      )}
                       <div className="prose prose-slate dark:prose-invert max-w-none overflow-x-auto">
                         <MarkdownRenderer className="text-foreground leading-relaxed">
                           {(() => {
@@ -763,6 +767,9 @@ export default function BookReaderPage() {
                             {chapter.title}
                           </h2>
                         </div>
+                        {chapter.videoUrl && (
+                          <ChapterVideo videoUrl={chapter.videoUrl} title={chapter.title} />
+                        )}
                         <div className="prose prose-slate dark:prose-invert max-w-none mb-16 overflow-x-auto">
                           <MarkdownRenderer className="text-foreground leading-relaxed">
                             {displayContent}

@@ -51,7 +51,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/icons/aetherlearn/favicon.png" />
         <link rel="apple-touch-icon" href="/icons/aetherlearn/icon-192x192.png" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
       <body className={`${inter.variable} ${cormorant.variable} font-sans`}>
         <Script id="theme-init" strategy="beforeInteractive">

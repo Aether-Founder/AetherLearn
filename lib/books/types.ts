@@ -73,6 +73,8 @@ export interface Chapter {
   pages?: Page[];
   // For JSON lessons: legacy contentWithTags
   contentWithTags?: string;
+  /** Optional explainer video: YouTube URL/ID or direct .mp4/.webm/.mov URL */
+  videoUrl?: string;
 }
 
 export interface UserBookProgress {

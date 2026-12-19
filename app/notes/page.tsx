@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { supabase as browserClient } from '@/lib/supabase/client';
 import { useWorkspaceStore, type WorkspaceItem } from '@/store/useWorkspaceStore';
 import { OfflineStorage, LocalNote } from '@/lib/offline/storage';
-import { ChevronDown, ChevronRight, Edit, Eye, FolderPlus, Plus, Type, SpellCheck } from 'lucide-react';
+import { ChevronDown, ChevronRight, Edit, Eye, FolderPlus, Menu, Plus, Type, SpellCheck } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
 import dynamic from 'next/dynamic';
 import VisualToolsToolbar from '@/components/notes/VisualToolsToolbar';
@@ -802,7 +802,7 @@ function placeCursorAtEnd(node: HTMLElement) {
   selection?.addRange(range);
 }
 
-function EditorPanel() {
+function EditorPanel({ onOpenSidebar }: { onOpenSidebar?: () => void }) {
   const { t } = useTranslation();
   const { getSelectedItem, updateContent } = useWorkspaceStore();
   const item = getSelectedItem();
@@ -1138,8 +1138,20 @@ function EditorPanel() {
     );
   return (
     <main className={`flex min-w-0 flex-1 flex-col bg-background workspace-headers-${headerFont}`}>
-      <div className="flex h-14 items-center justify-between border-b border-border px-8">
-        <p className="text-sm font-medium text-foreground">{item.name}</p>
+      <div className="flex h-14 items-center justify-between border-b border-border px-4 sm:px-8">
+        <div className="flex min-w-0 items-center gap-2">
+          {onOpenSidebar && (
+            <button
+              type="button"
+              onClick={onOpenSidebar}
+              className="rounded p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground md:hidden"
+              title={t('notes_sidebar')}
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+          )}
+          <p className="truncate text-sm font-medium text-foreground">{item.name}</p>
+        </div>
         <div className="flex items-center gap-5">
           <button
             type="button"
@@ -1190,7 +1202,7 @@ function EditorPanel() {
 
       <div
         ref={exportRef}
-        className="relative min-h-0 flex-1 overflow-y-auto px-8 py-10 sm:px-14 lg:px-24"
+        className="relative min-h-0 flex-1 overflow-y-auto px-4 py-10 sm:px-8 sm:py-10 md:px-14 lg:px-24"
       >
         {showFontSize && <div className="workspace-font-size-indicator">{fontSize}px</div>}
         <div
@@ -1244,11 +1256,26 @@ function EditorPanel() {
 }
 
 export default function NotitiesPage() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   return (
     <AppShell>
-      <section className="flex h-[calc(100vh-4rem)] min-h-[580px]">
-        <WorkspaceSidebar />
-        <EditorPanel />
+      <section className="relative flex h-[calc(100vh-4rem)] min-h-[580px]">
+        {/* Mobile backdrop */}
+        {sidebarOpen && (
+          <div
+            className="fixed inset-0 z-40 bg-black/40 md:hidden"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+        {/* Sidebar: drawer overlay on mobile, static column on md+ */}
+        <div
+          className={`${
+            sidebarOpen ? 'flex' : 'hidden'
+          } fixed inset-y-0 left-0 z-50 h-full md:static md:z-auto md:flex`}
+        >
+          <WorkspaceSidebar />
+        </div>
+        <EditorPanel onOpenSidebar={() => setSidebarOpen(true)} />
       </section>
     </AppShell>
   );

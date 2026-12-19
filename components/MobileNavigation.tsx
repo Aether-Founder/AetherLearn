@@ -18,7 +18,7 @@ export function MobileNavigation() {
     { href: '/study-sets', icon: BookOpen, label: t('dashboard_study_sets') },
     { href: '/calendar', icon: Calendar, label: t('calendar_title') },
     { href: '/agenda', icon: Calendar, label: t('nav_agenda') },
-    { href: '/study', icon: BookOpen, label: t('shell_nav_study') },
+    { href: '/daily-quiz', icon: BookOpen, label: t('shell_nav_study') },
     { href: '/statistics', icon: BarChart3, label: t('nav_statistics') },
     { href: '/profile', icon: User, label: t('profile_title') },
     { href: '/settings', icon: Settings, label: t('nav_settings') },
