@@ -2221,6 +2221,7 @@
   "set_flip_hint": "Klik om {target} te tonen",
   "set_show_question": "de vraag",
   "set_show_answer": "het antwoord",
+  "set_mode_flashcards": "Flashcards",
   "set_mode_learn": "Leren",
   "set_mode_test": "Toets",
   "set_mode_mcq": "Meerkeuze",

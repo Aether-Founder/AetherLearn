@@ -29,13 +29,15 @@ import {
   type LearningCard,
   type LearningSet,
 } from '@/lib/learning-sets';
+import { loadSets } from '@/components/learning-platform/StandaloneLearningPlatform';
+import { loadProgressStore } from '@/lib/learning-platform/progress-store';
+import type { MasteryStatus } from '@/types/learning-platform';
 import {
-  countMastery,
-  isStarred,
-  loadCardProgress,
-  toggleStar,
-  type CardProgress,
-} from '@/lib/card-mastery';
+  getPlatformSetIdFor,
+  isPlatformCardStarred,
+  syncStudySetToPlatform,
+  togglePlatformCardStar,
+} from '@/lib/study-set-platform-sync';
 import { supabase as browserClient } from '@/lib/supabase/client';
 import { useTranslation } from '@/lib/useTranslation';
 
@@ -51,11 +53,19 @@ function shuffleCards(cards: LearningCard[]): LearningCard[] {
 }
 
 const MODES = [
-  { mode: 'flashcards', icon: GraduationCap, labelKey: 'set_mode_learn', fallback: 'Learn' },
+  { mode: 'flashcards', icon: GraduationCap, labelKey: 'set_mode_flashcards', fallback: 'Flashcards' },
+  { mode: 'learning', icon: GraduationCap, labelKey: 'set_mode_learn', fallback: 'Learn' },
+  { mode: 'multiple-choice', icon: ListChecks, labelKey: 'set_mode_mcq', fallback: 'Multiple choice' },
+  { mode: 'writing', icon: PenLine, labelKey: 'set_mode_write', fallback: 'Write' },
   { mode: 'test', icon: ClipboardCheck, labelKey: 'set_mode_test', fallback: 'Test' },
-  { mode: 'mcq', icon: ListChecks, labelKey: 'set_mode_mcq', fallback: 'Multiple choice' },
-  { mode: 'write', icon: PenLine, labelKey: 'set_mode_write', fallback: 'Write' },
 ] as const;
+
+/** Map platform MasteryStatus to the 3-tier display level. */
+function statusToTier(status: MasteryStatus | undefined): 0 | 1 | 2 {
+  if (status === 'mastered') return 2;
+  if (status === 'learning' || status === 'review' || status === 'due') return 1;
+  return 0;
+}
 
 function masteryLabel(level: number, t: (k: string, f?: string) => string) {
   if (level >= 2) return { text: t('set_mastery_mastered', 'Mastered'), cls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30' };
@@ -75,14 +85,30 @@ export default function StudySetPage() {
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
-  const [progress, setProgress] = useState<Record<string, CardProgress>>({});
+  const [progress, setProgress] = useState<Record<string, 0 | 1 | 2>>({});
+  const [starredIds, setStarredIds] = useState<Set<string>>(new Set());
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editTerm, setEditTerm] = useState('');
   const [editDef, setEditDef] = useState('');
   const [savingEdit, setSavingEdit] = useState(false);
 
+  // Mirror the set into the learning platform and load its SRS progress
   const refreshProgress = () => {
-    if (id) setProgress(loadCardProgress(id));
+    if (!id || !set) return;
+    const platformSetId = getPlatformSetIdFor(id) ?? syncStudySetToPlatform(set);
+    if (!platformSetId) {
+      setProgress({});
+      setStarredIds(new Set());
+      return;
+    }
+    const { progress: raw } = loadProgressStore(platformSetId);
+    const tiers: Record<string, 0 | 1 | 2> = {};
+    for (const [termId, p] of Object.entries(raw)) {
+      tiers[termId] = statusToTier(p?.status);
+    }
+    setProgress(tiers);
+    const mirror = loadSets().find((s) => s.id === platformSetId);
+    setStarredIds(new Set((mirror?.cards ?? []).filter((c) => c.starred).map((c) => c.id)));
   };
 
   useEffect(() => {
@@ -118,14 +144,19 @@ export default function StudySetPage() {
     window.addEventListener('focus', onFocus);
     return () => window.removeEventListener('focus', onFocus);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id, loaded]);
+  }, [id, loaded, set]);
 
   const currentCard = cards.length > 0 ? cards[index] : null;
   const cardIds = cards.map((c) => c.id);
-  const counts = countMastery(id, cardIds);
-  // Prefer live progress state for per-card display
-  const levelOf = (cardId: string) => progress[cardId]?.level ?? 0;
-  const starredOf = (cardId: string) => progress[cardId]?.starred ?? isStarred(id, cardId);
+  const counts = { mastered: 0, partial: 0, notMastered: 0 };
+  for (const cid of cardIds) {
+    const level = progress[cid] ?? 0;
+    if (level >= 2) counts.mastered++;
+    else if (level === 1) counts.partial++;
+    else counts.notMastered++;
+  }
+  const levelOf = (cardId: string) => progress[cardId] ?? 0;
+  const starredOf = (cardId: string) => starredIds.has(cardId);
 
   const goPrevious = () => {
     if (cards.length === 0) return;
@@ -158,8 +189,13 @@ export default function StudySetPage() {
   };
 
   const handleToggleStar = (cardId: string) => {
-    toggleStar(id, cardId);
-    refreshProgress();
+    const nowStarred = togglePlatformCardStar(id, cardId);
+    setStarredIds((prev) => {
+      const next = new Set(prev);
+      if (nowStarred) next.add(cardId);
+      else next.delete(cardId);
+      return next;
+    });
   };
 
   const startEdit = (card: LearningCard) => {
@@ -268,12 +304,12 @@ export default function StudySetPage() {
         )}
       </div>
 
-      {/* Mode grid */}
-      <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {/* Mode grid — all modes run through the learning platform */}
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {MODES.map(({ mode, icon: Icon, labelKey, fallback }) => (
           <Link
             key={mode}
-            href={`/study/${id}/${mode}`}
+            href={`/study-sets/${id}/practice?mode=${mode}`}
             className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 shadow-sm transition-all hover:border-primary/50 hover:bg-secondary/40"
           >
             <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary/10 text-primary">
@@ -306,35 +342,52 @@ export default function StudySetPage() {
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setFlipped((previous) => !previous)}
-              className="flex min-h-[280px] w-full flex-col items-center justify-center rounded-2xl border border-border bg-card p-8 text-center shadow-sm transition-colors hover:bg-secondary/20"
-            >
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                {flipped ? t('answer') : t('question')}
-              </p>
-              <p className="mt-4 whitespace-pre-wrap font-display text-2xl font-semibold">
-                {flipped ? currentCard?.answer : currentCard?.question}
-              </p>
-              {currentCard && (
-                <p className="mt-4">
-                  {(() => {
-                    const m = masteryLabel(levelOf(currentCard.id), t);
-                    return (
-                      <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${m.cls}`}>
-                        {m.text}
-                      </span>
-                    );
-                  })()}
-                </p>
-              )}
-              <p className="mt-6 text-xs text-muted-foreground">
-                {t('set_flip_hint', undefined, {
-                  target: flipped ? t('set_show_question') : t('set_show_answer'),
-                })}
-              </p>
-            </button>
+            <div className="[perspective:1400px]">
+              <button
+                type="button"
+                onClick={() => setFlipped((previous) => !previous)}
+                className="relative block min-h-[280px] w-full [transform-style:preserve-3d] transition-transform duration-500 ease-out"
+                style={{ transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
+                aria-label={flipped ? t('set_show_question') : t('set_show_answer')}
+              >
+                {/* Front face — term */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-border bg-card p-8 text-center shadow-sm [backface-visibility:hidden]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                    {t('question')}
+                  </p>
+                  <p className="mt-4 whitespace-pre-wrap font-display text-2xl font-semibold">
+                    {currentCard?.question}
+                  </p>
+                  <p className="mt-6 text-xs text-muted-foreground">
+                    {t('set_flip_hint', undefined, { target: t('set_show_answer') })}
+                  </p>
+                </div>
+                {/* Back face — definition */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-border bg-card p-8 text-center shadow-sm [backface-visibility:hidden] [transform:rotateY(180deg)]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                    {t('answer')}
+                  </p>
+                  <p className="mt-4 whitespace-pre-wrap font-display text-2xl font-semibold">
+                    {currentCard?.answer}
+                  </p>
+                  {currentCard && (
+                    <p className="mt-4">
+                      {(() => {
+                        const m = masteryLabel(levelOf(currentCard.id), t);
+                        return (
+                          <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${m.cls}`}>
+                            {m.text}
+                          </span>
+                        );
+                      })()}
+                    </p>
+                  )}
+                  <p className="mt-6 text-xs text-muted-foreground">
+                    {t('set_flip_hint', undefined, { target: t('set_show_question') })}
+                  </p>
+                </div>
+              </button>
+            </div>
 
             <div className="flex items-center justify-center gap-3">
               <button

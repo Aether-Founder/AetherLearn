@@ -2220,6 +2220,7 @@
   "set_flip_hint": "Click to show {target}",
   "set_show_question": "the question",
   "set_show_answer": "the answer",
+  "set_mode_flashcards": "Flashcards",
   "set_mode_learn": "Learn",
   "set_mode_test": "Test",
   "set_mode_mcq": "Multiple choice",
