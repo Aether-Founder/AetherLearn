@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { updatePassword } from '@/lib/supabase/auth';
 import { useTranslation } from '@/lib/useTranslation';
 import { GuestNav } from '@/components/GuestNav';
+import { toUserFacingError } from '@/lib/user-facing-error';
 
 export default function ResetPasswordConfirmPage() {
   const router = useRouter();
@@ -44,7 +45,7 @@ export default function ResetPasswordConfirmPage() {
     const { error } = await updatePassword(password);
 
     if (error) {
-      setError(error.message);
+      setError(toUserFacingError(error, t));
       setLoading(false);
       return;
     }

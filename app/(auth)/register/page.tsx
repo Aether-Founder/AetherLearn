@@ -15,6 +15,7 @@ import { useRedirectIfAuthenticated } from '@/hooks/useAuth';
 import { Eye, EyeOff } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
 import { GuestNav } from '@/components/GuestNav';
+import { toUserFacingError } from '@/lib/user-facing-error';
 import { OnboardingPreferences } from '@/components/onboarding/OnboardingPreferences';
 
 export default function RegisterPage() {
@@ -80,7 +81,7 @@ export default function RegisterPage() {
     });
 
     if (signUpError) {
-      setError(signUpError.message);
+      setError(toUserFacingError(signUpError, t));
       setLoading(false);
       return;
     }
@@ -92,7 +93,7 @@ export default function RegisterPage() {
         password: formData.password,
       });
       if (signInError) {
-        setError(signInError.message);
+        setError(toUserFacingError(signInError, t));
         setLoading(false);
         return;
       }

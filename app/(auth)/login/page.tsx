@@ -15,6 +15,7 @@ import { useRedirectIfAuthenticated } from '@/hooks/useAuth';
 import { Eye, EyeOff } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
 import { GuestNav } from '@/components/GuestNav';
+import { toUserFacingError } from '@/lib/user-facing-error';
 
 function LoginPageContent() {
   useRedirectIfAuthenticated('/');
@@ -38,7 +39,7 @@ function LoginPageContent() {
     const { error } = await signIn({ email, password });
 
     if (error) {
-      setError(error.message);
+      setError(toUserFacingError(error, t));
       setLoading(false);
       return;
     }

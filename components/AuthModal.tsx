@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { useTranslation } from '@/lib/useTranslation';
+import { toUserFacingError } from '@/lib/user-facing-error';
 
 interface User {
   id: string;
@@ -212,11 +213,7 @@ export function AuthModal({
                   window.location.href = data.url;
                 }
               } catch (oauthError) {
-                setError(
-                  oauthError instanceof Error
-                    ? oauthError.message
-                    : t('shell_google_error')
-                );
+                setError(toUserFacingError(oauthError, t));
               } finally {
                 setLoading(false);
               }

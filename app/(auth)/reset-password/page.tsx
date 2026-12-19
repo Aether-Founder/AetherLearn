@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { resetPassword } from '@/lib/supabase/auth';
 import { useTranslation } from '@/lib/useTranslation';
 import { GuestNav } from '@/components/GuestNav';
+import { toUserFacingError } from '@/lib/user-facing-error';
 
 export default function ResetPasswordPage() {
   const { t } = useTranslation();
@@ -27,7 +28,7 @@ export default function ResetPasswordPage() {
     const { error } = await resetPassword(email);
 
     if (error) {
-      setError(error.message);
+      setError(toUserFacingError(error, t));
       setLoading(false);
       return;
     }
