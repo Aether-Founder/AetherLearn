@@ -22,7 +22,6 @@ import {
   ImageIcon,
   ArrowLeftRight,
   Search,
-  Keyboard,
   X,
 } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
@@ -80,7 +79,6 @@ export function StudySetEditorView({
   const [importRowSep, setImportRowSep] = useState('auto');
   const [importRowSepCustom, setImportRowSepCustom] = useState('');
   const [showDiagramModal, setShowDiagramModal] = useState(false);
-  const [showShortcutsModal, setShowShortcutsModal] = useState(false);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
   const fileInputRefs = useRef<{ [key: string]: HTMLInputElement | null }>({});
   const dragIndexRef = useRef<number | null>(null);
@@ -492,15 +490,6 @@ export function StudySetEditorView({
 
             <button
               type="button"
-              onClick={() => setShowShortcutsModal(true)}
-              title={t('shell_shortcuts')}
-              className="grid h-8 w-8 place-items-center rounded-full bg-card border border-border/70 text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
-            >
-              <Keyboard className="h-4 w-4" />
-            </button>
-
-            <button
-              type="button"
               onClick={() => setShowClearConfirm(true)}
               title={t('shell_clear_cards')}
               className="grid h-8 w-8 place-items-center rounded-full bg-muted text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors shadow-sm"
@@ -554,6 +543,7 @@ export function StudySetEditorView({
                       dragIndexRef.current = null;
                       setDragOverIndex(null);
                     }}
+                    tabIndex={-1}
                     className="text-muted-foreground/50 hover:text-muted-foreground cursor-grab active:cursor-grabbing"
                     title={t('shell_drag')}
                   >
@@ -561,6 +551,7 @@ export function StudySetEditorView({
                   </button>
                   <button
                     type="button"
+                    tabIndex={-1}
                     onClick={() => removeCard(originalIndex)}
                     className="text-muted-foreground/50 hover:text-foreground transition-colors"
                     title={t('shell_remove')}
@@ -625,6 +616,7 @@ export function StudySetEditorView({
                       />
                       <button
                         type="button"
+                        tabIndex={-1}
                         onClick={() => updateCard(originalIndex, 'imageUrl', '')}
                         className="absolute top-1 right-1 grid h-5 w-5 place-items-center rounded-full bg-black/70 text-white hover:bg-red-600 transition-colors"
                       >
@@ -634,6 +626,7 @@ export function StudySetEditorView({
                   ) : (
                     <button
                       type="button"
+                      tabIndex={-1}
                       onClick={() => fileInputRefs.current[card.id]?.click()}
                       className="flex h-[85px] w-[95px] flex-col items-center justify-center gap-1.5 rounded-lg border border-border bg-background text-muted-foreground hover:border-primary/50 hover:bg-background/80 hover:text-foreground transition-all"
                     >
@@ -667,32 +660,24 @@ export function StudySetEditorView({
             <DialogTitle>{t('shell_import_cards')}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3 py-2">
-            <p className="text-xs text-muted-foreground">
-              {t('shell_import_desc')}
-            </p>
-            <div className="flex items-center gap-3">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium hover:bg-secondary transition-colors">
-                <input
-                  type="file"
-                  accept=".txt,.csv,text/plain,text/csv"
-                  className="hidden"
-                  onChange={async (e) => {
-                    const file = e.target.files?.[0];
-                    if (!file) return;
-                    setImportText(await file.text());
-                    e.target.value = '';
-                  }}
-                />
-                {t('shell_import_file', 'Upload .txt / .csv')}
-              </label>
-              <span className="text-[11px] text-muted-foreground">
-                {t('shell_import_formats', 'Anki & Quizlet: export as Text (.txt) or CSV, then paste or upload. For .apkg, use Anki → File → Export → Notes in Plain Text.')}
-              </span>
-            </div>
+            <label className="flex w-full cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-border bg-card px-3 py-2 text-xs font-medium hover:bg-secondary transition-colors">
+              <input
+                type="file"
+                accept=".txt,.csv,text/plain,text/csv"
+                className="hidden"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  setImportText(await file.text());
+                  e.target.value = '';
+                }}
+              />
+              {t('shell_import_file', 'Upload .txt / .csv')}
+            </label>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
                 <label className="text-[11px] font-medium text-muted-foreground">
-                  {t('shell_import_field_sep', 'Term ↔ definition separator')}
+                  {t('shell_import_field_sep', 'Term and definition separator')}
                 </label>
                 <select
                   value={importFieldSep}
@@ -712,7 +697,7 @@ export function StudySetEditorView({
                   <Input
                     value={importFieldSepCustom}
                     onChange={(e) => setImportFieldSepCustom(e.target.value)}
-                    placeholder={t('shell_import_sep_custom_ph', 'e.g. => or ---')}
+                    placeholder={t('shell_import_sep_custom_ph', 'Enter separator')}
                     className="h-7 text-xs"
                   />
                 )}
@@ -735,7 +720,7 @@ export function StudySetEditorView({
                   <Input
                     value={importRowSepCustom}
                     onChange={(e) => setImportRowSepCustom(e.target.value)}
-                    placeholder={t('shell_import_sep_custom_ph', 'e.g. => or ---')}
+                    placeholder={t('shell_import_sep_custom_ph', 'Enter separator')}
                     className="h-7 text-xs"
                   />
                 )}
@@ -782,32 +767,6 @@ export function StudySetEditorView({
               {t('shell_cancel')}
             </Button>
             <Button onClick={() => setShowDiagramModal(false)}>{t('add')}</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      {/* Shortcuts Modal */}
-      <Dialog open={showShortcutsModal} onOpenChange={setShowShortcutsModal}>
-        <DialogContent className="max-w-md" aria-describedby={undefined}>
-          <DialogHeader>
-            <DialogTitle>{t('shell_shortcuts_title')}</DialogTitle>
-          </DialogHeader>
-          <div className="space-y-2 py-3 text-xs">
-            <div className="flex justify-between border-b border-border pb-2">
-              <span className="text-muted-foreground">{t('shell_next_field')}</span>
-              <kbd className="rounded bg-muted px-2 py-0.5 font-mono text-[10px]">Tab</kbd>
-            </div>
-            <div className="flex justify-between border-b border-border pb-2">
-              <span className="text-muted-foreground">{t('shell_prev_field')}</span>
-              <kbd className="rounded bg-muted px-2 py-0.5 font-mono text-[10px]">Shift + Tab</kbd>
-            </div>
-            <div className="flex justify-between border-b border-border pb-2">
-              <span className="text-muted-foreground">{t('shell_swap_term_def')}</span>
-              <kbd className="rounded bg-muted px-2 py-0.5 font-mono text-[10px]">Alt + S</kbd>
-            </div>
-          </div>
-          <DialogFooter>
-            <Button onClick={() => setShowShortcutsModal(false)}>{t('shell_close')}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
