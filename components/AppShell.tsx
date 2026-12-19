@@ -22,6 +22,7 @@ import { useNavbarPreferences, type NavPage } from '@/hooks/useNavbarPreferences
 import { MobileNavigation } from './MobileNavigation';
 import { MobileBottomNav } from './MobileBottomNav';
 import { useColorTheme } from './ColorThemeProvider';
+import { Button } from '@/components/ui/button';
 
 export function SearchField({
   value,
@@ -333,7 +334,8 @@ export function AppShell({
   const pathname = usePathname();
   const isMetalBg = pathname?.startsWith('/exam/subjects') || pathname?.startsWith('/exam/study');
   const chromeBg = isMetalBg ? 'bg-transparent' : 'bg-background';
-  const { user } = useUser();
+  const { user, loading: userLoading } = useUser();
+  const isGuest = !userLoading && !user;
   const { profile } = useUserProfile();
   const { t } = useTranslation();
   const { visibility, PAGE_LABELS, PAGE_HREFS, getVisiblePages } = useNavbarPreferences();
@@ -428,7 +430,7 @@ export function AppShell({
         <div className="flex h-16 justify-center px-6">
           <div className="flex h-full max-w-[1920px] w-full items-center justify-center gap-3">
             <div className="flex items-center gap-2.5">
-              <MobileNavigation />
+              {!isGuest && <MobileNavigation />}
               <Link href="/" className="flex items-center gap-1">
                 <Image
                   src="/assets/favicon.png"
@@ -449,6 +451,20 @@ export function AppShell({
               </Link>
             </div>
 
+            {isGuest ? (
+              <div className="ml-auto flex items-center gap-4">
+                <Link
+                  href="/login"
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {t('home_login', 'Log in')}
+                </Link>
+                <Button asChild size="sm">
+                  <Link href="/register">{t('landing_nav_signup', 'Sign up')}</Link>
+                </Button>
+              </div>
+            ) : (
+              <>
             <nav ref={navRef} className="hidden items-center gap-0.5 lg:flex">
               <div className="flex items-center gap-0.5">
                 {visibleNav.map((item) => (
@@ -487,6 +503,8 @@ export function AppShell({
               />
               <UserMenu />
             </div>
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -497,7 +515,7 @@ export function AppShell({
         {children}
       </main>
 
-      <MobileBottomNav />
+      {!isGuest && <MobileBottomNav />}
 
       {!hideFooter && (
         <footer className={`border-t border-border${isMetalBg ? ' relative z-10' : ''}`}>

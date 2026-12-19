@@ -14,6 +14,7 @@ import { signIn } from '@/lib/supabase/auth';
 import { useRedirectIfAuthenticated } from '@/hooks/useAuth';
 import { Eye, EyeOff } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
+import { GuestNav } from '@/components/GuestNav';
 
 function LoginPageContent() {
   useRedirectIfAuthenticated('/');
@@ -46,7 +47,8 @@ function LoginPageContent() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 pb-12 pt-20">
+      <GuestNav />
       <div className="w-full max-w-md">
         <div className="text-center">
           <h1 className="font-display text-4xl font-semibold">{t('login_title')}</h1>

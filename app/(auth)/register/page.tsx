@@ -14,6 +14,7 @@ import { signUp, signIn } from '@/lib/supabase/auth';
 import { useRedirectIfAuthenticated } from '@/hooks/useAuth';
 import { Eye, EyeOff } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
+import { GuestNav } from '@/components/GuestNav';
 import { OnboardingPreferences } from '@/components/onboarding/OnboardingPreferences';
 
 export default function RegisterPage() {
@@ -102,7 +103,8 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 pb-12 pt-20">
+      <GuestNav />
       <div className="w-full max-w-md">
         {/* Show onboarding after successful registration */}
         {showOnboarding ? (

@@ -10,6 +10,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { resetPassword } from '@/lib/supabase/auth';
 import { useTranslation } from '@/lib/useTranslation';
+import { GuestNav } from '@/components/GuestNav';
 
 export default function ResetPasswordPage() {
   const { t } = useTranslation();
@@ -37,7 +38,8 @@ export default function ResetPasswordPage() {
 
   if (success) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
+      <div className="flex min-h-screen items-center justify-center bg-background px-4 pb-12 pt-20">
+      <GuestNav />
         <div className="w-full max-w-md">
           <div className="text-center">
             <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900/20">
@@ -80,7 +82,8 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 pb-12 pt-20">
+      <GuestNav />
       <div className="w-full max-w-md">
         <div className="text-center">
           <h1 className="font-display text-4xl font-semibold">{t('reset_title')}</h1>
