@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
 import { parseCardsFromText } from '@/lib/study-import';
+import { upsertLocalLearningSet } from '@/lib/learning-sets';
 
 const supabase = browserClient as any;
 
@@ -71,14 +72,12 @@ export function StudySetEditorView({
   });
   const [saving, setSaving] = useState(false);
   const [cardSearchQuery, setCardSearchQuery] = useState('');
-  const [showSearchInput, setShowSearchInput] = useState(false);
   const [showImportDialog, setShowImportDialog] = useState(false);
   const [importText, setImportText] = useState('');
   const [importFieldSep, setImportFieldSep] = useState('auto');
   const [importFieldSepCustom, setImportFieldSepCustom] = useState('');
   const [importRowSep, setImportRowSep] = useState('auto');
   const [importRowSepCustom, setImportRowSepCustom] = useState('');
-  const [showDiagramModal, setShowDiagramModal] = useState(false);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
   const fileInputRefs = useRef<{ [key: string]: HTMLInputElement | null }>({});
   const dragIndexRef = useRef<number | null>(null);
@@ -270,14 +269,31 @@ export function StudySetEditorView({
       // Always save to offline storage first
       await OfflineStorage.saveStudySet(localStudySet);
 
+      const mirrorLocalSet = (setId: string) => {
+        upsertLocalLearningSet({
+          id: setId,
+          title: title.trim(),
+          description: description.trim() || undefined,
+          cards: validCards.map((card) => ({
+            id: card.id,
+            question: card.term.trim(),
+            answer: card.definition.trim(),
+          })),
+          createdAt: localStudySet.created_at,
+          updatedAt: localStudySet.updated_at,
+          source: 'local',
+        });
+      };
+
       if (!isOnline) {
+        mirrorLocalSet(localStudySet.id!);
         alert(t('shell_set_saved_offline'));
         clearDraft();
         setSaving(false);
         if (onSaved && localStudySet.id) {
           onSaved(localStudySet.id);
         } else {
-          router.push('/study-sets');
+          router.push(`/study-sets/${localStudySet.id}`);
         }
         return;
       }
@@ -350,10 +366,11 @@ export function StudySetEditorView({
       }
 
       clearDraft();
+      if (targetSetId) mirrorLocalSet(targetSetId);
       if (onSaved && targetSetId) {
         onSaved(targetSetId);
       } else {
-        router.push('/study-sets');
+        router.push(`/study-sets/${targetSetId}`);
       }
     } catch (err: any) {
       console.error('Failed to save deck:', err);
@@ -372,7 +389,7 @@ export function StudySetEditorView({
   const content = (
     <div className="mx-auto max-w-5xl space-y-6 pb-20 pt-4">
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/80 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-2">
         <div className="space-y-1.5">
           <h1 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             {initialSetId ? t('shell_edit_set') : t('shell_new_set')}
@@ -385,11 +402,7 @@ export function StudySetEditorView({
               {t('shell_cancel')}
             </Button>
           )}
-          <Button
-            onClick={handleSave}
-            disabled={saving || !title.trim()}
-            className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium px-6 py-2 rounded-lg"
-          >
+          <Button onClick={handleSave} disabled={saving || !title.trim()}>
             {saving ? t('shell_saving') : initialSetId ? t('shell_update') : t('shell_create')}
           </Button>
         </div>
@@ -432,52 +445,29 @@ export function StudySetEditorView({
             {t('shell_import')}
           </Button>
 
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => setShowDiagramModal(true)}
-            className="gap-1.5 text-xs font-medium border-border/70 bg-card hover:bg-secondary"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            {t('shell_add_diagram')}
-          </Button>
         </div>
 
         {/* Right tools */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1">
-            {showSearchInput ? (
-              <div className="relative flex items-center">
-                <Input
-                  value={cardSearchQuery}
-                  onChange={(e) => setCardSearchQuery(e.target.value)}
-                  placeholder={t('shell_search_cards')}
-                  className="h-8 w-40 text-xs pl-7 pr-7 border-border bg-card"
-                  autoFocus
-                />
-                <Search className="absolute left-2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
+            <div className="relative flex items-center">
+              <Search className="absolute left-2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
+              <Input
+                value={cardSearchQuery}
+                onChange={(e) => setCardSearchQuery(e.target.value)}
+                placeholder={t('shell_search_cards')}
+                className="h-8 w-44 text-xs pl-7 pr-7 border-border bg-card"
+              />
+              {cardSearchQuery && (
                 <button
                   type="button"
-                  onClick={() => {
-                    setCardSearchQuery('');
-                    setShowSearchInput(false);
-                  }}
+                  onClick={() => setCardSearchQuery('')}
                   className="absolute right-2 text-muted-foreground hover:text-foreground"
                 >
                   <X className="h-3 w-3" />
                 </button>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setShowSearchInput(true)}
-                title={t('nav_search')}
-                className="grid h-8 w-8 place-items-center rounded-full bg-card border border-border/70 text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
-              >
-                <Search className="h-4 w-4" />
-              </button>
-            )}
+              )}
+            </div>
 
             <button
               type="button"
@@ -741,32 +731,6 @@ export function StudySetEditorView({
             <Button onClick={handleImportTextParse} disabled={!importText.trim()}>
               {t('shell_import')}
             </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      {/* Diagram Modal */}
-      <Dialog open={showDiagramModal} onOpenChange={setShowDiagramModal}>
-        <DialogContent className="max-w-md" aria-describedby={undefined}>
-          <DialogHeader>
-            <DialogTitle>{t('shell_add_diagram')}</DialogTitle>
-          </DialogHeader>
-          <div className="space-y-4 py-4">
-            <p className="text-sm text-muted-foreground">
-              {t('shell_diagram_desc')}
-            </p>
-            <div className="flex items-center justify-center border-2 border-dashed border-border rounded-lg p-8">
-              <div className="text-center">
-                <ImageIcon className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
-                <p className="text-sm text-muted-foreground">{t('shell_upload_image_click')}</p>
-              </div>
-            </div>
-          </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setShowDiagramModal(false)}>
-              {t('shell_cancel')}
-            </Button>
-            <Button onClick={() => setShowDiagramModal(false)}>{t('add')}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

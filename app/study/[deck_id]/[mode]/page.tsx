@@ -13,6 +13,7 @@ import {
   type ReviewGrade,
 } from '@/lib/fsrs';
 import { useGamification } from '@/hooks/useGamification';
+import { recordCorrectAnswer } from '@/lib/card-mastery';
 
 type StudyCard = { id: string; term: string; definition: string; cardState?: CardState };
 
@@ -170,6 +171,11 @@ export default function StudyModePage() {
   };
 
   const handleRating = (grade: ReviewGrade) => {
+    // Self-graded flashcards: anything but 'again' counts as correct
+    if (grade !== 'again' && cards[index]?.id) {
+      recordCorrectAnswer(deckId, cards[index].id);
+    }
+
     // Update card state with FSRS
     const updatedCards = [...cards];
     if (updatedCards[index].cardState) {
@@ -211,6 +217,7 @@ export default function StudyModePage() {
     setShowFeedback(true);
     if (correct) {
       setCorrectCount((prev) => prev + 1);
+      if (cards[index]?.id) recordCorrectAnswer(deckId, cards[index].id);
     } else {
       setIncorrectCount((prev) => prev + 1);
     }
@@ -227,6 +234,7 @@ export default function StudyModePage() {
     );
     if (correct) {
       setCorrectCount((prev) => prev + 1);
+      if (cards[index]?.id) recordCorrectAnswer(deckId, cards[index].id);
     } else {
       setIncorrectCount((prev) => prev + 1);
     }
@@ -251,6 +259,7 @@ export default function StudyModePage() {
 
       if (isCorrect) {
         correct++;
+        recordCorrectAnswer(deckId, c.id);
       } else {
         incorrect++;
       }
