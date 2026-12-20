@@ -5545,9 +5545,13 @@ DECLARE
   v_step INT := 366;
   v_snip TEXT := 'ALTER TABLE public.content_buttons ADD CONSTRAINT fk_content_buttons_placement_subject FOREIGN KEY (placement_id) REFERE';
 BEGIN
-  EXECUTE $AETHER$ALTER TABLE public.content_buttons 
-  ADD CONSTRAINT fk_content_buttons_placement_subject 
-    FOREIGN KEY (placement_id) REFERENCES public.subjects(id) ON DELETE CASCADE$AETHER$;
+  EXECUTE $AETHER$DO $c$
+BEGIN
+  ALTER TABLE public.content_buttons DROP CONSTRAINT IF EXISTS fk_content_buttons_placement_subject;
+  ALTER TABLE public.content_buttons
+  ADD CONSTRAINT fk_content_buttons_placement_subject
+    FOREIGN KEY (placement_id) REFERENCES public.subjects(id) ON DELETE CASCADE;
+END $c$$AETHER$;
 EXCEPTION WHEN OTHERS THEN
   INSERT INTO _catchup_errors(step, snippet, err)
   VALUES (v_step, v_snip, SQLERRM);
@@ -10677,7 +10681,10 @@ $guard$;
 
 -- ============================================================================
 -- ERROR REPORT — run this SELECT after the script completes:
---   SELECT * FROM _catchup_errors ORDER BY step;
--- (0 rows = everything applied cleanly)
+--   SELECT step, snippet, err FROM _catchup_errors
+--   WHERE err NOT ILIKE '%already exists%' ORDER BY step;
+-- (0 rows = everything applied cleanly; 'already exists' noise is hidden)
 -- ============================================================================
-SELECT step, snippet, err FROM _catchup_errors ORDER BY step;
+SELECT step, snippet, err FROM _catchup_errors
+WHERE err NOT ILIKE '%already exists%'
+ORDER BY step;

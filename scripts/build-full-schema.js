@@ -165,25 +165,18 @@ const header = `-- =============================================================
 -- exist are skipped and failures are collected in _catchup_errors.
 --
 -- Apply in Supabase Dashboard -> SQL Editor -> paste whole file -> Run.
--- Afterwards check:  SELECT * FROM _catchup_errors ORDER BY step;
+-- Afterwards check:
+--   SELECT step, snippet, err FROM _catchup_errors
+--   WHERE err NOT ILIKE '%already exists%' ORDER BY step;
 -- (0 rows = everything applied cleanly)
 -- ============================================================================
 
 `;
 
 const body = catchup.slice(catchup.indexOf('CREATE TEMP TABLE'));
-// The catch-up body's final report SELECT lists every guarded failure.
-// "already exists" errors are the expected already-applied case (e.g. ADD
-// CONSTRAINT has no IF NOT EXISTS) — filter them so a clean re-run reports
-// only genuine problems.
-const report = catchup
-  .slice(idx)
-  .replace(
-    /SELECT step, snippet, err FROM _catchup_errors ORDER BY step;/,
-    `SELECT step, snippet, err FROM _catchup_errors
-WHERE err NOT ILIKE '%already exists%'
-ORDER BY step;`
-  );
+// The catch-up file's tail already ends with the filtered error-report
+// SELECT ('already exists' noise excluded).
+const report = catchup.slice(idx);
 
 fs.writeFileSync(OUT, header + body + extraSection + '\n' + report);
 console.log('wrote', OUT);
