@@ -10718,6 +10718,17 @@ $guard$;
 DO $guard$
 DECLARE
   v_step INT := 690;
+  v_snip TEXT := 'DROP POLICY IF EXISTS "Public read bronnen" ON storage.objects';
+BEGIN
+  EXECUTE $AETHER$DROP POLICY IF EXISTS "Public read bronnen" ON storage.objects$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+DO $guard$
+DECLARE
+  v_step INT := 691;
   v_snip TEXT := '-- Anyone can read/list public bronnen files CREATE POLICY "Public read bronnen" ON storage.objects FOR SELECT USING (bucket_id = ''bronnen'')';
 BEGIN
   EXECUTE $AETHER$-- Anyone can read/list public bronnen files
@@ -10732,7 +10743,18 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 691;
+  v_step INT := 692;
+  v_snip TEXT := 'DROP POLICY IF EXISTS "Authenticated upload bronnen" ON storage.objects';
+BEGIN
+  EXECUTE $AETHER$DROP POLICY IF EXISTS "Authenticated upload bronnen" ON storage.objects$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+DO $guard$
+DECLARE
+  v_step INT := 693;
   v_snip TEXT := '-- Authenticated users can upload/update/delete bronnen files CREATE POLICY "Authenticated upload bronnen" ON storage.objects FOR INSERT WITH CHECK (bucket_id =';
 BEGIN
   EXECUTE $AETHER$-- Authenticated users can upload/update/delete bronnen files
@@ -10747,7 +10769,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 692;
+  v_step INT := 694;
   v_snip TEXT := 'DROP POLICY IF EXISTS "Authenticated update bronnen" ON storage.objects';
 BEGIN
   EXECUTE $AETHER$DROP POLICY IF EXISTS "Authenticated update bronnen" ON storage.objects$AETHER$;
@@ -10758,7 +10780,7 @@ END
 $guard$;
 DO $guard$
 DECLARE
-  v_step INT := 693;
+  v_step INT := 695;
   v_snip TEXT := 'CREATE POLICY "Authenticated update bronnen" ON storage.objects FOR UPDATE USING (bucket_id = ''bronnen'' AND auth.role() = ''authenticated'')';
 BEGIN
   EXECUTE $AETHER$CREATE POLICY "Authenticated update bronnen"
@@ -10772,7 +10794,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 694;
+  v_step INT := 696;
   v_snip TEXT := 'DROP POLICY IF EXISTS "Authenticated delete bronnen" ON storage.objects';
 BEGIN
   EXECUTE $AETHER$DROP POLICY IF EXISTS "Authenticated delete bronnen" ON storage.objects$AETHER$;
@@ -10783,7 +10805,7 @@ END
 $guard$;
 DO $guard$
 DECLARE
-  v_step INT := 695;
+  v_step INT := 697;
   v_snip TEXT := 'CREATE POLICY "Authenticated delete bronnen" ON storage.objects FOR DELETE USING (bucket_id = ''bronnen'' AND auth.role() = ''authenticated'')';
 BEGIN
   EXECUTE $AETHER$CREATE POLICY "Authenticated delete bronnen"
@@ -10800,7 +10822,7 @@ $guard$;
 -- ================================================================
 DO $guard$
 DECLARE
-  v_step INT := 696;
+  v_step INT := 698;
   v_snip TEXT := '-- ============================================================================ -- Migration 040: Lock down ''bronnen'' bucket writes -- -- Migration 035 allowed ';
 BEGIN
   EXECUTE $AETHER$-- ============================================================================
@@ -10827,7 +10849,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 697;
+  v_step INT := 699;
   v_snip TEXT := 'DROP POLICY IF EXISTS "Authenticated update bronnen" ON storage.objects';
 BEGIN
   EXECUTE $AETHER$DROP POLICY IF EXISTS "Authenticated update bronnen" ON storage.objects$AETHER$;
@@ -10839,7 +10861,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 698;
+  v_step INT := 700;
   v_snip TEXT := 'DROP POLICY IF EXISTS "Authenticated delete bronnen" ON storage.objects';
 BEGIN
   EXECUTE $AETHER$DROP POLICY IF EXISTS "Authenticated delete bronnen" ON storage.objects$AETHER$;
@@ -10854,7 +10876,7 @@ $guard$;
 -- ================================================================
 DO $guard$
 DECLARE
-  v_step INT := 699;
+  v_step INT := 701;
   v_snip TEXT := '-- ============================================================================ -- Migration: Official content flag (Phase 03 — book packages) -- ==============';
 BEGIN
   EXECUTE $AETHER$-- ============================================================================
@@ -10875,7 +10897,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 700;
+  v_step INT := 702;
   v_snip TEXT := 'ALTER TABLE public.books ADD COLUMN IF NOT EXISTS is_official BOOLEAN NOT NULL DEFAULT FALSE';
 BEGIN
   EXECUTE $AETHER$ALTER TABLE public.books
@@ -10888,7 +10910,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 701;
+  v_step INT := 703;
   v_snip TEXT := 'CREATE INDEX IF NOT EXISTS idx_study_sets_official ON public.study_sets(is_official) WHERE is_official';
 BEGIN
   EXECUTE $AETHER$CREATE INDEX IF NOT EXISTS idx_study_sets_official
@@ -10901,7 +10923,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 702;
+  v_step INT := 704;
   v_snip TEXT := 'CREATE INDEX IF NOT EXISTS idx_books_official ON public.books(is_official) WHERE is_official';
 BEGIN
   EXECUTE $AETHER$CREATE INDEX IF NOT EXISTS idx_books_official
@@ -10914,7 +10936,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 703;
+  v_step INT := 705;
   v_snip TEXT := 'COMMENT ON COLUMN public.study_sets.is_official IS ''Admin-published official content (e.g. book package study sets)''';
 BEGIN
   EXECUTE $AETHER$COMMENT ON COLUMN public.study_sets.is_official IS
@@ -10927,7 +10949,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 704;
+  v_step INT := 706;
   v_snip TEXT := 'COMMENT ON COLUMN public.books.is_official IS ''Admin-published official book in the catalog''';
 BEGIN
   EXECUTE $AETHER$COMMENT ON COLUMN public.books.is_official IS
@@ -10943,7 +10965,7 @@ $guard$;
 -- ================================================================
 DO $guard$
 DECLARE
-  v_step INT := 705;
+  v_step INT := 707;
   v_snip TEXT := '-- ============================================================================ -- Migration: Fix clone_study_set() for the real flashcards schema -- ==========';
 BEGIN
   EXECUTE $AETHER$-- ============================================================================
@@ -11047,7 +11069,7 @@ $guard$;
 -- ================================================================
 DO $guard$
 DECLARE
-  v_step INT := 706;
+  v_step INT := 708;
   v_snip TEXT := '-- 048: Group membership + leaderboards -- Adds real membership to groups, a member_count column, an opt-in public -- streak flag on users, and safe leaderboard';
 BEGIN
   EXECUTE $AETHER$-- 048: Group membership + leaderboards
@@ -11073,7 +11095,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 707;
+  v_step INT := 709;
   v_snip TEXT := 'CREATE INDEX IF NOT EXISTS idx_group_members_group ON public.group_members(group_id)';
 BEGIN
   EXECUTE $AETHER$CREATE INDEX IF NOT EXISTS idx_group_members_group ON public.group_members(group_id)$AETHER$;
@@ -11085,7 +11107,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 708;
+  v_step INT := 710;
   v_snip TEXT := 'CREATE INDEX IF NOT EXISTS idx_group_members_user ON public.group_members(user_id)';
 BEGIN
   EXECUTE $AETHER$CREATE INDEX IF NOT EXISTS idx_group_members_user ON public.group_members(user_id)$AETHER$;
@@ -11097,7 +11119,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 709;
+  v_step INT := 711;
   v_snip TEXT := 'ALTER TABLE public.group_members ENABLE ROW LEVEL SECURITY';
 BEGIN
   EXECUTE $AETHER$ALTER TABLE public.group_members ENABLE ROW LEVEL SECURITY$AETHER$;
@@ -11109,7 +11131,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 710;
+  v_step INT := 712;
   v_snip TEXT := '-- Members can see membership of groups they belong to, plus public groups. DROP POLICY IF EXISTS "View group members" ON public.group_members';
 BEGIN
   EXECUTE $AETHER$-- Members can see membership of groups they belong to, plus public groups.
@@ -11122,7 +11144,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 711;
+  v_step INT := 713;
   v_snip TEXT := 'DROP POLICY IF EXISTS "View group members" ON public.group_members';
 BEGIN
   EXECUTE $AETHER$DROP POLICY IF EXISTS "View group members" ON public.group_members$AETHER$;
@@ -11133,7 +11155,7 @@ END
 $guard$;
 DO $guard$
 DECLARE
-  v_step INT := 712;
+  v_step INT := 714;
   v_snip TEXT := 'CREATE POLICY "View group members" ON public.group_members FOR SELECT USING ( auth.uid() = user_id OR EXISTS ( SELECT 1 FROM public.groups g WHERE g.id = group_';
 BEGIN
   EXECUTE $AETHER$CREATE POLICY "View group members" ON public.group_members
@@ -11155,7 +11177,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 713;
+  v_step INT := 715;
   v_snip TEXT := '-- Users can join groups (membership row for themselves only). DROP POLICY IF EXISTS "Join groups" ON public.group_members';
 BEGIN
   EXECUTE $AETHER$-- Users can join groups (membership row for themselves only).
@@ -11168,7 +11190,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 714;
+  v_step INT := 716;
   v_snip TEXT := 'DROP POLICY IF EXISTS "Join groups" ON public.group_members';
 BEGIN
   EXECUTE $AETHER$DROP POLICY IF EXISTS "Join groups" ON public.group_members$AETHER$;
@@ -11179,7 +11201,7 @@ END
 $guard$;
 DO $guard$
 DECLARE
-  v_step INT := 715;
+  v_step INT := 717;
   v_snip TEXT := 'CREATE POLICY "Join groups" ON public.group_members FOR INSERT WITH CHECK (auth.uid() = user_id)';
 BEGIN
   EXECUTE $AETHER$CREATE POLICY "Join groups" ON public.group_members
@@ -11192,7 +11214,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 716;
+  v_step INT := 718;
   v_snip TEXT := '-- Users can leave groups; owners can remove any member of their own group. DROP POLICY IF EXISTS "Leave or manage groups" ON public.group_members';
 BEGIN
   EXECUTE $AETHER$-- Users can leave groups; owners can remove any member of their own group.
@@ -11205,7 +11227,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 717;
+  v_step INT := 719;
   v_snip TEXT := 'DROP POLICY IF EXISTS "Leave or manage groups" ON public.group_members';
 BEGIN
   EXECUTE $AETHER$DROP POLICY IF EXISTS "Leave or manage groups" ON public.group_members$AETHER$;
@@ -11216,7 +11238,7 @@ END
 $guard$;
 DO $guard$
 DECLARE
-  v_step INT := 718;
+  v_step INT := 720;
   v_snip TEXT := 'CREATE POLICY "Leave or manage groups" ON public.group_members FOR DELETE USING ( auth.uid() = user_id OR EXISTS ( SELECT 1 FROM public.groups g WHERE g.id = gr';
 BEGIN
   EXECUTE $AETHER$CREATE POLICY "Leave or manage groups" ON public.group_members
@@ -11235,7 +11257,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 719;
+  v_step INT := 721;
   v_snip TEXT := '-- Auto-add creator as owner when a group is created. CREATE OR REPLACE FUNCTION public.add_group_owner() RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET ';
 BEGIN
   EXECUTE $AETHER$-- Auto-add creator as owner when a group is created.
@@ -11255,7 +11277,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 720;
+  v_step INT := 722;
   v_snip TEXT := 'DROP TRIGGER IF EXISTS trg_add_group_owner ON public.groups';
 BEGIN
   EXECUTE $AETHER$DROP TRIGGER IF EXISTS trg_add_group_owner ON public.groups$AETHER$;
@@ -11267,7 +11289,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 721;
+  v_step INT := 723;
   v_snip TEXT := 'CREATE TRIGGER trg_add_group_owner AFTER INSERT ON public.groups FOR EACH ROW EXECUTE FUNCTION public.add_group_owner()';
 BEGIN
   EXECUTE $AETHER$CREATE TRIGGER trg_add_group_owner
@@ -11281,7 +11303,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 722;
+  v_step INT := 724;
   v_snip TEXT := '-- Backfill owners for existing groups. INSERT INTO public.group_members (group_id, user_id, role) SELECT id, created_by, ''owner'' FROM public.groups ON CONFLICT';
 BEGIN
   EXECUTE $AETHER$-- Backfill owners for existing groups.
@@ -11296,7 +11318,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 723;
+  v_step INT := 725;
   v_snip TEXT := '-- Denormalized member count kept in sync by trigger. ALTER TABLE public.groups ADD COLUMN IF NOT EXISTS member_count INTEGER NOT NULL DEFAULT 0';
 BEGIN
   EXECUTE $AETHER$-- Denormalized member count kept in sync by trigger.
@@ -11309,7 +11331,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 724;
+  v_step INT := 726;
   v_snip TEXT := 'CREATE OR REPLACE FUNCTION public.sync_group_member_count() RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$ BEGIN IF TG_OP = ''I';
 BEGIN
   EXECUTE $AETHER$CREATE OR REPLACE FUNCTION public.sync_group_member_count()
@@ -11332,7 +11354,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 725;
+  v_step INT := 727;
   v_snip TEXT := 'DROP TRIGGER IF EXISTS trg_group_member_count ON public.group_members';
 BEGIN
   EXECUTE $AETHER$DROP TRIGGER IF EXISTS trg_group_member_count ON public.group_members$AETHER$;
@@ -11344,7 +11366,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 726;
+  v_step INT := 728;
   v_snip TEXT := 'CREATE TRIGGER trg_group_member_count AFTER INSERT OR DELETE ON public.group_members FOR EACH ROW EXECUTE FUNCTION public.sync_group_member_count()';
 BEGIN
   EXECUTE $AETHER$CREATE TRIGGER trg_group_member_count
@@ -11358,7 +11380,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 727;
+  v_step INT := 729;
   v_snip TEXT := 'UPDATE public.groups g SET member_count = ( SELECT COUNT(*) FROM public.group_members m WHERE m.group_id = g.id )';
 BEGIN
   EXECUTE $AETHER$UPDATE public.groups g SET member_count = (
@@ -11372,7 +11394,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 728;
+  v_step INT := 730;
   v_snip TEXT := '-- ============================================================================ -- Leaderboard opt-in -- =======================================================';
 BEGIN
   EXECUTE $AETHER$-- ============================================================================
@@ -11388,7 +11410,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 729;
+  v_step INT := 731;
   v_snip TEXT := 'COMMENT ON COLUMN public.users.show_on_leaderboard IS ''Opt-in: expose username/name/avatar/streaks on public leaderboards.''';
 BEGIN
   EXECUTE $AETHER$COMMENT ON COLUMN public.users.show_on_leaderboard IS
@@ -11401,7 +11423,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 730;
+  v_step INT := 732;
   v_snip TEXT := '-- Safe public leaderboard view: only opted-in users, explicit columns only. -- security_invoker=off (default definer) so it can read across RLS; the WHERE -- c';
 BEGIN
   EXECUTE $AETHER$-- Safe public leaderboard view: only opted-in users, explicit columns only.
@@ -11416,7 +11438,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 731;
+  v_step INT := 733;
   v_snip TEXT := 'CREATE VIEW public.public_leaderboard WITH (security_barrier = true) AS SELECT u.id, u.username, u.full_name, u.avatar_url, u.current_streak, u.longest_streak, ';
 BEGIN
   EXECUTE $AETHER$CREATE VIEW public.public_leaderboard
@@ -11441,7 +11463,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 732;
+  v_step INT := 734;
   v_snip TEXT := 'GRANT SELECT ON public.public_leaderboard TO authenticated, anon';
 BEGIN
   EXECUTE $AETHER$GRANT SELECT ON public.public_leaderboard TO authenticated, anon$AETHER$;
@@ -11453,7 +11475,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 733;
+  v_step INT := 735;
   v_snip TEXT := '-- Per-group leaderboard: streaks of opted-in members of one group. CREATE OR REPLACE FUNCTION public.group_leaderboard(p_group_id UUID) RETURNS TABLE ( user_id';
 BEGIN
   EXECUTE $AETHER$-- Per-group leaderboard: streaks of opted-in members of one group.
@@ -11493,7 +11515,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 734;
+  v_step INT := 736;
   v_snip TEXT := 'GRANT EXECUTE ON FUNCTION public.group_leaderboard(UUID) TO authenticated';
 BEGIN
   EXECUTE $AETHER$GRANT EXECUTE ON FUNCTION public.group_leaderboard(UUID) TO authenticated$AETHER$;
@@ -11505,7 +11527,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 735;
+  v_step INT := 737;
   v_snip TEXT := '-- Member directory: usernames/avatars of members of a group the caller can see. -- Needed because public.users RLS only exposes your own row. CREATE OR REPLACE';
 BEGIN
   EXECUTE $AETHER$-- Member directory: usernames/avatars of members of a group the caller can see.
@@ -11540,7 +11562,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 736;
+  v_step INT := 738;
   v_snip TEXT := 'GRANT EXECUTE ON FUNCTION public.group_member_directory(UUID) TO authenticated';
 BEGIN
   EXECUTE $AETHER$GRANT EXECUTE ON FUNCTION public.group_member_directory(UUID) TO authenticated$AETHER$;
@@ -11555,7 +11577,7 @@ $guard$;
 -- ================================================================
 DO $guard$
 DECLARE
-  v_step INT := 737;
+  v_step INT := 739;
   v_snip TEXT := '-- Track when a book was bookmarked so "first saved book" is deterministic -- across devices (created_at reflects first engagement of any kind). ALTER TABLE pub';
 BEGIN
   EXECUTE $AETHER$-- Track when a book was bookmarked so "first saved book" is deterministic
@@ -11570,7 +11592,7 @@ $guard$;
 
 DO $guard$
 DECLARE
-  v_step INT := 738;
+  v_step INT := 740;
   v_snip TEXT := '-- Backfill: rows currently bookmarked get their last update time as a best guess UPDATE public.user_book_engagement SET bookmarked_at = updated_at WHERE is_boo';
 BEGIN
   EXECUTE $AETHER$-- Backfill: rows currently bookmarked get their last update time as a best guess
@@ -11590,4 +11612,6 @@ $guard$;
 --   SELECT * FROM _catchup_errors ORDER BY step;
 -- (0 rows = everything applied cleanly)
 -- ============================================================================
-SELECT step, snippet, err FROM _catchup_errors ORDER BY step;
+SELECT step, snippet, err FROM _catchup_errors
+WHERE err NOT ILIKE '%already exists%'
+ORDER BY step;

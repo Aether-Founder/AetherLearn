@@ -127,7 +127,9 @@ for (const file of EXTRA_MIGRATIONS) {
 -- ================================================================
 `);
   for (const stmt of stmts) {
-    if (/^\s*CREATE\s+POLICY/i.test(stmt)) {
+    // CREATE POLICY has no IF NOT EXISTS — emit a DROP guard first. The
+    // statement may start with -- comments, so don't anchor the test.
+    if (/CREATE\s+POLICY/i.test(stmt)) {
       const drop = policyDropGuard(step++, stmt);
       if (drop) parts.push(drop);
     }
@@ -170,7 +172,18 @@ const header = `-- =============================================================
 `;
 
 const body = catchup.slice(catchup.indexOf('CREATE TEMP TABLE'));
-const report = catchup.slice(idx);
+// The catch-up body's final report SELECT lists every guarded failure.
+// "already exists" errors are the expected already-applied case (e.g. ADD
+// CONSTRAINT has no IF NOT EXISTS) — filter them so a clean re-run reports
+// only genuine problems.
+const report = catchup
+  .slice(idx)
+  .replace(
+    /SELECT step, snippet, err FROM _catchup_errors ORDER BY step;/,
+    `SELECT step, snippet, err FROM _catchup_errors
+WHERE err NOT ILIKE '%already exists%'
+ORDER BY step;`
+  );
 
 fs.writeFileSync(OUT, header + body + extraSection + '\n' + report);
 console.log('wrote', OUT);
