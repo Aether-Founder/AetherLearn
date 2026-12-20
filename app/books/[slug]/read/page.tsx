@@ -5,7 +5,7 @@ import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { getBookBySlug } from '@/lib/books/catalog';
 import { setBookBookmark } from '@/lib/cloud-sync';
-import { loadBookContent } from '@/lib/books/content';
+import { loadBookContent, stripDuplicateChapterTitle } from '@/lib/books/content';
 import { BookAnnotationsLayer } from '@/components/books/BookAnnotationsLayer';
 import { ChapterVideo } from '@/components/books/ChapterVideo';
 import { getBookRowId } from '@/lib/books/annotations';
@@ -74,35 +74,39 @@ function stripTagsFromContent(content: string): string {
 
 // Helper to get content from chapter (handles both book pages and legacy contentWithTags)
 function getChapterContent(chapter: Chapter, format: 'original' | 'concise' | 'detailed', language: string): string {
+  let content = '';
   // For books with page-based content
   if (chapter.pages && chapter.pages.length > 0) {
     if (format === 'original') {
       // Join all pages content
-      return chapter.pages.map(page => page.content.join('\n')).join('\n');
+      content = chapter.pages.map(page => page.content.join('\n')).join('\n');
     } else {
       // Fall back to summary
-      return chapter.summaries[language]?.[format] || '';
+      content = chapter.summaries[language]?.[format] || '';
+    }
+  } else {
+    // For JSON lessons with legacy contentWithTags
+    const contentWithTags = (chapter as any).contentWithTags;
+    if (format === 'original') {
+      content = contentWithTags ? stripTagsFromContent(contentWithTags) : '';
+    } else {
+      content = chapter.summaries[language]?.[format] || '';
     }
   }
-  
-  // For JSON lessons with legacy contentWithTags
-  const contentWithTags = (chapter as any).contentWithTags;
-  if (format === 'original') {
-    return contentWithTags ? stripTagsFromContent(contentWithTags) : '';
-  } else {
-    return chapter.summaries[language]?.[format] || '';
-  }
+  return stripDuplicateChapterTitle(content, chapter.title || '');
 }
 
 // Helper to get content from specific page (for flip layout)
 function getPageContent(chapter: Chapter, pageIndex: number): string {
+  let content = '';
   if (chapter.pages && chapter.pages.length > 0 && pageIndex < chapter.pages.length) {
-    return chapter.pages[pageIndex].content.join('\n');
+    content = chapter.pages[pageIndex].content.join('\n');
+  } else {
+    // Fallback for JSON lessons
+    const contentWithTags = (chapter as any).contentWithTags;
+    content = contentWithTags ? stripTagsFromContent(contentWithTags) : '';
   }
-  
-  // Fallback for JSON lessons
-  const contentWithTags = (chapter as any).contentWithTags;
-  return contentWithTags ? stripTagsFromContent(contentWithTags) : '';
+  return stripDuplicateChapterTitle(content, chapter.title || '');
 }
 
 // Helper to get visible modes based on book configuration

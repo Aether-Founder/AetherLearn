@@ -92,6 +92,42 @@ export async function getChapter(slug: string, chapterId: string): Promise<Chapt
 }
 
 /**
+ * Remove a leading content line that merely repeats the chapter title
+ * (e.g. "Inhoudsopgave", "Samenvatting H1 - ..." or "# Samenvatting H8 - ...")
+ * so the reader does not show the title twice.
+ */
+export function stripDuplicateChapterTitle(content: string, title: string): string {
+  if (!content || !title) return content;
+  const lines = content.split('\n');
+  const idx = lines.findIndex((l) => l.trim().length > 0);
+  if (idx === -1) return content;
+
+  const first = lines[idx].trim().replace(/^#+\s*/, '').trim();
+  const norm = (s: string) => s.toLocaleLowerCase('nl-NL');
+  const nf = norm(first);
+  const nt = norm(title);
+
+  // Chapters titled "H2 - ..." whose content opens with "Samenvatting H2 - ..."
+  // count as duplicates even when wording/casing differs slightly.
+  const numMatch = title.match(/H(\d+)/i);
+  const isNumberedDuplicate =
+    !!numMatch && new RegExp(`^samenvatting\\s+h${numMatch[1]}\\b`, 'i').test(first);
+
+  const isDuplicate =
+    isNumberedDuplicate ||
+    nf === nt ||
+    nf === `samenvatting ${nt}` ||
+    nf === `summary ${nt}` ||
+    nf === `korte samenvatting ${nt}` ||
+    nf === `samenvatting: ${nt}`;
+
+  if (!isDuplicate) return content;
+
+  lines.splice(idx, 1);
+  return lines.join('\n').replace(/^\n+/, '');
+}
+
+/**
  * Get chapter summary in a specific language and format
  */
 export async function getChapterSummary(

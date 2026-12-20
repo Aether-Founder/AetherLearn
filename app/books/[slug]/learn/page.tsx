@@ -24,6 +24,7 @@ import {
 import { useTranslation } from '@/lib/useTranslation';
 import { getBookBySlug, getBookField } from '@/lib/books/catalog';
 import { Book as BookData } from '@/lib/books/types';
+import { stripDuplicateChapterTitle } from '@/lib/books/content';
 import { MarkdownRenderer } from '@/components/MarkdownRenderer';
 import {
   StandaloneLearningPlatform,
@@ -449,7 +450,10 @@ export default function BookLearnPage() {
         summaries['nl'] ||
         summaries['en'] ||
         Object.values(summaries)[0];
-      return entry?.concise || entry?.detailed || '';
+      return stripDuplicateChapterTitle(
+        entry?.detailed || entry?.concise || '',
+        chapter.title || ''
+      );
     };
 
     return (
