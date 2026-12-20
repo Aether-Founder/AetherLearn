@@ -122,10 +122,12 @@ export function BookCard({ book, progress = 0 }: BookCardProps) {
               <Clock className="w-3 h-3" />
               <span>{readingTime} {t('books.min')}</span>
             </div>
-            <div className="flex items-center gap-1">
-              <Globe className="w-3 h-3" />
-              <span>{book.languages.map(lang => lang.toUpperCase()).join(', ')}</span>
-            </div>
+            {book.languages.length > 1 && (
+              <div className="flex items-center gap-1">
+                <Globe className="w-3 h-3" />
+                <span>{book.languages.map(lang => lang.toUpperCase()).join(', ')}</span>
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -307,13 +307,15 @@ export default function BookDetailPage() {
                 <Clock className="h-4 w-4 text-muted-foreground" />
                 <span>{readingTime} {t('books.min_read', 'min read')}</span>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Globe className="h-4 w-4 text-muted-foreground" />
-                <span>{book.languages.map(lang => lang.toUpperCase()).join(', ')}</span>
-              </div>
+              {book.languages.length > 1 && (
+                <div className="flex items-center gap-2 text-sm">
+                  <Globe className="h-4 w-4 text-muted-foreground" />
+                  <span>{book.languages.map(lang => lang.toUpperCase()).join(', ')}</span>
+                </div>
+              )}
               <div className="flex items-center gap-2 text-sm">
                 <BookOpen className="h-4 w-4 text-muted-foreground" />
-                <span>{chapters.length} {t('books.chapters_count', 'chapters')}</span>
+                <span>{chapters.filter((c) => c.id !== 'inhoudsopgave').length} {t('books.chapters_count', 'chapters')}</span>
               </div>
             </div>
 
@@ -354,12 +356,12 @@ export default function BookDetailPage() {
           </div>
         </section>
 
-        {/* Language Selection */}
+        {/* Language Selection - only when the book has multiple languages */}
+        {book.languages.length > 1 && (
         <div>
           <label className="mb-2 block text-sm font-medium">{t('books.language', 'Language')}</label>
           <div className="relative language-dropdown-container w-48">
-            {book.languages.length > 1 ? (
-              <>
+            <>
               <button
                 type="button"
                 onClick={() => setIsLanguageDropdownOpen(!isLanguageDropdownOpen)}
@@ -391,13 +393,9 @@ export default function BookDetailPage() {
                 </div>
               )}
               </>
-            ) : (
-              <div className="w-full rounded-lg border border-border bg-secondary px-4 py-2 text-foreground">
-                {book.languages[0]?.toUpperCase() || selectedLanguage.toUpperCase()}
-              </div>
-            )}
           </div>
         </div>
+        )}
 
         {/* About the Author */}
         <div className="space-y-4">
