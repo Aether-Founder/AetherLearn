@@ -441,7 +441,9 @@ export default function BookLearnPage() {
   // Summary view — book description + per-chapter summaries
   if (view === 'summary') {
     const displayDescription = book ? getBookField(book, 'description', currentLanguage) || book.description : '';
-    const chapters = [...(book?.chapters || [])].sort((a, b) => a.order - b.order);
+    const chapters = [...(book?.chapters || [])]
+      .filter((c) => c.id !== 'inhoudsopgave')
+      .sort((a, b) => a.order - b.order);
 
     const chapterSummary = (chapter: (typeof chapters)[number]): string => {
       const summaries = chapter.summaries || {};

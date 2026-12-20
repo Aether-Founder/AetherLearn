@@ -410,7 +410,12 @@ export default function BookReaderPage() {
 
         const content = await loadBookContent(slug, bookData);
         if (content) {
-          const sortedChapters = content.sort((a, b) => a.order - b.order);
+          // Skip table-of-contents pseudo-chapters (e.g. "inhoudsopgave"):
+          // the sidebar already provides navigation, so they are not
+          // rendered as readable pages.
+          const sortedChapters = content
+            .filter((c) => c.id !== 'inhoudsopgave')
+            .sort((a, b) => a.order - b.order);
           setChapters(sortedChapters);
         } else {
           // No content available - show error state
