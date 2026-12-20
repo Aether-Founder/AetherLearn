@@ -6,6 +6,7 @@
 
 import { Book, BookCatalog } from './types';
 import { OfflineStorage } from '@/lib/offline/storage';
+import { deriveDetailedFromPages } from './content';
 
 let catalogCache: BookCatalog | null = null;
 
@@ -48,16 +49,22 @@ export async function loadBookMetadata(slug: string): Promise<Book | null> {
   try {
     const response = await fetch(`/content/books/${slug}/book.json`);
     if (!response.ok) {
-      return OfflineStorage.getCachedContent<Book>(`book-content:${slug}`);
+      const cached = await OfflineStorage.getCachedContent<Book>(`book-content:${slug}`);
+      deriveDetailedFromPages(cached?.chapters);
+      return cached;
     }
 
     const book: Book = await response.json();
+    deriveDetailedFromPages(book.chapters);
     // Same key as lib/books/content.ts — one cached copy serves both
     void OfflineStorage.cacheContent(`book-content:${slug}`, book);
     return book;
   } catch (error) {
     const cached = await OfflineStorage.getCachedContent<Book>(`book-content:${slug}`);
-    if (cached) return cached;
+    if (cached) {
+      deriveDetailedFromPages(cached.chapters);
+      return cached;
+    }
     console.error(`Error loading book metadata for ${slug}:`, error);
     return null;
   }

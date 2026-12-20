@@ -10,6 +10,28 @@ const contentCache: Map<string, Chapter[]> = new Map();
 const CONTENT_KEY_PREFIX = 'book-content:';
 
 /**
+ * Derive `summaries[lang].detailed` from `pages[].content` when the JSON
+ * does not carry a separate detailed summary. Page content is the single
+ * source of truth for full chapter text — books must not duplicate it.
+ */
+export function deriveDetailedFromPages(chapters: Chapter[] | undefined): void {
+  if (!chapters) return;
+  for (const chapter of chapters) {
+    const pageText = (chapter.pages || [])
+      .map((page) => (page.content || []).join('\n\n'))
+      .filter(Boolean)
+      .join('\n\n')
+      .trim();
+    if (!pageText) continue;
+    for (const entry of Object.values(chapter.summaries || {})) {
+      if (!entry.detailed?.trim()) {
+        entry.detailed = pageText;
+      }
+    }
+  }
+}
+
+/**
  * Load book chapters from book.json.
  * Online: fetch fresh, then persist a copy to IndexedDB (offline cache).
  * Offline/failure: fall back to the persisted copy before the overview stub.
@@ -27,6 +49,7 @@ export async function loadBookContent(slug: string, fallbackBook?: Book): Promis
     }
 
     const book: Book = await response.json();
+    deriveDetailedFromPages(book.chapters);
     const chapters = book.chapters || [];
     contentCache.set(slug, chapters);
     // Persist for offline use — fire and forget
@@ -44,6 +67,7 @@ export async function loadBookContent(slug: string, fallbackBook?: Book): Promis
 async function loadFromOfflineCache(slug: string): Promise<Chapter[] | null> {
   try {
     const book = await OfflineStorage.getCachedContent<Book>(`${CONTENT_KEY_PREFIX}${slug}`);
+    deriveDetailedFromPages(book?.chapters);
     const chapters = book?.chapters;
     if (Array.isArray(chapters) && chapters.length > 0) {
       contentCache.set(slug, chapters);

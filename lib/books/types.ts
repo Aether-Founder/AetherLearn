@@ -64,7 +64,8 @@ export interface Chapter {
   summaries: {
     [language: string]: {
       concise: string;
-      detailed: string;
+      /** Optional — derived from pages[].content at load time when absent */
+      detailed?: string;
     };
   };
   keyConcepts: string[];
