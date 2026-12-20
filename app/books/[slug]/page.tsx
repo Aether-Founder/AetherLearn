@@ -9,7 +9,7 @@ import { loadBookContent } from '@/lib/books/content';
 import { Book, Chapter } from '@/lib/books/types';
 import { AppShell } from '@/components/AppShell';
 import { BookCard } from '@/components/books/BookCard';
-import { BookOpen, Clock, Globe, ChevronRight, Play, Bookmark, Brain, ChevronDown, Share2, Copy, Check, ChevronLeft } from 'lucide-react';
+import { BookOpen, Globe, ChevronRight, Play, Bookmark, Brain, ChevronDown, Share2, Copy, Check, ChevronLeft } from 'lucide-react';
 import { supabase } from '@/lib/supabase/client';
 import { useTranslation } from '@/lib/useTranslation';
 import { MarkdownRenderer } from '@/components/MarkdownRenderer';
@@ -266,8 +266,6 @@ export default function BookDetailPage() {
     );
   }
 
-  const readingTime = book.readingTime.concise;
-
   // Localized metadata: prefer the UI language, fall back to the book's base text
   const displayTitle = getBookField(book, 'title', currentLanguage) || book.title;
   const displayDescription = getBookField(book, 'description', currentLanguage) || book.description;
@@ -332,10 +330,6 @@ export default function BookDetailPage() {
             </div>
 
             <div className="flex flex-wrap gap-4">
-              <div className="flex items-center gap-2 text-sm">
-                <Clock className="h-4 w-4 text-muted-foreground" />
-                <span>{readingTime} {t('books.min_read', 'min read')}</span>
-              </div>
               {book.languages.length > 1 && (
                 <div className="flex items-center gap-2 text-sm">
                   <Globe className="h-4 w-4 text-muted-foreground" />

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { useState, useEffect, useRef, useMemo, useCallback, type PointerEvent as ReactPointerEvent } from 'react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { getBookBySlug } from '@/lib/books/catalog';
@@ -197,17 +197,6 @@ export default function BookReaderPage() {
 
   const totalSections = useMemo(() => chapters.length, [chapters]);
 
-  const estimatedReadingTime = useMemo(() => {
-    if (!chapters) return 0;
-    let totalWords = 0;
-    chapters.forEach((chapter) => {
-      const content = getChapterContent(chapter, selectedFormat, selectedLanguage);
-      totalWords += content.split(/\s+/).length;
-    });
-    const wordsPerMinute = 200;
-    return Math.ceil(totalWords / wordsPerMinute);
-  }, [chapters, selectedLanguage, selectedFormat]);
-
   // Languages actually present in content.json (summaries are keyed by lang).
   // Falls back to book.json metadata when content hasn't loaded yet.
   const contentLanguages = useMemo(() => {
@@ -250,6 +239,28 @@ export default function BookReaderPage() {
       return prev;
     });
   }, []);
+
+  // Swipe gesture (touch on mobile, mouse drag on desktop) to flip pages.
+  // Left swipe / drag -> next page, right swipe / drag -> previous page.
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  const handleSwipeStart = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    swipeStartRef.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handleSwipeEnd = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    // Ignore taps, vertical scrolling and text selections
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (typeof window !== 'undefined' && window.getSelection()?.toString()) return;
+    if (dx < 0) handleNextPage();
+    else handlePreviousPage();
+  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -547,20 +558,13 @@ export default function BookReaderPage() {
                 )}
               </div>
 
-              {/* Reading time */}
-              {estimatedReadingTime > 0 && (
-                <div className="px-2 py-1 rounded border border-border/50 bg-secondary/30 text-xs text-muted-foreground">
-                  {estimatedReadingTime} {t('books.read_time', 'min read')}
-                </div>
-              )}
-
               {/* Font size */}
               <div className="flex items-center gap-0.5 rounded border border-border/50 bg-secondary/30 px-1">
                 <button
                   type="button"
                   onClick={() => handleFontSizeChange(Math.max(12, fontSize - 2))}
                   className="p-1 rounded hover:bg-secondary transition-colors"
-                  title="Decrease font size"
+                  title={t('books.decrease_font_size', 'Decrease font size')}
                 >
                   <Minus className="h-3.5 w-3.5" />
                 </button>
@@ -569,7 +573,7 @@ export default function BookReaderPage() {
                   type="button"
                   onClick={() => handleFontSizeChange(Math.min(72, fontSize + 2))}
                   className="p-1 rounded hover:bg-secondary transition-colors"
-                  title="Increase font size"
+                  title={t('books.increase_font_size', 'Increase font size')}
                 >
                   <Plus className="h-3.5 w-3.5" />
                 </button>
@@ -580,7 +584,7 @@ export default function BookReaderPage() {
                 type="button"
                 onClick={() => setFocusMode(!focusMode)}
                 className="p-1.5 rounded border border-border/50 bg-secondary/30 hover:bg-secondary transition-all duration-300"
-                title="Focus mode"
+                title={t('books.focus_mode', 'Focus mode')}
               >
                 <Maximize2 className="h-3.5 w-3.5" />
               </button>
@@ -590,7 +594,7 @@ export default function BookReaderPage() {
                 type="button"
                 onClick={() => toggleBookmark(slug, book?.title || 'Book')}
                 className="p-1.5 rounded border border-border/50 bg-secondary/30 hover:bg-secondary transition-colors"
-                title="Bookmark"
+                title={t('books.bookmark', 'Bookmark')}
               >
                 <Bookmark className={`h-3.5 w-3.5 ${bookmarks.has(slug) ? 'fill-current text-primary' : ''}`} />
               </button>
@@ -603,7 +607,7 @@ export default function BookReaderPage() {
                   setCurrentPage(0);
                 }}
                 className="p-1.5 rounded border border-border/50 bg-secondary/30 hover:bg-secondary transition-colors"
-                title={layoutMode === 'scroll' ? 'Book layout' : 'Scroll layout'}
+                title={layoutMode === 'scroll' ? t('books.book_layout', 'Book layout') : t('books.scroll_layout', 'Scroll layout')}
               >
                 <Book className={`h-3.5 w-3.5 ${layoutMode === 'flip' ? 'fill-current text-primary' : ''}`} />
               </button>
@@ -656,7 +660,15 @@ export default function BookReaderPage() {
         {layoutMode === 'flip' ? (
           /* Flip Layout - centered, no sidebar */
           <div className="relative flex flex-col mt-0 max-w-[1400px] mx-auto px-0 sm:px-6 lg:px-8">
-            <div className="flex-1 py-8 sm:py-10 min-w-0 transition-all duration-300 ease-in-out">
+            <div
+              className="flex-1 py-8 sm:py-10 min-w-0 transition-all duration-300 ease-in-out"
+              style={{ touchAction: 'pan-y' }}
+              onPointerDown={handleSwipeStart}
+              onPointerUp={handleSwipeEnd}
+              onPointerCancel={() => {
+                swipeStartRef.current = null;
+              }}
+            >
               {/* Flip Layout */}
               <div className="flex flex-col items-center justify-center min-h-[calc(100vh-9rem)] px-4">
                 {showSkeleton ? (

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Book } from '@/lib/books/types';
-import { Clock, BookOpen, Globe } from 'lucide-react';
+import { BookOpen, Globe } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
 
 interface BookCardProps {
@@ -30,7 +30,6 @@ function getGenreGradient(topic: string): string {
 
 export function BookCard({ book, progress = 0 }: BookCardProps) {
   const { t } = useTranslation();
-  const readingTime = book.readingTime.concise;
   const topics = book.topics || [book.topic];
   const genreGradient = getGenreGradient(topics[0]);
 
@@ -118,10 +117,6 @@ export function BookCard({ book, progress = 0 }: BookCardProps) {
 
           {/* Meta Info */}
           <div className="flex items-center gap-3 text-xs text-muted-foreground">
-            <div className="flex items-center gap-1">
-              <Clock className="w-3 h-3" />
-              <span>{readingTime} {t('books.min')}</span>
-            </div>
             {book.languages.length > 1 && (
               <div className="flex items-center gap-1">
                 <Globe className="w-3 h-3" />
