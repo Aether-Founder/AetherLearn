@@ -16,6 +16,7 @@ const EXTRA_MIGRATIONS = [
   '047_fix_clone_study_set.sql',
   '048_groups_members_leaderboard.sql',
   '049_bookmarked_at.sql',
+  '050_user_signup_trigger.sql',
 ];
 
 // ── SQL statement splitter ──────────────────────────────────────────────────
@@ -139,9 +140,9 @@ for (const file of EXTRA_MIGRATIONS) {
 }
 const extraSection = `
 -- ============================================================================
--- MIGRATIONS 035/040/046-049 — appended to the catch-up script
+-- MIGRATIONS 035/040/046-050 — appended to the catch-up script
 -- (bronnen bucket + lockdown, official-content flag, clone_study_set fix,
---  group membership/leaderboards, bookmarked_at)
+--  group membership/leaderboards, bookmarked_at, user signup trigger)
 -- ============================================================================
 ${parts.join('')}
 `;
@@ -159,7 +160,7 @@ const idx = catchup.slice(sepLineStart, errLineStart).includes('=') ? sepLineSta
 
 const header = `-- ============================================================================
 -- FULL_SCHEMA_ALL.sql
--- Single idempotent script containing EVERY migration (001-049) plus the
+-- Single idempotent script containing EVERY migration (001-050) plus the
 -- catch-up reconciliations. Safe to run on any database state: each
 -- statement is wrapped in an exception guard, so objects that already
 -- exist are skipped and failures are collected in _catchup_errors.
