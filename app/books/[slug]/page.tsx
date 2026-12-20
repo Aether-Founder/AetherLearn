@@ -50,6 +50,35 @@ export default function BookDetailPage() {
   const [copiedToClipboard, setCopiedToClipboard] = useState(false);
   const [relatedBooks, setRelatedBooks] = useState<Book[]>([]);
 
+  // This book can be installed as its own standalone PWA: point the
+  // document at the scoped manifest and register a service worker whose
+  // scope is limited to this book's path. Other books are unaffected.
+  useEffect(() => {
+    if (slug !== 'praktijkboek-gedragstherapie-1' || typeof window === 'undefined') return;
+
+    let link = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
+    const previousHref = link?.getAttribute('href') ?? null;
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'manifest';
+      document.head.appendChild(link);
+    }
+    link.setAttribute('href', '/manifest-pg1.json');
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker
+        .register('/sw-pg1.js', { scope: '/books/praktijkboek-gedragstherapie-1' })
+        .catch(() => {});
+    }
+
+    return () => {
+      if (link) {
+        if (previousHref) link.setAttribute('href', previousHref);
+        else link.remove();
+      }
+    };
+  }, [slug]);
+
   useEffect(() => {
     const loadData = async () => {
       setLoading(true);
@@ -503,6 +532,23 @@ export default function BookDetailPage() {
                   )}
                 </button>
               </div>
+              {typeof navigator !== 'undefined' && typeof navigator.share === 'function' && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    navigator
+                      .share({
+                        title: book?.title || 'Praktijkboek Gedragstherapie 1',
+                        url: typeof window !== 'undefined' ? window.location.href : '',
+                      })
+                      .catch(() => {})
+                  }
+                  className="w-full px-4 py-2 bg-primary text-primary-foreground hover:opacity-90 rounded-lg transition-opacity flex items-center justify-center gap-2"
+                >
+                  <Share2 className="w-4 h-4" />
+                  Share…
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => setShowShareModal(false)}
