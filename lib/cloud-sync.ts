@@ -217,6 +217,12 @@ export async function upsertBookEngagement(
       selected_language: patch.selectedLanguage ?? null,
       selected_format: patch.selectedFormat ?? null,
       last_opened_at: patch.lastOpenedAt ?? new Date().toISOString(),
+      bookmarked_at:
+        patch.isBookmarked === undefined
+          ? undefined
+          : patch.isBookmarked
+            ? new Date().toISOString()
+            : null,
       updated_at: new Date().toISOString(),
     },
     { onConflict: 'user_id,book_slug' }

@@ -8,6 +8,8 @@ import { AppShell, Meter, SectionTitle } from "@/components/AppShell";
 import { useUserProfile, useUser } from "@/hooks/useAuth";
 import { updateUserProfile } from "@/lib/supabase/auth";
 import { GradeOnboardingModal } from "@/components/GradeOnboardingModal";
+import { RoleOnboardingModal, getUserRole, type UserRole } from "@/components/RoleOnboardingModal";
+import { FirstSavedBookWidget } from "@/components/books/FirstSavedBookWidget";
 import { supabase } from "@/lib/supabase/client";
 import { useActivityTracking } from "@/hooks/useActivityTracking";
 import { useTranslation } from "@/lib/useTranslation";
@@ -192,6 +194,20 @@ export default function Home() {
     !profile.grade_level ||
     profile.grade_confirmed_year !== currentSchoolYear;
 
+  // User role (student | professional) — stored in users.preferences.userRole.
+  // `chosenRole` covers the just-saved value until the profile refetches.
+  const [chosenRole, setChosenRole] = useState<UserRole | null>(null);
+  const [roleSkipped, setRoleSkipped] = useState(false);
+  const userRole: UserRole | null = chosenRole ?? getUserRole(profile);
+  const isProfessional = userRole === 'professional';
+  const showRoleModal =
+    !!user &&
+    !!profile &&
+    !profileLoading &&
+    !needsOnboarding &&
+    userRole === null &&
+    !roleSkipped;
+
   const [dbSubjects, setDbSubjects] = useState<any[]>([]);
   const [dbSets, setDbSets] = useState<any[]>([]);
   const [loadingData, setLoadingData] = useState(true);
@@ -310,6 +326,15 @@ export default function Home() {
           currentTrack={profile.track ?? ""}
           confirmedYear={profile.grade_confirmed_year ?? ""}
           onComplete={handleOnComplete}
+        />
+      ) : showRoleModal ? (
+        <RoleOnboardingModal
+          profile={profile}
+          onComplete={(role) => {
+            setChosenRole(role);
+            setRoleSkipped(true);
+          }}
+          onSkip={() => setRoleSkipped(true)}
         />
       ) : !mounted || loadingData || profileLoading ? (
         <>
@@ -451,6 +476,12 @@ export default function Home() {
             </div>
           </section>
 
+          {isProfessional && user && (
+            <div className="mt-8">
+              <FirstSavedBookWidget userId={user.id} />
+            </div>
+          )}
+
           {totalDue > 0 && (
             <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
               {t('home_due_cards', undefined, { count: totalDue })}
@@ -503,12 +534,13 @@ export default function Home() {
           </div>
           )}
 
-          <dl className="mt-10 grid grid-cols-3 gap-6 md:ml-auto md:max-w-md md:border-l md:border-border md:pl-8">
+          <dl className={`mt-10 grid gap-6 md:ml-auto md:max-w-md md:border-l md:border-border md:pl-8 ${isProfessional ? 'grid-cols-2' : 'grid-cols-3'}`}>
             <Stat value={String(totalSets)} label="Sets" />
-            <Stat value={String(visibleSubjectCount)} label={t('home_stat_subjects')} />
+            {!isProfessional && <Stat value={String(visibleSubjectCount)} label={t('home_stat_subjects')} />}
             <Stat value={String(totalDue)} label={t('home_stat_due')} />
           </dl>
 
+          {!isProfessional && (
           <div className="flex flex-wrap items-center gap-2 py-6">
             <Chip active={subject === "All subjects"} onClick={() => setSubject("All subjects")}>
               {t('home_all_subjects')}
@@ -528,8 +560,10 @@ export default function Home() {
               </button>
             )}
           </div>
+          )}
 
-          <div className="grid gap-12 lg:grid-cols-[1fr_300px] lg:gap-14">
+          <div className={isProfessional ? 'mt-10 grid gap-12 lg:grid-cols-[minmax(0,28rem)]' : 'grid gap-12 lg:grid-cols-[1fr_300px] lg:gap-14'}>
+            {!isProfessional && (
             <div className="min-w-0">
               <SectionTitle
                 action={
@@ -596,6 +630,7 @@ export default function Home() {
               )}
 
             </div>
+            )}
 
             <aside className="space-y-10 lg:sticky lg:top-24 lg:self-start">
               <div>

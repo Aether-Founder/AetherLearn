@@ -229,6 +229,7 @@ export default function InstellingenPage() {
   const [languageCode, setLanguageCode] = useState('nl');
   const [educationalLevel, setEducationalLevel] = useState('middle-school');
   const [countryCode, setCountryCode] = useState('');
+  const [userRole, setUserRole] = useState('');
   const [preferencesSaving, setPreferencesSaving] = useState(false);
 
   useEffect(() => {
@@ -269,6 +270,7 @@ export default function InstellingenPage() {
       );
       setEducationalLevel(profileData.educational_level || 'middle-school');
       setCountryCode(profileData.country_code || '');
+      setUserRole((profileData.preferences as any)?.userRole || '');
     }
     setLoading(false);
   };
@@ -333,6 +335,17 @@ export default function InstellingenPage() {
     setSaveMessage(null);
 
     try {
+      // Merge userRole into the preferences JSON without dropping other keys
+      const mergedPreferences =
+        profile?.preferences && typeof profile.preferences === 'object' && !Array.isArray(profile.preferences)
+          ? { ...(profile.preferences as Record<string, unknown>) }
+          : {};
+      if (userRole === 'student' || userRole === 'professional') {
+        mergedPreferences.userRole = userRole;
+      } else {
+        delete mergedPreferences.userRole;
+      }
+
       const { error } = await supabase
         .from('users')
         .update({
@@ -345,6 +358,7 @@ export default function InstellingenPage() {
           avatar_url: avatarUrl,
           gamification_enabled: gamificationEnabled,
           show_on_leaderboard: showOnLeaderboard,
+          preferences: mergedPreferences,
           updated_at: new Date().toISOString(),
         })
         .eq('id', user?.id);
@@ -705,6 +719,21 @@ export default function InstellingenPage() {
                     onChange={(e) => setGradeYear(e.target.value)}
                     placeholder={t('settings_school_year_placeholder')}
                   />
+                </Field>
+
+                <Field label={t('settings_role', 'Role')}>
+                  <select
+                    className={inputClass}
+                    value={userRole}
+                    onChange={(e) => setUserRole(e.target.value)}
+                  >
+                    <option value="">{t('settings_role_unset', 'Not set')}</option>
+                    <option value="student">{t('role_student', 'Student')}</option>
+                    <option value="professional">{t('role_professional', 'Professional')}</option>
+                  </select>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {t('settings_role_hint', 'Students see subjects on the home page; professionals see their saved book instead.')}
+                  </p>
                 </Field>
               </div>
             </Panel>

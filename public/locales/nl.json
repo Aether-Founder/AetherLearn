@@ -3529,5 +3529,20 @@
   "share_login_to_study": "Log in om te studeren",
   "share_signup": "Gratis account aanmaken",
   "share_clone_count": "{count}× gekloond",
-  "lib_cloning": "Klonen..."
+  "lib_cloning": "Klonen...",
+  "role_modal_title": "Wat past het beste bij jou?",
+  "role_modal_desc": "Dit past je startpagina aan. Je kunt dit later wijzigen in Instellingen.",
+  "role_student": "Student",
+  "role_student_desc": "Ik leer schoolvakken en houd mijn voortgang bij.",
+  "role_professional": "Professional",
+  "role_professional_desc": "Ik werk en gebruik vooral de boekenkast.",
+  "settings_role": "Rol",
+  "settings_role_unset": "Niet ingesteld",
+  "settings_role_hint": "Students zien vakken op de homepagina; professionals zien hun opgeslagen boek.",
+  "home_saved_book": "Je opgeslagen boek",
+  "home_all_books": "Alle boeken",
+  "home_open_book": "Boek openen",
+  "home_no_saved_book": "Nog geen opgeslagen boeken",
+  "home_no_saved_book_desc": "Bookmark een boek en het verschijnt hier.",
+  "home_browse_books": "Blader door boeken"
 }

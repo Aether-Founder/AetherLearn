@@ -28,6 +28,7 @@ type UserPreferences = {
   defaultViewMode: 'book' | 'study' | 'simple' | 'advanced';
   studyReminderDays: number[];
   timezone: string;
+  userRole?: 'student' | 'professional';
 };
 
 const defaultPreferences: UserPreferences = {
@@ -59,6 +60,10 @@ function readPreferences(value: unknown): UserPreferences {
       : defaultPreferences.studyReminderDays,
     timezone:
       typeof preferences.timezone === 'string' ? preferences.timezone : defaultPreferences.timezone,
+    userRole:
+      preferences.userRole === 'student' || preferences.userRole === 'professional'
+        ? preferences.userRole
+        : undefined,
   };
 }
 

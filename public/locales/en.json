@@ -3528,5 +3528,20 @@
   "share_login_to_study": "Log in to study",
   "share_signup": "Create free account",
   "share_clone_count": "Cloned {count} times",
-  "lib_cloning": "Cloning..."
+  "lib_cloning": "Cloning...",
+  "role_modal_title": "What describes you best?",
+  "role_modal_desc": "This tailors your home page. You can change it anytime in Settings.",
+  "role_student": "Student",
+  "role_student_desc": "I study subjects and track my progress.",
+  "role_professional": "Professional",
+  "role_professional_desc": "I work and mainly use the book library.",
+  "settings_role": "Role",
+  "settings_role_unset": "Not set",
+  "settings_role_hint": "Students see subjects on the home page; professionals see their saved book instead.",
+  "home_saved_book": "Your saved book",
+  "home_all_books": "All books",
+  "home_open_book": "Open book",
+  "home_no_saved_book": "No saved books yet",
+  "home_no_saved_book_desc": "Bookmark a book and it will show up here.",
+  "home_browse_books": "Browse books"
 }
