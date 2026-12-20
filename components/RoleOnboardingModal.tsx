@@ -21,6 +21,9 @@ export async function saveUserRole(profile: any, role: UserRole): Promise<void> 
     preferences: { ...existing, userRole: role },
   } as any);
   if (error) throw error instanceof Error ? error : new Error('Failed to save role');
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('aether:profile-updated'));
+  }
 }
 
 export function RoleOnboardingModal({

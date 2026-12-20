@@ -123,7 +123,20 @@ export function useUserProfile() {
       }
     });
 
-    return () => subscription.unsubscribe();
+    // Refetch when a component saves profile fields directly (e.g. onboarding,
+    // role selection) — auth state doesn't change on profile updates.
+    const onProfileUpdated = () => {
+      getCurrentUserProfile()
+        .then(setProfile)
+        .catch(() => setProfile(null))
+        .finally(() => setLoading(false));
+    };
+    window.addEventListener('aether:profile-updated', onProfileUpdated);
+
+    return () => {
+      subscription.unsubscribe();
+      window.removeEventListener('aether:profile-updated', onProfileUpdated);
+    };
   }, []);
 
   return { profile, loading };

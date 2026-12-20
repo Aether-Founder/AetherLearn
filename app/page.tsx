@@ -311,7 +311,7 @@ export default function Home() {
       track: track,
       grade_confirmed_year: currentSchoolYear,
     }).then(() => {
-      // Show a success message or just close the modal (handled by the component)
+      window.dispatchEvent(new Event('aether:profile-updated'));
     }).catch((error) => {
       console.error("Failed to save grade onboarding:", error);
       throw error; // So that the modal knows it failed

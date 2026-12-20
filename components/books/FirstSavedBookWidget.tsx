@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { BookOpen, Bookmark } from 'lucide-react';
 import { supabase } from '@/lib/supabase/client';
@@ -9,62 +9,83 @@ import { useTranslation } from '@/lib/useTranslation';
 import type { Book } from '@/lib/books/types';
 
 /**
- * Widget shown on the homepage for professional users: surfaces the first
- * book the user ever bookmarked, with a button to open it.
+ * Widget shown on the homepage: surfaces the first book the user ever
+ * bookmarked, with a button to open it.
+ *
+ * `showPromptWhenEmpty` controls the "no saved books yet" state — professionals
+ * always see the widget (with a browse-books prompt), other roles only see it
+ * once they actually have a saved book.
  */
-export function FirstSavedBookWidget({ userId }: { userId: string }) {
+export function FirstSavedBookWidget({
+  userId,
+  showPromptWhenEmpty = true,
+}: {
+  userId: string;
+  showPromptWhenEmpty?: boolean;
+}) {
   const { t } = useTranslation();
   const [book, setBook] = useState<Book | null>(null);
   const [loaded, setLoaded] = useState(false);
 
-  useEffect(() => {
-    let cancelled = false;
+  const load = useCallback(async () => {
+    try {
+      const resolveBook = async (slugOrId: string): Promise<Book | null> => {
+        const books = await getAllBooks();
+        return (
+          books.find((b) => b.slug === slugOrId || b.id === slugOrId) ||
+          (await getBookBySlug(slugOrId))
+        );
+      };
 
-    const resolveBook = async (slugOrId: string): Promise<Book | null> => {
-      const books = await getAllBooks();
-      return (
-        books.find((b) => b.slug === slugOrId || b.id === slugOrId) ||
-        (await getBookBySlug(slugOrId))
-      );
-    };
+      // 1) Cloud: earliest bookmarked engagement row (bookmarked_at, fallback created_at)
+      const { data } = await (supabase as any)
+        .from('user_book_engagement')
+        .select('book_slug, bookmarked_at, created_at')
+        .eq('user_id', userId)
+        .eq('is_bookmarked', true)
+        .order('bookmarked_at', { ascending: true, nullsFirst: false })
+        .order('created_at', { ascending: true })
+        .limit(1);
 
-    const load = async () => {
-      try {
-        // 1) Cloud: earliest bookmarked engagement row (bookmarked_at, fallback created_at)
-        const { data } = await (supabase as any)
-          .from('user_book_engagement')
-          .select('book_slug, bookmarked_at, created_at')
-          .eq('user_id', userId)
-          .eq('is_bookmarked', true)
-          .order('bookmarked_at', { ascending: true, nullsFirst: false })
-          .order('created_at', { ascending: true })
-          .limit(1);
+      let slugOrId: string | null = data?.[0]?.book_slug ?? null;
 
-        let slugOrId: string | null = data?.[0]?.book_slug ?? null;
-
-        // 2) Fallback: first entry of the local bookmark list (insertion order)
-        if (!slugOrId && typeof window !== 'undefined') {
-          const ids = JSON.parse(localStorage.getItem('book-bookmarks') || '[]');
-          slugOrId = Array.isArray(ids) && ids.length > 0 ? ids[0] : null;
-        }
-
-        if (!slugOrId || cancelled) return;
-        const found = await resolveBook(slugOrId);
-        if (!cancelled) setBook(found);
-      } catch (error) {
-        console.error('Error loading first saved book:', error);
-      } finally {
-        if (!cancelled) setLoaded(true);
+      // 2) Fallback: first entry of the local bookmark list (insertion order)
+      if (!slugOrId && typeof window !== 'undefined') {
+        const ids = JSON.parse(localStorage.getItem('book-bookmarks') || '[]');
+        slugOrId = Array.isArray(ids) && ids.length > 0 ? ids[0] : null;
       }
-    };
 
-    void load();
-    return () => {
-      cancelled = true;
-    };
+      if (!slugOrId) {
+        setBook(null);
+        return;
+      }
+      const found = await resolveBook(slugOrId);
+      setBook(found);
+    } catch (error) {
+      console.error('Error loading first saved book:', error);
+    } finally {
+      setLoaded(true);
+    }
   }, [userId]);
 
+  useEffect(() => {
+    void load();
+
+    // Reload when bookmarks change in this tab (custom event) or another tab
+    const onBookmarksChanged = () => void load();
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === 'book-bookmarks') onBookmarksChanged();
+    };
+    window.addEventListener('aether:book-bookmarks-changed', onBookmarksChanged);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener('aether:book-bookmarks-changed', onBookmarksChanged);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, [load]);
+
   if (!loaded) return null;
+  if (!book && !showPromptWhenEmpty) return null;
 
   return (
     <section className="rounded-xl border border-border bg-card p-5">

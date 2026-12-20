@@ -365,6 +365,7 @@ export default function InstellingenPage() {
 
       if (error) throw error;
 
+      window.dispatchEvent(new Event('aether:profile-updated'));
       setSaveMessage({ type: 'success', text: t('settings_saved_success') });
 
       // Update local state

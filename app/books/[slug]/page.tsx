@@ -201,6 +201,7 @@ export default function BookDetailPage() {
         setIsBookmarked(true);
         void setBookBookmark(book?.slug || slug, true);
       }
+      window.dispatchEvent(new Event('aether:book-bookmarks-changed'));
     } catch (error) {
       console.error('Error toggling bookmark:', error);
     }
