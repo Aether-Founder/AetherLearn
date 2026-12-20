@@ -7,7 +7,7 @@
  * this SW only handles the app shell and static assets.
  */
 
-const VERSION = 'aether-v1';
+const VERSION = 'aether-v2';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGE_CACHE = `${VERSION}-pages`;
 const ASSET_CACHE = `${VERSION}-assets`;
@@ -41,6 +41,13 @@ self.addEventListener('activate', (event) => {
         Promise.all(keys.filter((k) => !ALL_CACHES.includes(k)).map((k) => caches.delete(k)))
       )
       .then(() => self.clients.claim())
+      .then(() =>
+        // Tell open tabs to reload once so they pick up the fresh bundle
+        // instead of running stale cached code.
+        self.clients.matchAll({ type: 'window' }).then((clients) => {
+          clients.forEach((client) => client.postMessage({ type: 'aether:sw-updated' }));
+        })
+      )
   );
 });
 
@@ -70,10 +77,17 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/auth/')) return;
 
-  // HTML navigations: network-first so users get fresh pages, cache as fallback
+  // HTML navigations: network-first so users get fresh pages, cache as fallback.
+  // The fetch is raced against a timeout — on slow mobile networks a hanging
+  // request would otherwise leave a blank page for a long time.
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
+      Promise.race([
+        fetch(request),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('navigation timeout')), 5000)
+        ),
+      ])
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();
@@ -118,9 +132,15 @@ self.addEventListener('fetch', (event) => {
 
   // Everything else same-origin (JSON content, book data, fonts):
   // network-first with cache fallback — this is what makes visited
-  // content pages work offline.
+  // content pages work offline. Timed out so slow connections fall back
+  // to cache instead of hanging.
   event.respondWith(
-    fetch(request)
+    Promise.race([
+      fetch(request),
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('fetch timeout')), 8000)
+      ),
+    ])
       .then((response) => {
         if (response.ok && response.type === 'basic') {
           const copy = response.clone();

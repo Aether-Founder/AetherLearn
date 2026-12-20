@@ -20,8 +20,16 @@ export function ClientProviders({ children }: { children: React.ReactNode }) {
     // Register the service worker in production only — in dev it would
     // cache HMR assets and break hot reload.
     if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch((err) => {
+      navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch((err) => {
         console.warn('Service worker registration failed:', err);
+      });
+
+      // When a new SW version activates, reload once so the page runs the
+      // fresh bundle instead of stale cached code.
+      navigator.serviceWorker.addEventListener('message', (event) => {
+        if (event.data?.type === 'aether:sw-updated') {
+          window.location.reload();
+        }
       });
     }
   }, []);
