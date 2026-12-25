@@ -7,7 +7,6 @@ import { Plus } from "lucide-react";
 import { AppShell, Meter, SectionTitle } from "@/components/AppShell";
 import { useUserProfile, useUser } from "@/hooks/useAuth";
 import { updateUserProfile } from "@/lib/supabase/auth";
-import { GradeOnboardingModal } from "@/components/GradeOnboardingModal";
 import { supabase } from "@/lib/supabase/client";
 import { useActivityTracking } from "@/hooks/useActivityTracking";
 import { useTranslation } from "@/lib/useTranslation";
@@ -295,14 +294,7 @@ export default function Home() {
 
   return (
     <AppShell search={query} onSearch={setQuery}>
-      {needsOnboarding && profile && !profileLoading ? (
-        <GradeOnboardingModal
-          currentGrade={profile.grade_level ?? ""}
-          currentTrack={profile.track ?? ""}
-          confirmedYear={profile.grade_confirmed_year ?? ""}
-          onComplete={handleOnComplete}
-        />
-      ) : !mounted || loadingData || profileLoading ? (
+      {!mounted || loadingData || profileLoading ? (
         <>
           <section className="grid gap-8 border-b border-border py-12 md:grid-cols-[1.4fr_1fr] md:items-end">
             <div>

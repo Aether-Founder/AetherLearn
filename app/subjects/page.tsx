@@ -6,7 +6,6 @@ import { useUser, useUserProfile } from '@/hooks/useAuth';
 import { useTranslation } from '@/lib/useTranslation';
 import { getSubjectDisplayName } from '@/lib/subject-i18n';
 import { useEffect, useMemo, useState } from 'react';
-import { GradeOnboardingModal } from '@/components/GradeOnboardingModal';
 import { Plus, BookOpen, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -188,7 +187,6 @@ export default function VakkenIndex() {
   const { profile, loading: profileLoading } = useUserProfile();
   const { createNode } = useFilesystem();
   const [ready, setReady] = useState(false);
-  const [setupOpen, setSetupOpen] = useState(false);
   const [showAll, setShowAll] = useState(true);
   const [hidden, setHidden] = useState<string[]>([]);
   const [prioritized, setPrioritized] = useState<string[]>([]);
@@ -218,15 +216,8 @@ export default function VakkenIndex() {
     } catch {
       /* Use default catalog. */
     }
-    setSetupOpen(
-      Boolean(
-        user &&
-        localStorage.getItem(`aether-grade-setup-complete:${user.id}`) !== 'true' &&
-        !profile?.grade_level
-      )
-    );
     setReady(true);
-  }, [user, userLoading, profile?.grade_level, profileLoading, preferenceKey]);
+  }, [user, userLoading, profileLoading, preferenceKey]);
 
   // Load verified codes from localStorage
   useEffect(() => {
@@ -429,32 +420,6 @@ export default function VakkenIndex() {
       REQUIRED_SUBJECTS.includes(subject.name)
   );
   const display = showAll ? visible : selected;
-  const complete = async (grade: string, track: string | null, subjects: string[]) => {
-    if (user) {
-      localStorage.setItem(`aether-grade-setup-complete:${user.id}`, 'true');
-      localStorage.setItem('user_selected_subjects', JSON.stringify(subjects));
-
-      // Create selected subjects in the database
-      for (const subjectName of subjects) {
-        try {
-          await supabase.from('subjects').insert({
-            user_id: user.id,
-            name: subjectName,
-            slug: subjectName.toLowerCase().replace(/\s+/g, '-'),
-            color: '#3b82f6',
-          });
-        } catch (error) {
-          console.error('Error creating subject:', subjectName, error);
-        }
-      }
-    }
-    setSetupOpen(false);
-    // Reload subjects to show newly created ones
-    if (user) {
-      loadSubjects();
-    }
-  };
-
   const createSubject = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user || !form.name.trim()) return;
@@ -560,10 +525,6 @@ export default function VakkenIndex() {
                 <Plus className="mr-2 h-4 w-4" />
                 {t('subject_new')}
               </Button>
-              <Button onClick={() => setSetupOpen(true)} variant="outline">
-                <BookOpen className="mr-2 h-4 w-4" />
-                {t('subject_select_subjects')}
-              </Button>
             </div>
           )
         }
@@ -666,19 +627,6 @@ export default function VakkenIndex() {
           )}
         </>
       )}
-      {setupOpen && (
-        <GradeOnboardingModal
-          currentGrade={profile?.grade_level}
-          currentTrack={profile?.track}
-          confirmedYear={profile?.grade_confirmed_year}
-          onComplete={complete}
-          onSkip={() => {
-            complete('', '', []);
-            setShowAll(true);
-          }}
-        />
-      )}
-
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent aria-describedby={undefined}>
           <DialogHeader>

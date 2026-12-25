@@ -6,9 +6,7 @@ import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
 import { AppShell, Meter, SectionTitle } from "@/components/AppShell";
 import { useUserProfile, useUser } from "@/hooks/useAuth";
-import { updateUserProfile } from "@/lib/supabase/auth";
-import { GradeOnboardingModal } from "@/components/GradeOnboardingModal";
-import { RoleOnboardingModal, getUserRole, type UserRole } from "@/components/RoleOnboardingModal";
+import { getUserRole, type UserRole } from "@/lib/user-mode";
 import { FirstSavedBookWidget } from "@/components/books/FirstSavedBookWidget";
 import { supabase } from "@/lib/supabase/client";
 import { useActivityTracking } from "@/hooks/useActivityTracking";
@@ -126,15 +124,6 @@ export default function Home() {
     }
   }, [contextMenu]);
 
-  // Function to get current school year (e.g., 2026-2027)
-  const getCurrentSchoolYear = () => {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth() + 1; // January is 0
-    return month >= 8 ? `${year}-${year + 1}` : `${year - 1}-${year}`;
-  };
-  const currentSchoolYear = getCurrentSchoolYear();
-
   // Greeting is rolled once per page load, after translations are ready,
   // so it never changes on re-renders.
   const [greeting, setGreeting] = useState<string | null>(null);
@@ -188,25 +177,10 @@ export default function Home() {
     setStudyTimeDisplay(`${hours}h ${minutes}m`);
   }, [totalTime]);
 
-  // Determine if onboarding is needed
-  const needsOnboarding =
-    !profile ||
-    !profile.grade_level ||
-    profile.grade_confirmed_year !== currentSchoolYear;
-
   // User role (student | professional) — stored in users.preferences.userRole.
-  // `chosenRole` covers the just-saved value until the profile refetches.
-  const [chosenRole, setChosenRole] = useState<UserRole | null>(null);
-  const [roleSkipped, setRoleSkipped] = useState(false);
-  const userRole: UserRole | null = chosenRole ?? getUserRole(profile);
+  // Set manually in Settings; no onboarding modal.
+  const userRole: UserRole | null = getUserRole(profile);
   const isProfessional = userRole === 'professional';
-  const showRoleModal =
-    !!user &&
-    !!profile &&
-    !profileLoading &&
-    !needsOnboarding &&
-    userRole === null &&
-    !roleSkipped;
 
   const [dbSubjects, setDbSubjects] = useState<any[]>([]);
   const [dbSets, setDbSets] = useState<any[]>([]);
@@ -305,38 +279,9 @@ export default function Home() {
   const totalDue = sortedSubjects.reduce((sum, s) => sum + (s.dueCount || 0), 0);
   const upcoming: any[] = []; // Will be loaded from calendar
 
-  const handleOnComplete = (grade: string, track: string | null) => {
-    return updateUserProfile({
-      grade_level: grade,
-      track: track,
-      grade_confirmed_year: currentSchoolYear,
-    }).then(() => {
-      window.dispatchEvent(new Event('aether:profile-updated'));
-    }).catch((error) => {
-      console.error("Failed to save grade onboarding:", error);
-      throw error; // So that the modal knows it failed
-    });
-  };
-
   return (
     <AppShell search={query} onSearch={setQuery}>
-      {needsOnboarding && profile && !profileLoading ? (
-        <GradeOnboardingModal
-          currentGrade={profile.grade_level ?? ""}
-          currentTrack={profile.track ?? ""}
-          confirmedYear={profile.grade_confirmed_year ?? ""}
-          onComplete={handleOnComplete}
-        />
-      ) : showRoleModal ? (
-        <RoleOnboardingModal
-          profile={profile}
-          onComplete={(role) => {
-            setChosenRole(role);
-            setRoleSkipped(true);
-          }}
-          onSkip={() => setRoleSkipped(true)}
-        />
-      ) : !mounted || loadingData || profileLoading ? (
+      {!mounted || loadingData || profileLoading ? (
         <>
           <section className="grid gap-8 border-b border-border py-12 md:grid-cols-[1.4fr_1fr] md:items-end">
             <div>

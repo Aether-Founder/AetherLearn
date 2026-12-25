@@ -7,7 +7,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { signUp, signIn } from '@/lib/supabase/auth';
@@ -16,7 +16,6 @@ import { Eye, EyeOff } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
 import { GuestNav } from '@/components/GuestNav';
 import { toUserFacingError } from '@/lib/user-facing-error';
-import { OnboardingPreferences } from '@/components/onboarding/OnboardingPreferences';
 
 export default function RegisterPage() {
   useRedirectIfAuthenticated('/');
@@ -34,17 +33,6 @@ export default function RegisterPage() {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
-  const [showOnboarding, setShowOnboarding] = useState(false);
-
-  useEffect(() => {
-    if (success && !showOnboarding) {
-      const timer = setTimeout(() => {
-        setShowOnboarding(true);
-      }, 1000); // Show onboarding after 1 second
-      return () => clearTimeout(timer);
-    }
-  }, [success, showOnboarding]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -99,22 +87,15 @@ export default function RegisterPage() {
       }
     }
 
-    // Show onboarding preferences instead of redirecting
-    setShowOnboarding(true);
+    // Straight into the app — no onboarding wizard (zero-friction signup).
+    router.push('/');
   };
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4 pb-12 pt-20">
       <GuestNav />
       <div className="w-full max-w-md">
-        {/* Show onboarding after successful registration */}
-        {showOnboarding ? (
-          <OnboardingPreferences
-            onComplete={() => router.push('/')}
-            skipUrl="/subjects"
-          />
-        ) : (
-          <>
+        <>
             <div className="text-center">
               <h1 className="font-display text-4xl font-semibold">{t('register_title')}</h1>
               <p className="mt-2 text-sm text-muted-foreground">{t('register_subtitle')}</p>
@@ -279,8 +260,7 @@ export default function RegisterPage() {
           </Link>
           .
         </p>
-          </>
-        )}
+        </>
       </div>
     </div>
   );

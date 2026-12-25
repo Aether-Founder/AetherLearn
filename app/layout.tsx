@@ -3,7 +3,6 @@ import Script from 'next/script';
 import './globals.css';
 import { ClientProviders } from '@/components/ClientProviders';
 import { OfflineIndicator } from '@/components/OfflineIndicator';
-import { InstallPrompt } from '@/components/InstallPrompt';
 import { GuestBanner } from '@/components/GuestBanner';
 
 const inter = Inter({ 
@@ -150,7 +149,6 @@ export default function RootLayout({
         <ClientProviders>
           <OfflineIndicator />
           {children}
-          <InstallPrompt />
           <GuestBanner />
         </ClientProviders>
       </body>
