@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { AppShell, PageHeader } from '@/components/AppShell';
 import { Panel, Field, inputClass } from '@/components/ui-kit';
@@ -23,6 +23,9 @@ import { openThemePicker } from '@/components/ThemeSelectionModal';
 import { useNavbarPreferences } from '@/hooks/useNavbarPreferences';
 import { useUser } from '@/hooks/useAuth';
 import { useActivityTracking } from '@/hooks/useActivityTracking';
+import { getUserMode, type UserMode } from '@/lib/user-mode';
+import { SubjectSelection } from '@/components/onboarding/SubjectSelection';
+import { getSubjectsForCountryAndLevel, type Subject } from '@/lib/curriculum-mapping';
 import {
   Upload,
   Check,
@@ -37,11 +40,24 @@ import {
   Accessibility,
   Loader2,
   Globe,
+  Layers,
+  BookOpen,
+  Gamepad2,
 } from 'lucide-react';
 
 const supabase = browserClient as any;
 
-type SettingsSection = 'profile' | 'appearance' | 'navigation' | 'statistics' | 'account' | 'accessibility' | 'language';
+type SettingsSection =
+  | 'profile'
+  | 'mode'
+  | 'subjects'
+  | 'appearance'
+  | 'navigation'
+  | 'statistics'
+  | 'gamification'
+  | 'account'
+  | 'accessibility'
+  | 'language';
 
 function ActivityGraph() {
   const { t } = useTranslation();
@@ -229,7 +245,8 @@ export default function InstellingenPage() {
   const [languageCode, setLanguageCode] = useState('nl');
   const [educationalLevel, setEducationalLevel] = useState('middle-school');
   const [countryCode, setCountryCode] = useState('');
-  const [userRole, setUserRole] = useState('');
+  const [userMode, setUserMode] = useState<UserMode>('allround');
+  const [selectedSubjects, setSelectedSubjects] = useState<string[]>([]);
   const [preferencesSaving, setPreferencesSaving] = useState(false);
 
   useEffect(() => {
@@ -270,7 +287,12 @@ export default function InstellingenPage() {
       );
       setEducationalLevel(profileData.educational_level || 'middle-school');
       setCountryCode(profileData.country_code || '');
-      setUserRole((profileData.preferences as any)?.userRole || '');
+      setUserMode(getUserMode(profileData));
+      setSelectedSubjects(
+        Array.isArray(profileData.selected_subjects)
+          ? profileData.selected_subjects
+          : []
+      );
     }
     setLoading(false);
   };
@@ -335,16 +357,14 @@ export default function InstellingenPage() {
     setSaveMessage(null);
 
     try {
-      // Merge userRole into the preferences JSON without dropping other keys
+      // Merge userMode into the preferences JSON without dropping other keys.
+      // Migrate legacy userRole: the mode key supersedes it.
       const mergedPreferences =
         profile?.preferences && typeof profile.preferences === 'object' && !Array.isArray(profile.preferences)
           ? { ...(profile.preferences as Record<string, unknown>) }
           : {};
-      if (userRole === 'student' || userRole === 'professional') {
-        mergedPreferences.userRole = userRole;
-      } else {
-        delete mergedPreferences.userRole;
-      }
+      mergedPreferences.userMode = userMode;
+      delete mergedPreferences.userRole;
 
       const { error } = await supabase
         .from('users')
@@ -358,6 +378,7 @@ export default function InstellingenPage() {
           avatar_url: avatarUrl,
           gamification_enabled: gamificationEnabled,
           show_on_leaderboard: showOnLeaderboard,
+          selected_subjects: selectedSubjects,
           preferences: mergedPreferences,
           updated_at: new Date().toISOString(),
         })
@@ -468,6 +489,11 @@ export default function InstellingenPage() {
     }
   };
 
+  const availableSubjects: Subject[] = useMemo(
+    () => getSubjectsForCountryAndLevel(countryCode || 'NL', educationalLevel as any),
+    [countryCode, educationalLevel]
+  );
+
   if (loading) {
     return (
       <AppShell>
@@ -515,10 +541,10 @@ export default function InstellingenPage() {
         description={t('settings_description')}
       />
 
-      <div className="mt-10 grid grid-cols-[224px_1fr] gap-8">
+      <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-[224px_1fr]">
         {/* Sidebar Navigation */}
-        <aside className="w-56 shrink-0">
-          <nav className="space-y-1 sticky top-24">
+        <aside className="md:w-56 md:shrink-0">
+          <nav className="flex gap-1 overflow-x-auto pb-2 md:flex-col md:space-y-1 md:overflow-visible md:pb-0 md:sticky md:top-24 [&>button]:shrink-0 [&>button]:whitespace-nowrap [&>button]:w-auto md:[&>button]:w-full">
             <button
               onClick={() => setActiveSection('profile')}
               className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg transition-colors ${
@@ -529,6 +555,28 @@ export default function InstellingenPage() {
             >
               <User className="h-4 w-4" />
               {t('settings_profile')}
+            </button>
+            <button
+              onClick={() => setActiveSection('mode')}
+              className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg transition-colors ${
+                activeSection === 'mode'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+              }`}
+            >
+              <Layers className="h-4 w-4" />
+              {t('settings_mode', 'Mode')}
+            </button>
+            <button
+              onClick={() => setActiveSection('subjects')}
+              className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg transition-colors ${
+                activeSection === 'subjects'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+              }`}
+            >
+              <BookOpen className="h-4 w-4" />
+              {t('settings_subjects', 'Subjects')}
             </button>
             <button
               onClick={() => {
@@ -565,6 +613,17 @@ export default function InstellingenPage() {
             >
               <BarChart3 className="h-4 w-4" />
               {t('settings_statistics')}
+            </button>
+            <button
+              onClick={() => setActiveSection('gamification')}
+              className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg transition-colors ${
+                activeSection === 'gamification'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+              }`}
+            >
+              <Gamepad2 className="h-4 w-4" />
+              {t('settings_gamification', 'Gamification')}
             </button>
             <button
               onClick={() => setActiveSection('account')}
@@ -722,20 +781,71 @@ export default function InstellingenPage() {
                   />
                 </Field>
 
-                <Field label={t('settings_role', 'Role')}>
-                  <select
-                    className={inputClass}
-                    value={userRole}
-                    onChange={(e) => setUserRole(e.target.value)}
-                  >
-                    <option value="">{t('settings_role_unset', 'Not set')}</option>
-                    <option value="student">{t('role_student', 'Student')}</option>
-                    <option value="professional">{t('role_professional', 'Professional')}</option>
-                  </select>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {t('settings_role_hint', 'Students see subjects on the home page; professionals see their saved book instead.')}
-                  </p>
-                </Field>
+              </div>
+            </Panel>
+          )}
+
+          {activeSection === 'mode' && (
+            <Panel title={t('settings_mode', 'Mode')}>
+              <div className="space-y-4">
+                <p className="text-sm text-muted-foreground">
+                  {t(
+                    'settings_mode_desc',
+                    'Choose what the top navigation shows. Everything stays reachable via search and direct links.'
+                  )}
+                </p>
+                <div className="grid gap-3">
+                  {(
+                    [
+                      ['allround', 'settings_mode_allround', 'settings_mode_allround_desc'],
+                      ['student', 'settings_mode_student', 'settings_mode_student_desc'],
+                      ['professional', 'settings_mode_professional', 'settings_mode_professional_desc'],
+                    ] as const
+                  ).map(([value, labelKey, descKey]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() => setUserMode(value)}
+                      className={`flex items-start gap-3 p-4 rounded-lg border text-left transition-all ${
+                        userMode === value
+                          ? 'border-primary bg-primary/10 ring-2 ring-primary/20'
+                          : 'border-border bg-background hover:bg-secondary/50'
+                      }`}
+                    >
+                      <div
+                        className={`mt-0.5 flex-shrink-0 h-5 w-5 rounded-full border-2 flex items-center justify-center ${
+                          userMode === value ? 'border-primary bg-primary' : 'border-muted-foreground'
+                        }`}
+                      >
+                        {userMode === value && <Check className="h-3 w-3 text-white" />}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="font-semibold">{t(labelKey, value)}</div>
+                        <div className="mt-1 text-sm text-muted-foreground">
+                          {t(descKey, '')}
+                        </div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </Panel>
+          )}
+
+          {activeSection === 'subjects' && (
+            <Panel title={t('settings_subjects', 'Subjects')}>
+              <div className="space-y-4">
+                <p className="text-sm text-muted-foreground">
+                  {t(
+                    'settings_subjects_desc',
+                    'Pick the subjects you care about. This only personalizes suggestions — all content stays available.'
+                  )}
+                </p>
+                <SubjectSelection
+                  subjects={availableSubjects}
+                  selectedSubjects={selectedSubjects}
+                  onSubjectsChange={setSelectedSubjects}
+                />
               </div>
             </Panel>
           )}
@@ -791,38 +901,6 @@ export default function InstellingenPage() {
                     <option value="uk">Українська</option>
                   </select>
                 </Field>
-                <Field label="Gamification">
-                  <div className="flex items-center gap-3">
-                    <input
-                      type="checkbox"
-                      id="gamification-toggle"
-                      checked={gamificationEnabled}
-                      onChange={(e) => setGamificationEnabled(e.target.checked)}
-                      className="w-5 h-5 rounded border-zinc-700 bg-zinc-800 text-amber-500 focus:ring-amber-500 focus:ring-offset-zinc-900"
-                    />
-                    <label htmlFor="gamification-toggle" className="text-sm text-zinc-400">
-                      {t('settings_gamification_toggle')}
-                    </label>
-                  </div>
-                  <p className="text-xs text-zinc-600 mt-1">
-                    {t('settings_gamification_desc')}
-                  </p>
-                  <div className="flex items-center gap-3 mt-3">
-                    <input
-                      type="checkbox"
-                      id="leaderboard-toggle"
-                      checked={showOnLeaderboard}
-                      onChange={(e) => setShowOnLeaderboard(e.target.checked)}
-                      className="w-5 h-5 rounded border-zinc-700 bg-zinc-800 text-amber-500 focus:ring-amber-500 focus:ring-offset-zinc-900"
-                    />
-                    <label htmlFor="leaderboard-toggle" className="text-sm text-zinc-400">
-                      {t('settings_leaderboard_toggle', 'Show me on leaderboards')}
-                    </label>
-                  </div>
-                  <p className="text-xs text-zinc-600 mt-1">
-                    {t('settings_leaderboard_desc', 'Let other students see your name and streaks on leaderboards. Requires gamification to be on.')}
-                  </p>
-                </Field>
               </div>
             </Panel>
           )}
@@ -857,6 +935,47 @@ export default function InstellingenPage() {
           {activeSection === 'statistics' && (
             <Panel title={t('settings_study_activity')}>
               <ActivityGraph />
+            </Panel>
+          )}
+
+          {activeSection === 'gamification' && (
+            <Panel title={t('settings_gamification', 'Gamification')}>
+              <div className="space-y-4">
+                <p className="text-sm text-muted-foreground">
+                  {t('settings_gamification_section_desc', 'Gamification starts automatically when you play a game. You can also control it manually here.')}
+                </p>
+                <Field label={t('settings_gamification_toggle')}>
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      id="gamification-toggle"
+                      checked={gamificationEnabled}
+                      onChange={(e) => setGamificationEnabled(e.target.checked)}
+                      className="w-5 h-5 rounded border-zinc-700 bg-zinc-800 text-amber-500 focus:ring-amber-500 focus:ring-offset-zinc-900"
+                    />
+                    <label htmlFor="gamification-toggle" className="text-sm text-zinc-400">
+                      {t('settings_gamification_enabled_label', 'Enable gamification')}
+                    </label>
+                  </div>
+                  <p className="text-xs text-zinc-600 mt-1">
+                    {t('settings_gamification_desc')}
+                  </p>
+                </Field>
+                <Field label={t('settings_leaderboard_toggle', 'Show me on leaderboards')}>
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      id="leaderboard-toggle"
+                      checked={showOnLeaderboard}
+                      onChange={(e) => setShowOnLeaderboard(e.target.checked)}
+                      className="w-5 h-5 rounded border-zinc-700 bg-zinc-800 text-amber-500 focus:ring-amber-500 focus:ring-offset-zinc-900"
+                    />
+                  </div>
+                  <p className="text-xs text-zinc-600 mt-1">
+                    {t('settings_leaderboard_desc', 'Let other students see your name and streaks on leaderboards. Requires gamification to be on.')}
+                  </p>
+                </Field>
+              </div>
             </Panel>
           )}
 
