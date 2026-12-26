@@ -36,6 +36,7 @@ import { TestMode } from './modes/TestMode';
 import { STUDY_GAMES } from '@/lib/learning-platform/game-registry';
 import { filterPlayableTerms } from '@/lib/learning-platform/term-filters';
 import { RegisteredGameView } from './GameShell';
+import { beginGameSession, getGamificationState, type GamificationState } from '@/lib/gamification';
 import type { LearningMode } from '@/types/learning-platform';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -1433,10 +1434,36 @@ interface StudySetDetailPageProps {
 
 const VALID_TABS: StudyTab[] = ['flashcards', 'learning', 'writing', 'multiple-choice', 'test', 'games'];
 
+function GamificationHud() {
+  const [state, setState] = useState<GamificationState | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    getGamificationState().then((s) => {
+      if (!cancelled) setState(s);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  if (!state || !state.gamificationEnabled) return null;
+  return (
+    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card/70 px-3 py-2 text-xs">
+      <span className="font-medium" title="Hearts">{state.hearts} {String.fromCodePoint(0x2764)}</span>
+      <span className="font-medium" title="Energy">{state.energy} {String.fromCodePoint(0x26A1)}</span>
+      <span className="font-medium" title="Study coins">{state.studyCoins} {String.fromCodePoint(0x1FA99)}</span>
+      <span className="text-muted-foreground">Lv {state.level} · {state.xp} XP</span>
+      {state.streakDays > 0 && (
+        <span className="text-muted-foreground">{state.streakDays}d streak</span>
+      )}
+    </div>
+  );
+}
+
 function GamesPicker({ onSelect }: { onSelect: (gameId: LearningMode) => void }) {
   const { t } = useTranslation();
   return (
     <div className="space-y-4">
+      <GamificationHud />
       <h3 className="text-lg font-medium">{t('lp_games_pick', 'Choose a game')}</h3>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {STUDY_GAMES.map((game) => {
@@ -1504,7 +1531,10 @@ function StudySetDetailPage({ set, onBack, onDelete, onDuplicate, initialMode, i
     setStoreReady(false);
     setTimeout(() => {
       refreshPlayableTerms();
-      if (initialGame) prepareAllTermsForGames();
+      if (initialGame) {
+        prepareAllTermsForGames();
+        void beginGameSession();
+      }
       setStoreReady(true);
     }, 80);
     return () => setActiveMode(null);
@@ -1556,6 +1586,9 @@ function StudySetDetailPage({ set, onBack, onDelete, onDuplicate, initialMode, i
     prepareAllTermsForGames();
     setActiveMode(gameId);
     setActiveGame(gameId);
+    // Gamification starts the moment a game begins: enables the toggle
+    // and spends 20 energy (tracked, not blocked during free launch).
+    void beginGameSession();
   };
 
   const quitGame = () => {

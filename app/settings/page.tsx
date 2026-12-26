@@ -24,6 +24,7 @@ import { useNavbarPreferences } from '@/hooks/useNavbarPreferences';
 import { useUser } from '@/hooks/useAuth';
 import { useActivityTracking } from '@/hooks/useActivityTracking';
 import { getUserMode, type UserMode } from '@/lib/user-mode';
+import { invalidateGamificationCache } from '@/lib/gamification';
 import { SubjectSelection } from '@/components/onboarding/SubjectSelection';
 import { getSubjectsForCountryAndLevel, type Subject } from '@/lib/curriculum-mapping';
 import {
@@ -387,6 +388,7 @@ export default function InstellingenPage() {
       if (error) throw error;
 
       window.dispatchEvent(new Event('aether:profile-updated'));
+      invalidateGamificationCache();
       setSaveMessage({ type: 'success', text: t('settings_saved_success') });
 
       // Update local state

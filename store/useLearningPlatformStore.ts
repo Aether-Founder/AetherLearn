@@ -16,6 +16,7 @@ import {
 import { filterPlayableTerms, prioritizeTermsForExam } from '@/lib/learning-platform/term-filters';
 import { defaultSrsProgress } from '@/lib/learning-platform/srs';
 import { createClient } from '@supabase/supabase-js';
+import { onStudyAnswer } from '@/lib/gamification';
 import type {
   LearningMode,
   StudySession,
@@ -169,6 +170,7 @@ export const useLearningPlatformStore = create<LearningPlatformState>((set, get)
   },
 
   recordAnswer: (termId, result) => {
+    onStudyAnswer(result.isCorrect);
     const { progressMap, studySet, currentSession, settings } = get();
     if (!studySet) return;
 

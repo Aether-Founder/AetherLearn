@@ -11713,6 +11713,47 @@ EXCEPTION WHEN OTHERS THEN
 END
 $guard$;
 
+-- ================================================================
+-- SOURCE: supabase/migrations/051_gamification.sql
+-- ================================================================
+DO $guard$
+DECLARE
+  v_step INT := 745;
+  v_snip TEXT := '-- Gamification v1 economy columns on public.users -- See docs/UNIVERSAL_APP_PLAN.md (Phase 4) -- Idempotent: safe to run multiple times. ALTER TABLE public.use';
+BEGIN
+  EXECUTE $AETHER$-- Gamification v1 economy columns on public.users
+-- See docs/UNIVERSAL_APP_PLAN.md (Phase 4)
+-- Idempotent: safe to run multiple times.
+
+ALTER TABLE public.users
+  ADD COLUMN IF NOT EXISTS hearts integer NOT NULL DEFAULT 5,
+  ADD COLUMN IF NOT EXISTS energy integer NOT NULL DEFAULT 100,
+  ADD COLUMN IF NOT EXISTS last_energy_updated_at timestamptz,
+  ADD COLUMN IF NOT EXISTS study_coins integer NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS xp integer NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS streak_days integer NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS last_study_date date$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 746;
+  v_snip TEXT := '-- Backfill timestamps so lazy energy regen has a baseline UPDATE public.users SET last_energy_updated_at = now() WHERE last_energy_updated_at IS NULL';
+BEGIN
+  EXECUTE $AETHER$-- Backfill timestamps so lazy energy regen has a baseline
+UPDATE public.users
+SET last_energy_updated_at = now()
+WHERE last_energy_updated_at IS NULL$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
 
 
 -- ============================================================================

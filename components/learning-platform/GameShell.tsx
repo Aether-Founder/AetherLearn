@@ -1,9 +1,10 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLearningPlatformStore } from '@/store/useLearningPlatformStore';
 import { getGameById } from '@/lib/learning-platform/game-registry';
 import { getHighScore, saveHighScore, type GameScoreId } from '@/lib/learning-platform/game-scores';
+import { endGameSession } from '@/lib/gamification';
 import type { LearningMode } from '@/types/learning-platform';
 import { useTranslation } from '@/lib/useTranslation';
 import { Confetti } from './ui/Confetti';
@@ -30,13 +31,35 @@ export function GameShell({
   const lowerIsBetter = game?.lowerScoreIsBetter ?? false;
 
   const [score, setScore] = useState(0);
+  const scoreRef = useRef(0);
+  const rewardedRef = useRef(false);
+
+  // Award study coins + XP once when the game session ends (any quit path
+  // unmounts GameShell). Score is tracked in a ref so the cleanup sees the
+  // latest reported value.
+  useEffect(() => {
+    return () => {
+      if (!rewardedRef.current) {
+        rewardedRef.current = true;
+        void endGameSession(scoreRef.current);
+      }
+    };
+  }, []);
+
+  const trackScore = useCallback((value: React.SetStateAction<number>) => {
+    setScore((prev) => {
+      const next = typeof value === 'function' ? (value as (p: number) => number)(prev) : value;
+      scoreRef.current = next;
+      return next;
+    });
+  }, []);
   const [showHighScoreLabel, setShowHighScoreLabel] = useState(false);
   const [confetti, setConfetti] = useState(false);
   const [isHighScore, setIsHighScore] = useState(false);
 
   const reportScore = useCallback(
     (value: number) => {
-      setScore(value);
+      trackScore(value);
       const isNew = saveHighScore(studySetId, scoreId, value, lowerIsBetter);
       if (isNew) {
         setIsHighScore(true);
@@ -45,7 +68,7 @@ export function GameShell({
         setTimeout(() => setShowHighScoreLabel(false), 4000);
       }
     },
-    [studySetId, scoreId, lowerIsBetter]
+    [studySetId, scoreId, lowerIsBetter, trackScore]
   );
 
   const best = getHighScore(studySetId, scoreId, lowerIsBetter);
@@ -74,7 +97,7 @@ export function GameShell({
           )}
         </div>
       </div>
-      {children({ reportScore, score, setScore, isHighScore, showHighScoreLabel })}
+      {children({ reportScore, score, setScore: trackScore, isHighScore, showHighScoreLabel })}
     </div>
   );
 }
