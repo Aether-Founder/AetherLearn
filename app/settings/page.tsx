@@ -44,7 +44,9 @@ import {
   Layers,
   BookOpen,
   Gamepad2,
+  Crown,
 } from 'lucide-react';
+import { PLANS } from '@/lib/plans';
 
 const supabase = browserClient as any;
 
@@ -56,6 +58,7 @@ type SettingsSection =
   | 'navigation'
   | 'statistics'
   | 'gamification'
+  | 'plans'
   | 'account'
   | 'accessibility'
   | 'language';
@@ -628,6 +631,17 @@ export default function InstellingenPage() {
               {t('settings_gamification', 'Gamification')}
             </button>
             <button
+              onClick={() => setActiveSection('plans')}
+              className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg transition-colors ${
+                activeSection === 'plans'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+              }`}
+            >
+              <Crown className="h-4 w-4" />
+              {t('settings_plans', 'Plans')}
+            </button>
+            <button
               onClick={() => setActiveSection('account')}
               className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg transition-colors ${
                 activeSection === 'account'
@@ -977,6 +991,53 @@ export default function InstellingenPage() {
                     {t('settings_leaderboard_desc', 'Let other students see your name and streaks on leaderboards. Requires gamification to be on.')}
                   </p>
                 </Field>
+              </div>
+            </Panel>
+          )}
+
+          {activeSection === 'plans' && (
+            <Panel title={t('settings_plans', 'Plans')}>
+              <div className="space-y-4">
+                <p className="text-sm text-muted-foreground">
+                  {t(
+                    'settings_plans_desc',
+                    'During the Temporarily Free Launch every feature is unlocked. These limits show what each plan will include.'
+                  )}
+                </p>
+                <div className="grid gap-4 md:grid-cols-3">
+                  {PLANS.map((plan) => (
+                    <div
+                      key={plan.id}
+                      className={`rounded-lg border p-4 ${
+                        plan.id === 'plus'
+                          ? 'border-primary ring-1 ring-primary/30'
+                          : 'border-border'
+                      }`}
+                    >
+                      <div className="flex items-baseline justify-between">
+                        <h3 className="font-semibold">{plan.name}</h3>
+                        <span className="text-sm text-muted-foreground">
+                          {plan.priceMonthly === 0
+                            ? t('settings_plan_free', 'Free')
+                            : `€${plan.priceMonthly.toFixed(2)}/${t('settings_plan_month', 'mo')}`}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {plan.priceMonthly > 0 &&
+                          `€${plan.priceYearly.toFixed(2)}/${t('settings_plan_year', 'yr')} · `}
+                        {t('settings_plan_current', 'Current plan')}
+                      </p>
+                      <ul className="mt-3 space-y-1.5">
+                        {plan.highlights.map((h) => (
+                          <li key={h} className="flex items-start gap-2 text-xs">
+                            <Check className="mt-0.5 h-3 w-3 shrink-0 text-primary" />
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
               </div>
             </Panel>
           )}

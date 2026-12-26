@@ -4,6 +4,7 @@ import './globals.css';
 import { ClientProviders } from '@/components/ClientProviders';
 import { OfflineIndicator } from '@/components/OfflineIndicator';
 import { GuestBanner } from '@/components/GuestBanner';
+import { LaunchBanner } from '@/components/LaunchBanner';
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -148,6 +149,7 @@ export default function RootLayout({
         </Script>
         <ClientProviders>
           <OfflineIndicator />
+          <LaunchBanner />
           {children}
           <GuestBanner />
         </ClientProviders>
