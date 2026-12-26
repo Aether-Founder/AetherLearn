@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Flame, Calendar, Award } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
+import { authFetch } from '@/lib/auth-token';
 
 interface HomeworkStreak {
   currentStreak: number;
@@ -39,12 +40,7 @@ export function HomeworkStreaks({ userId }: HomeworkStreaksProps) {
   const fetchStreak = async () => {
     setLoading(true);
     try {
-      const token = localStorage.getItem('token');
-      const response = await fetch('/api/homework/streaks', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const response = await authFetch('/api/homework/streaks');
 
       if (response.ok) {
         const data = await response.json();

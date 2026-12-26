@@ -3563,5 +3563,6 @@
   "settings_gamification_section_desc": "Gamification start automatisch zodra je een game speelt. Je kunt het hier ook handmatig bedienen.",
   "settings_gamification_enabled_label": "Gamification inschakelen",
   "launch_banner_text": "Tijdelijk gratis",
-  "dismiss": "Sluiten"
+  "dismiss": "Sluiten",
+  "artisan_beta_badge": "Beta: uploads worden handmatig verwerkt"
 }

@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
 import { getAchievementName, getAchievementDescription } from '@/lib/achievement-i18n';
+import { authFetch } from '@/lib/auth-token';
 
 interface Achievement {
   id: string;
@@ -56,12 +57,7 @@ export function AchievementShowcase({ userId }: AchievementShowcaseProps) {
   const fetchAchievements = async () => {
     setLoading(true);
     try {
-      const token = localStorage.getItem('token');
-      const response = await fetch('/api/achievements', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const response = await authFetch('/api/achievements');
 
       if (response.ok) {
         const data = await response.json();

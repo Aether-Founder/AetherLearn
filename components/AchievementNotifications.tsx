@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Award, X, Sparkles } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
 import { getAchievementName, getAchievementDescription } from '@/lib/achievement-i18n';
+import { authFetch } from '@/lib/auth-token';
 
 interface Achievement {
   id: string;
@@ -86,12 +87,7 @@ export function AchievementNotifications({ userId }: AchievementNotificationsPro
     // Check for new achievements periodically
     const checkAchievements = async () => {
       try {
-        const token = localStorage.getItem('token');
-        const response = await fetch('/api/achievements/new', {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
+        const response = await authFetch('/api/achievements/new');
 
         if (response.ok) {
           const data = await response.json();

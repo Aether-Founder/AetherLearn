@@ -7,6 +7,7 @@ import { Progress } from '@/components/ui/progress';
 import { Trophy, Lock, Flame, BookOpen, Users, Target } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
 import { getAchievementName, getAchievementDescription, getAchievementCategory } from '@/lib/achievement-i18n';
+import { authFetch } from '@/lib/auth-token';
 
 interface Achievement {
   id: string;
@@ -45,12 +46,7 @@ export function Achievements({ userId }: AchievementsProps) {
 
   const loadAchievements = async () => {
     try {
-      const token = localStorage.getItem('token');
-      const response = await fetch('/api/achievements', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const response = await authFetch('/api/achievements');
       const data = await response.json();
       setAchievements(data.achievements || []);
       setDefinitions(data.definitions || []);

@@ -1,6 +1,11 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import {
+  getGamificationState,
+  setGamificationEnabled,
+  type GamificationState as EconomyState,
+} from '@/lib/gamification';
 
 export interface GamificationState {
   enabled: boolean;
@@ -10,6 +15,20 @@ export interface GamificationState {
   lastStudyDate: string | null;
 }
 
+function toLegacyState(s: EconomyState | null): GamificationState {
+  return {
+    enabled: s?.gamificationEnabled ?? false,
+    totalXP: s?.xp ?? 0,
+    currentStreak: s?.streakDays ?? 0,
+    longestStreak: s?.streakDays ?? 0,
+    lastStudyDate: null,
+  };
+}
+
+/**
+ * Real gamification state backed by the users economy columns
+ * (migration 051) via lib/gamification.ts. Replaces the Phase-0 stub.
+ */
 export function useGamification() {
   const [state, setState] = useState<GamificationState>({
     enabled: false,
@@ -20,25 +39,37 @@ export function useGamification() {
   });
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadGamificationState();
+  const loadGamificationState = useCallback(async () => {
+    try {
+      const economy = await getGamificationState();
+      setState(toLegacyState(economy));
+    } catch {
+      // guests / offline: keep defaults
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  const loadGamificationState = async () => {
-    // Gamification is a Tier 3 feature, disabled for Phase 0
-    setLoading(false);
-  };
+  useEffect(() => {
+    loadGamificationState();
+  }, [loadGamificationState]);
 
-  const addXP = async (_amount: number) => {
-    // Gamification is a Tier 3 feature, disabled for Phase 0
+  const addXP = async (amount: number) => {
+    // XP is awarded server-side through lib/gamification awardXp paths;
+    // this hook only reflects state. Trigger a refetch after mutations
+    // elsewhere by calling refetch().
+    void amount;
+    await loadGamificationState();
   };
 
   const updateStreak = async () => {
-    // Gamification is a Tier 3 feature, disabled for Phase 0
+    // Streak rollover happens lazily inside getGamificationState().
+    await loadGamificationState();
   };
 
   const toggleGamification = async () => {
-    // Gamification is a Tier 3 feature, disabled for Phase 0
+    await setGamificationEnabled(!state.enabled);
+    await loadGamificationState();
   };
 
   return {

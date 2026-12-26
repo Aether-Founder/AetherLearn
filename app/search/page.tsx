@@ -57,7 +57,7 @@ export default function ZoekenPage() {
     // RLS enforces the same visibility rules server-side.
     const { data: studySets } = await supabase
       .from('study_sets')
-      .select('*')
+      .select('*').limit(50)
       .or(`user_id.eq.${user.id},is_public.eq.true`)
       .or(`title.ilike.%${lowerQuery}%,description.ilike.%${lowerQuery}%`);
 
@@ -77,7 +77,7 @@ export default function ZoekenPage() {
     // Search notes/workspace items
     const { data: workspaceItems } = await supabase
       .from('workspace_items')
-      .select('*')
+      .select('*').limit(50)
       .eq('user_id', user.id)
       .or(`name.ilike.%${lowerQuery}%`);
 
@@ -97,7 +97,7 @@ export default function ZoekenPage() {
     // Search tasks
     const { data: tasks } = await supabase
       .from('tasks')
-      .select('*')
+      .select('*').limit(50)
       .eq('user_id', user.id)
       .or(`title.ilike.%${lowerQuery}%,description.ilike.%${lowerQuery}%`);
 
@@ -117,7 +117,7 @@ export default function ZoekenPage() {
     // Search calendar events
     const { data: calendarEvents } = await supabase
       .from('calendar_events')
-      .select('*')
+      .select('*').limit(50)
       .eq('user_id', user.id)
       .or(`title.ilike.%${lowerQuery}%,description.ilike.%${lowerQuery}%`);
 

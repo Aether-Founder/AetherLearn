@@ -112,8 +112,12 @@ interface ViewerState {
 
 const PDFJS_SRC = '/vendor/pdfjs/pdf.min.js';
 const PDFJS_WORKER_SRC = '/vendor/pdfjs/pdf.worker.min.js';
-const MANIFEST_URL = '/binas/manifest.json';
-const SINGLE_FILE_URL = '/binas.pdf';
+// Optional CDN/Supabase-Storage base for the 413MB chunk set. When set,
+// manifest + chunks resolve there first; local /binas stays the fallback.
+const BINAS_BASE = (process.env.NEXT_PUBLIC_BINAS_BASE_URL ?? '').replace(/\/$/, '');
+const binasUrl = (path: string) => (BINAS_BASE ? `${BINAS_BASE}/${path}` : path);
+const MANIFEST_URL = binasUrl('manifest.json');
+const SINGLE_FILE_URL = binasUrl('binas.pdf');
 
 function createViewerState(): ViewerState {
   return {
@@ -618,7 +622,7 @@ export default function BinasViewer() {
             };
             chunks = manifest.chunks.map((chunk) => ({
               file: chunk.file,
-              url: `/binas/${chunk.file}`,
+              url: binasUrl(`binas/${chunk.file}`),
               startPage: chunk.startPage,
               endPage: chunk.endPage,
             }));

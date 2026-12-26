@@ -53,7 +53,7 @@ export default function GroepenPage() {
 
     const { data, error } = await supabase
       .from('groups')
-      .select('*')
+      .select('*').limit(50)
       .or(`created_by.eq.${user.id},is_public.eq.true`)
       .order('created_at', { ascending: false });
 

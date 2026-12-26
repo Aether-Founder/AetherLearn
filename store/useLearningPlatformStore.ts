@@ -18,9 +18,8 @@ import { defaultSrsProgress } from '@/lib/learning-platform/srs';
 import { onStudyAnswer } from '@/lib/gamification';
 import { supabase as browserSupabase } from '@/lib/supabase/client';
 
-// study_set_progress exists in Supabase (migration 039/052) but is missing
-// from the generated Database types — cast for those queries.
-const progressTable = () => (browserSupabase as any).from('study_set_progress');
+// study_set_progress is now in the generated Database types (migration 039/052).
+const progressTable = () => browserSupabase.from('study_set_progress');
 import type {
   LearningMode,
   StudySession,
@@ -416,7 +415,7 @@ export const useLearningPlatformStore = create<LearningPlatformState>((set, get)
           {
             study_set_id: studySet.id,
             user_id: user.id,
-            progress: serializable,
+            progress: serializable as never,
             updated_at: new Date().toISOString(),
           },
           { onConflict: 'study_set_id,user_id' }

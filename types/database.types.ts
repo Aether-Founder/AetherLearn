@@ -23,6 +23,15 @@ export interface Database {
           grade_confirmed_year: string | null;
           avatar_url: string | null;
           preferences: Json;
+          hearts: number;
+          energy: number;
+          last_energy_updated_at: string | null;
+          study_coins: number;
+          xp: number;
+          streak_days: number;
+          last_study_date: string | null;
+          longest_streak_days: number;
+          gamification_enabled: boolean;
           created_at: string;
           updated_at: string;
         };
@@ -35,6 +44,15 @@ export interface Database {
           grade_confirmed_year?: string | null;
           avatar_url?: string | null;
           preferences?: Json;
+          hearts?: number;
+          energy?: number;
+          last_energy_updated_at?: string | null;
+          study_coins?: number;
+          xp?: number;
+          streak_days?: number;
+          last_study_date?: string | null;
+          longest_streak_days?: number;
+          gamification_enabled?: boolean;
           created_at?: string;
           updated_at?: string;
         };
@@ -47,6 +65,15 @@ export interface Database {
           grade_confirmed_year?: string | null;
           avatar_url?: string | null;
           preferences?: Json;
+          hearts?: number;
+          energy?: number;
+          last_energy_updated_at?: string | null;
+          study_coins?: number;
+          xp?: number;
+          streak_days?: number;
+          last_study_date?: string | null;
+          longest_streak_days?: number;
+          gamification_enabled?: boolean;
           created_at?: string;
           updated_at?: string;
         };
@@ -651,6 +678,33 @@ export interface Database {
           total_sessions: number | null;
           total_study_minutes: number | null;
           average_accuracy: number | null;
+        };
+        Relationships: [];
+      };
+      study_set_progress: {
+        Row: {
+          id: string;
+          study_set_id: string;
+          user_id: string;
+          progress: Json;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          study_set_id: string;
+          user_id: string;
+          progress?: Json;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          study_set_id?: string;
+          user_id?: string;
+          progress?: Json;
+          created_at?: string;
+          updated_at?: string;
         };
         Relationships: [];
       };

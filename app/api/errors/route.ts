@@ -1,8 +1,11 @@
-import { NextRequest } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { rateLimitOrNull } from '@/lib/rate-limit';
 import { createClient } from '@supabase/supabase-js';
 import { apiError, apiSuccess } from '@/lib/api-response';
 
 export async function POST(request: NextRequest) {
+  const limited = await rateLimitOrNull(request, 'general');
+  if (limited) return limited;
   try {
     const body = await request.json();
     const message = typeof body.message === 'string' ? body.message.slice(0, 2000) : 'Unknown client error';

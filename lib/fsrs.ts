@@ -1,11 +1,17 @@
 /**
- * FSRS (Free Spaced Repetition Scheduler) Implementation
- * Based on the open-source FSRS algorithm for optimal spaced repetition
+ * FSRS (Free Spaced Repetition Scheduler).
  *
- * Reference: https://github.com/open-spaced-repetition/fsrs
+ * The scheduling engine is the canonical ts-fsrs implementation shared with
+ * the learning platform via `lib/learning-platform/fsrs-adapter.ts` — this
+ * file only adapts the legacy `CardState` shape used by
+ * `app/study/[deck_id]/[mode]/page.tsx`. Do NOT reintroduce a hand-rolled
+ * algorithm here; change scheduling in fsrs-adapter.ts instead.
  */
 
-export type ReviewGrade = 'again' | 'hard' | 'good' | 'easy';
+import { fsrs, Rating, State, type Card, type FSRSParameters, type Grade } from 'ts-fsrs';
+import type { ReviewGrade } from '@/types/learning-platform';
+
+export type { ReviewGrade };
 
 export interface CardState {
   stability: number; // How stable the memory is (in days)
@@ -29,6 +35,56 @@ const DEFAULT_PARAMS: FSRSParams = {
   enable_fuzz: true,
 };
 
+const GRADE_TO_RATING: Record<ReviewGrade, Grade> = {
+  again: Rating.Again,
+  hard: Rating.Hard,
+  good: Rating.Good,
+  easy: Rating.Easy,
+};
+
+function makeScheduler(params: FSRSParams) {
+  return fsrs({
+    request_retention: params.request_retention,
+    maximum_interval: params.maximum_interval,
+    enable_fuzz: params.enable_fuzz,
+    enable_short_term: true,
+  } satisfies Partial<FSRSParameters>);
+}
+
+function toFsrsCard(state: CardState, now: Date): Card {
+  const isNew = state.stability === 0 && state.interval === 0 && !state.last_review;
+  return {
+    due: state.due ?? now,
+    stability: state.stability || 0,
+    difficulty: state.difficulty || 5,
+    elapsed_days: state.last_review
+      ? Math.max(0, (now.getTime() - state.last_review.getTime()) / 86400000)
+      : 0,
+    scheduled_days: state.interval || 0,
+    learning_steps: 0,
+    reps: state.lapses >= 0 ? Math.max(0, state.interval > 0 ? 1 : 0) : 0,
+    lapses: state.lapses || 0,
+    state: isNew ? State.New : state.interval < 1 ? State.Learning : State.Review,
+    last_review: state.last_review,
+  };
+}
+
+function fromFsrsCard(card: Card, prev: CardState): CardState {
+  const intervalDays = Math.max(
+    0,
+    Math.round((card.due.getTime() - Date.now()) / 86400000)
+  );
+  return {
+    stability: card.stability,
+    difficulty: card.difficulty,
+    retrievability: card.stability > 0 ? Math.exp(-intervalDays / card.stability) : 0,
+    due: card.due,
+    interval: intervalDays,
+    lapses: card.lapses,
+    last_review: card.last_review ?? new Date(),
+  };
+}
+
 /**
  * Initialize a new card state
  */
@@ -44,8 +100,7 @@ export function initializeCard(): CardState {
 }
 
 /**
- * Calculate next interval based on FSRS algorithm
- * Simplified implementation of FSRS-4/5/6
+ * Calculate next interval via the canonical ts-fsrs scheduler.
  */
 export function calculateNextInterval(
   state: CardState,
@@ -53,139 +108,10 @@ export function calculateNextInterval(
   params: FSRSParams = DEFAULT_PARAMS
 ): CardState {
   const now = new Date();
-  const daysSinceLastReview = state.last_review
-    ? (now.getTime() - state.last_review.getTime()) / (1000 * 60 * 60 * 24)
-    : 0;
-
-  let newStability = state.stability;
-  let newDifficulty = state.difficulty;
-  let newInterval = state.interval;
-  let newLapses = state.lapses;
-
-  // Adjust difficulty based on grade
-  const difficultyAdjustment = {
-    again: 1.5,
-    hard: 0.5,
-    good: 0,
-    easy: -0.5,
-  };
-
-  newDifficulty = Math.max(1, Math.min(10, state.difficulty + difficultyAdjustment[grade]));
-
-  // Adjust stability based on grade and current state
-  if (grade === 'again') {
-    // Failed - reset stability and increase lapses
-    newStability = 0;
-    newInterval = 0;
-    newLapses += 1;
-  } else {
-    // Passed - calculate new stability
-    if (state.stability === 0) {
-      // First successful review
-      newStability = getInitialStability(grade);
-    } else {
-      // Subsequent reviews
-      newStability = calculateStability(state.stability, daysSinceLastReview, grade);
-    }
-
-    // Calculate new interval
-    newInterval = calculateInterval(newStability, newDifficulty, params);
-  }
-
-  // Apply fuzz if enabled
-  if (params.enable_fuzz && newInterval > 1) {
-    newInterval = applyFuzz(newInterval);
-  }
-
-  // Cap at maximum interval
-  newInterval = Math.min(newInterval, params.maximum_interval);
-
-  // Calculate retrievability
-  const newRetrievability = calculateRetrievability(newStability, newInterval);
-
-  // Calculate due date
-  const due = new Date();
-  due.setDate(due.getDate() + Math.round(newInterval));
-
-  return {
-    stability: newStability,
-    difficulty: newDifficulty,
-    retrievability: newRetrievability,
-    due,
-    interval: newInterval,
-    lapses: newLapses,
-    last_review: now,
-  };
-}
-
-/**
- * Get initial stability for first successful review
- */
-function getInitialStability(grade: ReviewGrade): number {
-  const baseStability = {
-    again: 0,
-    hard: 0.5,
-    good: 1,
-    easy: 2,
-  };
-  return baseStability[grade];
-}
-
-/**
- * Calculate stability based on previous stability and time
- */
-function calculateStability(
-  previousStability: number,
-  daysSinceLastReview: number,
-  grade: ReviewGrade
-): number {
-  // Simplified FSRS stability calculation
-  const retrievalSuccessRate = Math.exp(-daysSinceLastReview / previousStability);
-
-  const stabilityGrowth = {
-    again: 0,
-    hard: 1.2,
-    good: 2.0,
-    easy: 3.0,
-  };
-
-  if (retrievalSuccessRate < 0.5) {
-    // Poor recall - reduce stability
-    return previousStability * 0.8;
-  }
-
-  // Good recall - increase stability based on grade
-  return previousStability * stabilityGrowth[grade];
-}
-
-/**
- * Calculate interval based on stability and difficulty
- */
-function calculateInterval(stability: number, difficulty: number, params: FSRSParams): number {
-  // Higher difficulty = shorter intervals
-  const difficultyModifier = 1 - (difficulty - 5) * 0.1;
-
-  // Calculate interval to achieve desired retention
-  const interval = stability * difficultyModifier * Math.log(params.request_retention);
-
-  return Math.max(1, interval);
-}
-
-/**
- * Calculate retrievability (probability of recall)
- */
-function calculateRetrievability(stability: number, interval: number): number {
-  return Math.exp(-interval / stability);
-}
-
-/**
- * Apply randomness to interval (fuzz)
- */
-function applyFuzz(interval: number): number {
-  const fuzzFactor = 0.15; // 15% variance
-  const variance = interval * fuzzFactor;
-  const randomVariance = (Math.random() - 0.5) * 2 * variance;
-  return Math.max(1, interval + randomVariance);
+  const scheduler = makeScheduler(params);
+  const card = toFsrsCard(state, now);
+  const scheduled = scheduler.next(card, now, GRADE_TO_RATING[grade]);
+  return fromFsrsCard(scheduled.card, state);
 }
 
 /**

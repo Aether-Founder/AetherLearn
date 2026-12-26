@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { rateLimitOrNull } from '@/lib/rate-limit';
 import { ADMIN_SESSION_COOKIE, getAdminSessionValue } from '@/lib/admin-auth';
 
 export async function POST(request: NextRequest) {
+  const limited = await rateLimitOrNull(request, 'auth');
+  if (limited) return limited;
   try {
     const { email, password } = await request.json();
 

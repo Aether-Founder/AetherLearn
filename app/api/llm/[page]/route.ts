@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { rateLimitOrNull } from '@/lib/rate-limit';
 import { promises as fs } from 'fs';
 import { resolveContentJsonPath } from '@/lib/content-page';
 
@@ -33,6 +34,8 @@ function jsonToPlainText(data: any, indent = 0): string {
 }
 
 export async function GET(request: NextRequest, { params }: { params: { page: string } }) {
+  const limited = await rateLimitOrNull(request, 'ai');
+  if (limited) return limited;
   try {
     const { page } = params;
 

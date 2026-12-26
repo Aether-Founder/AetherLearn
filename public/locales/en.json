@@ -3562,5 +3562,6 @@
   "settings_gamification_section_desc": "Gamification starts automatically when you play a game. You can also control it manually here.",
   "settings_gamification_enabled_label": "Enable gamification",
   "launch_banner_text": "Free for now",
-  "dismiss": "Dismiss"
+  "dismiss": "Dismiss",
+  "artisan_beta_badge": "Beta: uploads are queued for manual processing"
 }

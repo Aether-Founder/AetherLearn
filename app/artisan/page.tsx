@@ -332,6 +332,13 @@ export default function ArtisanPage() {
         title={t('artisan_workshop_title')}
         description={t('artisan_workshop_desc')}
       />
+      {/* Beta status: uploads queue for manual processing — no live AI provider yet */}
+      <div className="mx-auto max-w-3xl px-6 pt-4">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-600 dark:text-amber-400">
+          <AlertCircle className="h-3.5 w-3.5" />
+          {t('artisan_beta_badge')}
+        </span>
+      </div>
       <div className="min-h-screen bg-background px-6 py-12">
         {/* Dropzone */}
         <div

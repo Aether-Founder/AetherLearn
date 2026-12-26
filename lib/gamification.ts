@@ -47,6 +47,7 @@ interface UserRow {
   study_coins: number | null;
   xp: number | null;
   streak_days: number | null;
+  longest_streak_days: number | null;
   last_study_date: string | null;
   gamification_enabled: boolean | null;
 }
@@ -74,10 +75,10 @@ export async function getGamificationState(): Promise<GamificationState | null> 
   const userId = await getUserId();
   if (!userId) return null;
 
-  const { data, error } = await (supabase as any)
+  const { data, error } = await supabase
     .from('users')
     .select(
-      'hearts, energy, last_energy_updated_at, study_coins, xp, streak_days, last_study_date, gamification_enabled'
+      'hearts, energy, last_energy_updated_at, study_coins, xp, streak_days, longest_streak_days, last_study_date, gamification_enabled'
     )
     .eq('id', userId)
     .single();
@@ -118,10 +119,12 @@ export async function getGamificationState(): Promise<GamificationState | null> 
     patch.hearts = hearts;
     patch.streak_days = streakDays;
     patch.last_study_date = today;
+    const longest = Math.max(row.longest_streak_days ?? 0, streakDays);
+    if (longest > (row.longest_streak_days ?? 0)) patch.longest_streak_days = longest;
   }
 
   if (Object.keys(patch).length > 0) {
-    await (supabase as any).from('users').update(patch).eq('id', userId);
+    await supabase.from('users').update(patch as never).eq('id', userId);
   }
 
   const xp = row.xp ?? 0;
@@ -139,7 +142,7 @@ export async function getGamificationState(): Promise<GamificationState | null> 
 async function updateUser(patch: Record<string, unknown>): Promise<void> {
   const userId = await getUserId();
   if (!userId) return;
-  await (supabase as any)
+  await supabase
     .from('users')
     .update({ ...patch, updated_at: new Date().toISOString() })
     .eq('id', userId);

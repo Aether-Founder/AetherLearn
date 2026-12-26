@@ -90,7 +90,7 @@ export default function DailyQuizPage() {
   }, [isTimerRunning, timeLeft]);
 
   const fetchQuestions = async () => {
-    const { data, error } = await supabase.from('daily_quiz_questions').select('*');
+    const { data, error } = await supabase.from('daily_quiz_questions').select('*').limit(50);
 
     if (error) {
       console.error('Failed to fetch questions:', error);
@@ -108,7 +108,7 @@ export default function DailyQuizPage() {
 
     const { data, error } = await supabase
       .from('daily_quiz_sessions')
-      .select('*')
+      .select('*').limit(50)
       .eq('user_id', user.id)
       .order('quiz_date', { ascending: false })
       .limit(5);

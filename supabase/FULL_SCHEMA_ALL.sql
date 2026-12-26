@@ -12110,6 +12110,174 @@ EXCEPTION WHEN OTHERS THEN
 END
 $guard$;
 
+-- ================================================================
+-- SOURCE: supabase/migrations/053_leaderboard_economy_columns.sql
+-- ================================================================
+DO $guard$
+DECLARE
+  v_step INT := 773;
+  v_snip TEXT := '-- Migration 053: Align leaderboard columns with the gamification v1 economy -- -- Migration 015 created users.total_xp / current_streak / longest_streak and --';
+BEGIN
+  EXECUTE $AETHER$-- Migration 053: Align leaderboard columns with the gamification v1 economy
+--
+-- Migration 015 created users.total_xp / current_streak / longest_streak and
+-- migration 048's public_leaderboard reads them. Migration 051 introduced the
+-- economy columns users.xp / streak_days which lib/gamification.ts actually
+-- writes — so the leaderboard showed zeros.
+--
+-- This migration:
+--   1. adds users.longest_streak_days (tracked by the economy code)
+--   2. recreates public_leaderboard reading the economy columns with the
+--      legacy 015 columns as fallback (GREATEST, so old data isn't lost)
+
+ALTER TABLE public.users
+  ADD COLUMN IF NOT EXISTS longest_streak_days INTEGER NOT NULL DEFAULT 0$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 774;
+  v_snip TEXT := 'DROP VIEW IF EXISTS public.public_leaderboard';
+BEGIN
+  EXECUTE $AETHER$DROP VIEW IF EXISTS public.public_leaderboard$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 775;
+  v_snip TEXT := 'CREATE VIEW public.public_leaderboard WITH (security_invoker = true) AS SELECT u.id, u.username, u.full_name, u.avatar_url, GREATEST(COALESCE(u.xp, 0), COALESCE';
+BEGIN
+  EXECUTE $AETHER$CREATE VIEW public.public_leaderboard
+WITH (security_invoker = true) AS
+SELECT
+  u.id,
+  u.username,
+  u.full_name,
+  u.avatar_url,
+  GREATEST(COALESCE(u.xp, 0), COALESCE(u.total_xp, 0)) AS total_xp,
+  GREATEST(COALESCE(u.streak_days, 0), COALESCE(u.current_streak, 0)) AS current_streak,
+  GREATEST(COALESCE(u.longest_streak_days, 0), COALESCE(u.longest_streak, 0)) AS longest_streak
+FROM public.users u
+WHERE u.show_on_leaderboard = TRUE
+  AND u.gamification_enabled = TRUE
+ORDER BY total_xp DESC, current_streak DESC$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 776;
+  v_snip TEXT := 'GRANT SELECT ON public.public_leaderboard TO authenticated, anon';
+BEGIN
+  EXECUTE $AETHER$GRANT SELECT ON public.public_leaderboard TO authenticated, anon$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+-- ================================================================
+-- SOURCE: supabase/migrations/054_usage_events.sql
+-- ================================================================
+DO $guard$
+DECLARE
+  v_step INT := 777;
+  v_snip TEXT := '-- Migration 054: usage_events for free-tier quota tracking -- -- Lightweight per-user feature usage log. During the free-launch period -- (NEXT_PUBLIC_LAUNCH_U';
+BEGIN
+  EXECUTE $AETHER$-- Migration 054: usage_events for free-tier quota tracking
+--
+-- Lightweight per-user feature usage log. During the free-launch period
+-- (NEXT_PUBLIC_LAUNCH_UNLIMITED=true) nothing reads it for enforcement;
+-- it exists so paid-tier limits can be switched on later without new schema.
+
+CREATE TABLE IF NOT EXISTS public.usage_events (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  feature TEXT NOT NULL,
+  meta JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+)$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 778;
+  v_snip TEXT := 'CREATE INDEX IF NOT EXISTS idx_usage_events_user_feature ON public.usage_events(user_id, feature, created_at)';
+BEGIN
+  EXECUTE $AETHER$CREATE INDEX IF NOT EXISTS idx_usage_events_user_feature
+  ON public.usage_events(user_id, feature, created_at)$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 779;
+  v_snip TEXT := 'ALTER TABLE public.usage_events ENABLE ROW LEVEL SECURITY';
+BEGIN
+  EXECUTE $AETHER$ALTER TABLE public.usage_events ENABLE ROW LEVEL SECURITY$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 780;
+  v_snip TEXT := '-- Users can read their own usage; writes go through the service role only -- (lib/usage.ts recordUsageEvent), so no INSERT policy for clients. DROP POLICY IF E';
+BEGIN
+  EXECUTE $AETHER$-- Users can read their own usage; writes go through the service role only
+-- (lib/usage.ts recordUsageEvent), so no INSERT policy for clients.
+DROP POLICY IF EXISTS "Users read own usage events" ON public.usage_events$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 781;
+  v_snip TEXT := 'DROP POLICY IF EXISTS "Users read own usage events" ON public.usage_events';
+BEGIN
+  EXECUTE $AETHER$DROP POLICY IF EXISTS "Users read own usage events" ON public.usage_events$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+DO $guard$
+DECLARE
+  v_step INT := 782;
+  v_snip TEXT := 'CREATE POLICY "Users read own usage events" ON public.usage_events FOR SELECT USING (auth.uid() = user_id)';
+BEGIN
+  EXECUTE $AETHER$CREATE POLICY "Users read own usage events"
+  ON public.usage_events FOR SELECT
+  USING (auth.uid() = user_id)$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
 
 
 -- ============================================================================

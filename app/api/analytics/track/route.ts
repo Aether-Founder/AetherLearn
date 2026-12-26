@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { rateLimitOrNull } from '@/lib/rate-limit';
 import { createClient } from '@supabase/supabase-js';
 
 /**
@@ -11,6 +12,8 @@ import { createClient } from '@supabase/supabase-js';
  * RLS policy created in migration 001.
  */
 export async function POST(request: NextRequest) {
+  const limited = await rateLimitOrNull(request, 'general');
+  if (limited) return limited;
   try {
     const event = await request.json();
 
