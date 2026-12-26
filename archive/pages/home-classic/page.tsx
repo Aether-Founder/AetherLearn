@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
 import { AppShell, Meter, SectionTitle } from "@/components/AppShell";
 import { useUserProfile, useUser } from "@/hooks/useAuth";
-import { updateUserProfile } from "@/lib/supabase/auth";
 import { supabase } from "@/lib/supabase/client";
 import { useActivityTracking } from "@/hooks/useActivityTracking";
 import { useTranslation } from "@/lib/useTranslation";
@@ -120,15 +119,6 @@ export default function Home() {
     }
   }, [contextMenu]);
 
-  // Function to get current school year (e.g., 2026-2027)
-  const getCurrentSchoolYear = () => {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth() + 1; // January is 0
-    return month >= 8 ? `${year}-${year + 1}` : `${year - 1}-${year}`;
-  };
-  const currentSchoolYear = getCurrentSchoolYear();
-
   // Greeting is rolled once per page load, after translations are ready,
   // so it never changes on re-renders.
   const [greeting, setGreeting] = useState<string | null>(null);
@@ -181,12 +171,6 @@ export default function Home() {
     const minutes = Math.floor((totalTime % 3600) / 60);
     setStudyTimeDisplay(`${hours}h ${minutes}m`);
   }, [totalTime]);
-
-  // Determine if onboarding is needed
-  const needsOnboarding =
-    !profile ||
-    !profile.grade_level ||
-    profile.grade_confirmed_year !== currentSchoolYear;
 
   const [dbSubjects, setDbSubjects] = useState<any[]>([]);
   const [dbSets, setDbSets] = useState<any[]>([]);
@@ -278,19 +262,6 @@ export default function Home() {
   const totalSets = dbSets.length;
   const totalDue = sortedSubjects.reduce((sum, s) => sum + (s.dueCount || 0), 0);
   const upcoming: any[] = []; // Will be loaded from calendar
-
-  const handleOnComplete = (grade: string, track: string | null) => {
-    return updateUserProfile({
-      grade_level: grade,
-      track: track,
-      grade_confirmed_year: currentSchoolYear,
-    }).then(() => {
-      // Show a success message or just close the modal (handled by the component)
-    }).catch((error) => {
-      console.error("Failed to save grade onboarding:", error);
-      throw error; // So that the modal knows it failed
-    });
-  };
 
   return (
     <AppShell search={query} onSearch={setQuery}>
