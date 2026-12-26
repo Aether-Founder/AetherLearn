@@ -11754,6 +11754,362 @@ EXCEPTION WHEN OTHERS THEN
 END
 $guard$;
 
+-- ================================================================
+-- SOURCE: supabase/migrations/052_study_set_visibility_progress.sql
+-- ================================================================
+DO $guard$
+DECLARE
+  v_step INT := 747;
+  v_snip TEXT := '-- Migration 052: Study-set visibility + per-user FSRS progress hardening -- -- study_sets / flashcards RLS already exists (001/005) and is correct: -- SELECT →';
+BEGIN
+  EXECUTE $AETHER$-- Migration 052: Study-set visibility + per-user FSRS progress hardening
+--
+-- study_sets / flashcards RLS already exists (001/005) and is correct:
+--   SELECT  → owner OR is_public
+--   INSERT/UPDATE/DELETE → owner only
+-- study_set_progress exists (039) with UNIQUE(study_set_id, user_id)
+-- and owner-only RLS; its `progress` JSONB stores the whole per-term
+-- progressMap including fsrsCard snapshots.
+--
+-- This migration is idempotent and only adds what's missing:
+--   1. index on study_set_progress.study_set_id (lookups by set)
+--   2. reaffirm RLS policies (drop + recreate) so a fresh DB matches prod
+--   3. explicit is_public DEFAULT FALSE guard
+
+-- ─── 1. Index for per-set progress lookups ──────────────────────────────────
+CREATE INDEX IF NOT EXISTS idx_study_set_progress_set
+  ON public.study_set_progress(study_set_id)$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 748;
+  v_snip TEXT := '-- ─── 2. Reaffirm study_sets RLS (idempotent) ──────────────────────────────── ALTER TABLE public.study_sets ENABLE ROW LEVEL SECURITY';
+BEGIN
+  EXECUTE $AETHER$-- ─── 2. Reaffirm study_sets RLS (idempotent) ────────────────────────────────
+ALTER TABLE public.study_sets ENABLE ROW LEVEL SECURITY$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 749;
+  v_snip TEXT := 'DROP POLICY IF EXISTS "Users can view own and public sets" ON public.study_sets';
+BEGIN
+  EXECUTE $AETHER$DROP POLICY IF EXISTS "Users can view own and public sets" ON public.study_sets$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 750;
+  v_snip TEXT := 'DROP POLICY IF EXISTS "Users can view own and public sets" ON public.study_sets';
+BEGIN
+  EXECUTE $AETHER$DROP POLICY IF EXISTS "Users can view own and public sets" ON public.study_sets$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+DO $guard$
+DECLARE
+  v_step INT := 751;
+  v_snip TEXT := 'CREATE POLICY "Users can view own and public sets" ON public.study_sets FOR SELECT USING (auth.uid() = user_id OR is_public = TRUE)';
+BEGIN
+  EXECUTE $AETHER$CREATE POLICY "Users can view own and public sets"
+  ON public.study_sets FOR SELECT
+  USING (auth.uid() = user_id OR is_public = TRUE)$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 752;
+  v_snip TEXT := 'DROP POLICY IF EXISTS "Users can insert own sets" ON public.study_sets';
+BEGIN
+  EXECUTE $AETHER$DROP POLICY IF EXISTS "Users can insert own sets" ON public.study_sets$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 753;
+  v_snip TEXT := 'DROP POLICY IF EXISTS "Users can insert own sets" ON public.study_sets';
+BEGIN
+  EXECUTE $AETHER$DROP POLICY IF EXISTS "Users can insert own sets" ON public.study_sets$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+DO $guard$
+DECLARE
+  v_step INT := 754;
+  v_snip TEXT := 'CREATE POLICY "Users can insert own sets" ON public.study_sets FOR INSERT WITH CHECK (auth.uid() = user_id)';
+BEGIN
+  EXECUTE $AETHER$CREATE POLICY "Users can insert own sets"
+  ON public.study_sets FOR INSERT
+  WITH CHECK (auth.uid() = user_id)$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 755;
+  v_snip TEXT := 'DROP POLICY IF EXISTS "Users can update own sets" ON public.study_sets';
+BEGIN
+  EXECUTE $AETHER$DROP POLICY IF EXISTS "Users can update own sets" ON public.study_sets$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 756;
+  v_snip TEXT := 'DROP POLICY IF EXISTS "Users can update own sets" ON public.study_sets';
+BEGIN
+  EXECUTE $AETHER$DROP POLICY IF EXISTS "Users can update own sets" ON public.study_sets$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+DO $guard$
+DECLARE
+  v_step INT := 757;
+  v_snip TEXT := 'CREATE POLICY "Users can update own sets" ON public.study_sets FOR UPDATE USING (auth.uid() = user_id)';
+BEGIN
+  EXECUTE $AETHER$CREATE POLICY "Users can update own sets"
+  ON public.study_sets FOR UPDATE
+  USING (auth.uid() = user_id)$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 758;
+  v_snip TEXT := 'DROP POLICY IF EXISTS "Users can delete own sets" ON public.study_sets';
+BEGIN
+  EXECUTE $AETHER$DROP POLICY IF EXISTS "Users can delete own sets" ON public.study_sets$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 759;
+  v_snip TEXT := 'DROP POLICY IF EXISTS "Users can delete own sets" ON public.study_sets';
+BEGIN
+  EXECUTE $AETHER$DROP POLICY IF EXISTS "Users can delete own sets" ON public.study_sets$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+DO $guard$
+DECLARE
+  v_step INT := 760;
+  v_snip TEXT := 'CREATE POLICY "Users can delete own sets" ON public.study_sets FOR DELETE USING (auth.uid() = user_id)';
+BEGIN
+  EXECUTE $AETHER$CREATE POLICY "Users can delete own sets"
+  ON public.study_sets FOR DELETE
+  USING (auth.uid() = user_id)$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 761;
+  v_snip TEXT := '-- ─── 3. Reaffirm flashcards RLS (inherit visibility from parent set) ──────── ALTER TABLE public.flashcards ENABLE ROW LEVEL SECURITY';
+BEGIN
+  EXECUTE $AETHER$-- ─── 3. Reaffirm flashcards RLS (inherit visibility from parent set) ────────
+ALTER TABLE public.flashcards ENABLE ROW LEVEL SECURITY$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 762;
+  v_snip TEXT := 'DROP POLICY IF EXISTS "Users can view flashcards from accessible sets" ON public.flashcards';
+BEGIN
+  EXECUTE $AETHER$DROP POLICY IF EXISTS "Users can view flashcards from accessible sets" ON public.flashcards$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 763;
+  v_snip TEXT := 'DROP POLICY IF EXISTS "Users can view flashcards from accessible sets" ON public.flashcards';
+BEGIN
+  EXECUTE $AETHER$DROP POLICY IF EXISTS "Users can view flashcards from accessible sets" ON public.flashcards$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+DO $guard$
+DECLARE
+  v_step INT := 764;
+  v_snip TEXT := 'CREATE POLICY "Users can view flashcards from accessible sets" ON public.flashcards FOR SELECT USING ( EXISTS ( SELECT 1 FROM public.study_sets WHERE study_sets';
+BEGIN
+  EXECUTE $AETHER$CREATE POLICY "Users can view flashcards from accessible sets"
+  ON public.flashcards FOR SELECT
+  USING (
+    EXISTS (
+      SELECT 1 FROM public.study_sets
+      WHERE study_sets.id = flashcards.study_set_id
+        AND (study_sets.user_id = auth.uid() OR study_sets.is_public = TRUE)
+    )
+  )$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 765;
+  v_snip TEXT := 'DROP POLICY IF EXISTS "Users can manage flashcards in own sets" ON public.flashcards';
+BEGIN
+  EXECUTE $AETHER$DROP POLICY IF EXISTS "Users can manage flashcards in own sets" ON public.flashcards$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 766;
+  v_snip TEXT := 'DROP POLICY IF EXISTS "Users can manage flashcards in own sets" ON public.flashcards';
+BEGIN
+  EXECUTE $AETHER$DROP POLICY IF EXISTS "Users can manage flashcards in own sets" ON public.flashcards$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+DO $guard$
+DECLARE
+  v_step INT := 767;
+  v_snip TEXT := 'CREATE POLICY "Users can manage flashcards in own sets" ON public.flashcards FOR ALL USING ( EXISTS ( SELECT 1 FROM public.study_sets WHERE study_sets.id = flas';
+BEGIN
+  EXECUTE $AETHER$CREATE POLICY "Users can manage flashcards in own sets"
+  ON public.flashcards FOR ALL
+  USING (
+    EXISTS (
+      SELECT 1 FROM public.study_sets
+      WHERE study_sets.id = flashcards.study_set_id
+        AND study_sets.user_id = auth.uid()
+    )
+  )$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 768;
+  v_snip TEXT := '-- ─── 4. Reaffirm study_set_progress RLS (per-user rows only) ──────────────── ALTER TABLE public.study_set_progress ENABLE ROW LEVEL SECURITY';
+BEGIN
+  EXECUTE $AETHER$-- ─── 4. Reaffirm study_set_progress RLS (per-user rows only) ────────────────
+ALTER TABLE public.study_set_progress ENABLE ROW LEVEL SECURITY$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 769;
+  v_snip TEXT := 'DROP POLICY IF EXISTS "Users manage own study set progress" ON public.study_set_progress';
+BEGIN
+  EXECUTE $AETHER$DROP POLICY IF EXISTS "Users manage own study set progress" ON public.study_set_progress$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 770;
+  v_snip TEXT := 'DROP POLICY IF EXISTS "Users manage own study set progress" ON public.study_set_progress';
+BEGIN
+  EXECUTE $AETHER$DROP POLICY IF EXISTS "Users manage own study set progress" ON public.study_set_progress$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+DO $guard$
+DECLARE
+  v_step INT := 771;
+  v_snip TEXT := 'CREATE POLICY "Users manage own study set progress" ON public.study_set_progress FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id)';
+BEGIN
+  EXECUTE $AETHER$CREATE POLICY "Users manage own study set progress"
+  ON public.study_set_progress FOR ALL
+  USING (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id)$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 772;
+  v_snip TEXT := '-- ─── 5. is_public must default to private ─────────────────────────────────── ALTER TABLE public.study_sets ALTER COLUMN is_public SET DEFAULT FALSE';
+BEGIN
+  EXECUTE $AETHER$-- ─── 5. is_public must default to private ───────────────────────────────────
+ALTER TABLE public.study_sets
+  ALTER COLUMN is_public SET DEFAULT FALSE$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
 
 
 -- ============================================================================

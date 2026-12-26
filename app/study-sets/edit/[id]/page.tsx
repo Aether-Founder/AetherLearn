@@ -40,7 +40,7 @@ export default function EditLeersetPage() {
 
         setSetTitle(set.title || '');
         setSetDescription(set.description || '');
-        setSetIsPublic(set.is_public ?? true);
+        setSetIsPublic(set.is_public ?? false);
 
         const { data: cardData, error: cardError } = await supabase
           .from('flashcards')

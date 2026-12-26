@@ -15,8 +15,12 @@ import {
 } from '@/lib/learning-platform/progress-store';
 import { filterPlayableTerms, prioritizeTermsForExam } from '@/lib/learning-platform/term-filters';
 import { defaultSrsProgress } from '@/lib/learning-platform/srs';
-import { createClient } from '@supabase/supabase-js';
 import { onStudyAnswer } from '@/lib/gamification';
+import { supabase as browserSupabase } from '@/lib/supabase/client';
+
+// study_set_progress exists in Supabase (migration 039/052) but is missing
+// from the generated Database types — cast for those queries.
+const progressTable = () => (browserSupabase as any).from('study_set_progress');
 import type {
   LearningMode,
   StudySession,
@@ -56,6 +60,90 @@ interface LearningPlatformState {
   syncProgressToServer: () => Promise<void>;
 }
 
+// ─── Supabase-backed per-user progress ──────────────────────────────────────
+// study_set_progress holds one row per (user_id, study_set_id); `progress`
+// is the full progressMap JSON incl. fsrsCard snapshots. localStorage stays
+// as the synchronous cache/offline fallback — Supabase is the source of
+// truth for logged-in users.
+
+let syncTimer: ReturnType<typeof setTimeout> | null = null;
+let hydratingFor: string | null = null;
+
+function reviveProgressMap(raw: unknown): Record<string, UserTermProgress> {
+  if (!raw || typeof raw !== 'object') return {};
+  const out: Record<string, UserTermProgress> = {};
+  for (const [termId, value] of Object.entries(raw as Record<string, any>)) {
+    const p = { ...defaultSrsProgress(termId), ...value };
+    out[termId] = {
+      ...p,
+      nextReviewAt: value?.nextReviewAt ? new Date(value.nextReviewAt) : p.nextReviewAt,
+      buriedUntil: value?.buriedUntil ? new Date(value.buriedUntil) : undefined,
+      lastAttemptDate: value?.lastAttemptDate ? new Date(value.lastAttemptDate) : undefined,
+      createdAt: value?.createdAt ? new Date(value.createdAt) : new Date(),
+      updatedAt: value?.updatedAt ? new Date(value.updatedAt) : new Date(),
+    } as UserTermProgress;
+  }
+  return out;
+}
+
+/** Fetch the user's remote progress for a set and merge it into the store.
+ *  Remote wins on conflicts (it is the source of truth); local-only terms
+ *  are kept so offline work isn't lost before the next sync. */
+async function hydrateProgressFromServer(
+  studySetId: string,
+  localProgress: Record<string, UserTermProgress>
+): Promise<void> {
+  if (hydratingFor === studySetId) return;
+  hydratingFor = studySetId;
+  try {
+    const { data: auth } = await browserSupabase.auth.getUser();
+    const userId = auth.user?.id;
+    if (!userId) return;
+
+    const { data, error } = await progressTable()
+      .select('progress')
+      .eq('study_set_id', studySetId)
+      .eq('user_id', userId)
+      .maybeSingle();
+
+    if (error || !data?.progress) return;
+
+    const remote = reviveProgressMap(data.progress);
+    if (Object.keys(remote).length === 0) return;
+
+    // Merge: remote entries win; keep local entries for terms not yet synced.
+    const merged = { ...localProgress, ...remote };
+
+    const store = useLearningPlatformStore.getState();
+    const studySet = store.studySet;
+    if (!studySet || studySet.id !== studySetId) return;
+
+    saveProgressForSet(studySetId, merged);
+    const terms = mergeTermsWithProgress(studySet.terms, merged);
+    useLearningPlatformStore.setState({
+      progressMap: merged,
+      studySet: { ...studySet, terms },
+      playableTerms: filterPlayableTerms(
+        prioritizeTermsForExam(terms, store.settings.examDate),
+        store.settings
+      ),
+    });
+  } catch {
+    // hydration is best-effort; local progress still works offline
+  } finally {
+    hydratingFor = null;
+  }
+}
+
+/** Debounced push of the current progressMap to Supabase. */
+function scheduleProgressSync(): void {
+  if (syncTimer) clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => {
+    syncTimer = null;
+    void useLearningPlatformStore.getState().syncProgressToServer();
+  }, 1500);
+}
+
 export const useLearningPlatformStore = create<LearningPlatformState>((set, get) => ({
   studySet: null,
   activeMode: null,
@@ -70,6 +158,7 @@ export const useLearningPlatformStore = create<LearningPlatformState>((set, get)
   init: (studySet) => {
     const stored = loadProgressStore(studySet.id);
     const savedSettings = loadSettings(studySet.id);
+    void hydrateProgressFromServer(studySet.id, stored.progress);
     const setIds = new Set(studySet.learningSets.map((set) => set.id));
     const loadedSettings = savedSettings ?? defaultStudySettings;
     const settings = {
@@ -121,6 +210,7 @@ export const useLearningPlatformStore = create<LearningPlatformState>((set, get)
       studySet: { ...studySet, terms },
       playableTerms: filterPlayableTerms(terms, get().settings),
     });
+    scheduleProgressSync();
   },
 
   addImportedTerms: (terms) => {
@@ -185,6 +275,7 @@ export const useLearningPlatformStore = create<LearningPlatformState>((set, get)
     );
     const nextProgress = { ...progressMap, [termId]: updated };
     saveProgressForSet(studySet.id, nextProgress);
+    scheduleProgressSync();
 
     const terms = mergeTermsWithProgress(studySet.terms, nextProgress);
     let session = currentSession;
@@ -225,6 +316,7 @@ export const useLearningPlatformStore = create<LearningPlatformState>((set, get)
         };
     const nextProgress = { ...progressMap, [termId]: updated };
     saveProgressForSet(studySet.id, nextProgress);
+    scheduleProgressSync();
     const terms = mergeTermsWithProgress(studySet.terms, nextProgress);
     set({
       progressMap: nextProgress,
@@ -245,6 +337,7 @@ export const useLearningPlatformStore = create<LearningPlatformState>((set, get)
     };
     const nextProgress = { ...progressMap, [termId]: updated };
     saveProgressForSet(studySet.id, nextProgress);
+    scheduleProgressSync();
     const terms = mergeTermsWithProgress(studySet.terms, nextProgress);
     set({ progressMap: nextProgress, studySet: { ...studySet, terms } });
     get().refreshPlayableTerms();
@@ -265,6 +358,7 @@ export const useLearningPlatformStore = create<LearningPlatformState>((set, get)
     };
     const nextProgress = { ...progressMap, [termId]: updated };
     saveProgressForSet(studySet.id, nextProgress);
+    scheduleProgressSync();
     const terms = mergeTermsWithProgress(studySet.terms, nextProgress);
     set({ progressMap: nextProgress, studySet: { ...studySet, terms } });
     get().refreshPlayableTerms();
@@ -296,26 +390,37 @@ export const useLearningPlatformStore = create<LearningPlatformState>((set, get)
 
   syncProgressToServer: async () => {
     const { studySet, progressMap } = get();
-    if (!studySet || !process.env.NEXT_PUBLIC_SUPABASE_URL) return;
+    if (!studySet || typeof window === 'undefined') return;
 
     try {
-      const supabase = createClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL,
-        process.env.SUPABASE_SERVICE_ROLE_KEY!
-      );
-
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { user } } = await browserSupabase.auth.getUser();
       if (!user) return;
 
-      await supabase
-        .from('study_set_progress')
-        .upsert({
-          study_set_id: studySet.id,
-          user_id: user.id,
-          progress: progressMap,
-          updated_at: new Date().toISOString(),
-        })
-        .select();
+      // Serialize Dates to ISO strings for JSONB storage.
+      const serializable: Record<string, unknown> = {};
+      for (const [termId, p] of Object.entries(progressMap)) {
+        serializable[termId] = {
+          ...p,
+          nextReviewAt: p.nextReviewAt ? new Date(p.nextReviewAt).toISOString() : null,
+          buriedUntil: p.buriedUntil ? new Date(p.buriedUntil).toISOString() : null,
+          lastAttemptDate: p.lastAttemptDate ? new Date(p.lastAttemptDate).toISOString() : null,
+          createdAt: p.createdAt ? new Date(p.createdAt).toISOString() : null,
+          updatedAt: p.updatedAt ? new Date(p.updatedAt).toISOString() : null,
+        };
+      }
+
+      // study_set_progress is keyed (study_set_id, user_id) — each user gets
+      // their own row even when studying someone else's public set.
+      await progressTable()
+        .upsert(
+          {
+            study_set_id: studySet.id,
+            user_id: user.id,
+            progress: serializable,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: 'study_set_id,user_id' }
+        );
     } catch (error) {
       console.error('Failed to sync progress to server', error);
     }

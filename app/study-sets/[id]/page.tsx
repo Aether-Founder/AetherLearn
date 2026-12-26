@@ -171,7 +171,7 @@ export default function StudySetPage() {
   };
 
   const handleShare = async () => {
-    const url = `${window.location.origin}/study-sets/shared/${id}`;
+    const url = `${window.location.origin}/study-sets/${id}`;
     try {
       await navigator.clipboard.writeText(url);
       setShareCopied(true);

@@ -53,11 +53,12 @@ export default function ZoekenPage() {
     const allResults: SearchResult[] = [];
     const lowerQuery = searchQuery.toLowerCase();
 
-    // Search study sets
+    // Search study sets: own sets (public or private) + every public set.
+    // RLS enforces the same visibility rules server-side.
     const { data: studySets } = await supabase
       .from('study_sets')
       .select('*')
-      .eq('user_id', user.id)
+      .or(`user_id.eq.${user.id},is_public.eq.true`)
       .or(`title.ilike.%${lowerQuery}%,description.ilike.%${lowerQuery}%`);
 
     if (studySets) {
@@ -67,7 +68,7 @@ export default function ZoekenPage() {
           type: 'study_set',
           title: set.title,
           description: set.description,
-          link: `/study-sets`,
+          link: `/study-sets/${set.id}`,
           relevance: calculateRelevance(set.title, set.description, searchQuery),
         });
       });

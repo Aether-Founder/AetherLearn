@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { AppShell, PageHeader } from '@/components/AppShell';
 import { BookOpen, Plus } from 'lucide-react';
 import { loadAllLearningSets, type LearningSet } from '@/lib/learning-sets';
+import { supabase } from '@/lib/supabase/client';
 import { useTranslation } from '@/lib/useTranslation';
 
 export default function LeersetsPage() {
@@ -15,10 +16,18 @@ export default function LeersetsPage() {
   useEffect(() => {
     let active = true;
 
-    loadAllLearningSets()
-      .then((data) => {
+    Promise.all([loadAllLearningSets(), supabase.auth.getUser()])
+      .then(([data, { data: auth }]) => {
         if (!active) return;
-        setSets(data);
+        const userId = auth.user?.id;
+        // "My sets" = local sets + sets owned by the signed-in user.
+        // Other users' public sets are discoverable via /study-sets/explore,
+        // not listed here.
+        setSets(
+          data.filter(
+            (set) => !set.ownerId || (userId && set.ownerId === userId)
+          )
+        );
         setLoaded(true);
       })
       .catch(() => {

@@ -18,6 +18,7 @@ const EXTRA_MIGRATIONS = [
   '049_bookmarked_at.sql',
   '050_user_signup_trigger.sql',
   '051_gamification.sql',
+  '052_study_set_visibility_progress.sql',
 ];
 
 // ── SQL statement splitter ──────────────────────────────────────────────────

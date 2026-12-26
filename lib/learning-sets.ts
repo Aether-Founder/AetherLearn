@@ -14,6 +14,8 @@ export interface LearningSet {
   updatedAt?: string;
   source?: 'local' | 'remote';
   isPublic?: boolean;
+  /** Supabase user_id of the set owner. Undefined for local-only sets. */
+  ownerId?: string;
 }
 
 const STORAGE_KEY = 'aether_learning_sets';
@@ -178,21 +180,22 @@ export async function fetchSupabaseLearningSets(): Promise<LearningSet[] | null>
   }
 
   try {
-    // Remote sets are per-account: scope to the signed-in user. Guests and
-    // signed-out sessions get localStorage sets only.
+    // Remote sets are per-account: the signed-in user's own sets (public or
+    // private) plus every public set from any user. Guests only see public
+    // sets. RLS enforces the same rules server-side.
     const { data: authData } = await supabase.auth.getUser();
     const userId = authData?.user?.id;
-    if (!userId) {
-      return null;
-    }
 
-    // Canonical schema: study_sets + flashcards (migration 045 unified the
-    // legacy decks/cards path into these tables).
-    const { data: sets, error: setsError } = await supabase
+    let query = supabase
       .from('study_sets')
-      .select('id,title,description,created_at,is_public')
-      .eq('user_id', userId)
+      .select('id,title,description,created_at,is_public,user_id')
       .order('created_at', { ascending: false });
+
+    query = userId
+      ? query.or(`user_id.eq.${userId},is_public.eq.true`)
+      : query.eq('is_public', true);
+
+    const { data: sets, error: setsError } = await query;
 
     const setsRows = (setsError || !Array.isArray(sets) ? [] : sets) as Record<
       string,
@@ -263,6 +266,7 @@ export async function fetchSupabaseLearningSets(): Promise<LearningSet[] | null>
         cards: cardsBySetId.get(String(record.id)) ?? [],
         source: 'remote',
         isPublic: record.is_public === true,
+        ownerId: typeof record.user_id === 'string' ? record.user_id : undefined,
       };
     });
   } catch {
@@ -298,7 +302,7 @@ export async function createSupabaseLearningSet(
     description: set.description ?? null,
     slug: `set-${set.id}`,
     content_json: { source: 'learning-sets' },
-    is_public: false,
+    is_public: set.isPublic === true,
   };
 
   if (userId) {
@@ -399,6 +403,7 @@ export async function getLearningSetById(id: string): Promise<LearningSet | null
 export async function createLearningSetEverywhere(input: {
   title: string;
   description?: string;
+  isPublic?: boolean;
   cards: Array<{ question: string; answer: string }>;
 }): Promise<LearningSet> {
   const now = new Date().toISOString();
@@ -417,6 +422,8 @@ export async function createLearningSetEverywhere(input: {
     createdAt: now,
     updatedAt: now,
     source: 'local',
+    isPublic: input.isPublic === true,
+    ownerId: undefined,
   };
 
   upsertLocalLearningSet(set);

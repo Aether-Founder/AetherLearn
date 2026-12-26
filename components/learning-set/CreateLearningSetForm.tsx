@@ -148,6 +148,7 @@ export default function CreateLearningSetForm() {
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
+  const [isPublic, setIsPublic] = useState(false);
   const [cards, setCards] = useState<DraftCard[]>([
     {
       id: createDraftId(),
@@ -357,6 +358,7 @@ export default function CreateLearningSetForm() {
       await createLearningSetEverywhere({
         title: cleanTitle,
         description,
+        isPublic,
         cards: validCards.map((card) => ({
           question: card.question,
           answer: card.answer,
@@ -411,6 +413,31 @@ export default function CreateLearningSetForm() {
           <Upload className="mr-2 h-4 w-4" />
           {t('comp_import')}
         </button>
+
+        {/* Public / Private visibility toggle */}
+        <div className="flex items-center justify-between rounded-lg border border-border bg-card px-4 py-3">
+          <div>
+            <p className="text-sm font-medium">{t('set_visibility')}</p>
+            <p className="text-xs text-muted-foreground">
+              {isPublic ? t('set_visibility_public_hint') : t('set_visibility_private_hint')}
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={isPublic}
+            onClick={() => setIsPublic((v) => !v)}
+            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
+              isPublic ? 'bg-primary' : 'bg-muted'
+            }`}
+          >
+            <span
+              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition-transform ${
+                isPublic ? 'translate-x-5' : 'translate-x-0'
+              }`}
+            />
+          </button>
+        </div>
       </div>
 
       {/* Cards - No border, just individual cards with drag and drop */}

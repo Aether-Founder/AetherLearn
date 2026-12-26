@@ -430,6 +430,30 @@ export function StudySetEditorView({
             className="resize-none border-none bg-transparent text-sm placeholder:text-muted-foreground/60 focus-visible:ring-0 focus-visible:ring-offset-0 px-1 py-1"
           />
         </div>
+
+        <div className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 shadow-sm">
+          <div>
+            <p className="text-sm font-medium">{t('set_visibility')}</p>
+            <p className="text-xs text-muted-foreground">
+              {isPublic ? t('set_visibility_public_hint') : t('set_visibility_private_hint')}
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={isPublic}
+            onClick={() => setIsPublic((v) => !v)}
+            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
+              isPublic ? 'bg-primary' : 'bg-muted'
+            }`}
+          >
+            <span
+              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition-transform ${
+                isPublic ? 'translate-x-5' : 'translate-x-0'
+              }`}
+            />
+          </button>
+        </div>
       </div>
 
       {/* Action Toolbar */}
