@@ -3558,12 +3558,6 @@
   "settings_gamification": "Gamification",
   "settings_gamification_section_desc": "Gamification starts automatically when you play a game. You can also control it manually here.",
   "settings_gamification_enabled_label": "Enable gamification",
-  "settings_plans": "Plans",
-  "settings_plans_desc": "During the Temporarily Free Launch every feature is unlocked. These limits show what each plan will include.",
-  "settings_plan_free": "Free",
-  "settings_plan_month": "mo",
-  "settings_plan_year": "yr",
-  "settings_plan_current": "Current plan",
-  "launch_banner_text": "Temporarily Free Launch — every feature is unlocked. Plans & limits are shown for preview.",
+  "launch_banner_text": "Free for now",
   "dismiss": "Dismiss"
 }

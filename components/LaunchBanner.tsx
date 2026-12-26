@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { X, Sparkles } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
 
 const DISMISS_KEY = 'aether-launch-banner-dismissed';
@@ -36,12 +36,8 @@ export function LaunchBanner() {
 
   return (
     <div className="relative z-40 flex items-center justify-center gap-2 border-b border-amber-500/30 bg-amber-500/10 px-4 py-2 text-center text-xs text-amber-700 dark:text-amber-300">
-      <Sparkles className="h-3.5 w-3.5 shrink-0" />
       <span>
-        {t(
-          'launch_banner_text',
-          'Temporarily Free Launch — every feature is unlocked. Plans & limits are shown for preview.'
-        )}
+        {t('launch_banner_text', 'Free for now')}
       </span>
       <button
         onClick={dismiss}

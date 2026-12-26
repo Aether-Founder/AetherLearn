@@ -3559,12 +3559,6 @@
   "settings_gamification": "Gamification",
   "settings_gamification_section_desc": "Gamification start automatisch zodra je een game speelt. Je kunt het hier ook handmatig bedienen.",
   "settings_gamification_enabled_label": "Gamification inschakelen",
-  "settings_plans": "Abonnementen",
-  "settings_plans_desc": "Tijdens de Temporary Free Launch is elke functie ontgrendeld. Deze limieten laten zien wat elk abonnement gaat bevatten.",
-  "settings_plan_free": "Gratis",
-  "settings_plan_month": "mnd",
-  "settings_plan_year": "jr",
-  "settings_plan_current": "Huidig abonnement",
-  "launch_banner_text": "Tijdelijk gratis lancering — elke functie is ontgrendeld. Abonnementen & limieten worden ter preview getoond.",
+  "launch_banner_text": "Tijdelijk gratis",
   "dismiss": "Sluiten"
 }
