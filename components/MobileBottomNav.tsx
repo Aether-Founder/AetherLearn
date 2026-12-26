@@ -2,23 +2,85 @@
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { Home, GraduationCap, FileText, CalendarDays, Sparkles, BookOpen } from 'lucide-react';
+import {
+  Home,
+  GraduationCap,
+  CalendarDays,
+  Sparkles,
+  BookOpen,
+  Layers,
+  StickyNote,
+  Users,
+  Inbox,
+  AlertCircle,
+  CalendarRange,
+  Settings,
+  Sun,
+  Shield,
+  Search,
+  type LucideIcon,
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useTranslation } from '@/lib/useTranslation';
+import { useNavbarPreferences, type NavPage } from '@/hooks/useNavbarPreferences';
+
+const PAGE_ICONS: Record<NavPage, LucideIcon> = {
+  dashboard: Home,
+  subjects: GraduationCap,
+  decks: Layers,
+  notes: StickyNote,
+  groups: Users,
+  agenda: CalendarDays,
+  artisan: Sparkles,
+  inbox: Inbox,
+  foutenlogboek: AlertCircle,
+  planner: CalendarRange,
+  settings: Settings,
+  vandaag: Sun,
+  admin: Shield,
+  research: Search,
+  books: BookOpen,
+};
+
+// Dock shows at most this many items, in this priority order.
+const DOCK_PRIORITY: NavPage[] = [
+  'dashboard',
+  'subjects',
+  'decks',
+  'notes',
+  'agenda',
+  'artisan',
+  'books',
+  'planner',
+  'groups',
+  'inbox',
+];
 
 export function MobileBottomNav() {
   const pathname = usePathname();
   const isMetalBg = pathname?.startsWith('/exam/subjects') || pathname?.startsWith('/exam/study');
   const { t } = useTranslation();
+  const { getVisiblePages, PAGE_LABELS, PAGE_HREFS } = useNavbarPreferences();
 
-  const navItems = [
-    { href: '/', icon: Home, label: t('nav_home') },
-    { href: '/subjects', icon: GraduationCap, label: t('nav_subjects') },
-    { href: '/notes', icon: FileText, label: t('nav_notes') },
-    { href: '/agenda', icon: CalendarDays, label: t('nav_agenda') },
-    { href: '/artisan', icon: Sparkles, label: t('nav_artisan') },
-    { href: '/books', icon: BookOpen, label: t('nav_books') },
-  ];
+  const visible = new Set(getVisiblePages());
+  const navItems = DOCK_PRIORITY.filter((page) => visible.has(page))
+    .slice(0, 6)
+    .map((page) => ({
+      href: PAGE_HREFS[page],
+      icon: PAGE_ICONS[page],
+      label: PAGE_LABELS[page] || t('nav_home'),
+      page,
+    }));
+
+  // Ensure the dock always has at least the dashboard entry
+  if (navItems.length === 0) {
+    navItems.push({
+      href: PAGE_HREFS.dashboard,
+      icon: PAGE_ICONS.dashboard,
+      label: PAGE_LABELS.dashboard || t('nav_home'),
+      page: 'dashboard',
+    });
+  }
 
   return (
     <nav className={cn('fixed bottom-0 left-0 right-0 z-50 border-t border-border md:hidden', isMetalBg ? 'bg-transparent' : 'bg-background/90 backdrop-blur-lg')}>
@@ -33,7 +95,7 @@ export function MobileBottomNav() {
 
           return (
             <Link
-              key={item.href}
+              key={item.page}
               href={item.href}
               className={cn(
                 'flex flex-1 flex-col items-center justify-center gap-0.5 px-1 py-2 rounded-lg transition-all duration-200 min-w-0',

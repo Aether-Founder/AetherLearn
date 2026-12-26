@@ -6,6 +6,7 @@
 
 import { useEffect, useState } from 'react';
 import { useUser } from './useAuth';
+import { useUserMode } from './useUserMode';
 import { useTranslation } from '@/lib/useTranslation';
 
 export type NavPage =
@@ -85,6 +86,7 @@ const PAGE_HREFS: Record<NavPage, string> = {
 
 export function useNavbarPreferences() {
   const { user } = useUser();
+  const { mode } = useUserMode();
   const { t } = useTranslation();
   const [visibility, setVisibility] = useState<NavVisibility>(DEFAULT_VISIBILITY);
   const [loading, setLoading] = useState(true);
@@ -134,9 +136,14 @@ export function useNavbarPreferences() {
   };
 
   const getVisiblePages = (): NavPage[] => {
-    // 'research' stays reachable by URL but is intentionally not a navbar item
+    // 'research' stays reachable by URL but is intentionally not a navbar item.
+    // Mode filters the navbar only — pages remain reachable via search/URL:
+    //   student      → hides books
+    //   professional → hides subjects
+    const modeHidden: NavPage[] =
+      mode === 'student' ? ['books'] : mode === 'professional' ? ['subjects'] : [];
     return Object.entries(visibility)
-      .filter(([page, visible]) => visible && page !== 'research')
+      .filter(([page, visible]) => visible && page !== 'research' && !modeHidden.includes(page as NavPage))
       .map(([page]) => page as NavPage);
   };
 

@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
 import { AppShell, Meter, SectionTitle } from "@/components/AppShell";
 import { useUserProfile, useUser } from "@/hooks/useAuth";
-import { getUserRole, type UserRole } from "@/lib/user-mode";
-import { FirstSavedBookWidget } from "@/components/books/FirstSavedBookWidget";
+import { getUserMode, type UserMode } from "@/lib/user-mode";
+import { RecentBooksWidget } from "@/components/books/RecentBooksWidget";
 import { supabase } from "@/lib/supabase/client";
 import { useActivityTracking } from "@/hooks/useActivityTracking";
 import { useTranslation } from "@/lib/useTranslation";
@@ -177,10 +177,11 @@ export default function Home() {
     setStudyTimeDisplay(`${hours}h ${minutes}m`);
   }, [totalTime]);
 
-  // User role (student | professional) — stored in users.preferences.userRole.
-  // Set manually in Settings; no onboarding modal.
-  const userRole: UserRole | null = getUserRole(profile);
-  const isProfessional = userRole === 'professional';
+  // User mode (allround | student | professional) — stored in
+  // users.preferences.userMode. Set in Settings; no onboarding modal.
+  const userMode: UserMode = getUserMode(profile);
+  const isProfessional = userMode === 'professional';
+  const showBooksWidget = userMode !== 'student';
 
   const [dbSubjects, setDbSubjects] = useState<any[]>([]);
   const [dbSets, setDbSets] = useState<any[]>([]);
@@ -421,9 +422,9 @@ export default function Home() {
             </div>
           </section>
 
-          {isProfessional && user && (
+          {showBooksWidget && user && (
             <div className="mt-8">
-              <FirstSavedBookWidget userId={user.id} />
+              <RecentBooksWidget userId={user.id} />
             </div>
           )}
 
