@@ -4,7 +4,14 @@
 > exists today vs. what would need to change. Awaiting approval before work.
 
 Core rule: **Time-to-Value within 15 seconds** + **Lazy Registration**
-(users can search, read a chapter summary, try 3 questions before signup).
+(users can search, read a chapter summary, and try ~3 questions before being
+asked to sign up via Google/Apple/Email).
+
+Zero-friction details:
+- **No cookie pop-ups** — functional session cookies only.
+- **No theme prompt** — auto-detect device theme.
+- **No forced subject/role selection** — Settings remains the only place
+  these live (already true after Phase 1–2).
 
 ## 1. Global Top Header (always visible)
 
@@ -56,6 +63,16 @@ Game roster (all fed by one shared chapter JSON):
 Exam Runner, Term Sniper, Brain Pong 1v1, Fact Blast, Beat Recall,
 Study Kart, Brain Crush, Knowledge Kitchen, Live Classroom & Friend Host
 (PIN/QR lobby).
+
+**Bullet-Time Gate Mechanic** (shared across action games): approaching a
+gate/enemy triggers 20% slow-motion + background blur for ~3s while a
+question appears at top with answers in-world (lanes A/B/C, targets,
+fuel strips, item boxes). Correct → speed boost; wrong → −1 shield/heart +
+correct answer highlighted green.
+
+**Unified economy detail**: every correct answer in ANY mode or game awards
+coins + XP to one wallet; coins buy hearts, skins (Exam Runner/Study Kart),
+Knowledge Kitchen upgrades. Avg game run earns ~40–60 coins.
 
 Today: `GameShell` + games modes exist inside the learning platform
 (flashcards/learning/writing/MCQ/test/games picker). The 9 named arcade

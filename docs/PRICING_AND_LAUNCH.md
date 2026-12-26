@@ -11,6 +11,49 @@
 - All subscription UI stays invisible until then (current state: Plans
   section removed from Settings; `lib/plans.ts` retained).
 
+## Plan structure rationale
+
+Two paid tiers above free uses the **Center Stage Effect**: Plus (€4.99/mo)
+feels like a total bargain next to Pro (€9.99/mo), while Pro captures
+high-intent university students, exam-year seniors, and working professionals
+who want zero limits. **No separate "Teams" tier** — billing complexity isn't
+worth it for a solo founder; individual plans only.
+
+During the pre-May-2027 launch phase everything stays unlocked under the
+"Temporarily Free Launch" banner, while the Basis-vs-Plus limits are already
+displayed in the UI so users see the value they're getting.
+
+## What paying unlocks (without making free feel cheap)
+
+- **Friction removal, not feature removal**: free users get the same sleek UI
+  and core games; paying removes the waiting/coin cost for Hearts and Energy
+  during exam-week cramming.
+- **Content volume is nearly free**: 500 flashcards/mo costs < €0.05 in API
+  tokens — the 50→500→Unlimited jump feels massive to the student at ~zero cost.
+- **Cosmetics & status**: custom themes, Exam Runner / Study Kart skins,
+  leaderboard badges — upgrade reasons outside exam weeks.
+- **Offline access**: Plus/Pro chapter + audio caching is huge for commuters
+  on trains/buses with bad reception.
+
+## Stripe fees & net revenue (per user, KOR / post-KOR)
+
+Stripe: €0/mo fixed, **€0.29 per iDEAL**, **€0.35 per SEPA recurring debit**.
+Avoid Apple/Google IAP (15–30% fee) — sell via the web app.
+
+| Tier | Price | Net/user (KOR / post-KOR) | Notes |
+|---|---|---|---|
+| Basis | €0 | €0 | 5 hearts/day, 2 sets-or-summaries/week, 50 flashcards/mo |
+| Plus | €4.99/mo *(later €5.99–6.99; €39.99/yr)* | €4.64 / €3.77 | unlimited hearts, 25 sets/mo, 500 flashcards/mo, all themes, Prof/Student mode |
+| Pro | €9.99/mo *(€79.99/yr)* | €9.64 / €7.91 | unlimited everything, AI practice exams, voice quizzing, 2x coin multiplier |
+
+### Revenue milestones (at ~€4.99/mo net)
+
+- €500/mo profit → ~110–130 paying users
+- €1,000/mo → ~215–265 users
+- €8,333/mo (€100k/yr — BV tipping point) → ~1,800–2,200 users
+- €100,000/mo → ~24,000–26,500 users
+- €1,000,000/mo → ~237,000–265,000 users (needs global English expansion)
+
 ## ACM compliance (NL/EU)
 
 - Always display B2C prices **including VAT**.
@@ -36,6 +79,32 @@
 - **Charm pricing** for key markets via Stripe price overrides:
   `$4.99 USD`, `£4.99 GBP`, `$6.99 CAD`, `$7.99 AUD` — clean `.99` points
   instead of odd conversions like `$5.43`.
+
+## Energy rules (arcade games: Exam Runner, Study Kart, Term Sniper, …)
+
+Energy is specifically the "arcade session" currency; Hearts are the health
+bar inside quizzes and games.
+
+- **Cap:** free users start at **100/100** — hard cap, never overfills.
+- **Cost:** 20 Energy per game start → 5 full sessions up front.
+- **Regen:** +1 per 6 min (10/hour). Math: 2h to earn one session back,
+  ~10h (overnight) to refill 0→100 — lunch play, recharge in class, evening
+  play again; retention without free bingeing.
+- **Paid:** Plus & Pro remove the Energy bar entirely (∞).
+- Code: `lib/gamification.ts` `beginGameSession()` already spends 20;
+  lazy regen via `last_energy_updated_at` already implemented.
+
+## Hearts rules (5-heart system, unified app-wide)
+
+- **Lost by:** wrong flashcard/practice answer (−1), dying on a wrong gate in
+  Exam Runner, or losing all HP in Term Sniper (−1 per death; clean run = 0).
+- **Refilled 3 ways:**
+  1. **Auto-reset to 5/5 every midnight** (strict daily reset chosen over
+     1-per-4h regen — simpler to understand, stronger daily habit).
+     Code uses `last_study_date` rollover in `getGamificationState()`.
+  2. **Study Coins**: +1 heart = 100 coins, full refill = 400. Avg run earns
+     ~40–60 coins → a couple of extra rounds through skill during exam week.
+  3. **Payment**: Plus/Pro → Unlimited Hearts instantly.
 
 ## Implementation hooks already in code
 
