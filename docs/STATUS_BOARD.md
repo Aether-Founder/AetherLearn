@@ -2,7 +2,7 @@
 
 > **Rule:** every code change updates this file in the same commit.
 > Percentages are honest engineering estimates, not commitments.
-> Last updated: 2026-12-26 (commit `6d2f026`)
+> Last updated: 2026-12-26 (monetization billing infrastructure)
 
 Legend: `[x]` done · `[~]` partial · `[ ]` todo
 
@@ -72,13 +72,18 @@ Legend: `[x]` done · `[~]` partial · `[ ]` todo
 - [ ] Profile page: XP level bar, plan badge, theme switcher, PWA install button
 - [ ] Plans UI (hidden until post-2027 launch — by design; `lib/plans.ts` retained)
 
-## 8. Monetization — ~20%
+## 8. Monetization — ~55%
 
 - [x] `lib/plans.ts` tiers, `lib/usage.ts` quota hooks, `usage_events` (054), `docs/PRICING_AND_LAUNCH.md`
-- [ ] `users.plan` column + Stripe Checkout + webhook route
-- [ ] Stripe Adaptive Pricing + charm price points ($4.99/£4.99/$6.99 CAD/$7.99 AUD)
-- [ ] Enforcement gates — limits tracked, not enforced (launch flag governs)
-- [ ] Plan display UI (post-launch only)
+- [x] `users.plan`/`plan_status`/`stripe_customer_id`/`stripe_subscription_id` columns (migration 055)
+- [x] Stripe REST client (`lib/billing/stripe.ts`) — checkout, portal, webhook signature verify (no SDK dep)
+- [x] API routes: `/api/billing/checkout`, `/portal`, `/status`, `/webhook` (plan flips on subscription events)
+- [x] Plan-aware limits: `lib/billing/plan.ts` `PLAN_LIMITS` + `lib/usage.ts` enforcement when launch flag off
+- [x] Paid-plan economy bypass: unlimited hearts/energy, Pro 2x coins (`plan-client.ts` → `lib/gamification.ts`)
+- [x] Env template entries in `.env.example`
+- [ ] Set Stripe env vars + create Price IDs + register webhook endpoint (manual dashboard)
+- [ ] Stripe Adaptive Pricing + charm price points ($4.99/£4.99/$6.99 CAD/$7.99 AUD) — dashboard config
+- [ ] Plans/checkout UI (hidden until post-2027 launch — by design; API is ready)
 
 ## 9. Artisan AI — ~30%
 

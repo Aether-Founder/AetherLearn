@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { getUserPlanRow, limitFor, isPaidActive } from '@/lib/billing/plan';
 
 /**
  * Lightweight per-user usage tracking + quota hook for the free-launch period.
@@ -57,8 +58,11 @@ export async function checkUsageLimit(
 ): Promise<UsageCheckResult> {
   if (LAUNCH_UNLIMITED) return { allowed: true, remaining: null };
 
-  const limit = FREE_TIER_LIMITS[feature];
-  if (!limit) return { allowed: true, remaining: null };
+  // Plan-aware limits (migration 055). Paid plans get their tier caps;
+  // 'pro' is unlimited for every tracked feature.
+  const planRow = await getUserPlanRow(userId);
+  const cap = isPaidActive(planRow) ? limitFor(feature, planRow.plan) : limitFor(feature, 'basis');
+  if (cap === null || cap === undefined) return { allowed: true, remaining: null };
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -77,11 +81,10 @@ export async function checkUsageLimit(
       .gte('created_at', since.toISOString());
 
     const used = count ?? 0;
-    const cap = limit.perMonth ?? limit.perDay ?? Infinity;
     return {
       allowed: used < cap,
       remaining: Math.max(0, cap - used),
-      reason: used >= cap ? 'Free plan limit reached' : undefined,
+      reason: used >= cap ? 'Plan limit reached' : undefined,
     };
   } catch {
     return { allowed: true, remaining: null };

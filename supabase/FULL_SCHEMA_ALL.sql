@@ -12278,6 +12278,71 @@ EXCEPTION WHEN OTHERS THEN
 END
 $guard$;
 
+-- ================================================================
+-- SOURCE: supabase/migrations/055_user_plan_billing.sql
+-- ================================================================
+DO $guard$
+DECLARE
+  v_step INT := 783;
+  v_snip TEXT := '-- Migration 055: Billing plan columns on users -- -- Adds the subscription state that Stripe webhooks maintain. -- plan stays ''basis'' until a checkout.session.';
+BEGIN
+  EXECUTE $AETHER$-- Migration 055: Billing plan columns on users
+--
+-- Adds the subscription state that Stripe webhooks maintain.
+-- plan stays 'basis' until a checkout.session.completed / subscription event
+-- flips it. All billing UI is hidden until the paid launch; the columns and
+-- enforcement hooks exist now so flipping the launch flag is enough.
+
+ALTER TABLE public.users
+  ADD COLUMN IF NOT EXISTS plan TEXT NOT NULL DEFAULT 'basis'
+    CHECK (plan IN ('basis', 'plus', 'pro')),
+  ADD COLUMN IF NOT EXISTS plan_status TEXT NOT NULL DEFAULT 'free'
+    CHECK (plan_status IN ('free', 'active', 'trialing', 'past_due', 'canceled')),
+  ADD COLUMN IF NOT EXISTS stripe_customer_id TEXT,
+  ADD COLUMN IF NOT EXISTS stripe_subscription_id TEXT$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 784;
+  v_snip TEXT := 'CREATE INDEX IF NOT EXISTS idx_users_stripe_customer ON public.users(stripe_customer_id) WHERE stripe_customer_id IS NOT NULL';
+BEGIN
+  EXECUTE $AETHER$CREATE INDEX IF NOT EXISTS idx_users_stripe_customer
+  ON public.users(stripe_customer_id) WHERE stripe_customer_id IS NOT NULL$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 785;
+  v_snip TEXT := 'COMMENT ON COLUMN public.users.plan IS ''Subscription tier: basis | plus | pro''';
+BEGIN
+  EXECUTE $AETHER$COMMENT ON COLUMN public.users.plan IS 'Subscription tier: basis | plus | pro'$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 786;
+  v_snip TEXT := 'COMMENT ON COLUMN public.users.plan_status IS ''Stripe subscription lifecycle state''';
+BEGIN
+  EXECUTE $AETHER$COMMENT ON COLUMN public.users.plan_status IS 'Stripe subscription lifecycle state'$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
 
 
 -- ============================================================================

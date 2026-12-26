@@ -16,6 +16,7 @@
  */
 
 import { supabase } from '@/lib/supabase/client';
+import { getClientPlan } from '@/lib/billing/plan-client';
 
 export const HEARTS_MAX = 5;
 export const HEART_REFILL_COST = 100; // coins per +1 heart
@@ -156,19 +157,25 @@ export async function beginGameSession(): Promise<GamificationState | null> {
   const state = await getGamificationState();
   if (!state) return null;
 
-  const patch: Record<string, unknown> = { energy: Math.max(0, state.energy - ENERGY_GAME_COST) };
+  // Plus/Pro: unlimited energy — enable gamification without spending.
+  const { active: paidActive } = await getClientPlan();
+  const patch: Record<string, unknown> = paidActive
+    ? {}
+    : { energy: Math.max(0, state.energy - ENERGY_GAME_COST) };
   if (!state.gamificationEnabled) patch.gamification_enabled = true;
   await updateUser(patch);
 
   return {
     ...state,
-    energy: patch.energy as number,
+    energy: (patch.energy as number) ?? state.energy,
     gamificationEnabled: true,
   };
 }
 
-/** -1 heart on a wrong answer (floor 0). No-op below 0. */
+/** -1 heart on a wrong answer (floor 0). Paid plans: unlimited hearts. */
 export async function loseHeart(): Promise<void> {
+  const { active: paidActive } = await getClientPlan();
+  if (paidActive) return;
   const state = await getGamificationState();
   if (!state) return;
   await updateUser({ hearts: Math.max(0, state.hearts - 1) });
@@ -188,7 +195,10 @@ export async function awardXp(amount: number = XP_PER_ACTION): Promise<void> {
 export async function endGameSession(score: number): Promise<void> {
   const state = await getGamificationState();
   if (!state) return;
-  const coins = Math.min(60, Math.max(10, Math.floor(score)));
+  // Pro plan: 2x study coins.
+  const { plan, active: paidActive } = await getClientPlan();
+  const multiplier = paidActive && plan === 'pro' ? 2 : 1;
+  const coins = Math.min(60, Math.max(10, Math.floor(score))) * multiplier;
   await updateUser({
     study_coins: state.studyCoins + coins,
     xp: state.xp + XP_PER_ACTION,
@@ -197,6 +207,9 @@ export async function endGameSession(score: number): Promise<void> {
 
 /** Buy +1 heart for 100 coins (or full refill for 400). */
 export async function refillHearts(full = false): Promise<boolean> {
+  // Paid plans have unlimited hearts — nothing to buy.
+  const { active: paidActive } = await getClientPlan();
+  if (paidActive) return true;
   const state = await getGamificationState();
   if (!state) return false;
   const cost = full ? HEART_FULL_REFILL_COST : HEART_REFILL_COST;
