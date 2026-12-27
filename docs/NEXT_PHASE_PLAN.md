@@ -131,7 +131,12 @@ Recommendation: **pre-generate audio when chapter JSON is created** (pipeline st
 - [ ] Service-worker strategy for content pages (careful: Safari quirks — ties to §A iOS test).
 -->
 
-## L4. TTS — decision pending (see chat)
+## L4. TTS — POST-LAUNCH (decided)
+
+- Pre-generated MP3s (OpenAI TTS ~$0.015/chapter) in Supabase Storage →
+  instant playback, zero user CPU. `piper-tts-web` rejected.
+- Hosting: Supabase Storage free tier now; Cloudflare R2/B2 when a card exists.
+- **SCOPE: post-launch. Pre-launch ships WITHOUT audio.**
 
 - Requirement: instant playback on click, no generation on user's device.
 - Candidates: pre-generated files (Supabase Storage / Cloudflare R2 free tier)
@@ -156,6 +161,14 @@ Recommendation: **pre-generate audio when chapter JSON is created** (pipeline st
 - **English is the launch language**, Dutch stays as second locale.
 - i18n is already structured for this: `public/locales/{en,nl}.json` + `useTranslation()` — adding a language = drop a new JSON file + register it. Keep all new strings keyed, no hardcoded text.
 - Content metadata (`level`, `country`, `subject`) should use neutral taxonomies so India/Spain/Brazil/China users aren't second-class.
+
+## K0. SCOPE DECISION (user, 2026-12-27)
+
+**Pre-launch MUST include:** all 9 games, GDPR delete+export, report/takedown,
+contact page, parental-consent checkbox, EN i18n, unified search, book pages,
+mode grid (current layout kept), continue-learning cards, level dropdowns.
+**Post-launch:** TTS audio, cookieless monitoring/analytics, paid plans UI,
+native iOS app, offline mode.
 
 ## K. Compliance decisions (user answers, 2026-12-27)
 

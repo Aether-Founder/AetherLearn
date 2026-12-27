@@ -15,7 +15,7 @@ Legend: `[x]` done · `[~]` partial · `[ ]` todo
 - [x] Settings hub, user modes (allround/student/professional), NL/EN i18n
 - [ ] Apply migrations 051–054 in Supabase dashboard *(manual, pending)*
 - [ ] SMTP/custom email, OAuth callback verification on prod domain
-- [ ] Real-device iOS Safari verification
+- [ ] iOS: **native app later via Capacitor** (post-launch); Safari device test still pending
 
 ## 2. Study Sets & FSRS — ~90%
 
@@ -43,7 +43,7 @@ Legend: `[x]` done · `[~]` partial · `[ ]` todo
 - [ ] ISBN/title book catalog search *(core promise — the Knowt/MyTutor killer)*
 - [ ] Chapter JSON pipeline (facts, concepts, MCQs per chapter)
 - [ ] 3-click Chapter Hub (Facts & Summary / Study List / Practice Test / Play Game tabs)
-- [ ] Audio playback for summaries
+- [ ] Audio playback for summaries — **POST-LAUNCH** (pre-gen MP3s in Supabase Storage)
 - [ ] Continue-Learning cards on home (last 3 opened books/chapters)
 - [ ] Quick filter pills (VO/HBO/Non-Fiction) + Level/Year dropdowns on search home
 
