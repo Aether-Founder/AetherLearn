@@ -159,21 +159,25 @@ export default function LandingPage() {
           will-change: opacity, transform, filter;
         }
 
-        /* Glow = radial gradient with dense stops (smooth, no banding)
-           + blur. Elliptical gradient follows the pill shape. */
+        /* Glow = single continuous two-stop radial curve (no blur downsampling)
+           + microscopic noise dither to break 8-bit banding. */
         .badge-glow {
           background: radial-gradient(
-            closest-side,
-            color-mix(in oklab, var(--secondary) 90%, transparent) 0%,
-            color-mix(in oklab, var(--secondary) 60%, transparent) 22%,
-            color-mix(in oklab, var(--secondary) 34%, transparent) 42%,
-            color-mix(in oklab, var(--secondary) 16%, transparent) 62%,
-            color-mix(in oklab, var(--secondary) 6%, transparent) 78%,
-            transparent 92%
+            ellipse at center,
+            color-mix(in oklab, var(--secondary) 85%, transparent) 0%,
+            transparent 75%
           );
-          filter: blur(26px);
-          opacity: 1;
           animation: badgeGlowIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+        }
+
+        .badge-glow::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          opacity: 0.025;
+          mix-blend-mode: overlay;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
         @keyframes badgeGlowIn {
@@ -236,10 +240,6 @@ export default function LandingPage() {
             opacity: 1;
             transform: none;
             filter: none;
-          }
-
-          .badge-glow {
-            filter: blur(26px);
           }
         }
 
