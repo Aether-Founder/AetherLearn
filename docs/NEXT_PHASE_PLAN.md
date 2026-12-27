@@ -62,7 +62,13 @@ Goal restated: **one search bar that searches anything** — a subject, a book t
 
 One JSON → flashcards tab, practice test tab, game loader, and (later) audio. This is the "professional format" — single source, no duplication.
 
-## E. Chapter Hub — keep or drop? (my recommendation: **keep, but reframe**)
+## E. Chapter Hub — DECIDED: keep current mode grid
+
+User prefers the existing `/study-sets/[id]` one-click mode grid — it IS the
+learning page (one click → studying immediately). The 4-tab idea is dropped;
+"Facts & Summary" becomes one card/mode fed by chapter JSON instead of a
+separate page. Books get their own page structure (book → chapters → level
+dropdown on the book page when multiple school levels supported).
 
 It's essentially what `/study-sets/[id]` already is (mode grid → practice). Recommendation:
 
@@ -151,7 +157,28 @@ Recommendation: **pre-generate audio when chapter JSON is created** (pipeline st
 - i18n is already structured for this: `public/locales/{en,nl}.json` + `useTranslation()` — adding a language = drop a new JSON file + register it. Keep all new strings keyed, no hardcoded text.
 - Content metadata (`level`, `country`, `subject`) should use neutral taxonomies so India/Spain/Brazil/China users aren't second-class.
 
-## K. Questions you didn't ask but should decide
+## K. Compliance decisions (user answers, 2026-12-27)
+
+- **Data minimization**: store almost nothing extra — email+password signup
+  only, NO country/school/location at signup. Sets/progress/XP/streaks/uploads
+  still stored (they're the product).
+- **GDPR**: account deletion wipe button REQUIRED pre-launch (full cascade).
+- **Data export**: "Export my data" REQUIRED pre-launch (GDPR Art. 20).
+- **Age**: under-16 allowed + parental-consent checkbox at signup
+  ("I am 18+ / I have parental consent").
+- **Copyright**: AI-generated summaries only — NEVER scrape or reproduce book
+  text. Admin needs full takedown control: report button on all content +
+  admin takedown page + professional contact page for rights holders.
+- **Cookies**: ZERO cookies — no banner needed. Auth via Supabase
+  localStorage session (already cookieless). Analytics post-launch must be
+  cookieless too (self-hosted Umami/Plausible or consent-free aggregate).
+- **Monitoring**: post-launch, not pre-launch; cookieless only.
+- **i18n**: day-1 = EN only. Later ALL languages equally (EN, NL, ES, FR,
+  ZH, IT, PT, DE…) — NL has no privileged status.
+- **Filters**: universal search; level dropdown lives on the BOOK page
+  (shown only when the book supports multiple levels).
+
+## K2. Original open questions
 
 1. **Account deletion/GDPR** — required for EU launch; need a delete-account flow wiping users + related rows. Not built.
 2. **Content licensing** — book summaries/ISBN catalog: whose content, under what license? Biggest legal risk in the whole plan.
