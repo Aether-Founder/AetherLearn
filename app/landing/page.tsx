@@ -272,7 +272,7 @@ export default function LandingPage() {
               <Link href="/login" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                 {t('home_login')}
               </Link>
-              <Button asChild size="sm" className="bg-secondary/50 text-muted-foreground hover:bg-secondary/70 hover:text-foreground">
+              <Button asChild size="sm" variant="ghost">
                 <Link href="/register">
                   {t('landing_nav_signup')}
                 </Link>
@@ -324,7 +324,7 @@ export default function LandingPage() {
             <Button
               asChild
               size="lg"
-              className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 text-base hover:scale-102 active:scale-100 transition-transform duration-150"
+              className="rounded-full bg-secondary/50 text-foreground hover:bg-secondary/70 text-base hover:scale-102 active:scale-100 transition-transform duration-150"
             >
               <Link href="/register">
                 {t('register_submit')}
@@ -434,10 +434,10 @@ export default function LandingPage() {
           <p className="mt-4 text-lg text-muted-foreground">
             {t('landing_cta_subtitle')}
           </p>
-          <Button 
-            asChild 
-            size="lg" 
-            className="mt-8 text-base hover:scale-102 active:scale-100 transition-transform duration-150"
+          <Button
+            asChild
+            size="lg"
+            className="mt-8 rounded-full bg-secondary/50 text-foreground hover:bg-secondary/70 text-base hover:scale-102 active:scale-100 transition-transform duration-150"
           >
             <Link href="/register">
               {t('register_submit')}
