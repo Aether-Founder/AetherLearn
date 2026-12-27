@@ -318,7 +318,7 @@ export default function LandingPage() {
           <div className="reveal relative mb-6 inline-flex" style={{ transitionDelay: '0.1s' }}>
             <div
               aria-hidden
-              className="absolute -inset-4 rounded-full bg-gradient-to-b from-secondary/50 to-transparent blur-2xl"
+              className="absolute -inset-1 rounded-full bg-gradient-to-b from-secondary to-transparent blur-md"
             />
             <div className="relative inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-4 py-2 text-sm text-muted-foreground">
               <Gift className="h-4 w-4" strokeWidth={1.75} />
