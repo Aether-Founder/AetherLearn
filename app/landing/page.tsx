@@ -315,9 +315,15 @@ export default function LandingPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden px-4 py-32 md:py-48 pt-32 scroll-smooth">
         <div className="mx-auto max-w-4xl text-center">
-          <div className="reveal inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-4 py-2 text-sm text-muted-foreground mb-6" style={{ transitionDelay: '0.1s' }}>
-            <Gift className="h-4 w-4" strokeWidth={1.75} />
-            <span>{t('landing_badge')}</span>
+          <div className="reveal relative mb-6 inline-flex" style={{ transitionDelay: '0.1s' }}>
+            <div
+              aria-hidden
+              className="absolute -inset-4 rounded-full bg-gradient-to-b from-secondary/50 to-transparent blur-2xl"
+            />
+            <div className="relative inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-4 py-2 text-sm text-muted-foreground">
+              <Gift className="h-4 w-4" strokeWidth={1.75} />
+              <span>{t('landing_badge')}</span>
+            </div>
           </div>
           <h1 className="reveal font-display text-5xl font-semibold leading-tight md:text-7xl" style={{ transitionDelay: '0.2s' }}>
             {t('landing_hero_title_1')}
