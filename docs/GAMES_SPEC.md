@@ -298,3 +298,130 @@ Why this design is powerful:
   server validation (ties into the pending "server-side validation" todo).
 - Matchmaking: ELO stored in `users`/new `player_stats` table; bots fill
   empty queues so lobbies never wait.
+
+---
+
+## Category B2 — 1v1 Arena & Versus Games (all multiplayer-first)
+
+*(User ideas, 2026-12-27. Every game here is **1v1 multiplayer** — the versus
+format is the product. Upgrades are earned **only with Study Coins** — the
+full "mod menu" of stats is fair-game because studying is what fills the
+wallet. Later: expand lobbies to 3–5 players where noted.)*
+
+### Shared upgrade economy rules (B2)
+
+- Every stat a "mod menu" would give is a **coin purchase**: damage, speed,
+  projectile velocity, health, cooldowns, cosmetics, animations.
+- One free/default loadout so new players aren't locked out; everything
+  else costs coins earned by studying.
+- Paid plans never sell raw stats — coins, cosmetics, extra loadout slots,
+  queue priority only.
+- Each game exposes the same inventory API: `GET /api/games/inventory`,
+  `POST /api/games/upgrade` — one backend serves all B2 titles.
+
+---
+
+### B9. Knockout Brawl *(Brawl Stars-style)*
+
+- **Mode:** 1v1 elimination arena (walls, bushes/cover, knockback). Later:
+  1v1v1 and up to 5-player free-for-all rooms.
+- **Upgrades (coin-earned):** character select (multiple fighters), ammo
+  capacity, weapon damage, projectile speed, move speed, dash cooldown,
+  skin/color customization, gear slots.
+- **Study link:** coins → unlock fighters + stats → win 1v1s → rank up.
+
+### B10. Clash Royale-style Deck Battler
+
+- **Mode:** 1v1 lane-pushing card battler — deploy troop/spell cards on a
+  shared arena, destroy the enemy tower.
+- **Upgrades:** card unlocks and card levels bought with coins; deck slots;
+  tower skins; emotes.
+- **Study link:** coins → card pack openings → stronger deck → ladder rank.
+
+### B11. Neon Strike *(3D shooter, CS2/Fortnite-lite)*
+
+- **Mode:** 1v1 round-based 3D arena shooter — aim, cover, abilities
+  (jump-pad/dash/grenade). Best-of-5 rounds.
+- **Upgrades:** weapon classes (rifle/shotgun/sniper), attachments
+  (scope, magazine, muzzle), armor, utility items, agent skins, finishers.
+- **Study link:** study → coins → buy loadout pieces → win aim duels.
+- **Tech note:** hardest B2 build (3D netcode). Start as hitscan arena with
+  simple hit detection; dedicated server or Supabase Realtime state-sync
+  for beta.
+
+### B12. Turbo League *(Rocket League clone)*
+
+- **Mode:** 1v1 (later 2v2) car-soccer — drive, jump, boost into a big ball,
+  score on the enemy goal. ~3 min matches.
+- **Upgrades:** car models, engine classes, top speed, acceleration,
+  handling/grip, turbo capacity, turbo power, jump power, body colors,
+  car wraps/decals, trail effects, goal-explosion animations.
+- **Study link:** coins → faster car + bigger turbo → win tournaments.
+
+### B13. Smash Arena *(Super Smash Bros-style platform fighter)*
+
+- **Mode:** 1v1 (later 2v2/4-player FFA) — platform stages, knock opponents
+  off-screen with attacks/specials. Single stock or timed.
+- **Upgrades:** character roster unlocks (one default free, rest coins),
+  character height/size, attack strength/damage %, projectile speed,
+  movement speed, jump height, color themes, custom animation trails.
+- **Study link:** coins → main your main → beat friends' mains → rank.
+- **Note:** needs a solid platform-fighter core (hitboxes, knockback
+  physics) — biggest single-game engineering lift in the whole spec.
+
+### B14. Ping Pong Duel
+
+- **Mode:** 1v1 table-tennis — paddle vs ball physics, spin maybe-lite,
+  first-to-11.
+- **Upgrades:** paddle skins, ball trail colors, paddle size, spin power,
+  court themes, victory celebrations.
+- **Study link:** coins → flashier gear → win streaks → leaderboard.
+
+### B15. Head Ballers *(head soccer / head basketball)*
+
+- **Mode:** 1v1 — players are just heads; kick heads to score goals
+  (soccer) or shoot hoops (basketball variant). One engine, two rulesets.
+- **Upgrades:** head skins, body-less gear visuals, kick power, jump height,
+  ball trails, court/arena themes.
+- **Study link:** coins → trick-shot gear → win trick-shot battles.
+
+### B16. Cops & Run *(police vs thief)*
+
+- **Mode:** 1v1 asymmetric chase — thief steals coins/vault, cop must
+  catch; timed rounds, multiple maps.
+- **Upgrades:** thief = speed, stamina, decoy items, escape tools;
+  cop = catch radius, stamina, radar ping, speed. Role swap each round.
+- **Study link:** coins → better thief OR cop loadout → win chases.
+
+### B17. Kickboxing Arena *(3D fighting, Fight Night-lite)*
+
+- **Mode:** 1v1 third-person/2.5D boxing-kickboxing — punch/kick combos,
+  block, stamina meter, best-of-3 rounds.
+- **Upgrades:** fighter select, glove/shorts colors, punch power,
+  kick power, speed, stamina regen, reach, entrance animations.
+- **Study link:** coins → train stats → win fight nights → title belts.
+
+---
+
+## Category B2 priority order
+
+1. **Knockout Brawl** — simplest real-time 1v1, best "mod menu" upgrade
+   showcase, scales to 3–5 players later
+2. **Turbo League** — huge audience, simple ball-physics core, upgrade
+   catalog (cars/turbo) is very legible
+3. **Ping Pong Duel / Head Ballers** — smallest builds, quick wins to
+   validate the 1v1 netcode + inventory API
+4. **Clash Royale-style** — needs card/battle sim depth
+5. **Cops & Run** — asymmetric design, medium complexity
+6. **Kickboxing Arena** — needs animation/physics care
+7. **Neon Strike** — hardest (3D netcode); **Smash Arena** — hardest
+   overall (platform fighter); both last
+
+## Backend needed for B2 (build once, all games share)
+
+- `player_inventory` — owned upgrades per game per user
+- `player_stats` — ELO/rank per game
+- `matches` — result records (server-validated)
+- `upgrade_catalog` — what each upgrade costs (coins) per game
+- `lobbies`/`lobby_players` (already specced for Category A lobbies —
+  reuse for B2 1v1 rooms)
