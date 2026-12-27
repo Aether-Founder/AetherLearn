@@ -160,6 +160,7 @@ export default function LandingPage() {
         }
 
         .badge-glow {
+          position: relative;
           box-shadow:
             0 0 8px 1px color-mix(in oklab, var(--secondary) 50%, transparent),
             0 0 18px 4px color-mix(in oklab, var(--secondary) 38%, transparent),
@@ -169,6 +170,20 @@ export default function LandingPage() {
           animation:
             heroEnter 1s cubic-bezier(0.16, 1, 0.3, 1) both,
             badgeGlowIn 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* SVG grain overlay kills 8-bit banding in the glow falloff.
+           Covers the shadow zone (extends past the pill), masked radially
+           so grain only appears where the glow lives. */
+        .badge-glow::after {
+          content: "";
+          position: absolute;
+          inset: -120px;
+          pointer-events: none;
+          opacity: 0.05;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+          -webkit-mask-image: radial-gradient(closest-side, black 15%, transparent 70%);
+          mask-image: radial-gradient(closest-side, black 15%, transparent 70%);
         }
 
         @keyframes badgeGlowIn {
