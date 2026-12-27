@@ -159,6 +159,31 @@ export default function LandingPage() {
           will-change: opacity, transform, filter;
         }
 
+        .badge-glow {
+          box-shadow:
+            0 0 10px 2px color-mix(in oklab, var(--secondary) 55%, transparent),
+            0 0 28px 6px color-mix(in oklab, var(--secondary) 35%, transparent),
+            0 0 56px 14px color-mix(in oklab, var(--secondary) 20%, transparent);
+          animation:
+            heroEnter 1s cubic-bezier(0.16, 1, 0.3, 1) both,
+            badgeGlowIn 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes badgeGlowIn {
+          from {
+            box-shadow:
+              0 0 10px 2px transparent,
+              0 0 28px 6px transparent,
+              0 0 56px 14px transparent;
+          }
+          to {
+            box-shadow:
+              0 0 10px 2px color-mix(in oklab, var(--secondary) 55%, transparent),
+              0 0 28px 6px color-mix(in oklab, var(--secondary) 35%, transparent),
+              0 0 56px 14px color-mix(in oklab, var(--secondary) 20%, transparent);
+          }
+        }
+
         .reveal {
           opacity: 1;
           transform: translateY(0);
@@ -206,6 +231,7 @@ export default function LandingPage() {
           .reveal,
           .reveal.visible,
           .hero-enter,
+          .badge-glow,
           .demo-button,
           .demo-indicator {
             animation: none;
@@ -276,15 +302,9 @@ export default function LandingPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden px-4 py-32 md:py-48 pt-32 scroll-smooth">
         <div className="mx-auto max-w-4xl text-center">
-          <div className="hero-enter relative mb-6 inline-flex" style={{ animationDelay: '0.15s' }}>
-            <div
-              aria-hidden
-              className="absolute -inset-3 rounded-full bg-gradient-to-b from-secondary via-secondary/60 to-transparent blur-2xl"
-            />
-            <div className="relative inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-4 py-2 text-sm text-muted-foreground">
-              <Gift className="h-4 w-4" strokeWidth={1.75} />
-              <span>{t('landing_badge')}</span>
-            </div>
+          <div className="badge-glow mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-4 py-2 text-sm text-muted-foreground" style={{ animationDelay: '0.15s' }}>
+            <Gift className="h-4 w-4" strokeWidth={1.75} />
+            <span>{t('landing_badge')}</span>
           </div>
           <h1 className="hero-enter font-display text-5xl font-semibold leading-tight md:text-7xl" style={{ animationDelay: '0.3s' }}>
             {t('landing_hero_title_1')}
