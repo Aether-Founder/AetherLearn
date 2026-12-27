@@ -22,16 +22,11 @@ export default function LandingPage() {
   const [demoAnimating, setDemoAnimating] = useState(false);
   const [indicatorPosition, setIndicatorPosition] = useState({ left: 0, top: 0, width: 0, height: 0 });
   const demoContainerRef = useRef<HTMLDivElement>(null);
-  const heroRef = useRef<HTMLDivElement>(null);
-  const heroContentRef = useRef<HTMLDivElement>(null);
-  const previewRef = useRef<HTMLDivElement>(null);
 
   // Consolidated scroll handler with parallax effects
   useEffect(() => {
     let rafId: number | null = null;
     let ticking = false;
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const handleScroll = () => {
       if (ticking) return;
@@ -41,16 +36,6 @@ export default function LandingPage() {
         // Update navbar scroll state
         setIsScrolled(window.scrollY > 50);
 
-        if (!prefersReducedMotion) {
-          // Preview parallax effect
-          if (previewRef.current) {
-            const previewRect = previewRef.current.getBoundingClientRect();
-            const progress = Math.max(0, Math.min(1, (window.innerHeight - previewRect.top) / (window.innerHeight * 0.9)));
-            
-            const scale = 0.94 + progress * 0.06;
-            previewRef.current.style.transform = `scale(${scale})`;
-          }
-        }
 
         ticking = false;
       });
@@ -328,12 +313,8 @@ export default function LandingPage() {
       </nav>
 
       {/* Hero Section */}
-      <section ref={heroRef} className="relative overflow-hidden px-4 py-32 md:py-48 pt-32 scroll-smooth">
-        <div 
-          ref={heroContentRef}
-          className="mx-auto max-w-4xl text-center will-change-transform"
-          style={{ transformOrigin: 'center top' }}
-        >
+      <section className="relative overflow-hidden px-4 py-32 md:py-48 pt-32 scroll-smooth">
+        <div className="mx-auto max-w-4xl text-center">
           <div className="reveal inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-4 py-2 text-sm text-muted-foreground mb-6" style={{ transitionDelay: '0.1s' }}>
             <Gift className="h-4 w-4" strokeWidth={1.75} />
             <span>{t('landing_badge')}</span>
@@ -347,10 +328,10 @@ export default function LandingPage() {
             {t('landing_hero_subtitle')}
           </p>
           <div className="reveal mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center" style={{ transitionDelay: '0.5s' }}>
-            <Button 
-              asChild 
-              size="lg" 
-              className="text-base hover:scale-102 active:scale-100 transition-transform duration-150"
+            <Button
+              asChild
+              size="lg"
+              className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 text-base hover:scale-102 active:scale-100 transition-transform duration-150"
             >
               <Link href="/register">
                 {t('register_submit')}
@@ -406,7 +387,6 @@ export default function LandingPage() {
 
             {/* Big Preview with Animation */}
             <div 
-              ref={previewRef}
               className={`flex-1 aspect-video bg-secondary rounded-2xl overflow-hidden flex items-stretch justify-center min-w-0 transition-all duration-300 ${
                 demoAnimating ? 'border-white/40 shadow-[0_0_40px_rgba(255,255,255,0.03)]' : ''
               }`}
