@@ -160,11 +160,12 @@ export default function LandingPage() {
         }
 
         .badge-glow {
+          --badge-fill: color-mix(in oklab, var(--secondary) 50%, var(--background));
           filter:
-            drop-shadow(0 0 6px color-mix(in oklab, var(--secondary) 55%, transparent))
-            drop-shadow(0 0 18px color-mix(in oklab, var(--secondary) 38%, transparent))
-            drop-shadow(0 0 40px color-mix(in oklab, var(--secondary) 22%, transparent))
-            drop-shadow(0 0 80px color-mix(in oklab, var(--secondary) 10%, transparent));
+            drop-shadow(0 0 6px color-mix(in oklab, var(--badge-fill) 80%, transparent))
+            drop-shadow(0 0 18px color-mix(in oklab, var(--badge-fill) 55%, transparent))
+            drop-shadow(0 0 40px color-mix(in oklab, var(--badge-fill) 32%, transparent))
+            drop-shadow(0 0 80px color-mix(in oklab, var(--badge-fill) 16%, transparent));
           animation:
             heroEnter 1s cubic-bezier(0.16, 1, 0.3, 1) both,
             badgeGlowIn 1s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -180,10 +181,10 @@ export default function LandingPage() {
           }
           to {
             filter:
-              drop-shadow(0 0 6px color-mix(in oklab, var(--secondary) 55%, transparent))
-              drop-shadow(0 0 18px color-mix(in oklab, var(--secondary) 38%, transparent))
-              drop-shadow(0 0 40px color-mix(in oklab, var(--secondary) 22%, transparent))
-              drop-shadow(0 0 80px color-mix(in oklab, var(--secondary) 10%, transparent));
+              drop-shadow(0 0 6px color-mix(in oklab, var(--badge-fill) 80%, transparent))
+              drop-shadow(0 0 18px color-mix(in oklab, var(--badge-fill) 55%, transparent))
+              drop-shadow(0 0 40px color-mix(in oklab, var(--badge-fill) 32%, transparent))
+              drop-shadow(0 0 80px color-mix(in oklab, var(--badge-fill) 16%, transparent));
           }
         }
 
