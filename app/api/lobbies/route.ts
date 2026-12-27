@@ -2,6 +2,7 @@ import { randomInt } from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { getApiUser, getServiceClient } from '@/lib/api-auth';
 import { shuffle } from '@/lib/server/game-questions';
+import { rateLimitOrNull } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -53,6 +54,10 @@ export async function POST(request: NextRequest) {
   const game = typeof body.gameId === 'string' && ['brain-pong','live-classroom'].includes(body.gameId) ? body.gameId : null;
   if (action === 'create' && (!setId || !game)) return fail();
   if (action === 'join' && !pin) return fail();
+  if (action === 'join') {
+    const limited = await rateLimitOrNull(request, 'auth');
+    if (limited) return limited;
+  }
   if (!['create','join'].includes(action) && !id) return fail();
 
   const args: Record<string, unknown> = {

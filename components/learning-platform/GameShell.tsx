@@ -43,12 +43,25 @@ export function GameShell({
   const [score, setScore] = useState(0);
   const scoreRef = useRef(0);
   const rewardedRef = useRef(false);
+  const pendingScore = useRef<number | null>(null);
+  const scoreTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const syncScore = useCallback(() => {
+    if (pendingScore.current !== null) {
+      void submitGameScore(scoreId, pendingScore.current, studySetId);
+      pendingScore.current = null;
+    }
+  }, [scoreId, studySetId]);
+  const syncScoreRef = useRef(syncScore);
+  syncScoreRef.current = syncScore;
 
   // Award study coins + XP once when the game session ends (any quit path
   // unmounts GameShell). Score is tracked in a ref so the cleanup sees the
   // latest reported value.
   useEffect(() => {
     return () => {
+      if (scoreTimer.current) clearTimeout(scoreTimer.current);
+      syncScoreRef.current();
       if (!rewardedRef.current) {
         rewardedRef.current = true;
         void endGameSession(scoreRef.current);
@@ -71,15 +84,17 @@ export function GameShell({
     (value: number) => {
       trackScore(value);
       const isNew = saveHighScore(studySetId, scoreId, value, lowerIsBetter);
-      void submitGameScore(scoreId, value, studySetId);
       if (isNew) {
+        pendingScore.current = value;
+        if (scoreTimer.current) clearTimeout(scoreTimer.current);
+        scoreTimer.current = setTimeout(syncScore, 800);
         setIsHighScore(true);
         setShowHighScoreLabel(true);
         setConfetti(true);
         setTimeout(() => setShowHighScoreLabel(false), 4000);
       }
     },
-    [studySetId, scoreId, lowerIsBetter, trackScore]
+    [studySetId, scoreId, lowerIsBetter, trackScore, syncScore]
   );
 
   const localBest = getHighScore(studySetId, scoreId, lowerIsBetter);

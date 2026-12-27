@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppShell, PageHeader } from '@/components/AppShell';
 import { authFetch } from '@/lib/auth-token';
 import { supabase } from '@/lib/supabase/client';
+import { LobbyInviteQr } from '@/components/games/LobbyInviteQr';
 
 type Lobby = { id: string; pin: string; host_id: string; game_id: string; status: string; current_question_id: string | null };
 type Question = { id: string; prompt: string; options: string[]; durationMs: number };
@@ -113,6 +114,7 @@ export default function LobbyPage() {
             <button className="rounded-lg border border-border px-3 py-2 text-sm" onClick={() => {
               void navigator.clipboard.writeText(window.location.origin + '/games/lobby?pin=' + lobby.pin).catch(() => setError('Copy the PIN to share this room.'));
             }}>Copy invite link</button>
+            <LobbyInviteQr url={window.location.origin + '/games/lobby?pin=' + lobby.pin} />
             <h3 className="font-semibold">Leaderboard</h3>
             {snapshot.players.map((p, i) => <div key={p.user_id} className="flex justify-between text-sm">
               <span>{i + 1}. {p.user_id === userId ? 'You' : 'Player ' + p.user_id.slice(0, 6)}</span><strong>{p.score}</strong>

@@ -43,7 +43,7 @@ TTS, monitoring, paid plans UI, native iOS, offline are post-launch.**
 - [x] Server-side economy actions, protected balances and single-use game sessions (migration 059)
 - [x] Unified coin pricing and cosmetic shop with equip/remove (lib/coins.ts, /coin-shop)
 - [ ] Apply migration 059 and verify economy actions in the target Supabase environment
-- [ ] Live lobbies: `lobbies`/`lobby_players`/`lobby_events` tables + Supabase Realtime
+- [x] Lobby tables, membership-scoped Realtime, PIN rooms and host-led questions (migration 061; live verification pending)
 
 ## D. Content & Catalog — ~15% ⚠️ biggest gap
 
@@ -151,3 +151,11 @@ migrations + env vars. **Product: ~30%** — Study Runner proves the game pipeli
 - `docs/GAMES_SPEC.md` — 9-game mechanics/features spec + `GameBridge` contract
 - `docs/UX_BLUEPRINT.md` · `docs/PRICING_AND_LAUNCH.md` · `docs/COMPETITOR_WINS.md`
 - `docs/STUDY_SET_FSRS_SUPABASE.md` · `docs/LEGACY_TABLES.md` · `docs/DB_RECONCILIATION.md`
+
+
+## Category A integration
+
+- [x] Shared question bridge and Bullet-Time overlay in Study Runner (docs/GAME_BRIDGE.md)
+- [x] Per-game score sync and Games navigation
+- [ ] Apply migration 061 and verify Realtime with two accounts
+- [ ] Eight additional game ports await the corresponding HTML prototypes.
