@@ -139,3 +139,35 @@ dependencies, then put the *AI-powered accelerators* behind Plus/Pro.
 
 Rule: never paywall the *learning loop* — paywall the *AI leverage*.
 Users stay free for the habit; they pay when exam season makes speed matter.
+
+## Billing period strategy (added 2026-12-27)
+
+**Recommendation: monthly + yearly. NO one-time purchases.**
+
+- **One-time fee — rejected.** The product has ongoing costs (Supabase,
+  storage growth, game servers later, content updates). A one-time price
+  either underprices forever or needs a bigger upfront number students
+  won't pay. It also breaks the "always improving" value story.
+- **Monthly (€4.99 Plus / €9.99 Pro)** — lowest friction, best for
+  conversion. Expect churn after exam periods; that's what yearly is for.
+- **Yearly (€39.99 Plus / €79.99 Pro ≈ 2 months free, ~33% off)** — best
+  LTV, locks users through full exam cycles, cash upfront. Show it as the
+  default highlighted option ("Most popular — billed yearly").
+- **Quarterly** — optional later for seasonal exam buyers; skip for now
+  to keep Stripe price count manageable (already 4 prices).
+
+**Conversion levers (ordered by impact):**
+1. Free tier good enough to build daily habits, limits bite exactly at
+   high-intent moments (exam cramming, AI features, offline).
+2. Show plan value BEFORE the wall: usage meters ("3/2 AI summaries used")
+   so users see what they're missing, not a surprise paywall.
+3. Win-back flow: when a free user hits a hard limit twice, show the
+   upgrade moment once — respectful, not nagging.
+4. Annual discount framed as "2 months free" not "33% off" — students
+   respond to free months better than percentages.
+5. Student verification later (UNiDAYS/Student Beans) — optional discount
+   lever once volume justifies it; adds trust, not complexity yet.
+
+Realistic target: 3–8% free→paid conversion is strong for consumer edtech.
+"Everyone buys" isn't achievable — the goal is the free base being huge
+(150k+) so even 3% is a real business.
