@@ -115,3 +115,27 @@ bar inside quizzes and games.
   Plus/Pro "unlimited" needs a plan column on `users` + checks in
   `beginGameSession`/`loseHeart`
 - Missing: `users.plan` column, Stripe webhook route, checkout UI (hidden)
+
+## Free-tier hooks → paid AI features (added 2026-12-27)
+
+Strategy: make Basis genuinely excellent so users build habits and content
+dependencies, then put the *AI-powered accelerators* behind Plus/Pro.
+
+**Free (Basis) — must feel complete:**
+- Full study loop: flashcards, learning, MCQ, test modes + FSRS scheduling
+- All arcade games + lobbies (energy-limited, hearts refillable with coins)
+- Chapter summaries for catalog books (the core value)
+- 2 self-made sets / AI summaries per week, 50 flashcards/month
+- Standard themes, community leaderboard
+
+**Paid hooks users will actually want (AI-first):**
+- **AI Study Assistant chatbot** per chapter/set — ask questions, get explanations (Pro: unlimited)
+- **Instant study set generation** — paste any text/PDF/topic → full set in seconds (Plus 25/mo, Pro ∞)
+- **Explainer video generation** — chapter summary → short animated explainer (Pro/Plus quota)
+- **Voice quizzing** — TTS audio summaries + spoken answers (Pro)
+- **AI practice exams** — generated exam-style tests per chapter (Pro)
+- Unlimited volume: 500 flashcards/mo (Plus) → ∞ (Pro), unlimited sets/summaries
+- Offline downloads + audio mode, custom themes, Pro avatar borders, 2× coins
+
+Rule: never paywall the *learning loop* — paywall the *AI leverage*.
+Users stay free for the habit; they pay when exam season makes speed matter.
