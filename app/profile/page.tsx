@@ -21,6 +21,9 @@ import { Switch } from '@/components/ui/switch';
 import { AppShell, PageHeader } from '@/components/AppShell';
 import { Loader2, Save, LogOut } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
+import { getGamificationState, type GamificationState } from '@/lib/gamification';
+import { UsageMeters } from '@/components/UsageMeters';
+import { Flame, Zap, Heart, Coins, Trophy, Download } from 'lucide-react';
 
 type UserPreferences = {
   language: 'nl' | 'en';
@@ -75,6 +78,21 @@ export default function ProfilePage() {
   const { profile, loading: profileLoading } = useUserProfile();
   const [saving, setSaving] = useState(false);
   const [preferences, setPreferences] = useState<UserPreferences>(defaultPreferences);
+  const [gamification, setGamification] = useState<GamificationState | null>(null);
+  const [pwaPrompt, setPwaPrompt] = useState<any>(null);
+
+  useEffect(() => {
+    if (user) void getGamificationState().then(setGamification);
+  }, [user]);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      e.preventDefault();
+      setPwaPrompt(e);
+    };
+    window.addEventListener('beforeinstallprompt', handler);
+    return () => window.removeEventListener('beforeinstallprompt', handler);
+  }, []);
 
   useEffect(() => {
     if (profile) setPreferences(readPreferences(profile.preferences));
@@ -152,6 +170,7 @@ export default function ProfilePage() {
           <TabsTrigger value="profile">{t('profile_tab_profile')}</TabsTrigger>
           <TabsTrigger value="preferences">{t('profile_tab_preferences')}</TabsTrigger>
           <TabsTrigger value="account">{t('profile_tab_account')}</TabsTrigger>
+          <TabsTrigger value="progress">Progress</TabsTrigger>
         </TabsList>
 
         <TabsContent value="profile">
@@ -317,6 +336,76 @@ export default function ProfilePage() {
                   </>
                 )}
               </Button>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="progress">
+          <Card>
+            <CardHeader>
+              <CardTitle>Progress & plan</CardTitle>
+              <CardDescription>Your level, economy and plan usage at a glance.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              {gamification && (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-2 text-sm font-medium">
+                      <Trophy className="h-4 w-4 text-amber-500" /> Level {gamification.level}
+                    </span>
+                    <span className="text-xs text-muted-foreground">{gamification.xp} XP</span>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded-full bg-muted">
+                    {(() => {
+                      const lvl = gamification.level;
+                      const floor = 100 * lvl * lvl;
+                      const ceil = 100 * (lvl + 1) * (lvl + 1);
+                      const pct = Math.min(100, Math.max(0, Math.round(((gamification.xp - floor) / (ceil - floor)) * 100)));
+                      return <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${pct}%` }} />;
+                    })()}
+                  </div>
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    <div className="rounded-lg border border-border bg-secondary/40 p-3 text-center">
+                      <Flame className="mx-auto mb-1 h-4 w-4 text-orange-500" />
+                      <div className="text-lg font-bold">{gamification.streakDays}</div>
+                      <div className="text-[11px] text-muted-foreground">Day streak</div>
+                    </div>
+                    <div className="rounded-lg border border-border bg-secondary/40 p-3 text-center">
+                      <Zap className="mx-auto mb-1 h-4 w-4 text-sky-500" />
+                      <div className="text-lg font-bold">{gamification.energy}</div>
+                      <div className="text-[11px] text-muted-foreground">Energy</div>
+                    </div>
+                    <div className="rounded-lg border border-border bg-secondary/40 p-3 text-center">
+                      <Heart className="mx-auto mb-1 h-4 w-4 text-rose-500" />
+                      <div className="text-lg font-bold">{gamification.hearts}/5</div>
+                      <div className="text-[11px] text-muted-foreground">Hearts</div>
+                    </div>
+                    <div className="rounded-lg border border-border bg-secondary/40 p-3 text-center">
+                      <Coins className="mx-auto mb-1 h-4 w-4 text-yellow-500" />
+                      <div className="text-lg font-bold">{gamification.studyCoins}</div>
+                      <div className="text-[11px] text-muted-foreground">Study coins</div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <div className="border-t border-border pt-6">
+                <UsageMeters />
+              </div>
+
+              {pwaPrompt && (
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  onClick={() => {
+                    pwaPrompt.prompt();
+                    setPwaPrompt(null);
+                  }}
+                >
+                  <Download className="mr-2 h-4 w-4" />
+                  Install app
+                </Button>
+              )}
             </CardContent>
           </Card>
         </TabsContent>

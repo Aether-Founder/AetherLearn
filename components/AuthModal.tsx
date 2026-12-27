@@ -41,7 +41,7 @@ export function AuthModal({
   initialMode = 'login',
 }: AuthModalProps) {
   const [mode, setMode] = useState<'login' | 'register'>(initialMode);
-  const [name, setName] = useState('');
+  const [consent, setConsent] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -66,12 +66,10 @@ export function AuthModal({
       if (mode === 'register' && password !== confirmPassword) {
         throw new Error(t('shell_pw_mismatch'));
       }
-      const username = (name.trim() || email.split('@')[0])
-        .toLowerCase()
-        .replace(/[^a-z0-9_-]/g, '-');
+      if (mode === 'register' && !consent) throw new Error('Please confirm the age or parental consent statement.');
       const result =
         mode === 'register'
-          ? await signUp({ email, password, name: name.trim() || username })
+          ? await signUp({ email, password, consentAcknowledged: consent })
           : await signIn({ email, password });
 
       if (result.error) throw result.error;
@@ -84,7 +82,7 @@ export function AuthModal({
         {
           id: result.data.user.id,
           email: result.data.user.email || email,
-          displayName: result.data.user.user_metadata?.full_name || name || email.split('@')[0],
+          displayName: result.data.user.user_metadata?.full_name || email.split('@')[0],
         },
         {
           accessToken: result.data.session.access_token,
@@ -111,21 +109,6 @@ export function AuthModal({
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {mode === 'register' && (
-            <div>
-              <label htmlFor="modal-name" className="mb-2 block text-sm font-medium">
-                {t('auth_name')}
-              </label>
-              <input
-                id="modal-name"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary"
-                placeholder={t('auth_name_placeholder')}
-                required
-              />
-            </div>
-          )}
           <div>
             <label htmlFor="modal-email" className="mb-2 block text-sm font-medium">
               {t('auth_email')}
@@ -175,6 +158,10 @@ export function AuthModal({
               />
             </div>
           )}
+          {mode === 'register' && <label className="flex items-start gap-3 text-sm text-muted-foreground">
+            <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required className="mt-1" />
+            <span>I am 18 or older, or I have permission from a parent or guardian.</span>
+          </label>}
           {error && (
             <p
               role="alert"

@@ -5,7 +5,7 @@ import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { getBookBySlug } from '@/lib/books/catalog';
 import { setBookBookmark } from '@/lib/cloud-sync';
-import { loadBookContent, stripDuplicateChapterTitle } from '@/lib/books/content';
+import { loadBookContent, selectChapterLevel, stripDuplicateChapterTitle } from '@/lib/books/content';
 import { BookAnnotationsLayer } from '@/components/books/BookAnnotationsLayer';
 import { ChapterVideo } from '@/components/books/ChapterVideo';
 import { getBookRowId } from '@/lib/books/annotations';
@@ -18,6 +18,7 @@ import { ContentSkeleton } from '@/components/ContentSkeleton';
 import { ScrollToTop } from '@/components/ScrollToTop';
 import { MarkdownRenderer } from '@/components/MarkdownRenderer';
 import { useTranslation } from '@/lib/useTranslation';
+import { ReportContentButton } from '@/components/ReportContentButton';
 import { Minus, Plus, Maximize2, Bookmark, ChevronRight, ArrowLeft, Book, ChevronLeft, XCircle } from 'lucide-react';
 
 const SUPPORTED_MODES: ViewMode[] = ['simple', 'study', 'summary', 'quiz'];
@@ -174,6 +175,8 @@ function ToetsweekplanningSkeleton() {
 export default function BookReaderPage() {
   const params = useParams();
   const searchParams = useSearchParams();
+  const requestedLevel = searchParams.get('level') || '';
+  const requestedChapter = searchParams.get('chapter');
   const router = useRouter();
   const { t } = useTranslation();
   const slug = params.slug as string;
@@ -416,7 +419,12 @@ export default function BookReaderPage() {
           const sortedChapters = content
             .filter((c) => c.id !== 'inhoudsopgave')
             .sort((a, b) => a.order - b.order);
-          setChapters(sortedChapters);
+          setChapters(selectChapterLevel(sortedChapters, requestedLevel));
+          const chapterId = requestedChapter;
+          if (chapterId) {
+            const index = sortedChapters.findIndex((chapter) => chapter.id === chapterId);
+            if (index >= 0) setCurrentPage(index);
+          }
         } else {
           // No content available - show error state
           if (!cancelled) {
@@ -443,7 +451,7 @@ export default function BookReaderPage() {
     return () => {
       cancelled = true;
     };
-  }, [slug]);
+  }, [slug, requestedLevel, requestedChapter]);
 
   // Progressive rendering
   useEffect(() => {
@@ -684,6 +692,7 @@ export default function BookReaderPage() {
                       <h2 className="font-display font-normal mb-6" style={{ fontSize: `${fontSize * 1.5}px` }}>
                         {chapters[currentPage]?.title || ''}
                       </h2>
+                      {chapters[currentPage] && <ReportContentButton type="chapter" id={`${slug}/${chapters[currentPage].id}`} />}
                       {chapters[currentPage]?.videoUrl && (
                         <ChapterVideo videoUrl={chapters[currentPage].videoUrl} title={chapters[currentPage].title} />
                       )}
@@ -787,6 +796,7 @@ export default function BookReaderPage() {
                           <h2 className="font-display font-normal" style={{ fontSize: `${fontSize * 1.5}px` }}>
                             {chapter.title}
                           </h2>
+                          <ReportContentButton type="chapter" id={`${slug}/${chapter.id}`} />
                         </div>
                         {chapter.videoUrl && (
                           <ChapterVideo videoUrl={chapter.videoUrl} title={chapter.title} />

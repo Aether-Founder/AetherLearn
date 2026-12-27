@@ -8,6 +8,7 @@ import { AppShell, Meter, SectionTitle } from "@/components/AppShell";
 import { useUserProfile, useUser } from "@/hooks/useAuth";
 import { getUserMode, type UserMode } from "@/lib/user-mode";
 import { RecentBooksWidget } from "@/components/books/RecentBooksWidget";
+import { ContinueLearning } from "@/components/ContinueLearning";
 import { supabase } from "@/lib/supabase/client";
 import { useActivityTracking } from "@/hooks/useActivityTracking";
 import { useTranslation } from "@/lib/useTranslation";
@@ -421,6 +422,8 @@ export default function Home() {
               )}
             </div>
           </section>
+
+          {user && <div className="mt-8"><ContinueLearning userId={user.id} /></div>}
 
           {showBooksWidget && user && (
             <div className="mt-8">

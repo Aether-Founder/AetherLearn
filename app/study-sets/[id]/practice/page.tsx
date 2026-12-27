@@ -11,6 +11,7 @@ import {
 import { getLearningSetById, type LearningSet } from '@/lib/learning-sets';
 import { syncStudySetToPlatform } from '@/lib/study-set-platform-sync';
 import { useTranslation } from '@/lib/useTranslation';
+import { supabase } from '@/lib/supabase/client';
 
 const GAME_MODES = ['match', 'blast', 'blocks', 'sprint', 'type-rush'];
 const VALID_MODES = ['flashcards', 'learning', 'writing', 'multiple-choice', 'test', 'games', ...GAME_MODES];
@@ -54,6 +55,15 @@ export default function StudySetPracticePage() {
           return;
         }
         setRemoteSet(result);
+        // Record recent practice without replacing the user's saved progress.
+        if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+          void supabase.auth.getUser().then(async ({ data }) => {
+            if (!data.user) return;
+            await (supabase as any).from('study_set_progress').upsert({
+              study_set_id: id, user_id: data.user.id, updated_at: new Date().toISOString(),
+            }, { onConflict: 'study_set_id,user_id' });
+          }).catch(() => {});
+        }
         const platformId = syncStudySetToPlatform(result);
         if (!platformId) {
           setMissing(true);

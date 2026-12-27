@@ -39,6 +39,8 @@ import {
 } from '@/lib/study-set-platform-sync';
 import { supabase as browserClient } from '@/lib/supabase/client';
 import { useTranslation } from '@/lib/useTranslation';
+import { CatalogFactsCard } from '@/components/catalog/CatalogFactsCard';
+import { ReportContentButton } from '@/components/ReportContentButton';
 
 const supabase = browserClient as any;
 
@@ -304,6 +306,8 @@ export default function StudySetPage() {
         )}
       </div>
 
+      {set.isPublic && <ReportContentButton type="study_set" id={id} />}
+
       {/* Mode grid — all modes run through the learning platform */}
       <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {MODES.map(({ mode, icon: Icon, labelKey, fallback }) => (
@@ -319,6 +323,8 @@ export default function StudySetPage() {
           </Link>
         ))}
       </div>
+
+      <CatalogFactsCard studySetId={id} />
 
       {/* Flashcard preview */}
       <div className="mt-8">

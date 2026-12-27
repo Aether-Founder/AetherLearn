@@ -19,6 +19,7 @@ import { VisualPlaceholderSection } from '@/components/VisualPlaceholderSection'
 import { useTranslation } from '@/lib/useTranslation';
 import { useBookmarks } from '@/hooks/useBookmarks';
 import { getSectionTitle } from '@/lib/section-title';
+import { ReportContentButton } from '@/components/ReportContentButton';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState, useRef, useMemo, useCallback } from 'react';
 import { ArrowLeft, Minus, Plus, Maximize2, Bookmark } from 'lucide-react';
@@ -302,59 +303,11 @@ export default function Page({ params }: { params: { page: string } }) {
       const cacheKey = `content-${params.page}`;
       const queryMode = searchParams.get('mode') as ViewMode | null;
 
-      // 1. Try localStorage cache → instant first paint
-      try {
-        const cachedRaw = localStorage.getItem(cacheKey);
-        if (cachedRaw) {
-          const cached = JSON.parse(cachedRaw);
-          if (!cancelled) {
-            applyLoadedData(
-              cached,
-              queryMode,
-              setData,
-              setIsParagraphContent,
-              setIsTextbookContent,
-              setIsCustomContent,
-              setAvailableModes,
-              setViewMode,
-              setVisibleSections,
-              setIsLoading,
-              CHUNK_SIZE
-            );
-          }
-          // Still fetch fresh in background to keep cache up-to-date
-          fetch(`/api/content/page/${params.page}`, { cache: 'no-store' })
-            .then((r) => (r.ok ? r.json() : null))
-            .then((fresh) => {
-              if (fresh && !cancelled) {
-                try {
-                  localStorage.setItem(cacheKey, JSON.stringify(fresh));
-                } catch {}
-                applyLoadedData(
-                  fresh,
-                  queryMode,
-                  setData,
-                  setIsParagraphContent,
-                  setIsTextbookContent,
-                  setIsCustomContent,
-                  setAvailableModes,
-                  setViewMode,
-                  setVisibleSections,
-                  setIsLoading,
-                  CHUNK_SIZE
-                );
-              }
-            })
-            .catch(() => {});
-          return;
-        }
-      } catch {}
-
-      // 2. No cache → fetch from API route
+      // Check the server before displaying cached content so takedowns apply.
       try {
         const res = await fetch(`/api/content/page/${params.page}`, { cache: 'no-store' });
         if (!res.ok) {
-          if (!cancelled) setLoadError(true);
+          if (!cancelled) { setLoadError(true); setIsLoading(false); }
           return;
         }
         const loadedData = await res.json();
@@ -392,6 +345,15 @@ export default function Page({ params }: { params: { page: string } }) {
       cancelled = true;
     };
   }, [params.page, searchParams]);
+
+  useEffect(() => {
+    const match = /^#section-(\d+)$/.exec(window.location.hash);
+    if (!match || !data?.sections) return;
+    const index = Number(match[1]);
+    if (index >= data.sections.length) return;
+    if (visibleSections <= index) { setVisibleSections(index + 1); return; }
+    document.getElementById(`section-${index}`)?.scrollIntoView({ behavior: 'smooth' });
+  }, [data?.sections, visibleSections]);
 
   // ── Progressive rendering: reveal CHUNK_SIZE sections at a time ──────────────
   // Fires once whenever `data` arrives or `visibleSections` changes,
@@ -453,6 +415,7 @@ export default function Page({ params }: { params: { page: string } }) {
 
   return (
     <AppShell>
+      <ReportContentButton type="page" id={params.page} />
       <div className="relative w-full">
         {/* Controls: top-right corner, small margin from top edge */}
         <div className="absolute top-2 right-2 flex items-center gap-2 z-10">

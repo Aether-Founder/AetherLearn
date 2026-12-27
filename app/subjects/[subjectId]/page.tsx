@@ -13,9 +13,13 @@ import ButtonSection from '@/components/ButtonSection';
 import { ArrowLeft, BookOpen, Calendar, Award, Target } from 'lucide-react';
 import { getServerT, getServerLanguage } from '@/lib/i18n-server';
 import { getSubjectDisplayName } from '@/lib/subject-i18n';
+import { isContentTakenDown } from '@/lib/compliance/takedowns';
+import { ReportContentButton } from '@/components/ReportContentButton';
+import { notFound } from 'next/navigation';
 
 export default async function SubjectDetailPage({ params }: { params: { subjectId: string } }) {
   const subjectId = decodeURIComponent(params.subjectId);
+  if (await isContentTakenDown('subject', subjectId)) notFound();
   const t = await getServerT();
 
   // Try to load from old JSON format first (e.g., aardrijkskunde-h5.json)
@@ -68,6 +72,7 @@ export default async function SubjectDetailPage({ params }: { params: { subjectI
 
   return (
     <AppShell>
+      <ReportContentButton type="subject" id={subjectId} />
       <PageHeader
         compact
         title={displayName}

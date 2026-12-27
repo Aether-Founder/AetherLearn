@@ -3563,5 +3563,7 @@
   "settings_gamification_enabled_label": "Enable gamification",
   "launch_banner_text": "Free for now",
   "dismiss": "Dismiss",
-  "artisan_beta_badge": "Beta: uploads are queued for manual processing"
+  "artisan_beta_badge": "Beta: uploads are queued for manual processing",
+  "nav_library": "Library",
+  "nav_games": "Games"
 }

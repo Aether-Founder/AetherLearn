@@ -24,7 +24,11 @@ export type NavPage =
   | 'vandaag'
   | 'admin'
   | 'research'
-  | 'books';
+  | 'books'
+  | 'search'
+  | 'library'
+  | 'games'
+  | 'profile';
 
 export interface NavVisibility {
   [key: string]: boolean;
@@ -46,6 +50,10 @@ const DEFAULT_VISIBILITY: NavVisibility = {
   admin: false,
   research: false,
   books: true,
+  search: true,
+  library: true,
+  games: true,
+  profile: true,
 };
 
 const PAGE_LABEL_KEYS: Record<NavPage, string> = {
@@ -64,6 +72,10 @@ const PAGE_LABEL_KEYS: Record<NavPage, string> = {
   admin: 'nav_admin',
   research: 'nav_research',
   books: 'nav_books',
+  search: 'nav_search',
+  library: 'nav_library',
+  games: 'nav_games',
+  profile: 'nav_profile',
 };
 
 const PAGE_HREFS: Record<NavPage, string> = {
@@ -82,6 +94,10 @@ const PAGE_HREFS: Record<NavPage, string> = {
   admin: '/admin',
   research: '/research',
   books: '/books',
+  search: '/search',
+  library: '/library',
+  games: '/games',
+  profile: '/profile',
 };
 
 export function useNavbarPreferences() {

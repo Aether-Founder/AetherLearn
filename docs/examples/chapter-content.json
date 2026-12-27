@@ -1,0 +1,21 @@
+{
+  "book": {
+    "slug": "introductory-biology",
+    "title": "Introductory Biology",
+    "author": "AetherLearn",
+    "subject": "Biology",
+    "subject_area": "natural-sciences",
+    "audience": "university"
+  },
+  "chapter": { "key": "cells", "title": "Cells", "order": 1 },
+  "language": "en",
+  "level": "",
+  "summary": {
+    "bullet_facts": ["Cells are the basic units of living organisms."],
+    "key_takeaways": ["Cell membranes regulate movement of substances."],
+    "audio_url": null
+  },
+  "concepts": [{ "term": "Cell membrane", "definition": "A barrier surrounding a cell." }],
+  "mcqs": [{ "question": "What surrounds a cell?", "options": ["A membrane", "A tissue"], "answer": 0, "explanation": "The membrane separates the cell from its surroundings." }],
+  "true_false": [{ "statement": "Cells have membranes.", "answer": true, "explanation": "A membrane encloses the cell." }]
+}

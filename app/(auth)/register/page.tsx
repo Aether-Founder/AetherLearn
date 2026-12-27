@@ -27,7 +27,7 @@ export default function RegisterPage() {
     email: '',
     password: '',
     confirmPassword: '',
-    name: '',
+    consent: false,
     showPassword: false,
     showConfirmPassword: false,
   });
@@ -44,8 +44,8 @@ export default function RegisterPage() {
     setError(null);
     setLoading(true);
 
-    if (!formData.name.trim()) {
-      setError(t('error_name_required'));
+    if (!formData.consent) {
+      setError('Please confirm the age or parental consent statement.');
       setLoading(false);
       return;
     }
@@ -65,7 +65,7 @@ export default function RegisterPage() {
     const { data, error: signUpError } = await signUp({
       email: formData.email,
       password: formData.password,
-      name: formData.name.trim(),
+      consentAcknowledged: true,
     });
 
     if (signUpError) {
@@ -126,22 +126,6 @@ export default function RegisterPage() {
               />
             </div>
 
-            <div>
-              <label htmlFor="name" className="block text-sm font-medium text-foreground">
-                {t('auth_name')} <span className="text-foreground">*</span>
-              </label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                autoComplete="name"
-                className="mt-1 block w-full rounded-md border border-border bg-background px-3 py-2 text-foreground shadow-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-                placeholder={t('auth_name_placeholder')}
-              />
-            </div>
 
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-foreground">
@@ -222,6 +206,12 @@ export default function RegisterPage() {
             </div>
           </div>
 
+          <label className="flex items-start gap-3 text-sm text-muted-foreground">
+            <input type="checkbox" required checked={formData.consent}
+              onChange={(event) => setFormData((previous) => ({ ...previous, consent: event.target.checked }))}
+              className="mt-1" />
+            <span>I am 18 or older, or I have permission from a parent or guardian.</span>
+          </label>
           <button
             type="submit"
             disabled={loading}

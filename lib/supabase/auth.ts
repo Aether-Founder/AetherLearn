@@ -20,19 +20,19 @@ type User = Database['public']['Tables']['users']['Row'];
 export async function signUp({
   email,
   password,
-  name,
+  consentAcknowledged = false,
 }: {
   email: string;
   password: string;
-  name: string;
+  name?: string;
+  consentAcknowledged?: boolean;
 }) {
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
       data: {
-        full_name: name,
-        username: name.toLowerCase().replace(/\s+/g, '.'),
+        consent_acknowledged: consentAcknowledged,
       },
     },
   });

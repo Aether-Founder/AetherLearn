@@ -3,6 +3,9 @@ import fs from 'fs';
 import path from 'path';
 import { getJsonPath } from '@/lib/json-content-pages';
 import { findContentPageAsync } from '@/lib/content-pages-registry';
+import { isContentTakenDown } from '@/lib/compliance/takedowns';
+
+export const dynamic = 'force-dynamic';
 
 export async function GET(_req: NextRequest, { params }: { params: { page: string } }) {
   // Sanitize: only allow alphanumeric, hyphens, underscores
@@ -10,6 +13,7 @@ export async function GET(_req: NextRequest, { params }: { params: { page: strin
   if (!pageName) {
     return NextResponse.json({ error: 'Invalid page name' }, { status: 400 });
   }
+  if (await isContentTakenDown('page', pageName)) return NextResponse.json({ error: 'Not found' }, { status: 404 });
 
   const registeredPage = await findContentPageAsync(pageName);
   let filePath = registeredPage

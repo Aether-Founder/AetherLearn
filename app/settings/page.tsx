@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import { AccountDataControls } from '@/components/AccountDataControls';
 import { AppShell, PageHeader } from '@/components/AppShell';
 import { Panel, Field, inputClass } from '@/components/ui-kit';
 import { Button } from '@/components/ui/button';
@@ -993,6 +994,7 @@ export default function InstellingenPage() {
                 <Button variant="outline" size="sm" onClick={() => setShowPasswordDialog(true)}>
                   {t('settings_change_password')}
                 </Button>
+                <AccountDataControls />
               </div>
             </Panel>
           )}

@@ -3564,5 +3564,7 @@
   "settings_gamification_enabled_label": "Gamification inschakelen",
   "launch_banner_text": "Tijdelijk gratis",
   "dismiss": "Sluiten",
-  "artisan_beta_badge": "Beta: uploads worden handmatig verwerkt"
+  "artisan_beta_badge": "Beta: uploads worden handmatig verwerkt",
+  "nav_library": "Bibliotheek",
+  "nav_games": "Spellen"
 }

@@ -12,6 +12,10 @@ export interface Book {
   topic: string;
   topics: string[];
   languages: string[];
+  levels?: string[];
+  subjectArea?: string;
+  audience?: string;
+  countryCode?: string | null;
   formats: string[];
   readingTime: {
     concise: number;
@@ -76,6 +80,13 @@ export interface Chapter {
   contentWithTags?: string;
   /** Optional explainer video: YouTube URL/ID or direct .mp4/.webm/.mov URL */
   videoUrl?: string;
+  variants?: Record<string, {
+    language: string;
+    level: string;
+    concise: string;
+    detailed: string;
+    concepts?: { term: string; definition: string; example?: string }[];
+  }>;
 }
 
 export interface UserBookProgress {

@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { promises as fs } from 'fs';
 import path from 'path';
+import { isContentTakenDown } from '@/lib/compliance/takedowns';
+
+export const dynamic = 'force-dynamic';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
 
@@ -10,6 +13,7 @@ export async function GET(_request: NextRequest, { params }: { params: { page: s
     if (!pageName) {
       return NextResponse.json({ error: 'Invalid page name' }, { status: 400 });
     }
+    if (await isContentTakenDown('page', pageName)) return NextResponse.json({ error: 'Not found' }, { status: 404 });
 
     const filePath = path.join(CONTENT_DIR, `${pageName}.json`);
 

@@ -66,7 +66,7 @@ export default function PrivacyPageEN() {
         <section>
           <h2 className="text-2xl font-semibold mb-4">Contact</h2>
           <p className="text-muted-foreground">
-            Have questions about our privacy policy? Contact us at support@aetherlearn.com.
+            Have questions about our privacy policy? Visit our <a className="underline" href="/rights-contact">contact page</a>.
           </p>
         </section>
 

@@ -47,14 +47,22 @@ export async function loadBookCatalog(): Promise<BookCatalog> {
  */
 export async function loadBookMetadata(slug: string): Promise<Book | null> {
   try {
+    const catalogResponse = await fetch(`/api/catalog/${encodeURIComponent(slug)}`);
+    if (catalogResponse.status === 410 || catalogResponse.status === 503) return null;
+    const catalog = catalogResponse.ok ? await catalogResponse.json() : null;
+    if (catalog?.book?.chapters?.length) return catalog.book as Book;
+    const blocked: string[] = catalog?.blockedChapters || [];
     const response = await fetch(`/content/books/${slug}/book.json`);
     if (!response.ok) {
+      if (catalog?.book) return catalog.book as Book;
       const cached = await OfflineStorage.getCachedContent<Book>(`book-content:${slug}`);
+      if (cached?.chapters) cached.chapters = cached.chapters.filter((chapter) => !blocked.includes(chapter.id));
       deriveDetailedFromPages(cached?.chapters);
       return cached;
     }
 
     const book: Book = await response.json();
+    if (book.chapters) book.chapters = book.chapters.filter((chapter) => !blocked.includes(chapter.id));
     deriveDetailedFromPages(book.chapters);
     // Same key as lib/books/content.ts — one cached copy serves both
     void OfflineStorage.cacheContent(`book-content:${slug}`, book);
@@ -82,15 +90,7 @@ export async function getAllBooks(): Promise<Book[]> {
  * Get a book by slug
  */
 export async function getBookBySlug(slug: string): Promise<Book | null> {
-  // First try to load directly from the book's JSON file
-  const directLoad = await loadBookMetadata(slug);
-  if (directLoad) {
-    return directLoad;
-  }
-
-  // Fallback to catalog lookup
-  const books = await getAllBooks();
-  return books.find((book) => book.slug === slug) || null;
+  return loadBookMetadata(slug);
 }
 
 /**

@@ -15,6 +15,12 @@ import type { Database } from '@/types/database.types';
 import { rateLimits } from '@/lib/rate-limit';
 
 export async function middleware(req: NextRequest) {
+  // Serve content JSON through the visibility checks, including static books.
+  if (req.nextUrl.pathname.startsWith('/content/') && req.nextUrl.pathname.endsWith('.json')) {
+    const url = req.nextUrl.clone();
+    url.pathname = `/api/public-content/${req.nextUrl.pathname.slice('/content/'.length)}`;
+    return NextResponse.rewrite(url);
+  }
   let res = NextResponse.next({
     request: {
       headers: req.headers,

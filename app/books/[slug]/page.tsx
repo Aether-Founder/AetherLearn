@@ -13,6 +13,7 @@ import { BookOpen, Globe, ChevronRight, Play, Bookmark, Brain, ChevronDown, Shar
 import { supabase } from '@/lib/supabase/client';
 import { useTranslation } from '@/lib/useTranslation';
 import { MarkdownRenderer } from '@/components/MarkdownRenderer';
+import { ReportContentButton } from '@/components/ReportContentButton';
 
 // Genre gradient color mapping
 const genreGradients: Record<string, string> = {
@@ -43,6 +44,7 @@ export default function BookDetailPage() {
   const [chapters, setChapters] = useState<Chapter[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedLanguage, setSelectedLanguage] = useState('en');
+  const [selectedLevel, setSelectedLevel] = useState('');
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [progress, setProgress] = useState(0);
   const [isLanguageDropdownOpen, setIsLanguageDropdownOpen] = useState(false);
@@ -89,6 +91,7 @@ export default function BookDetailPage() {
           return;
         }
         setBook(bookData);
+        setSelectedLevel(bookData.levels?.[0] || '');
         setSelectedLanguage(
           bookData.languages?.includes('en')
             ? 'en'
@@ -179,7 +182,9 @@ export default function BookDetailPage() {
 
   const handleStartReading = () => {
     sessionStorage.setItem(`book-read-lang-${slug}`, selectedLanguage);
-    router.push(`/books/${slug}/read`);
+    const query = new URLSearchParams({ lang: selectedLanguage });
+    if (selectedLevel) query.set('level', selectedLevel);
+    router.push(`/books/${slug}/read?${query}`);
   };
 
   const handleStartLearning = () => {
@@ -420,6 +425,38 @@ export default function BookDetailPage() {
           </div>
         </div>
         )}
+
+        {!!book.levels?.length && book.levels.length > 1 && (
+          <label className="flex max-w-xs flex-col gap-2 text-sm font-medium">
+            {t('books.level', 'Study level')}
+            <select value={selectedLevel} onChange={(event) => setSelectedLevel(event.target.value)}
+              className="rounded-lg border border-border bg-card px-3 py-2">
+              {book.levels.map((level) => <option key={level} value={level}>{level}</option>)}
+            </select>
+          </label>
+        )}
+
+        {chapters.some((chapter) => chapter.id !== 'inhoudsopgave') && (
+          <section className="space-y-4">
+            <h2 className="text-xl font-semibold">{t('books.chapters', 'Chapters')}</h2>
+            <ol className="divide-y divide-border rounded-xl border border-border bg-card">
+              {chapters.filter((chapter) => chapter.id !== 'inhoudsopgave').map((chapter) => {
+                const query = new URLSearchParams({ chapter: chapter.id, lang: selectedLanguage });
+                if (selectedLevel) query.set('level', selectedLevel);
+                return (
+                  <li key={chapter.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2">
+                    <Link href={`/books/${slug}/read?${query}`} className="flex flex-1 items-center justify-between gap-3 py-2 hover:underline">
+                      <span>{chapter.title}</span><ChevronRight className="h-4 w-4 text-muted-foreground" />
+                    </Link>
+                    <ReportContentButton type="chapter" id={`${slug}/${chapter.id}`} />
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        )}
+
+        <ReportContentButton type="book" id={slug} />
 
         {/* About the Author */}
         <div className="space-y-4">

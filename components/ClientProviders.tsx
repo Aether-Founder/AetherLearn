@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { ColorThemeProvider } from '@/components/ColorThemeProvider';
 import { SupabaseProvider } from '@/components/providers/SupabaseProvider';
@@ -8,9 +9,17 @@ import { I18nProvider } from '@/components/I18nProvider';
 import { SyncManager } from '@/lib/offline/sync';
 import { Toaster } from 'sonner';
 import { ThemeSelectionModal } from '@/components/ThemeSelectionModal';
+import { ConsentGate } from '@/components/ConsentGate';
 
 // Force client-side rendering
 export const dynamic = 'force-dynamic';
+
+function AccountConsentGate({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  // The local project roadmap contains no learner account data.
+  if (pathname === '/project-roadmap') return <>{children}</>;
+  return <ConsentGate>{children}</ConsentGate>;
+}
 
 export function ClientProviders({ children }: { children: React.ReactNode }) {
   useEffect(() => {
@@ -39,7 +48,7 @@ export function ClientProviders({ children }: { children: React.ReactNode }) {
       <ColorThemeProvider>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <I18nProvider>
-            {children}
+            <AccountConsentGate>{children}</AccountConsentGate>
             <ThemeSelectionModal />
             <Toaster richColors position="bottom-right" />
           </I18nProvider>

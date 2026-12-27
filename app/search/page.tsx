@@ -1,17 +1,17 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { AppShell, PageHeader, SearchField } from '@/components/AppShell';
 import { supabase as browserClient } from '@/lib/supabase/client';
 import { useTranslation } from '@/lib/useTranslation';
-import { BookOpen, FileText, CheckSquare, Calendar, Search as SearchIcon } from 'lucide-react';
+import { BookOpen, FileText, CheckSquare, Calendar, Layers3, GraduationCap, Search as SearchIcon } from 'lucide-react';
 import Link from 'next/link';
 
 const supabase = browserClient as any;
 
 type SearchResult = {
   id: string;
-  type: 'study_set' | 'note' | 'task' | 'calendar_event';
+  type: 'study_set' | 'note' | 'task' | 'calendar_event' | 'book' | 'chapter' | 'page' | 'subject';
   title: string;
   description?: string;
   link: string;
@@ -24,14 +24,17 @@ export default function ZoekenPage() {
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
+  const searchVersion = useRef(0);
 
   useEffect(() => {
+    searchVersion.current += 1;
     const delay = setTimeout(() => {
       if (query.length >= 2) {
         performSearch(query);
       } else {
         setResults([]);
         setSearched(false);
+        setLoading(false);
       }
     }, 300);
 
@@ -39,6 +42,7 @@ export default function ZoekenPage() {
   }, [query]);
 
   const performSearch = async (searchQuery: string) => {
+    const version = searchVersion.current;
     setLoading(true);
     setSearched(true);
 
@@ -51,7 +55,8 @@ export default function ZoekenPage() {
     }
 
     const allResults: SearchResult[] = [];
-    const lowerQuery = searchQuery.toLowerCase();
+    const lowerQuery = searchQuery.trim().toLowerCase().replace(/[,()%_]/g, ' ');
+    if (!lowerQuery.trim()) { setLoading(false); return; }
 
     // Search study sets: own sets (public or private) + every public set.
     // RLS enforces the same visibility rules server-side.
@@ -134,9 +139,26 @@ export default function ZoekenPage() {
       });
     }
 
+    // Public catalog results are fetched separately from private, RLS-protected rows.
+    try {
+      const response = await fetch(`/api/catalog/search?q=${encodeURIComponent(searchQuery)}`);
+      if (response.ok) {
+        const catalog: SearchResult[] = await response.json();
+        for (const item of catalog) allResults.push({ ...item, relevance: calculateRelevance(item.title, item.description, searchQuery) });
+      }
+    } catch { /* Keep the available private results. */ }
+
+    const { data: subjects } = await supabase.from('subjects').select('id,name,description')
+      .eq('user_id', user.id).ilike('name', `%${lowerQuery}%`).limit(50);
+    for (const subject of subjects || []) allResults.push({
+      id: `subject:${subject.id}`, type: 'subject', title: subject.name, description: subject.description,
+      link: `/subjects/${subject.id}`, relevance: calculateRelevance(subject.name, subject.description, searchQuery),
+    });
+
     // Sort by relevance
     allResults.sort((a, b) => b.relevance - a.relevance);
 
+    if (version !== searchVersion.current) return;
     setResults(allResults);
     setLoading(false);
   };
@@ -175,6 +197,10 @@ export default function ZoekenPage() {
         return <CheckSquare className="h-5 w-5 text-green-500" />;
       case 'calendar_event':
         return <Calendar className="h-5 w-5 text-orange-500" />;
+      case 'book': return <BookOpen className="h-5 w-5 text-blue-500" />;
+      case 'chapter': return <Layers3 className="h-5 w-5 text-blue-500" />;
+      case 'subject': return <GraduationCap className="h-5 w-5 text-green-500" />;
+      case 'page': return <FileText className="h-5 w-5 text-purple-500" />;
     }
   };
 
@@ -188,6 +214,10 @@ export default function ZoekenPage() {
         return t('search_type_task');
       case 'calendar_event':
         return t('search_type_event');
+      case 'book': return t('search_type_book', 'Book');
+      case 'chapter': return t('search_type_chapter', 'Chapter');
+      case 'subject': return t('search_type_subject', 'Subject');
+      case 'page': return t('search_type_page', 'Content page');
     }
   };
 

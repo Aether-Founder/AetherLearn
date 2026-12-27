@@ -9,6 +9,22 @@ import { OfflineStorage } from '@/lib/offline/storage';
 const contentCache: Map<string, Chapter[]> = new Map();
 const CONTENT_KEY_PREFIX = 'book-content:';
 
+/** Select a level without changing the cached catalog shared by other views. */
+export function selectChapterLevel(chapters: Chapter[], level: string): Chapter[] {
+  if (!level) return chapters;
+  return chapters.map((chapter) => {
+    if (!chapter.variants) return chapter;
+    const summaries = { ...chapter.summaries };
+    let keyConcepts = chapter.keyConcepts;
+    for (const variant of Object.values(chapter.variants)) {
+      if (variant.level !== level) continue;
+      summaries[variant.language] = { concise: variant.concise, detailed: variant.detailed };
+      keyConcepts = (variant.concepts || []).map((concept) => concept.term);
+    }
+    return { ...chapter, summaries, keyConcepts };
+  });
+}
+
 /**
  * Derive `summaries[lang].detailed` from `pages[].content` when the JSON
  * does not carry a separate detailed summary. Page content is the single
@@ -37,10 +53,23 @@ export function deriveDetailedFromPages(chapters: Chapter[] | undefined): void {
  * Offline/failure: fall back to the persisted copy before the overview stub.
  */
 export async function loadBookContent(slug: string, fallbackBook?: Book): Promise<Chapter[] | null> {
-  // Check cache first
-  if (contentCache.has(slug)) {
-    return contentCache.get(slug)!;
+  let blocked: string[] = [];
+  try {
+    const catalogResponse = await fetch(`/api/catalog/${encodeURIComponent(slug)}`);
+    if (catalogResponse.status === 410 || catalogResponse.status === 503) return null;
+    if (catalogResponse.ok) {
+      const catalog = await catalogResponse.json();
+      const catalogBook = catalog.book as Book | null;
+      blocked = catalog.blockedChapters || [];
+      if (catalogBook?.chapters?.length) {
+        contentCache.set(slug, catalogBook.chapters);
+        return catalogBook.chapters;
+      }
+    }
+  } catch {
+    // The local book files remain available when the catalog is offline.
   }
+  if (contentCache.has(slug)) return contentCache.get(slug)!.filter((chapter) => !blocked.includes(chapter.id));
 
   try {
     const response = await fetch(`/content/books/${slug}/book.json`);
@@ -50,7 +79,7 @@ export async function loadBookContent(slug: string, fallbackBook?: Book): Promis
 
     const book: Book = await response.json();
     deriveDetailedFromPages(book.chapters);
-    const chapters = book.chapters || [];
+    const chapters = (book.chapters || []).filter((chapter) => !blocked.includes(chapter.id));
     contentCache.set(slug, chapters);
     // Persist for offline use — fire and forget
     void OfflineStorage.cacheContent(`${CONTENT_KEY_PREFIX}${slug}`, book);

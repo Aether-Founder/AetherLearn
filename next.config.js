@@ -51,6 +51,9 @@ for (const route of appRoutes) {
   outputFileTracingIncludes[route] = needsContent
     ? ['./public/locales/**/*', './content/**/*', './public/admin-*.json']
     : ['./public/locales/**/*'];
+  if (route.startsWith('/api/public-content/')) {
+    outputFileTracingIncludes[route].push('./public/content/**/*.json');
+  }
 }
 
 const nextConfig = {

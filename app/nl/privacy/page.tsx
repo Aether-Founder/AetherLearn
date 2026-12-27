@@ -54,7 +54,7 @@ export default function PrivacyPageNL() {
         <section>
           <h2 className="text-2xl font-semibold mb-4">Contact</h2>
           <p className="text-muted-foreground">
-            Heb je vragen over ons privacybeleid? Neem contact met ons op via support@aetherlearn.com.
+            Heb je vragen over ons privacybeleid? Ga naar onze <a className="underline" href="/rights-contact">contactpagina</a>.
           </p>
         </section>
 

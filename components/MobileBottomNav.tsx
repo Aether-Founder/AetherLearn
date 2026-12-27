@@ -18,6 +18,9 @@ import {
   Sun,
   Shield,
   Search,
+  LibraryBig,
+  Gamepad2,
+  User,
   type LucideIcon,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -40,10 +43,18 @@ const PAGE_ICONS: Record<NavPage, LucideIcon> = {
   admin: Shield,
   research: Search,
   books: BookOpen,
+  search: Search,
+  library: LibraryBig,
+  games: Gamepad2,
+  profile: User,
 };
 
 // Dock shows at most this many items, in this priority order.
 const DOCK_PRIORITY: NavPage[] = [
+  'search',
+  'library',
+  'games',
+  'profile',
   'dashboard',
   'subjects',
   'decks',

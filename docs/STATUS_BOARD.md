@@ -46,13 +46,14 @@ TTS, monitoring, paid plans UI, native iOS, offline are post-launch.**
 ## D. Content & Catalog — ~15% ⚠️ biggest gap
 
 - [x] Content pages infra (`/[page]`, content JSON, admin CMS routes)
-- [x] Upload path decided: local JSON files → `scripts/upload_chapter_content.mjs` (service-role upsert) → Supabase `chapter_content` table — script not yet written
-- [ ] `chapter_content` schema + table: `{book, chapter, summary{bullet_facts,key_takeaways,audio_url}, concepts[], mcqs[], true_false[]}` — awaiting user approval
-- [ ] Book catalog: `books`/`chapters` tables + book page (chapter list + **level dropdown** vmbo/havo/vwo etc., shown only when book supports multiple levels)
-- [ ] Unified search bar (books, chapters, subjects, sets, paragraphs) — no education-system pills; international-first
-- [ ] Subject taxonomy — generic/international (no NL-only structure)
-- [ ] Continue-learning cards on home ("Continue: [set title]" → study set page)
-- [ ] "Facts & Summary" card/mode on study-set page fed by chapter JSON
+- [x] Shared `chapter_content` JSON validation schema in `lib/catalog/chapter-schema.mjs`.
+- [x] Migration 057 adds `book_chapters` and `chapter_content`, referencing the existing books table. Applying it to the live project remains manual.
+- [x] `scripts/upload_chapter_content.mjs` validates and upserts chapter JSON with a dry-run mode. Imports default to draft.
+- [x] Book catalog uses `books` and `book_chapters`; the book page lists chapters and offers a level selector when multiple levels exist. Live migration and content import remain pending.
+- [x] Unified search covers books, chapters, subjects, sets and registered content sections with links to their destinations.
+- [x] Catalog taxonomy supports country-independent subject areas and audiences, with optional country and level metadata.
+- [x] Home shows recently updated study-set progress as links to the study set.
+- [x] Linked chapter JSON renders a Facts & Summary card on study-set pages. Use the importer with --study-set UUID to link content.
 
 ## E. Games — ~25% (was biggest gap, now moving)
 
@@ -69,15 +70,16 @@ TTS, monitoring, paid plans UI, native iOS, offline are post-launch.**
 ## F. Library & Discovery — ~50%
 
 - [x] `/study-sets`, `/study-sets/explore`, `/search` (own + public); RLS enforced
-- [ ] Library tabs: Saved Books / My Custom Sets / Offline Downloads — POST (offline skipped for now)
-- [ ] `+ Create from Photo/PDF/Text` primary action on Library
+- [x] `/library` page: tabs My Study Sets / Saved Books (catalog) + Explore, Upload PDF (Artisan) and New Set actions
+- [ ] `+ Create from Photo/PDF/Text` — partially done (Upload PDF → Artisan, New Set → create); photo/text variants pending
+- [ ] Offline Downloads tab — POST
 
 ## G. UX & Navigation — ~60%
 
 - [x] Mode-aware nav (top + mobile dock), Settings hub, launch banner, zero onboarding
 - [x] Mode grid on study-set page kept (user decision)
-- [ ] Fixed 4-button nav: Search / Library / Games & Live / Profile
-- [ ] Profile page: XP bar, plan badge, theme switcher, PWA install
+- [x] Core nav pages added: Search / Library / Games / Profile as NavPages (desktop nav + mobile dock priority + EN/NL labels)
+- [x] Profile page: Progress tab — XP level bar, streak/energy/hearts/coins, plan badge + usage meters (`/api/usage`), PWA install button, theme select (existing)
 - [ ] Plans UI — POST (hidden until 2027 by design)
 
 ## H. Monetization — ~55%
@@ -95,16 +97,17 @@ TTS, monitoring, paid plans UI, native iOS, offline are post-launch.**
 - [ ] Set `ARTISAN_WEBHOOK_SECRET` — MANUAL
 - [ ] Optional: daemon calls webhook `purge` for cleanup
 
-## J. Compliance — EU-ready PRE-LAUNCH (all user-approved requirements)
+## J. Compliance — EU-ready PRE-LAUNCH
 
-- [ ] GDPR account deletion — wipe button + full cascade delete
-- [ ] "Export my data" (GDPR Art. 20) — JSON export of sets/progress/settings
-- [ ] Parental-consent checkbox at signup (under-16 allowed; "I am 18+ / I have parental consent")
-- [ ] Report button on all content + admin takedown page (full admin control over all content)
-- [ ] Professional contact page for rights holders / copyright notices
-- [ ] Signup minimal: email+password only — NO country/school/location fields
-- [x] Zero cookies policy — auth already localStorage-based; analytics must stay cookieless → no banner needed
-- [ ] Verify no non-essential cookies/tracking anywhere pre-launch
+- [x] Account deletion and storage cleanup implemented with reauthentication.
+- [x] Authenticated JSON export implemented.
+- [x] Age or guardian permission self-declaration at signup and for OAuth accounts.
+- [x] Reporting and protected admin review for sets, books, chapters, subjects and content pages.
+- [x] Rights holder contact page implemented; configure a verified address.
+- [x] Email signup collects email and password with the required acknowledgement.
+- [x] Usage analytics and Sentry initialization disabled. Functional cookies remain.
+- [ ] Apply migration 058 and verify account export, deletion, takedowns and contact email in production.
+- [ ] Audit production cookies and network traffic. See docs/COMPLIANCE_IMPLEMENTATION.md.
 
 ## K. Infrastructure & Security — ~75%
 
