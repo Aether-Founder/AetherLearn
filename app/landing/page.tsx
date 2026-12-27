@@ -9,7 +9,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRight, Gift, Menu, X } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from '@/lib/useTranslation';
 import { DemoMockup } from '@/components/landing/DemoMockups';
@@ -42,19 +42,6 @@ export default function LandingPage() {
         setIsScrolled(window.scrollY > 50);
 
         if (!prefersReducedMotion) {
-          // Hero parallax effect
-          if (heroRef.current && heroContentRef.current) {
-            const heroRect = heroRef.current.getBoundingClientRect();
-            const progress = Math.max(0, Math.min(1, -heroRect.top / (heroRect.height * 0.8)));
-            
-            const translateY = progress * 40;
-            const scale = 1 - progress * 0.08;
-            const opacity = Math.max(0, 1 - progress * 1.1);
-
-            heroContentRef.current.style.transform = `translateY(${translateY}px) scale(${scale})`;
-            heroContentRef.current.style.opacity = opacity.toString();
-          }
-
           // Preview parallax effect
           if (previewRef.current) {
             const previewRect = previewRef.current.getBoundingClientRect();
@@ -347,7 +334,8 @@ export default function LandingPage() {
           className="mx-auto max-w-4xl text-center will-change-transform"
           style={{ transformOrigin: 'center top' }}
         >
-          <div className="reveal inline-flex items-center rounded-full border border-border bg-secondary/50 px-4 py-2 text-sm text-muted-foreground mb-6" style={{ transitionDelay: '0.1s' }}>
+          <div className="reveal inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-4 py-2 text-sm text-muted-foreground mb-6" style={{ transitionDelay: '0.1s' }}>
+            <Gift className="h-4 w-4" strokeWidth={1.75} />
             <span>{t('landing_badge')}</span>
           </div>
           <h1 className="reveal font-display text-5xl font-semibold leading-tight md:text-7xl" style={{ transitionDelay: '0.2s' }}>
