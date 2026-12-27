@@ -25,7 +25,8 @@ export async function get_user_study_sets(userId: string) {
     `
     )
     .eq('user_id', userId)
-    .order('updated_at', { ascending: false });
+    .order('updated_at', { ascending: false })
+    .limit(200);
 
   return { data, error };
 }
@@ -44,7 +45,8 @@ export async function get_study_sets_by_subject(userId: string, subjectId: strin
     )
     .eq('user_id', userId)
     .eq('subject_id', subjectId)
-    .order('updated_at', { ascending: false });
+    .order('updated_at', { ascending: false })
+    .limit(200);
 
   return { data, error };
 }

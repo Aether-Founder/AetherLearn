@@ -18,7 +18,8 @@ export async function get_user_subjects(userId: string) {
     .from('subjects')
     .select('*')
     .eq('user_id', userId)
-    .order('name');
+    .order('name')
+    .limit(500);
 
   return { data, error };
 }

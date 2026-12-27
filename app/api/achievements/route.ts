@@ -22,7 +22,8 @@ export async function GET(request: NextRequest) {
       .from('achievements')
       .select('id, achievement_type, title, description, icon, metadata, unlocked_at')
       .eq('user_id', user.id)
-      .order('unlocked_at', { ascending: false }),
+      .order('unlocked_at', { ascending: false })
+      .limit(500),
     service
       .from('achievement_definitions')
       .select('id, code, title, description, icon, requirement')

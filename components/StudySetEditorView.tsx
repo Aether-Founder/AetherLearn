@@ -108,6 +108,22 @@ export function StudySetEditorView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Library "From photo" handoff: attach the picked image to a fresh card
+  useEffect(() => {
+    try {
+      const imageUrl = sessionStorage.getItem('aether-pending-card-image');
+      if (!imageUrl) return;
+      sessionStorage.removeItem('aether-pending-card-image');
+      setCards((prev) => [
+        { id: crypto.randomUUID(), term: '', definition: '', imageUrl },
+        ...prev,
+      ]);
+    } catch {
+      // storage unavailable — ignore
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Autosave draft locally (debounced) so nothing is lost before hitting Save
   useEffect(() => {
     const timer = setTimeout(() => {

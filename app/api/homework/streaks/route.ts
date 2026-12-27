@@ -21,7 +21,8 @@ export async function GET(request: NextRequest) {
   const { data, error } = await service
     .from('homework_items')
     .select('id, title, due_date, status, data, updated_at, created_at')
-    .eq('user_id', user.id);
+    .eq('user_id', user.id)
+    .limit(2000);
 
   if (error) {
     return NextResponse.json({ error: 'Failed to load streaks' }, { status: 500 });

@@ -27,9 +27,9 @@ TTS, monitoring, paid plans UI, native iOS, offline are post-launch.**
 - [x] Generated DB types updated
 - [x] **Mode grid kept** (user decision — no chapter-hub page; "Facts & Summary" becomes a mode/card fed by chapter JSON)
 - [ ] Run migration 052 test checklist (`docs/STUDY_SET_FSRS_SUPABASE.md`)
-- [ ] Optional post-beta: drop dead `decks`/`cards`/`spaced_repetition_items` (`docs/LEGACY_TABLES.md`)
+- [ ] Post-beta: run `supabase/migrations/060_drop_dead_tables.sql` (drops decks+cards only — spaced_repetition_items still read by /today, card_reviews still used by offline sync; see LEGACY_TABLES.md)
 
-## C. Gamification & Leaderboard — ~70%
+## C. Gamification & Leaderboard
 
 - [x] Hearts/energy/coins/XP/streak columns + lazy regen engine (`lib/gamification.ts`, migration 051)
 - [x] `/api/achievements`, `/api/achievements/new`, `/api/homework/streaks`, `lib/api-auth.ts`
@@ -38,9 +38,11 @@ TTS, monitoring, paid plans UI, native iOS, offline are post-launch.**
 - [x] Paid-plan bypass: unlimited hearts/energy, Pro 2× coins (`plan-client.ts`)
 - [x] Economy cross-device: all state in `users` row → works on any device after login
 - [x] Arcade economy wired: 20⚡ per run start, coins+XP on game over (`ArcadeGameView`)
-- [ ] Header status pills (🔥⚡❤️🪙) outside Games picker
-- [ ] Achievement *grant logic* — endpoints serve data; nothing awards yet
-- [ ] Server-side validation for XP/hearts mutations (currently client-direct)
+- [x] Header status pills (🔥⚡❤️🪙) outside Games picker
+- [x] Achievement grant logic based on persisted activity (migration 059)
+- [x] Server-side economy actions, protected balances and single-use game sessions (migration 059)
+- [x] Unified coin pricing and cosmetic shop with equip/remove (lib/coins.ts, /coin-shop)
+- [ ] Apply migration 059 and verify economy actions in the target Supabase environment
 - [ ] Live lobbies: `lobbies`/`lobby_players`/`lobby_events` tables + Supabase Realtime
 
 ## D. Content & Catalog — ~15% ⚠️ biggest gap
@@ -71,7 +73,7 @@ TTS, monitoring, paid plans UI, native iOS, offline are post-launch.**
 
 - [x] `/study-sets`, `/study-sets/explore`, `/search` (own + public); RLS enforced
 - [x] `/library` page: tabs My Study Sets / Saved Books (catalog) + Explore, Upload PDF (Artisan) and New Set actions
-- [ ] `+ Create from Photo/PDF/Text` — partially done (Upload PDF → Artisan, New Set → create); photo/text variants pending
+- [x] `+ Create` variants on Library: Upload PDF → Artisan, From photo → editor card attach, From text → inline paste→set, New Set → editor
 - [ ] Offline Downloads tab — POST
 
 ## G. UX & Navigation — ~60%

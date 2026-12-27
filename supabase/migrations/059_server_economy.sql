@@ -1,5 +1,9 @@
 -- Server-controlled economy and cosmetic inventory.
 ALTER TABLE public.users ADD COLUMN IF NOT EXISTS economy_day date;
+-- Preserve progress from the earlier leaderboard columns.
+UPDATE public.users SET xp = greatest(coalesce(xp,0),coalesce(total_xp,0)),
+  streak_days = greatest(coalesce(streak_days,0),coalesce(current_streak,0)),
+  longest_streak_days = greatest(coalesce(longest_streak_days,0),coalesce(longest_streak,0));
 
 CREATE TABLE IF NOT EXISTS public.economy_game_sessions (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -8,6 +12,16 @@ CREATE TABLE IF NOT EXISTS public.economy_game_sessions (
   finished_at timestamptz
 );
 CREATE INDEX IF NOT EXISTS economy_game_sessions_user_idx ON public.economy_game_sessions(user_id, started_at DESC);
+CREATE TABLE IF NOT EXISTS public.economy_answers (
+  user_id uuid NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+  card_id uuid NOT NULL REFERENCES public.flashcards(id) ON DELETE CASCADE,
+  answer_day date NOT NULL,
+  correct boolean NOT NULL,
+  PRIMARY KEY (user_id, card_id, answer_day)
+);
+ALTER TABLE public.economy_answers ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.economy_answers FROM anon, authenticated;
+GRANT ALL ON public.economy_answers TO service_role;
 CREATE TABLE IF NOT EXISTS public.coin_inventory (
   user_id uuid NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
   item_id text NOT NULL,
@@ -54,7 +68,7 @@ REVOKE INSERT, UPDATE, DELETE ON public.achievements FROM anon, authenticated;
 CREATE OR REPLACE FUNCTION public.apply_economy_action(
   p_user uuid, p_action text, p_session uuid DEFAULT NULL,
   p_score integer DEFAULT 0, p_item text DEFAULT NULL,
-  p_kind text DEFAULT NULL, p_price integer DEFAULT 0
+  p_kind text DEFAULT NULL, p_price integer DEFAULT 0, p_answer text DEFAULT NULL, p_reverse boolean DEFAULT false, p_unlimited boolean DEFAULT true
 ) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp AS $$
 DECLARE
@@ -72,10 +86,16 @@ DECLARE
   error_count integer;
   subject_count integer;
   unlocked text[];
+  expected text;
+  correct boolean;
+  inserted integer;
 BEGIN
   SELECT * INTO u FROM public.users WHERE id = p_user FOR UPDATE;
   IF NOT FOUND THEN RAISE EXCEPTION 'Profile not found'; END IF;
   paid := u.plan IN ('plus','pro') AND u.plan_status IN ('active','trialing');
+  IF u.last_study_date IS NOT NULL AND u.last_study_date < today - 1 THEN
+    u.streak_days := 0;
+  END IF;
   IF u.economy_day IS DISTINCT FROM today THEN
     u.hearts := 5;
     u.economy_day := today;
@@ -92,10 +112,13 @@ BEGIN
   END IF;
 
   IF p_action = 'start_game' THEN
-    IF NOT paid AND u.energy < 20 THEN RAISE EXCEPTION 'Not enough energy'; END IF;
+    IF EXISTS (SELECT 1 FROM public.economy_game_sessions WHERE user_id = p_user AND started_at > ts - interval '3 seconds') THEN
+      RAISE EXCEPTION 'Game started too recently';
+    END IF;
+    IF NOT paid AND NOT p_unlimited AND u.energy < 20 THEN RAISE EXCEPTION 'Not enough energy'; END IF;
     IF NOT paid THEN
       IF u.energy = 100 THEN u.last_energy_updated_at := ts; END IF;
-      u.energy := u.energy - 20;
+      u.energy := greatest(0, u.energy - 20);
     END IF;
     u.gamification_enabled := true;
     INSERT INTO public.economy_game_sessions(user_id) VALUES (p_user) RETURNING id INTO sid;
@@ -106,15 +129,37 @@ BEGIN
     UPDATE public.economy_game_sessions SET finished_at = ts WHERE id = p_session;
     -- The game score is client-reported. Limit rewards by elapsed time and
     -- consume the session once. This does not verify gameplay itself.
-    earned := least(60, greatest(10, least(greatest(0, p_score),
-      10 + floor(extract(epoch FROM (ts - started)) / 2)::integer)));
-    IF paid AND u.plan = 'pro' THEN earned := earned * 2; END IF;
-    u.study_coins := u.study_coins + earned;
-    u.xp := u.xp + 10;
-    IF u.last_study_date IS DISTINCT FROM today THEN
-      u.streak_days := CASE WHEN u.last_study_date = today - 1 THEN u.streak_days + 1 ELSE 1 END;
-      u.last_study_date := today;
-      u.longest_streak_days := greatest(u.longest_streak_days, u.streak_days);
+    IF p_score > 0 AND ts - started >= interval '5 seconds' THEN
+      earned := least(60, greatest(10, least(greatest(0, p_score),
+        10 + floor(extract(epoch FROM (ts - started)) / 2)::integer)));
+      IF paid AND u.plan = 'pro' THEN earned := earned * 2; END IF;
+      u.study_coins := u.study_coins + earned;
+      u.xp := u.xp + 10;
+      IF u.last_study_date IS DISTINCT FROM today THEN
+        u.streak_days := CASE WHEN u.last_study_date = today - 1 THEN u.streak_days + 1 ELSE 1 END;
+        u.last_study_date := today;
+        u.longest_streak_days := greatest(u.longest_streak_days, u.streak_days);
+      END IF;
+    END IF;
+  ELSIF p_action = 'study_answer' THEN
+    IF u.gamification_enabled AND p_item IS NOT NULL AND p_answer IS NOT NULL THEN
+      SELECT CASE WHEN p_reverse THEN f.question ELSE f.answer END INTO expected FROM public.flashcards f
+        JOIN public.study_sets s ON s.id = f.study_set_id
+        WHERE f.id::text = p_item AND (s.user_id = p_user OR s.is_public);
+      IF NOT FOUND THEN RAISE EXCEPTION 'Card unavailable'; END IF;
+      correct := lower(trim(expected)) = lower(trim(p_answer));
+      INSERT INTO public.economy_answers(user_id,card_id,answer_day,correct)
+        VALUES (p_user,p_item::uuid,today,correct) ON CONFLICT DO NOTHING;
+      GET DIAGNOSTICS inserted = ROW_COUNT;
+      IF inserted = 1 THEN
+        u.xp := u.xp + 10;
+        IF NOT correct AND NOT paid THEN u.hearts := greatest(0,u.hearts - 1); END IF;
+        IF u.last_study_date IS DISTINCT FROM today THEN
+          u.streak_days := CASE WHEN u.last_study_date = today - 1 THEN u.streak_days + 1 ELSE 1 END;
+          u.last_study_date := today;
+          u.longest_streak_days := greatest(u.longest_streak_days,u.streak_days);
+        END IF;
+      END IF;
     END IF;
   ELSIF p_action = 'refill' THEN
     IF NOT paid THEN
@@ -133,6 +178,9 @@ BEGIN
     END IF;
     INSERT INTO public.coin_inventory(user_id,item_id,kind) VALUES (p_user,p_item,p_kind);
     u.study_coins := u.study_coins - p_price;
+  ELSIF p_action = 'unequip' THEN
+    UPDATE public.coin_inventory SET equipped = false WHERE user_id = p_user AND item_id = p_item;
+    IF NOT FOUND THEN RAISE EXCEPTION 'Item not owned'; END IF;
   ELSIF p_action = 'equip' THEN
     SELECT kind INTO p_kind FROM public.coin_inventory WHERE user_id = p_user AND item_id = p_item;
     IF NOT FOUND THEN RAISE EXCEPTION 'Item not owned'; END IF;
@@ -146,6 +194,7 @@ BEGIN
     last_energy_updated_at = u.last_energy_updated_at, economy_day = u.economy_day,
     study_coins = u.study_coins, xp = u.xp, streak_days = u.streak_days,
     longest_streak_days = u.longest_streak_days, last_study_date = u.last_study_date,
+    total_xp = u.xp, current_streak = u.streak_days, longest_streak = u.longest_streak_days,
     gamification_enabled = u.gamification_enabled
     WHERE id = p_user;
 
@@ -154,9 +203,8 @@ BEGIN
   SELECT count(*) INTO session_count FROM public.study_sessions WHERE user_id = p_user AND ended_at IS NOT NULL;
   SELECT count(DISTINCT subject_id) INTO subject_count FROM public.study_sessions WHERE user_id = p_user;
   SELECT count(*) INTO set_count FROM public.study_sets WHERE user_id = p_user;
-  SELECT count(*) INTO card_count FROM public.study_sessions WHERE user_id = p_user AND ended_at IS NOT NULL
-    AND cards_studied > 0;
-  SELECT coalesce(sum(cards_studied),0) INTO card_count FROM public.study_sessions WHERE user_id = p_user AND ended_at IS NOT NULL;
+  SELECT greatest(coalesce((SELECT sum(cards_studied) FROM public.study_sessions WHERE user_id = p_user AND ended_at IS NOT NULL),0),
+    (SELECT count(*) FROM public.economy_answers WHERE user_id = p_user)) INTO card_count;
   SELECT count(*) INTO error_count FROM public.error_entries WHERE user_id = p_user;
   WITH grants AS (
     INSERT INTO public.achievements(user_id,achievement_type,title,description,icon)
@@ -164,12 +212,21 @@ BEGIN
     FROM public.achievement_definitions d
     WHERE NOT EXISTS (SELECT 1 FROM public.achievements a WHERE a.user_id = p_user AND a.achievement_type = d.code)
       AND CASE d.code
-        WHEN 'first-step' THEN session_count >= 1
+        WHEN 'first-step' THEN session_count >= 1 OR card_count >= 1
         WHEN 'card-knower' THEN card_count >= 50
         WHEN 'week-rhythm' THEN u.longest_streak_days >= 7
         WHEN 'error-detective' THEN error_count >= 10
         WHEN 'focus' THEN EXISTS (SELECT 1 FROM public.study_sessions WHERE user_id = p_user AND ended_at IS NOT NULL AND duration_minutes >= 30)
         WHEN 'versatile' THEN subject_count >= 5
+        WHEN 'test-ready' THEN EXISTS (SELECT 1 FROM public.test_items WHERE user_id = p_user
+          AND CASE WHEN coalesce(data->'plan'->>'totalDays','') ~ '^[0-9]{1,6}$'
+            AND coalesce(data->'plan'->>'completedDays','') ~ '^[0-9]{1,6}$'
+            THEN (data->'plan'->>'totalDays')::integer > 0 AND
+              (data->'plan'->>'completedDays')::integer >= (data->'plan'->>'totalDays')::integer
+            ELSE false END)
+        WHEN 'master' THEN EXISTS (SELECT 1 FROM public.study_sessions WHERE user_id = p_user
+          AND ended_at IS NOT NULL AND session_data->>'type' = 'test' AND cards_studied > 0
+          AND cards_correct::numeric / cards_studied >= 0.9)
         WHEN 'builder' THEN set_count >= 1
         WHEN 'perseverer' THEN session_count >= 25
         ELSE false END
@@ -180,5 +237,5 @@ BEGIN
     'xp',u.xp,'streakDays',u.streak_days,'gamificationEnabled',u.gamification_enabled,
     'sessionId',sid,'earned',earned,'unlocked',coalesce(to_jsonb(unlocked),'[]'::jsonb));
 END $$;
-REVOKE ALL ON FUNCTION public.apply_economy_action(uuid,text,uuid,integer,text,text,integer) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.apply_economy_action(uuid,text,uuid,integer,text,text,integer) TO service_role;
+REVOKE ALL ON FUNCTION public.apply_economy_action(uuid,text,uuid,integer,text,text,integer,text,boolean,boolean) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.apply_economy_action(uuid,text,uuid,integer,text,text,integer,text,boolean,boolean) TO service_role;

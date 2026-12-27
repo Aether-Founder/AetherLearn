@@ -189,7 +189,8 @@ export async function fetchSupabaseLearningSets(): Promise<LearningSet[] | null>
     let query = supabase
       .from('study_sets')
       .select('id,title,description,created_at,is_public,user_id')
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .limit(200);
 
     query = userId
       ? query.or(`user_id.eq.${userId},is_public.eq.true`)

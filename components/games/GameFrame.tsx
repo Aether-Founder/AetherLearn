@@ -1,6 +1,7 @@
 'use client';
 
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import { gameMessageSchema, parseGateAnswer, type GateAnswer } from '@/lib/game-bridge';
 
 /**
  * GameFrame — generic iframe host for standalone HTML games that speak the
@@ -15,6 +16,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
  * `messageSource` / `commandSource` props (defaults match subway-surfers).
  */
 export interface GameFrameHandle {
+  sendCommand: (action: string, payload?: unknown) => void;
   start: () => void;
   pause: () => void;
   resume: () => void;
@@ -34,6 +36,8 @@ export interface GameFrameProps {
   messageSource?: string;
   /** Value of `data.source` the game listens for (e.g. 'study-runner-host'). */
   commandSource?: string;
+  onQuestion?: () => void;
+  onAnswer?: (answer: GateAnswer) => void;
   onReady?: () => void;
   onScore?: (score: number, coins?: number) => void;
   onStateChange?: (state: string) => void;
@@ -49,6 +53,8 @@ const GameFrame = forwardRef<GameFrameHandle, GameFrameProps>(function GameFrame
     style,
     messageSource = 'study-runner',
     commandSource = 'study-runner-host',
+    onQuestion,
+    onAnswer,
     onReady,
     onScore,
     onStateChange,
@@ -58,15 +64,16 @@ const GameFrame = forwardRef<GameFrameHandle, GameFrameProps>(function GameFrame
   ref
 ) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const callbacks = useRef({ onReady, onScore, onStateChange, onPowerup, onGameOver });
-  callbacks.current = { onReady, onScore, onStateChange, onPowerup, onGameOver };
+  const callbacks = useRef({ onReady, onScore, onStateChange, onPowerup, onGameOver, onQuestion, onAnswer });
+  callbacks.current = { onReady, onScore, onStateChange, onPowerup, onGameOver, onQuestion, onAnswer };
 
-  const send = (action: string) => {
+  const send = (action: string, payload?: unknown) => {
     const target = iframeRef.current?.contentWindow;
-    if (target) target.postMessage({ source: commandSource, action }, '*');
+    if (target) target.postMessage({ source: commandSource, action, payload }, window.location.origin);
   };
 
   useImperativeHandle(ref, () => ({
+    sendCommand: send,
     start: () => send('start'),
     pause: () => send('pause'),
     resume: () => send('resume'),
@@ -81,28 +88,38 @@ const GameFrame = forwardRef<GameFrameHandle, GameFrameProps>(function GameFrame
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
-      const data = event.data;
-      if (!data || data.source !== messageSource) return;
+      if (event.origin !== window.location.origin) return;
+      const parsed = gameMessageSchema.safeParse(event.data);
+      if (!parsed.success || parsed.data.source !== messageSource) return;
+      const data = parsed.data;
       const frame = iframeRef.current;
       if (frame && event.source !== frame.contentWindow) return;
 
       const cb = callbacks.current;
       switch (data.type) {
+        case 'question':
+          cb.onQuestion?.();
+          break;
+        case 'answer': {
+          const answer = parseGateAnswer(data.payload);
+          if (answer) cb.onAnswer?.(answer);
+          break;
+        }
         case 'ready':
           cb.onReady?.();
           break;
         case 'score':
-          cb.onScore?.(data.score, data.coins);
+          if (data.score !== undefined) cb.onScore?.(data.score, data.coins);
           break;
         case 'state':
-          cb.onStateChange?.(data.state);
+          if (data.state) cb.onStateChange?.(data.state);
           break;
         case 'powerup':
-          cb.onPowerup?.(data.power, data.active);
+          if (data.power && data.active !== undefined) cb.onPowerup?.(data.power, data.active);
           break;
         case 'gameover':
           cb.onGameOver?.({
-            score: data.score,
+            score: data.score ?? 0,
             coins: data.coins,
             best: data.best,
             newBest: data.newBest,

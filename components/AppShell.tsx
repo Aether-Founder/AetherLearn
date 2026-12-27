@@ -23,6 +23,7 @@ import { MobileNavigation } from './MobileNavigation';
 import { MobileBottomNav } from './MobileBottomNav';
 import { useColorTheme } from './ColorThemeProvider';
 import { Button } from '@/components/ui/button';
+import { EconomyStatus, EquippedCosmetics } from '@/components/EconomyStatus';
 
 export function SearchField({
   value,
@@ -274,7 +275,7 @@ function UserMenu() {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="grid h-9 w-9 place-items-center rounded-full border border-border text-sm font-medium transition-colors hover:border-foreground/40 overflow-hidden"
+        className="account-avatar grid h-9 w-9 place-items-center rounded-full border border-border text-sm font-medium transition-colors hover:border-foreground/40 overflow-hidden"
         title={t('shell_profile_menu')}
       >
         {profile?.avatar_url ? (
@@ -512,6 +513,8 @@ export function AppShell({
                 className="hidden w-52 xl:block"
                 showMoreResults={true}
               />
+              <EquippedCosmetics />
+              <EconomyStatus className="hidden items-center gap-1 2xl:flex" />
               {!isGuest && <MobileNavigation />}
               <UserMenu />
             </div>
@@ -519,6 +522,7 @@ export function AppShell({
             )}
           </div>
         </div>
+        {!isGuest && <EconomyStatus className="flex justify-center gap-1 border-t border-border py-1.5 2xl:hidden" />}
       </header>
 
       <main

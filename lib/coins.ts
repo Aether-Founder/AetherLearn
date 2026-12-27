@@ -9,9 +9,9 @@ export interface CoinItem {
 }
 
 export const COIN_ITEMS: readonly CoinItem[] = [
-  { id: 'theme:aurora', kind: 'theme', name: 'Aurora palette', price: 180, preview: '#00e980' },
-  { id: 'theme:80s-after-dark', kind: 'theme', name: 'After Dark palette', price: 180, preview: '#fca6d1' },
-  { id: 'theme:blueberry-dark', kind: 'theme', name: 'Blueberry palette', price: 180, preview: '#add7ff' },
+  { id: 'theme:aurora', kind: 'theme', name: 'Aurora palette', price: 180, preview: '#42e6ad' },
+  { id: 'theme:after-dark', kind: 'theme', name: 'After Dark palette', price: 180, preview: '#fca6d1' },
+  { id: 'theme:blueberry', kind: 'theme', name: 'Blueberry palette', price: 180, preview: '#add7ff' },
   { id: 'font:inter', kind: 'font', name: 'Inter', price: 120, preview: 'Inter' },
   { id: 'font:serif', kind: 'font', name: 'Classic serif', price: 120, preview: 'Georgia' },
   { id: 'font:mono', kind: 'font', name: 'Monospace', price: 120, preview: 'monospace' },
@@ -31,3 +31,10 @@ export function getSpendPrice(sink: string): number | null {
   if (sink === 'full') return HEART_PRICES.full;
   return getCoinItem(sink)?.price ?? null;
 }
+
+
+export const COIN_THEME_IDS: Record<string, string> = {
+  'theme:aurora': 'coin-aurora',
+  'theme:after-dark': 'coin-after-dark',
+  'theme:blueberry': 'coin-blueberry',
+};

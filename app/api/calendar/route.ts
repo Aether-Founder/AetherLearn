@@ -17,7 +17,8 @@ export async function GET(request: NextRequest) {
       .from('calendar_events')
       .select('*')
       .eq('user_id', user.id)
-      .order('event_date');
+      .order('event_date')
+      .limit(1000);
 
     if (startDate) query = query.gte('event_date', startDate.slice(0, 10));
     if (endDate) query = query.lte('event_date', endDate.slice(0, 10));

@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Zap, Coins } from 'lucide-react';
 import GameFrame, { type GameFrameHandle } from '@/components/games/GameFrame';
+import { useGameQuestionGate } from './GameQuestionGate';
+import { submitGameScore } from '@/lib/game-score-client';
 import type { ArcadeGameDefinition } from '@/lib/arcade-games';
 import {
   beginGameSession,
@@ -28,6 +30,7 @@ export default function ArcadeGameView({
   onQuit?: () => void;
 }) {
   const frameRef = useRef<GameFrameHandle>(null);
+  const gate = useGameQuestionGate(studySetId, frameRef);
   const [econ, setEcon] = useState<GamificationState | null>(null);
   const [lastState, setLastState] = useState('menu');
   const [result, setResult] = useState<{ score: number; coins: number } | null>(null);
@@ -39,6 +42,10 @@ export default function ArcadeGameView({
     void getGamificationState().then(setEcon);
   }, []);
 
+  useEffect(() => {
+    frameRef.current?.sendCommand('enable-questions', { enabled: !!studySetId });
+  }, [studySetId]);
+
   const refreshEcon = useCallback(() => {
     void getGamificationState().then(setEcon);
   }, []);
@@ -49,6 +56,7 @@ export default function ArcadeGameView({
       // Pause/resume also emits 'playing', so we gate on the previous state.
       const isNewRun = state === 'playing' && (lastState === 'menu' || lastState === 'over');
       setLastState(state);
+      if (state === 'over' || state === 'menu') gate.reset();
       if (isNewRun && !chargingRef.current) {
         chargingRef.current = true;
         void beginGameSession().then((next) => {
@@ -57,17 +65,18 @@ export default function ArcadeGameView({
         });
       }
     },
-    [lastState]
+    [lastState, gate.reset]
   );
 
   const handleGameOver = useCallback(
     (data: { score: number }) => {
+      void submitGameScore(game.id, data.score, studySetRef.current);
       void endGameSession(data.score).then((coins) => {
         setResult({ score: data.score, coins });
         refreshEcon();
       });
     },
-    [refreshEcon]
+    [refreshEcon, game.id]
   );
 
   return (
@@ -105,10 +114,14 @@ export default function ArcadeGameView({
         title={game.title}
         messageSource={game.messageSource}
         commandSource={game.commandSource}
+        onReady={() => frameRef.current?.sendCommand('enable-questions', { enabled: !!studySetRef.current })}
+        onQuestion={() => void gate.request()}
+        onAnswer={(answer) => void gate.answer(answer)}
         onStateChange={handleState}
         onGameOver={handleGameOver}
       />
 
+      {gate.overlay}
       {/* Post-run reward toast */}
       {result && (
         <div className="pointer-events-none absolute inset-x-0 bottom-6 z-10 flex justify-center">

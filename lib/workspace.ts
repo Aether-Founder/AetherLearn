@@ -13,7 +13,8 @@ export async function fetchWorkspaceItems(): Promise<WorkspaceItem[]> {
     .from('workspace_items')
     .select('*')
     .eq('user_id', user.id)
-    .order('order_index', { ascending: true });
+    .order('order_index', { ascending: true })
+    .limit(500);
 
   if (error) {
     console.error('Failed to fetch workspace items:', error);

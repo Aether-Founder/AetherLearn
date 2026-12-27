@@ -42,7 +42,8 @@ export async function fetchHighlights(bookRowId: string): Promise<BookHighlight[
     .from('book_highlights')
     .select('id,chapter_id,text,position,color,note')
     .eq('book_id', bookRowId)
-    .order('created_at', { ascending: true });
+    .order('created_at', { ascending: true })
+    .limit(1000);
   if (error || !Array.isArray(data)) return [];
   return data as BookHighlight[];
 }
@@ -78,7 +79,8 @@ export async function fetchNotes(bookRowId: string): Promise<BookNote[]> {
     .from('book_notes')
     .select('id,chapter_id,title,content')
     .eq('book_id', bookRowId)
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: false })
+    .limit(500);
   if (error || !Array.isArray(data)) return [];
   return data as BookNote[];
 }

@@ -130,36 +130,6 @@ export async function fetchCloudStreak(): Promise<CloudStreak | null> {
   };
 }
 
-export async function syncStreakToCloud(streak: {
-  currentStreak: number;
-  longestStreak: number;
-  lastStudyDate?: string | null;
-}): Promise<void> {
-  const userId = await getUserId();
-  if (!userId) return;
-
-  // users.last_study_date is a Postgres DATE — send YYYY-MM-DD (local date,
-  // not toDateString() which Postgres can't parse reliably).
-  let isoDate: string | null = null;
-  if (streak.lastStudyDate) {
-    const d = new Date(streak.lastStudyDate);
-    if (!Number.isNaN(d.getTime())) {
-      isoDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(
-        d.getDate()
-      ).padStart(2, '0')}`;
-    }
-  }
-
-  await table('users')
-    .update({
-      current_streak: streak.currentStreak,
-      longest_streak: streak.longestStreak,
-      last_study_date: isoDate,
-      updated_at: new Date().toISOString(),
-    })
-    .eq('id', userId);
-}
-
 // ─── Book engagement (bookmarks + reading progress) ─────────────────────────
 
 export interface BookEngagement {

@@ -38,9 +38,22 @@ export const ARCADE_GAMES: ArcadeGameDefinition[] = [
     energyCost: 20,
     available: true,
   },
-  // Remaining roster from docs/GAMES_SPEC.md gets appended here as the
-  // standalone HTML prototypes arrive (term-sniper, brain-crush, fact-blast,
-  // beat-recall, knowledge-kitchen, brain-pong, study-kart, live-classroom).
+  ...[
+    ['term-sniper', 'Term Sniper'],
+    ['brain-crush', 'Brain Crush'],
+    ['fact-blast', 'Fact Blast'],
+    ['beat-recall', 'Beat Recall'],
+    ['knowledge-kitchen', 'Knowledge Kitchen'],
+    ['brain-pong', 'Brain Pong'],
+    ['study-kart', 'Study Kart'],
+    ['live-classroom', 'Live Classroom'],
+  ].map(([id, title]): ArcadeGameDefinition => ({
+    id, title, tagline: 'Awaiting game prototype',
+    description: 'The game prototype has not been supplied yet.',
+    src: '/games/' + id + '.html', emoji: '🎮',
+    messageSource: id, commandSource: id + '-host',
+    energyCost: 20, available: false,
+  })),
 ];
 
 export function getArcadeGame(id: string): ArcadeGameDefinition | undefined {

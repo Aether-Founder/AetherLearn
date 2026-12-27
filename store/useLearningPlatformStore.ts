@@ -259,10 +259,13 @@ export const useLearningPlatformStore = create<LearningPlatformState>((set, get)
   },
 
   recordAnswer: (termId, result) => {
-    onStudyAnswer(result.isCorrect);
+
     const { progressMap, studySet, currentSession, settings } = get();
     if (!studySet) return;
 
+    if (result.questionType === 'written' || result.questionType === 'multiple-choice') {
+      onStudyAnswer(termId, result.userAnswer, settings.questionFormat === 'definition-to-term');
+    }
     const wasWritten = result.questionType === 'written';
     const updated = applyTermProgress(
       progressMap[termId],

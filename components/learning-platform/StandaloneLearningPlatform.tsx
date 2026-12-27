@@ -25,8 +25,6 @@ import { useTranslation } from '@/lib/useTranslation';
 import {
   hydrateStudySetsFromCloud,
   syncAllStudySetsToCloud,
-  fetchCloudStreak,
-  syncStreakToCloud,
 } from '@/lib/cloud-sync';
 import { useLearningPlatformStore } from '@/store/useLearningPlatformStore';
 import { LearnMode } from './modes/LearnMode';
@@ -38,7 +36,7 @@ import { filterPlayableTerms } from '@/lib/learning-platform/term-filters';
 import { RegisteredGameView } from './GameShell';
 import ArcadeGameView from '@/components/games/ArcadeGameView';
 import { ARCADE_GAMES, type ArcadeGameDefinition } from '@/lib/arcade-games';
-import { beginGameSession, getGamificationState, type GamificationState } from '@/lib/gamification';
+import { beginGameSession, getGamificationState, ECONOMY_CHANGED, type GamificationState } from '@/lib/gamification';
 import type { LearningMode } from '@/types/learning-platform';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -1913,15 +1911,6 @@ export function StandaloneLearningPlatform({
       }
     });
 
-    // Hydrate streak from Supabase when local is empty/behind
-    fetchCloudStreak().then((cloud) => {
-      if (!cloud) return;
-      const local = Number(localStorage.getItem('aether-streak') || '0');
-      if (cloud.currentStreak > local) {
-        localStorage.setItem('aether-streak', String(cloud.currentStreak));
-        localStorage.setItem('aether-streak-date', new Date().toDateString());
-      }
-    });
     const storedFolders = loadFolders();
     setFolders(storedFolders);
     const profile = loadUserProfile();
@@ -1984,32 +1973,19 @@ export function StandaloneLearningPlatform({
   };
   const userInitial = userProfile.username ? userProfile.username[0].toUpperCase() : 'A';
 
-  const streak = mounted ? Number(localStorage.getItem('aether-streak') || '0') : 0;
-
-  // Track streak: if user visits today, bump streak
+  const [streak, setStreak] = useState(0);
   useEffect(() => {
-    if (!mounted) return;
-    const today = new Date().toDateString();
-    const last = localStorage.getItem('aether-streak-date');
-    if (last !== today) {
-      const yesterday = new Date(Date.now() - 86400000).toDateString();
-      const cur = Number(localStorage.getItem('aether-streak') || '0');
-      const next = last === yesterday ? cur + 1 : 1;
-      localStorage.setItem('aether-streak', String(next));
-      localStorage.setItem('aether-streak-date', today);
-      const longest = Math.max(
-        next,
-        Number(localStorage.getItem('aether-streak-longest') || '0')
-      );
-      localStorage.setItem('aether-streak-longest', String(longest));
-      void syncStreakToCloud({
-        currentStreak: next,
-        longestStreak: longest,
-        lastStudyDate: today,
-      });
-    }
-  }, [mounted]);
-
+    let live = true;
+    const refresh = () => { void getGamificationState().then((state) => { if (live) setStreak(state?.streakDays ?? 0); }); };
+    const changed = (event: Event) => {
+      const state = (event as CustomEvent<GamificationState>).detail;
+      if (state) setStreak(state.streakDays);
+      else refresh();
+    };
+    refresh();
+    window.addEventListener(ECONOMY_CHANGED, changed);
+    return () => { live = false; window.removeEventListener(ECONOMY_CHANGED, changed); };
+  }, []);
   const practiceRows = useMemo(() => {
     const subs = selectedSubjectFilter ? [selectedSubjectFilter] : userProfile.selectedSubjects;
 

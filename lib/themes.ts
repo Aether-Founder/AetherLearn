@@ -2245,9 +2245,19 @@ export const monkeyTypeThemes: Theme[] = [
 // All themes combined
 export const allThemes: Theme[] = [aetherTheme, ...monkeyTypeThemes];
 
+// Purchased palettes are excluded from the free theme picker.
+export const coinThemes: Theme[] = [
+  { id: 'coin-aurora', name: 'Aurora palette', supportsModeSwitching: false,
+    colors: { background: '#09231f', main: '#42e6ad', text: '#e3fff4', shadePrimary: '#287967', shadeSecondary: '#123b34' } },
+  { id: 'coin-after-dark', name: 'After Dark palette', supportsModeSwitching: false,
+    colors: { background: '#211a36', main: '#fca6d1', text: '#fff0fa', shadePrimary: '#705b91', shadeSecondary: '#32264c' } },
+  { id: 'coin-blueberry', name: 'Blueberry palette', supportsModeSwitching: false,
+    colors: { background: '#18243b', main: '#add7ff', text: '#e5f1ff', shadePrimary: '#516e9c', shadeSecondary: '#233453' } },
+];
+
 // Get theme by ID
 export function getThemeById(id: string): Theme | undefined {
-  return allThemes.find((theme) => theme.id === id);
+  return [...allThemes, ...coinThemes].find((theme) => theme.id === id);
 }
 
 // Get default theme

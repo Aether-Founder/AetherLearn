@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLearningPlatformStore } from '@/store/useLearningPlatformStore';
 import { getGameById } from '@/lib/learning-platform/game-registry';
 import { getHighScore, saveHighScore, type GameScoreId } from '@/lib/learning-platform/game-scores';
+import { fetchGameScores, submitGameScore } from '@/lib/game-score-client';
 import { endGameSession } from '@/lib/gamification';
 import type { LearningMode } from '@/types/learning-platform';
 import { useTranslation } from '@/lib/useTranslation';
@@ -30,6 +31,15 @@ export function GameShell({
   const scoreId = (game?.scoreId ?? 'blast') as GameScoreId;
   const lowerIsBetter = game?.lowerScoreIsBetter ?? false;
 
+  const [remoteBest, setRemoteBest] = useState<number | null>(null);
+  useEffect(() => {
+    let live = true;
+    if (studySetId) void fetchGameScores().then((scores) => {
+      const row = scores.find((s) => s.game_id === scoreId && s.scope_id === studySetId);
+      if (live) setRemoteBest(row ? Number(row.score) : null);
+    });
+    return () => { live = false; };
+  }, [studySetId, scoreId]);
   const [score, setScore] = useState(0);
   const scoreRef = useRef(0);
   const rewardedRef = useRef(false);
@@ -61,6 +71,7 @@ export function GameShell({
     (value: number) => {
       trackScore(value);
       const isNew = saveHighScore(studySetId, scoreId, value, lowerIsBetter);
+      void submitGameScore(scoreId, value, studySetId);
       if (isNew) {
         setIsHighScore(true);
         setShowHighScoreLabel(true);
@@ -71,7 +82,9 @@ export function GameShell({
     [studySetId, scoreId, lowerIsBetter, trackScore]
   );
 
-  const best = getHighScore(studySetId, scoreId, lowerIsBetter);
+  const localBest = getHighScore(studySetId, scoreId, lowerIsBetter);
+  const best = remoteBest === null ? localBest : localBest === null ? remoteBest
+    : lowerIsBetter ? Math.min(remoteBest, localBest) : Math.max(remoteBest, localBest);
 
   return (
     <div className="space-y-4 rounded-2xl border border-border bg-card/70 p-4 shadow-sm">

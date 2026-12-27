@@ -13,3 +13,18 @@ Signed in users can report study sets, books, chapters, subjects, and content pa
 ## Tracking review
 
 The usage analytics hook and its ingestion endpoint are disabled. Sentry initialization is disabled for this launch. The app still uses functional cookies for language preference, Supabase sessions, and admin sessions. Embedded YouTube videos use the no-cookie domain, and third-party playback and hosting behavior need verification in the deployed environment. Review production response headers, network requests, and cookies in a real browser before claiming a cookie-free deployment. The app does not control infrastructure logs or third-party provider behavior.
+
+## Static tracking audit (code-level, pre-production)
+
+Performed by grep audit of `app/`, `lib/`, `components/`, `middleware.ts`, `public/games/`:
+
+- **`document.cookie` writes: none.** No client code sets cookies directly.
+- **Server-set cookies:** only Supabase auth session cookies (`sb-*-auth-token` chunks), written by `middleware.ts` session refresh and `lib/supabase/server.ts` — **strictly necessary**, exempt from consent under ePrivacy/GDPR.
+- **Admin session cookie** (`ADMIN_SESSION_COOKIE` in `app/api/analytics/dashboard/route.ts`) — strictly necessary for admin access.
+- **`aether_language`:** read server-side via `cookies().get()` in `lib/i18n-server.ts` but **never set anywhere** — locale actually lives in `localStorage` (`app/settings/page.tsx`). Dead read; harmless, candidate for removal.
+- **Third-party trackers: none found.** No Google Analytics/GTM, Meta Pixel, Hotjar, Segment, Mixpanel, Intercom scripts or network calls in app code or game HTML.
+- **Stripe.js: not loaded client-side** — billing uses server-side redirect/checkout, so no Stripe cookies on pages.
+- **localStorage usage:** all first-party functional storage (study drafts, FSRS cache, bookmarks, UI prefs, offline PWA queue, `aether-pending-card-image` handoff). No cross-site tracking identifiers.
+- **`analytics_events`:** cookieless anonymous-ID ingestion (already disabled per tracking review above).
+
+**Conclusion:** the zero-non-essential-cookies claim holds at code level. Remaining verification is production-only: confirm response headers/network in a real browser on the deployed domain (Vercel/ Supabase may add their own infra cookies outside app control).

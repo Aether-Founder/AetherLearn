@@ -1,12 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { AppShell, PageHeader } from '@/components/AppShell';
-import { BookOpen, LibraryBig, Plus, Upload, Compass } from 'lucide-react';
+import { BookOpen, LibraryBig, Plus, Upload, Compass, Camera, FileText, Loader2 } from 'lucide-react';
 import { loadAllLearningSets, type LearningSet } from '@/lib/learning-sets';
 import { supabase } from '@/lib/supabase/client';
 import { useTranslation } from '@/lib/useTranslation';
+import { createLearningSetEverywhere } from '@/lib/learning-sets';
+import { parseCardsFromText } from '@/lib/study-import';
+import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
 
 interface CatalogBook {
   slug: string;
@@ -20,7 +25,14 @@ type Tab = 'sets' | 'books';
 
 export default function LibraryPage() {
   const { t } = useTranslation();
+  const router = useRouter();
   const [tab, setTab] = useState<Tab>('sets');
+  const [showTextCreate, setShowTextCreate] = useState(false);
+  const [textTitle, setTextTitle] = useState('');
+  const [textBody, setTextBody] = useState('');
+  const [creating, setCreating] = useState(false);
+  const [createError, setCreateError] = useState('');
+  const photoInputRef = useRef<HTMLInputElement | null>(null);
   const [sets, setSets] = useState<LearningSet[]>([]);
   const [books, setBooks] = useState<CatalogBook[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -62,6 +74,43 @@ export default function LibraryPage() {
         description="Your study sets and saved books — everything you've opened or created."
         action={
           <div className="flex flex-wrap items-center gap-2">
+            <input
+              ref={photoInputRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = '';
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                  try {
+                    sessionStorage.setItem('aether-pending-card-image', String(reader.result));
+                  } catch {
+                    /* storage full — editor can still attach manually */
+                  }
+                  router.push('/study-sets/create');
+                };
+                reader.readAsDataURL(file);
+              }}
+            />
+            <button
+              type="button"
+              onClick={() => photoInputRef.current?.click()}
+              className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-background px-4 text-sm font-medium shadow-sm transition-colors hover:bg-secondary"
+            >
+              <Camera className="mr-2 h-4 w-4" />
+              From photo
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowTextCreate((v) => !v)}
+              className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-background px-4 text-sm font-medium shadow-sm transition-colors hover:bg-secondary"
+            >
+              <FileText className="mr-2 h-4 w-4" />
+              From text
+            </button>
             <Link
               href="/study-sets/explore"
               className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-background px-4 text-sm font-medium shadow-sm transition-colors hover:bg-secondary"
@@ -86,6 +135,69 @@ export default function LibraryPage() {
           </div>
         }
       />
+
+      {showTextCreate && (
+        <section className="mt-6 rounded-xl border border-border bg-card p-5 shadow-sm">
+          <h2 className="font-display text-lg font-semibold">Create set from text</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Paste term/definition lines (tab, semicolon or comma separated — Anki/Quizlet exports work).
+          </p>
+          <div className="mt-4 space-y-3">
+            <Input
+              value={textTitle}
+              onChange={(e) => setTextTitle(e.target.value)}
+              placeholder="Set title (optional)"
+            />
+            <Textarea
+              value={textBody}
+              onChange={(e) => setTextBody(e.target.value)}
+              placeholder={'photosynthesis\tprocess plants use light energy\nmitochondria\tthe powerhouse of the cell'}
+              rows={8}
+              className="font-mono text-sm"
+            />
+            {createError && <p className="text-sm text-destructive">{createError}</p>}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                disabled={creating || !textBody.trim()}
+                onClick={async () => {
+                  const parsed = parseCardsFromText(textBody);
+                  const cards = parsed
+                    .filter((c) => c.term && c.definition)
+                    .map((c) => ({ question: c.term, answer: c.definition }));
+                  if (cards.length === 0) {
+                    setCreateError('No term/definition pairs found — use one pair per line.');
+                    return;
+                  }
+                  setCreating(true);
+                  setCreateError('');
+                  try {
+                    const set = await createLearningSetEverywhere({
+                      title: textTitle.trim() || `Imported set (${cards.length} cards)`,
+                      cards,
+                    });
+                    router.push(`/study-sets/${set.id}`);
+                  } catch {
+                    setCreateError('Could not create the set — please try again.');
+                    setCreating(false);
+                  }
+                }}
+                className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 disabled:opacity-50"
+              >
+                {creating && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                Create set
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowTextCreate(false)}
+                className="inline-flex h-9 items-center justify-center rounded-md px-3 text-sm text-muted-foreground hover:text-foreground"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
 
       <div className="mt-6 flex gap-2">
         {tabs.map((tabItem) => (
