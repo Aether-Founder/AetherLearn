@@ -200,6 +200,24 @@ export default function LandingPage() {
           }
         }
 
+        @keyframes heroEnter {
+          from {
+            opacity: 0;
+            transform: translateY(28px) scale(0.98);
+            filter: blur(10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+          }
+        }
+
+        .hero-enter {
+          animation: heroEnter 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+          will-change: opacity, transform, filter;
+        }
+
         .reveal {
           opacity: 1;
           transform: translateY(0);
@@ -246,12 +264,14 @@ export default function LandingPage() {
         @media (prefers-reduced-motion: reduce) {
           .reveal,
           .reveal.visible,
+          .hero-enter,
           .demo-button,
           .demo-indicator {
             animation: none;
             transition: none;
             opacity: 1;
             transform: none;
+            filter: none;
           }
         }
 
@@ -315,7 +335,7 @@ export default function LandingPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden px-4 py-32 md:py-48 pt-32 scroll-smooth">
         <div className="mx-auto max-w-4xl text-center">
-          <div className="reveal relative mb-6 inline-flex" style={{ transitionDelay: '0.1s' }}>
+          <div className="hero-enter relative mb-6 inline-flex" style={{ animationDelay: '0.15s' }}>
             <div
               aria-hidden
               className="absolute -inset-1 rounded-full bg-gradient-to-b from-secondary to-transparent blur-md"
@@ -325,15 +345,15 @@ export default function LandingPage() {
               <span>{t('landing_badge')}</span>
             </div>
           </div>
-          <h1 className="reveal font-display text-5xl font-semibold leading-tight md:text-7xl" style={{ transitionDelay: '0.2s' }}>
+          <h1 className="hero-enter font-display text-5xl font-semibold leading-tight md:text-7xl" style={{ animationDelay: '0.3s' }}>
             {t('landing_hero_title_1')}
             <br />
             {t('landing_hero_title_2')}
           </h1>
-          <p className="reveal mt-6 text-lg text-muted-foreground md:text-xl" style={{ transitionDelay: '0.35s' }}>
+          <p className="hero-enter mt-6 text-lg text-muted-foreground md:text-xl" style={{ animationDelay: '0.45s' }}>
             {t('landing_hero_subtitle')}
           </p>
-          <div className="reveal mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center" style={{ transitionDelay: '0.5s' }}>
+          <div className="hero-enter mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center" style={{ animationDelay: '0.6s' }}>
             <Button
               asChild
               size="lg"
