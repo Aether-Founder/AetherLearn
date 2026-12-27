@@ -162,10 +162,8 @@ const nextConfig = {
       // docs/feature-planning for the journaling revival idea.
       { source: '/lesson-notes', destination: '/notes', permanent: true },
       { source: '/lesson-notes/:path*', destination: '/notes', permanent: true },
-      // Library rename (phase 6.3): /library was actually a public
-      // study-set marketplace — canonical home is /study-sets/explore.
-      { source: '/library', destination: '/study-sets/explore', permanent: true },
-      { source: '/library/:path*', destination: '/study-sets/explore', permanent: true },
+      // /library is now the real Library hub page (my sets + saved books).
+      // The old public-marketplace path stays at /study-sets/explore.
       // Binas viewer (phase 6.4): viewer is subject-agnostic — canonical
       // top-level route, subject-scoped path redirects.
       { source: '/subjects/scheikunde/binas', destination: '/binas', permanent: true },
