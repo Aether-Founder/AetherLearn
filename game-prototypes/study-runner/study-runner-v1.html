@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#070818">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Subway Surf — Endless Rail Runner</title>
+<title>Study Runner — Endless Rail Runner</title>
 <style>
   :root{
     --ink:#070818;
@@ -350,7 +350,7 @@
 </head>
 <body>
 <div id="app">
-  <div id="stage" aria-label="Subway Surf endless runner game">
+  <div id="stage" aria-label="Study Runner endless runner game">
     <canvas id="game" aria-hidden="true"></canvas>
 
 
@@ -389,8 +389,8 @@
     <div id="menu" class="overlay">
       <div class="panel menu-panel">
         <div class="eyebrow">Endless Rail Runner</div>
-        <div class="title-wrap" aria-label="Subway Surf">
-          <h1><span class="title-top">SUBWAY</span><span class="title-bottom">SURF</span></h1>
+        <div class="title-wrap" aria-label="Study Runner">
+          <h1><span class="title-top">STUDY</span><span class="title-bottom">RUNNER</span></h1>
         </div>
         <p class="tagline">Dodge the trains. Grab the coins. Chase the horizon — one more run.</p>
         <div class="best-card">BEST <b id="menuBest">0</b><span class="dot"></span>COINS <b id="menuCoins">0</b></div>
@@ -458,7 +458,7 @@
 
 
   // ------------------------------------------------------------
-  //  Subway Surf — a complete, dependency-free canvas runner
+  //  Study Runner — a complete, dependency-free canvas runner
   //  Landscape: 16:9 frame · Portrait phones: full-height runway
   // ------------------------------------------------------------
 
@@ -492,7 +492,7 @@
 
 
   // ---------- Persistent stats ----------
-  const STORE = { best: 'subwaySurf.best', wallet: 'subwaySurf.wallet', muted: 'subwaySurf.muted' };
+  const STORE = { best: 'studyRunner.best', wallet: 'studyRunner.wallet', muted: 'studyRunner.muted' };
   function loadNum(key, fallback) {
     try {
       const v = parseInt(localStorage.getItem(key), 10);
@@ -1564,7 +1564,7 @@
       if (!moving || invuln || player.crashed) continue;
 
 
-      // horizontal & long overlap with the surfer
+      // horizontal & long overlap with the runner
       const overlapX = Math.abs(box.x - o.x) < (box.halfW + o.w * 0.5 - 0.06);
       const overlapZ = (o.z < game.worldZ + box.halfL + sweep) && (o.z + o.len > game.worldZ - box.halfL - sweep);
       if (!overlapX || !overlapZ) continue;
@@ -2180,7 +2180,7 @@
           ctx.fillStyle = '#ffd166';
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.font = '900 ' + Math.max(6, Math.min(fh * 0.07, fw * 0.07)).toFixed(1) + 'px -apple-system, Arial, sans-serif';
-          ctx.fillText('SURF', fx0 + fw * 0.5, fy0 + fh * 0.04 + signH * 0.56);
+          ctx.fillText('RUN', fx0 + fw * 0.5, fy0 + fh * 0.04 + signH * 0.56);
         }
 
 

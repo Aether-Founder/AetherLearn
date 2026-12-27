@@ -1,4 +1,4 @@
-﻿# Subway Surf 3D — v2
+﻿# Study Runner — v2
 
 
 A single-file, fully 3D endless runner built with Three.js (no build step, no bundler, no images). The game is written as small, readable components so the same engine is easy to host in a React / Next.js app.
@@ -9,15 +9,15 @@ A single-file, fully 3D endless runner built with Three.js (no build step, no bu
 
 | File | Purpose |
 | --- | --- |
-| `subway-surf-v2.html` | The complete standalone game: 3D engine, HUD, menus, CSS, sounds. |
-| `SubwaySurfGame.jsx` | Drop-in React/Next.js client component that embeds the HTML via an iframe and bridges events + commands. |
+| `study-runner.html` | The complete standalone game: 3D engine, HUD, menus, CSS, sounds. |
+| `StudyRunnerGame.jsx` | Drop-in React/Next.js client component that embeds the HTML via an iframe and bridges events + commands. |
 | `README-v2.md` | This guide. |
 
 
 ## Run the standalone file
 
 
-Open `subway-surf-v2.html` in a modern browser. It loads Three.js `0.160.0` from jsDelivr, so the first load needs internet access (you can self-host `three.module.js` and change the single import URL to go offline).
+Open `study-runner.html` in a modern browser. It loads Three.js `0.160.0` from jsDelivr, so the first load needs internet access (you can self-host `three.module.js` and change the single import URL to go offline).
 
 
 - Desktop: `←/→` or `A/D` change lane, `↑/W/Space` jumps, `↓/S` rolls/bends down, `P/Esc` pauses, `Enter/Space` starts.
@@ -43,8 +43,8 @@ Open `subway-surf-v2.html` in a modern browser. It loads Three.js `0.160.0` from
 ## Use in React / Next.js (App Router)
 
 
-1. Copy `subway-surf-v2.html` into `public/subway-surf-v2.html`.
-2. Copy `SubwaySurfGame.jsx` into your components folder.
+1. Copy `study-runner.html` into `public/study-runner.html`.
+2. Copy `StudyRunnerGame.jsx` into your components folder.
 3. Render it inside a sized wrapper. Example `app/page.jsx`:
 
 
@@ -65,7 +65,7 @@ export default function Page() {
     <main style={{ width: '100vw', height: '100dvh', background: '#03050f' }}>
       <SubwaySurfGame
         ref={gameRef}
-        src="/subway-surf-v2.html"
+        src="/study-runner.html"
         onScore={(nextScore) => setScore(nextScore)}
         onGameOver={({ score, coins, newBest }) => {
           console.log('Run finished', { score, coins, newBest });
@@ -116,7 +116,7 @@ When mounting directly in the same document, `window.SubwaySurf.mount('#game-roo
 ## Changing the game
 
 
-All tunable gameplay values live at the top of the script in `CONFIG` (`subway-surf-v2.html` → `// 1. CONFIG`):
+All tunable gameplay values live at the top of the script in `CONFIG` (`study-runner.html` → `// 1. CONFIG`):
 
 
 - lanes, speeds, ramp, gravity, jump/super-jump velocity, roll duration, rocket multiplier
@@ -128,7 +128,7 @@ All tunable gameplay values live at the top of the script in `CONFIG` (`subway-s
 Obstacle patterns are plain functions inside `SpawnDirector.spawnPattern()`. Each one places trains, barriers, gates, coin rows and power-ups using forward offsets and returns its reach, so adding a new pattern is just adding one `else if` branch and returning `band`.
 
 
-To reuse the engine inside a bundler instead of the iframe wrapper, copy the inline `<script type="module">` body into `subwaySurfEngine.js`, change the top `import * as THREE from 'three'` and add `export { SubwaySurfGame, CONFIG, POWER_ICONS }`, then mount it against the same DOM structure and CSS from the HTML file.
+To reuse the engine inside a bundler instead of the iframe wrapper, copy the inline `<script type="module">` body into `studyRunnerEngine.js`, change the top `import * as THREE from 'three'` and add `export { SubwaySurfGame, CONFIG, POWER_ICONS }`, then mount it against the same DOM structure and CSS from the HTML file.
 
 
 ## Controls quick reference

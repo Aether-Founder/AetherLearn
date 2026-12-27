@@ -5,11 +5,11 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 
 
 /**
- * SubwaySurfGame — drop-in React / Next.js (App Router) wrapper for the
- * standalone Three.js runner in `subway-surf-v2.html`.
+ * StudyRunnerGame — drop-in React / Next.js (App Router) wrapper for the
+ * standalone Three.js runner in `study-runner.html`.
  *
  * Setup:
- *   1. Copy `subway-surf-v2.html` into your app's `public/` folder.
+ *   1. Copy `study-runner.html` into your app's `public/` folder.
  *   2. Copy this component into your components folder (it needs "use client").
  *   3. Render it inside a container that has a height (for example 100dvh).
  *
@@ -23,10 +23,10 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
  * Ref methods:
  *   start(), pause(), resume(), restart(), home(), mute(), unmute()
  */
-const SubwaySurfGame = forwardRef(function SubwaySurfGame(
+const StudyRunnerGame = forwardRef(function StudyRunnerGame(
   {
-    src = '/subway-surf-v2.html',
-    title = 'Subway Surf 3D',
+    src = '/study-runner.html',
+    title = 'Study Runner',
     className,
     style,
     onReady,
@@ -44,7 +44,7 @@ const SubwaySurfGame = forwardRef(function SubwaySurfGame(
 
   const send = (action) => {
     const target = iframeRef.current && iframeRef.current.contentWindow;
-    if (target) target.postMessage({ source: 'subway-surf-host', action }, '*');
+    if (target) target.postMessage({ source: 'study-runner-host', action }, '*');
   };
 
 
@@ -65,7 +65,7 @@ const SubwaySurfGame = forwardRef(function SubwaySurfGame(
   useEffect(() => {
     const handleMessage = (event) => {
       const data = event.data;
-      if (!data || data.source !== 'subway-surf') return;
+      if (!data || data.source !== 'study-runner') return;
       const frame = iframeRef.current;
       if (frame && event.source !== frame.contentWindow) return;
 
@@ -126,4 +126,4 @@ const SubwaySurfGame = forwardRef(function SubwaySurfGame(
 });
 
 
-export default SubwaySurfGame;
+export default StudyRunnerGame;

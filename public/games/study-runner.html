@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#060818">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Subway Surf 3D — Endless Rail Runner</title>
+<title>Study Runner — Endless Rail Runner</title>
 <style>
   :root{
     --font-display:Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Black", sans-serif;
@@ -117,6 +117,7 @@
   .pchip--double{ --chip-color:#b388ff; --chip-glow:rgba(179,136,255,.42); }
   .pchip--sneakers{ --chip-color:#9bff5a; --chip-glow:rgba(155,255,90,.4); }
   .pchip--rocket{ --chip-color:#4fe3ff; --chip-glow:rgba(79,227,255,.45); }
+  .pchip--jetpack{ --chip-color:#ff9a3d; --chip-glow:rgba(255,154,61,.45); }
   .pchip__icon{
     width:52px; height:52px; display:grid; place-items:center; border-radius:16px;
     background:linear-gradient(160deg, rgba(26,30,72,.94), rgba(7,10,28,.94));
@@ -392,8 +393,8 @@
     <div id="menuOverlay" class="overlay">
       <div class="panel panel--menu">
         <div class="eyebrow">3D Endless Rail Runner</div>
-        <div class="title" aria-label="Subway Surf 3D">
-          <h1><span class="title__top">SUBWAY</span><span class="title__bottom">SURF</span></h1>
+        <div class="title" aria-label="Study Runner">
+          <h1><span class="title__top">STUDY</span><span class="title__bottom">RUNNER</span></h1>
           <span class="title__badge">3D</span>
         </div>
         <p class="tagline">Dodge the trains. Grab the coins. Own the rails.</p>
@@ -411,6 +412,7 @@
             <div class="pu"><span class="pu__icon" data-power-icon="double"></span><span class="pu__name">2× Score</span></div>
             <div class="pu"><span class="pu__icon" data-power-icon="sneakers"></span><span class="pu__name">Super Sneakers</span></div>
             <div class="pu"><span class="pu__icon" data-power-icon="rocket"></span><span class="pu__name">Rocket Shoes</span></div>
+            <div class="pu"><span class="pu__icon" data-power-icon="jetpack"></span><span class="pu__name">Jetpack</span></div>
           </div>
         </div>
 
@@ -476,7 +478,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
 
 // ============================================================================
-//  SUBWAY SURF 3D — ENGINE
+//  STUDY RUNNER — ENGINE
 //  A dependency-light Three.js endless runner. Every section below is a
 //  self-contained component (sound, HUD, input, assets, rig, spawner, game)
 //  so it can be lifted into a React / Next.js app as-is.
@@ -500,6 +502,7 @@ const CONFIG = Object.freeze({
   superJumpVelocity: 17.6,    // apex ≈ 4.3 m  (clears trains with Super Sneakers)
   rollDuration: 0.64,
   rocketSpeedMultiplier: 1.45,
+  jetpackAltitude: 4.8,         // hover height — above trains and gates
   laneSwitchRate: 13.5,
   coinValue: 10,
   player: Object.freeze({
@@ -514,20 +517,22 @@ const CONFIG = Object.freeze({
     double: { duration: 12, label: '2× Score' },
     sneakers: { duration: 12, label: 'Super Sneakers' },
     rocket: { duration: 8, label: 'Rocket Shoes' },
+    jetpack: { duration: 8, label: 'Jetpack' },
   }),
   storage: Object.freeze({
-    best: 'subwaySurf3d.best',
-    wallet: 'subwaySurf3d.wallet',
-    muted: 'subwaySurf3d.muted',
+    best: 'studyRunner.best',
+    wallet: 'studyRunner.wallet',
+    muted: 'studyRunner.muted',
   }),
 });
 
 
-const POWER_TYPES = ['magnet', 'double', 'sneakers', 'rocket'];
+const POWER_TYPES = ['magnet', 'double', 'sneakers', 'jetpack', 'rocket'];
 const POWER_ICONS = Object.freeze({
   magnet: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 12v11a9 9 0 0 0 18 0V12" fill="none" stroke="#ff5c7a" stroke-width="8" stroke-linejoin="round"/><path d="M11 7h8v7h-8zM29 7h8v7h-8z" fill="#ffe3ea"/></svg>',
   double: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="10" fill="#7c4dff"/><rect x="7" y="7" width="34" height="34" rx="10" fill="none" stroke="#d8c6ff" stroke-width="2.5"/><text x="24" y="33" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="18" fill="#ffffff">2×</text></svg>',
   sneakers: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 7h12v14h5c5 0 9 3.5 9 8.5V34H13z" fill="#8dff5a"/><path d="M16 7h6v10h-6z" fill="#c9ff9e" opacity=".7"/><rect x="10" y="33" width="30" height="5.5" rx="2.5" fill="#f4f7ff"/><path d="M15 38.5c3 4 18 4 21 0M15 42.5c3 4 18 4 21 0" fill="none" stroke="#ffe14d" stroke-width="2.6" stroke-linecap="round"/><path d="M20.5 10.5l-4.3 7.6h4.4l-2.2 6.4 7.4-8.6h-4.4l2.1-5.4z" fill="#143d18"/></svg>',
+  jetpack: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="8" width="22" height="24" rx="7" fill="#ff8a2a"/><rect x="17" y="13" width="14" height="9" rx="3.5" fill="#3fe3ff"/><rect x="10" y="14" width="4" height="12" rx="2" fill="#5a6bff"/><rect x="34" y="14" width="4" height="12" rx="2" fill="#5a6bff"/><path d="M18 32c0 5 1.6 8.5 6 11 0-3.5 1.2-6.5 3-11z" fill="#ffd166"/><path d="M24 32c0 4 1 7 3.5 9.5 0-3 1-5.5 2-9.5z" fill="#ff6b2a"/></svg>',
   rocket: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 25l7-5v13z" fill="#ff8a2a"/><path d="M13 7h12v14h5c5 0 9 3.5 9 8.5V34H13z" fill="#3fe3ff"/><rect x="13" y="7" width="12" height="5" fill="#ff8a2a"/><rect x="10" y="33" width="30" height="5.5" rx="2.5" fill="#f4f7ff"/><path d="M17 38.5c0 4 2 6.5 4.5 8.5 0-3 1-5.5 3-8.5zM28 38.5c0 4 2 6.5 4.5 8.5 0-3 1-5.5 3-8.5z" fill="#ffb020"/><path d="M19.5 39.5c0 2.5 1 4.5 2.5 6 0-2 .6-4 1.8-6zM30.5 39.5c0 2.5 1 4.5 2.5 6 0-2 .6-4 1.8-6z" fill="#fff3b0"/></svg>',
 });
 
@@ -1110,7 +1115,7 @@ const TRAIN_SKINS = [
 ];
 
 
-const POWER_COLORS = { magnet: 0xff5c7a, double: 0x9b6bff, sneakers: 0x8dff5a, rocket: 0x35dcff };
+const POWER_COLORS = { magnet: 0xff5c7a, double: 0x9b6bff, sneakers: 0x8dff5a, jetpack: 0xff8a2a, rocket: 0x35dcff };
 
 
 function createCanvasTexture(width, height, draw) {
@@ -1233,7 +1238,7 @@ function makeSignTexture() {
     context.textAlign = 'center';
     context.textBaseline = 'middle';
     context.fillStyle = '#ffd166';
-    context.fillText('SURF', width / 2, height / 2 + 3);
+    context.fillText('RUN', width / 2, height / 2 + 3);
   });
 }
 
@@ -1599,6 +1604,14 @@ function buildPowerCore(type, assets) {
     for (const x of [-0.166, 0.166]) {
       core.add(mesh(assets.plane(0.18, 0.3), assets.mat('lightningMat'), { x, y: 0.16, z: 0.02, ry: x > 0 ? Math.PI / 2 : -Math.PI / 2 }));
     }
+  } else if (type === 'jetpack') {
+    core.add(mesh(assets.box(0.4, 0.5, 0.24), assets.mat('rocketOrange'), { y: 0.15, castShadow: true }));
+    core.add(mesh(assets.cylinder(0.09, 0.09, 0.34, 12), assets.mat('rocketCyan'), { x: -0.12, y: 0.18, z: 0.14 }));
+    core.add(mesh(assets.cylinder(0.09, 0.09, 0.34, 12), assets.mat('rocketCyan'), { x: 0.12, y: 0.18, z: 0.14 }));
+    const jpFlameOuter = mesh(assets.cone(0.11, 0.55, 10), assets.mat('flameOuter'), { y: -0.4, rx: Math.PI });
+    const jpFlameInner = mesh(assets.cone(0.06, 0.32, 8), assets.mat('flameInner'), { y: -0.32, rx: Math.PI });
+    core.add(jpFlameOuter, jpFlameInner);
+    core.userData.flames = [jpFlameOuter, jpFlameInner];
   } else if (type === 'rocket') {
     core.add(mesh(assets.box(0.32, 0.2, 0.48), assets.mat('rocketCyan'), { y: 0.1, z: -0.05, castShadow: true }));
     core.add(mesh(assets.box(0.28, 0.36, 0.28), assets.mat('rocketCyan'), { y: 0.27, z: 0.1, castShadow: true }));
@@ -2525,11 +2538,11 @@ function createPlayerState() {
 
 
 // ---------------------------------------------------------------------------
-// 13. SUBWAY SURF GAME — orchestrator. Public API:
+// 13. STUDY RUNNER GAME — orchestrator. Public API:
 //     start() pause() resume() restart() togglePause() toggleSound()
 //     setMuted(bool) goHome() destroy()
 // ---------------------------------------------------------------------------
-class SubwaySurfGame {
+class StudyRunnerGame {
   constructor(root, options = {}) {
     this.root = root;
     this.options = options;
@@ -2551,7 +2564,7 @@ class SubwaySurfGame {
     this.elapsed = 0;
     this.speed = CONFIG.baseSpeed;
     this.baseSpeed = CONFIG.baseSpeed;
-    this.power = { magnet: 0, double: 0, sneakers: 0, rocket: 0 };
+    this.power = { magnet: 0, double: 0, sneakers: 0, jetpack: 0, rocket: 0 };
     this.objects = [];
     this.player = createPlayerState();
     this.cameraProfile = getCameraProfile(1);
@@ -2605,7 +2618,7 @@ class SubwaySurfGame {
     // Parent page (React wrapper / iframe host) can drive the game with commands.
     this._onHostMessage = (event) => {
       const data = event.data;
-      if (!data || data.source !== 'subway-surf-host') return;
+      if (!data || data.source !== 'study-runner-host') return;
       switch (data.action) {
         case 'ready': this._emitHost('ready', { version: '2.0.0' }); break;
         case 'start':
@@ -2751,7 +2764,7 @@ class SubwaySurfGame {
     this.elapsed = 0;
     this.speed = CONFIG.baseSpeed;
     this.baseSpeed = CONFIG.baseSpeed;
-    this.power = { magnet: 0, double: 0, sneakers: 0, rocket: 0 };
+    this.power = { magnet: 0, double: 0, sneakers: 0, jetpack: 0, rocket: 0 };
     this.player = createPlayerState();
     this.camX = 0;
     this.camYOffset = 0;
@@ -2875,7 +2888,7 @@ class SubwaySurfGame {
     this.particles.clear();
     this.sound.stopBoost();
     this.boostSoundOn = false;
-    this.power = { magnet: 0, double: 0, sneakers: 0, rocket: 0 };
+    this.power = { magnet: 0, double: 0, sneakers: 0, jetpack: 0, rocket: 0 };
     this.hud.resetPowerups();
     this.score = 0;
     this.coins = 0;
@@ -3124,6 +3137,13 @@ class SubwaySurfGame {
     this.environment.update(this.distance);
     this.spawner.update(this.distance, speed, diff);
     this._updatePlayer(dt, speed);
+    if (this.power.jetpack > 0 && !this.player.crashed) {
+      this.particles.emit({
+        x: this.player.x + (Math.random() - 0.5) * 0.22, y: this.player.y + 0.15, z: 0.55,
+        color: Math.random() < 0.5 ? 0xff8a2a : 0xffd166,
+        count: 2, speed: 1.4, up: -2.5, life: 0.42, gravity: 6, size: 1.0, spread: 0.18, vz: speed * 0.3,
+      });
+    }
     this._updateObjects(dt, speed);
     this._handleCollisions(speed, dt);
     if (this.state !== 'playing') return;
@@ -3183,8 +3203,19 @@ class SubwaySurfGame {
     }
 
 
-    // vertical motion
-    if (!p.grounded) {
+    // vertical motion — jetpack overrides gravity entirely
+    if (this.power.jetpack > 0) {
+      p.grounded = false;
+      const alt = CONFIG.jetpackAltitude;
+      if (p.y < alt) {
+        p.vy = Math.min(Math.max(p.vy + 70 * dt, 13), 17);
+        p.y += p.vy * dt;
+        if (p.y >= alt) { p.y = alt; p.vy = 0; }
+      } else {
+        p.y = alt;
+        p.vy = 0;
+      }
+    } else if (!p.grounded) {
       p.y += p.vy * dt;
       p.vy -= CONFIG.gravity * dt;
       if (p.y <= 0) {
@@ -3289,7 +3320,7 @@ class SubwaySurfGame {
           pickups.push(object);
         }
       } else if (object.isObstacle) {
-        if (p.landGrace > 0) continue;
+        if (this.power.jetpack > 0 || p.landGrace > 0) continue;
         const overlapX = Math.abs(dx) < object.halfWidth + CONFIG.player.halfWidth - 0.07;
         const overlapZ = Math.abs(object.z) < object.halfLength + CONFIG.player.halfLength + sweep;
         const overlapY = playerBottom < object.top - 0.08 && playerTop > object.bottom + 0.06;
@@ -3344,7 +3375,7 @@ class SubwaySurfGame {
     p.jumpBuffer = 0;
 
 
-    this.power = { magnet: 0, double: 0, sneakers: 0, rocket: 0 };
+    this.power = { magnet: 0, double: 0, sneakers: 0, jetpack: 0, rocket: 0 };
     this.hud.resetPowerups();
     this._syncBoostSound();
 
@@ -3548,10 +3579,10 @@ class SubwaySurfGame {
   _emitHost(type, payload) {
     const detail = { ...payload, type, timestamp: Date.now() };
     try {
-      this.root.dispatchEvent(new CustomEvent(`subway-surf:${type}`, { detail, bubbles: true }));
+      this.root.dispatchEvent(new CustomEvent(`study-runner:${type}`, { detail, bubbles: true }));
     } catch (error) { /* CustomEvent unavailable in very old browsers */ }
     if (window.parent && window.parent !== window) {
-      try { window.parent.postMessage({ source: 'subway-surf', ...detail }, '*'); } catch (error) { /* ignore */ }
+      try { window.parent.postMessage({ source: 'study-runner', ...detail }, '*'); } catch (error) { /* ignore */ }
     }
   }
 }
@@ -3559,24 +3590,24 @@ class SubwaySurfGame {
 
 // ---------------------------------------------------------------------------
 // 14. BOOTSTRAP + PUBLIC API
-//    Mount:  const game = SubwaySurf.mount('#game-root', options);
-//    Events: 'subway-surf:state', ':score', ':powerup', ':gameover'
+//    Mount:  const game = StudyRunner.mount('#game-root', options);
+//    Events: 'study-runner:state', ':score', ':powerup', ':gameover'
 // ---------------------------------------------------------------------------
-window.SubwaySurf = Object.freeze({
+window.StudyRunner = Object.freeze({
   version: '2.0.0',
   CONFIG,
   POWER_ICONS,
-  SubwaySurfGame,
+  StudyRunnerGame,
   mount: (target, options = {}) => {
     const element = typeof target === 'string' ? document.querySelector(target) : target;
-    if (!element) throw new Error('SubwaySurf.mount: container element not found');
-    return new SubwaySurfGame(element, options);
+    if (!element) throw new Error('StudyRunner.mount: container element not found');
+    return new StudyRunnerGame(element, options);
   },
 });
 
 
-if (document.getElementById('game-root') && !window.__SUBWAY_SURF_DISABLE_AUTO_MOUNT__) {
-  window.subwaySurfGame = window.SubwaySurf.mount('#game-root', window.SUBWAY_SURF_OPTIONS || {});
+if (document.getElementById('game-root') && !window.__STUDY_RUNNER_DISABLE_AUTO_MOUNT__) {
+  window.studyRunnerGame = window.StudyRunner.mount('#game-root', window.STUDY_RUNNER_OPTIONS || {});
 }
 
 
@@ -3590,7 +3621,7 @@ if (document.getElementById('game-root') && !window.__SUBWAY_SURF_DISABLE_AUTO_M
 <script>
   // Friendly fallback if the Three.js module or WebGL is unavailable.
   setTimeout(function () {
-    if (window.subwaySurfGame) return;
+    if (window.studyRunnerGame) return;
     var panel = document.querySelector('#menuOverlay .panel');
     if (!panel || document.getElementById('bootNotice')) return;
     var notice = document.createElement('p');

@@ -36,6 +36,8 @@ import { TestMode } from './modes/TestMode';
 import { STUDY_GAMES } from '@/lib/learning-platform/game-registry';
 import { filterPlayableTerms } from '@/lib/learning-platform/term-filters';
 import { RegisteredGameView } from './GameShell';
+import ArcadeGameView from '@/components/games/ArcadeGameView';
+import { ARCADE_GAMES, type ArcadeGameDefinition } from '@/lib/arcade-games';
 import { beginGameSession, getGamificationState, type GamificationState } from '@/lib/gamification';
 import type { LearningMode } from '@/types/learning-platform';
 
@@ -1459,32 +1461,64 @@ function GamificationHud() {
   );
 }
 
-function GamesPicker({ onSelect }: { onSelect: (gameId: LearningMode) => void }) {
+function GamesPicker({
+  onSelect,
+  onSelectArcade,
+}: {
+  onSelect: (gameId: LearningMode) => void;
+  onSelectArcade: (game: ArcadeGameDefinition) => void;
+}) {
   const { t } = useTranslation();
+  const arcade = ARCADE_GAMES.filter((g) => g.available);
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <GamificationHud />
-      <h3 className="text-lg font-medium">{t('lp_games_pick', 'Choose a game')}</h3>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {STUDY_GAMES.map((game) => {
-          const Icon = game.icon;
-          return (
-            <button
-              key={game.id}
-              type="button"
-              onClick={() => onSelect(game.id)}
-              className="group flex flex-col items-center gap-3 rounded-2xl border border-border bg-gradient-to-br from-card to-secondary/40 p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30 hover:shadow-md"
-            >
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-background text-foreground shadow-sm transition-colors group-hover:bg-foreground group-hover:text-background">
-                <Icon className="h-7 w-7" />
-              </span>
-              <span className="text-center text-sm font-medium">
-                {t(game.labelKey, game.fallback)}
-              </span>
-            </button>
-          );
-        })}
+      <div>
+        <h3 className="text-lg font-medium">{t('lp_games_pick', 'Choose a game')}</h3>
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {STUDY_GAMES.map((game) => {
+            const Icon = game.icon;
+            return (
+              <button
+                key={game.id}
+                type="button"
+                onClick={() => onSelect(game.id)}
+                className="group flex flex-col items-center gap-3 rounded-2xl border border-border bg-gradient-to-br from-card to-secondary/40 p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30 hover:shadow-md"
+              >
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-background text-foreground shadow-sm transition-colors group-hover:bg-foreground group-hover:text-background">
+                  <Icon className="h-7 w-7" />
+                </span>
+                <span className="text-center text-sm font-medium">
+                  {t(game.labelKey, game.fallback)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
+
+      {arcade.length > 0 && (
+        <div>
+          <h3 className="text-lg font-medium">Arcade</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Full-screen runners and arcade games. Each run costs 20 energy and pays Study Coins.
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {arcade.map((game) => (
+              <button
+                key={game.id}
+                type="button"
+                onClick={() => onSelectArcade(game)}
+                className="group flex flex-col items-center gap-3 rounded-2xl border border-border bg-gradient-to-br from-card to-secondary/40 p-6 text-center shadow-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30 hover:shadow-md"
+              >
+                <span className="text-4xl transition-transform group-hover:scale-110">{game.emoji}</span>
+                <span className="text-sm font-medium">{game.title}</span>
+                <span className="text-xs text-muted-foreground">{game.tagline}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -1596,6 +1630,16 @@ function StudySetDetailPage({ set, onBack, onDelete, onDuplicate, initialMode, i
     setActiveMode(null);
   };
 
+  const [activeArcade, setActiveArcade] = useState<ArcadeGameDefinition | null>(null);
+  const startArcade = (game: ArcadeGameDefinition) => {
+    setActiveArcade(game);
+    setActiveGame(null);
+    setActiveMode(null);
+    // Same economy as study games: 20 energy is charged by ArcadeGameView
+    // when the run actually starts (not on picker click).
+  };
+  const quitArcade = () => setActiveArcade(null);
+
   const tabs: { id: StudyTab; label: string; hint: string }[] = [
     { id: 'flashcards', label: t('lp_mode_flashcards'), hint: t('lp_mode_flashcards_hint') },
     { id: 'learning', label: t('lp_mode_learn'), hint: t('lp_mode_learn_hint') },
@@ -1631,8 +1675,12 @@ function StudySetDetailPage({ set, onBack, onDelete, onDuplicate, initialMode, i
           {activeTab !== 'flashcards' && storeReady && activeTab === 'games' &&
             (activeGame ? (
               <RegisteredGameView gameId={activeGame} onQuit={quitGame} />
+            ) : activeArcade ? (
+              <div className="h-[70vh] min-h-[480px] overflow-hidden rounded-2xl border border-border bg-[#03050f]">
+                <ArcadeGameView game={activeArcade} studySetId={set.id} onQuit={quitArcade} />
+              </div>
             ) : (
-              <GamesPicker onSelect={startGame} />
+              <GamesPicker onSelect={startGame} onSelectArcade={startArcade} />
             ))}
         </div>
       </div>
@@ -1709,8 +1757,12 @@ function StudySetDetailPage({ set, onBack, onDelete, onDuplicate, initialMode, i
           {activeTab !== 'flashcards' && storeReady && activeTab === 'games' &&
             (activeGame ? (
               <RegisteredGameView gameId={activeGame} onQuit={quitGame} />
+            ) : activeArcade ? (
+              <div className="h-[70vh] min-h-[480px] overflow-hidden rounded-2xl border border-border bg-[#03050f]">
+                <ArcadeGameView game={activeArcade} studySetId={set.id} onQuit={quitArcade} />
+              </div>
             ) : (
-              <GamesPicker onSelect={startGame} />
+              <GamesPicker onSelect={startGame} onSelectArcade={startArcade} />
             ))}
           </div>
 

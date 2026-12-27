@@ -8,7 +8,7 @@
 
 ---
 
-## 1. Exam Runner *(Subway Surfers clone)*
+## 1. Study Runner *(endless-runner style clone)*
 
 - **Description:** 3-lane endless runner. The player sprints automatically; obstacles
   and answer-gates approach from ahead.
@@ -136,7 +136,7 @@
 1. **Term Sniper** — simplest real-time loop, proves game↔economy wiring
 2. **Brain Crush** — pure logic, no timers/physics
 3. **Fact Blast** — grid puzzle + question overlay
-4. **Exam Runner** — lane runner, bullet-time is the signature mechanic
+4. **Study Runner** — lane runner, bullet-time is the signature mechanic
 5. **Beat Recall** — needs audio timing care
 6. **Knowledge Kitchen** — idle game, separate vibe, high retention value
 7. **Brain Pong 1v1** — needs lobby infra first

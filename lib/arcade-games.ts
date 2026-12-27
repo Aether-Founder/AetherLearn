@@ -26,15 +26,15 @@ export interface ArcadeGameDefinition {
 
 export const ARCADE_GAMES: ArcadeGameDefinition[] = [
   {
-    id: 'exam-runner',
-    title: 'Exam Runner',
-    tagline: 'Subway Surfers-style endless runner',
+    id: 'study-runner',
+    title: 'Study Runner',
+    tagline: 'Endless rail runner',
     description:
-      'Sprint down endless rails, dodge trains and barriers, grab coins and ride power-ups. The faster you go, the more Study Coins you bank.',
-    src: '/games/subway-surfers.html',
+      'Sprint down endless rails, dodge trains and barriers, grab coins and ride power-ups — including the Jetpack. The faster you go, the more Study Coins you bank.',
+    src: '/games/study-runner.html',
     emoji: '🏃',
-    messageSource: 'subway-surf',
-    commandSource: 'subway-surf-host',
+    messageSource: 'study-runner',
+    commandSource: 'study-runner-host',
     energyCost: 20,
     available: true,
   },

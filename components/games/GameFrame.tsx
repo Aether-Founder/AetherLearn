@@ -30,9 +30,9 @@ export interface GameFrameProps {
   title?: string;
   className?: string;
   style?: React.CSSProperties;
-  /** Value of `data.source` emitted by the game (e.g. 'subway-surf'). */
+  /** Value of `data.source` emitted by the game (e.g. 'study-runner'). */
   messageSource?: string;
-  /** Value of `data.source` the game listens for (e.g. 'subway-surf-host'). */
+  /** Value of `data.source` the game listens for (e.g. 'study-runner-host'). */
   commandSource?: string;
   onReady?: () => void;
   onScore?: (score: number, coins?: number) => void;
@@ -47,8 +47,8 @@ const GameFrame = forwardRef<GameFrameHandle, GameFrameProps>(function GameFrame
     title = 'Game',
     className,
     style,
-    messageSource = 'subway-surf',
-    commandSource = 'subway-surf-host',
+    messageSource = 'study-runner',
+    commandSource = 'study-runner-host',
     onReady,
     onScore,
     onStateChange,
