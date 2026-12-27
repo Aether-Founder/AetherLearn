@@ -290,21 +290,12 @@ export default function LandingPage() {
         <div className="mx-auto max-w-4xl text-center">
           {/* Badge pill hidden (invisible keeps layout); glow stays visible. */}
           <div className="hero-enter relative mb-6 inline-flex" style={{ animationDelay: '0.15s' }}>
-            <svg
+            <img
+              src="/images/badge-glow.svg"
+              alt=""
               aria-hidden="true"
-              className="badge-glow absolute -inset-16 h-[calc(100%+8rem)] w-[calc(100%+8rem)]"
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-            >
-              <defs>
-                <radialGradient id="badgeGlowGrad" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" style={{ stopColor: 'var(--secondary)', stopOpacity: 0.45 }} />
-                  <stop offset="55%" style={{ stopColor: 'var(--secondary)', stopOpacity: 0.1 }} />
-                  <stop offset="100%" style={{ stopColor: 'var(--secondary)', stopOpacity: 0 }} />
-                </radialGradient>
-              </defs>
-              <rect width="100" height="100" fill="url(#badgeGlowGrad)" />
-            </svg>
+              className="badge-glow absolute -inset-16 h-[calc(100%+8rem)] w-[calc(100%+8rem)] object-fill"
+            />
             <div className="relative inline-flex items-center gap-2 rounded-full bg-secondary/50 px-4 py-2 text-sm text-muted-foreground">
               <Gift className="h-4 w-4" strokeWidth={1.75} />
               <span>{t('landing_badge')}</span>
