@@ -161,9 +161,11 @@ export default function LandingPage() {
 
         .badge-glow {
           box-shadow:
-            0 0 10px 2px color-mix(in oklab, var(--secondary) 55%, transparent),
-            0 0 28px 6px color-mix(in oklab, var(--secondary) 35%, transparent),
-            0 0 56px 14px color-mix(in oklab, var(--secondary) 20%, transparent);
+            0 0 8px 1px color-mix(in oklab, var(--secondary) 50%, transparent),
+            0 0 18px 4px color-mix(in oklab, var(--secondary) 38%, transparent),
+            0 0 36px 9px color-mix(in oklab, var(--secondary) 26%, transparent),
+            0 0 64px 16px color-mix(in oklab, var(--secondary) 15%, transparent),
+            0 0 96px 24px color-mix(in oklab, var(--secondary) 8%, transparent);
           animation:
             heroEnter 1s cubic-bezier(0.16, 1, 0.3, 1) both,
             badgeGlowIn 1s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -172,15 +174,19 @@ export default function LandingPage() {
         @keyframes badgeGlowIn {
           from {
             box-shadow:
-              0 0 10px 2px transparent,
-              0 0 28px 6px transparent,
-              0 0 56px 14px transparent;
+              0 0 8px 1px transparent,
+              0 0 18px 4px transparent,
+              0 0 36px 9px transparent,
+              0 0 64px 16px transparent,
+              0 0 96px 24px transparent;
           }
           to {
             box-shadow:
-              0 0 10px 2px color-mix(in oklab, var(--secondary) 55%, transparent),
-              0 0 28px 6px color-mix(in oklab, var(--secondary) 35%, transparent),
-              0 0 56px 14px color-mix(in oklab, var(--secondary) 20%, transparent);
+              0 0 8px 1px color-mix(in oklab, var(--secondary) 50%, transparent),
+              0 0 18px 4px color-mix(in oklab, var(--secondary) 38%, transparent),
+              0 0 36px 9px color-mix(in oklab, var(--secondary) 26%, transparent),
+              0 0 64px 16px color-mix(in oklab, var(--secondary) 15%, transparent),
+              0 0 96px 24px color-mix(in oklab, var(--secondary) 8%, transparent);
           }
         }
 
@@ -266,7 +272,7 @@ export default function LandingPage() {
               <Link href="/login" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                 {t('home_login')}
               </Link>
-              <Button asChild size="sm" className="border border-border bg-secondary/50 text-muted-foreground hover:bg-secondary/70 hover:text-foreground">
+              <Button asChild size="sm" className="bg-secondary/50 text-muted-foreground hover:bg-secondary/70 hover:text-foreground">
                 <Link href="/register">
                   {t('landing_nav_signup')}
                 </Link>
@@ -302,7 +308,7 @@ export default function LandingPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden px-4 py-32 md:py-48 pt-32 scroll-smooth">
         <div className="mx-auto max-w-4xl text-center">
-          <div className="badge-glow mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-4 py-2 text-sm text-muted-foreground" style={{ animationDelay: '0.15s' }}>
+          <div className="badge-glow mb-6 inline-flex items-center gap-2 rounded-full bg-secondary/50 px-4 py-2 text-sm text-muted-foreground" style={{ animationDelay: '0.15s' }}>
             <Gift className="h-4 w-4" strokeWidth={1.75} />
             <span>{t('landing_badge')}</span>
           </div>
