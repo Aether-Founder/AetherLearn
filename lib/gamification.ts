@@ -191,10 +191,11 @@ export async function awardXp(amount: number = XP_PER_ACTION): Promise<void> {
 /**
  * Called when a game ends: awards study coins scaled to the score
  * (~10–60 coins per run) plus a small XP bonus.
+ * Returns the coins awarded (0 for guests).
  */
-export async function endGameSession(score: number): Promise<void> {
+export async function endGameSession(score: number): Promise<number> {
   const state = await getGamificationState();
-  if (!state) return;
+  if (!state) return 0;
   // Pro plan: 2x study coins.
   const { plan, active: paidActive } = await getClientPlan();
   const multiplier = paidActive && plan === 'pro' ? 2 : 1;
@@ -203,6 +204,7 @@ export async function endGameSession(score: number): Promise<void> {
     study_coins: state.studyCoins + coins,
     xp: state.xp + XP_PER_ACTION,
   });
+  return coins;
 }
 
 /** Buy +1 heart for 100 coins (or full refill for 400). */
