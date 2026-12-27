@@ -159,25 +159,17 @@ export default function LandingPage() {
           will-change: opacity, transform, filter;
         }
 
-        /* Glow = single continuous two-stop radial curve (no blur downsampling)
-           + microscopic noise dither to break 8-bit banding. */
+        /* Glow = wide radial falloff, no blur, no noise — softest possible
+           CSS gradient; container is large enough that the fade completes
+           well inside it. */
         .badge-glow {
           background: radial-gradient(
-            ellipse at center,
-            color-mix(in oklab, var(--secondary) 85%, transparent) 0%,
-            transparent 75%
+            closest-side,
+            color-mix(in oklch, var(--secondary) 45%, transparent) 0%,
+            color-mix(in oklch, var(--secondary) 12%, transparent) 50%,
+            transparent 100%
           );
           animation: badgeGlowIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
-        }
-
-        .badge-glow::after {
-          content: "";
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          opacity: 0.025;
-          mix-blend-mode: overlay;
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
         @keyframes badgeGlowIn {
@@ -305,7 +297,7 @@ export default function LandingPage() {
         <div className="mx-auto max-w-4xl text-center">
           {/* Badge pill hidden (invisible keeps layout); glow stays visible. */}
           <div className="hero-enter relative mb-6 inline-flex" style={{ animationDelay: '0.15s' }}>
-            <div aria-hidden className="badge-glow absolute -inset-8 rounded-full" />
+            <div aria-hidden className="badge-glow absolute -inset-16 rounded-full" />
             <div className="invisible relative inline-flex items-center gap-2 rounded-full bg-secondary/50 px-4 py-2 text-sm text-muted-foreground">
               <Gift className="h-4 w-4" strokeWidth={1.75} />
               <span>{t('landing_badge')}</span>
