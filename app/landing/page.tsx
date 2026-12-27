@@ -303,7 +303,9 @@ export default function LandingPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden px-4 py-32 md:py-48 pt-32 scroll-smooth">
         <div className="mx-auto max-w-4xl text-center">
-          <div className="hero-enter relative mb-6 inline-flex" style={{ animationDelay: '0.15s' }}>
+          {/* Temporarily hidden: "Nu tijdelijk gratis" badge + glow.
+              Remove `hidden` to restore. */}
+          <div className="hidden" style={{ animationDelay: '0.15s' }}>
             <div aria-hidden className="badge-glow absolute -inset-8 rounded-full" />
             <div className="relative inline-flex items-center gap-2 rounded-full bg-secondary/50 px-4 py-2 text-sm text-muted-foreground">
               <Gift className="h-4 w-4" strokeWidth={1.75} />
