@@ -2,128 +2,146 @@
 
 > **Rule:** every code change updates this file in the same commit.
 > Percentages are honest engineering estimates, not commitments.
-> Last updated: 2026-12-26 (monetization billing infrastructure)
+> Last updated: 2026-12-27 (Study Runner live + jetpack + study-set games integration)
 
-Legend: `[x]` done · `[~]` partial · `[ ]` todo
+Legend: `[x]` done · `[~]` partial · `[ ]` todo · `— POST` post-launch · `— MANUAL` needs dashboard/hand work
+
+Scope decision (user, 2026-12-27): **pre-launch ships all 9 games + EU compliance;
+TTS, monitoring, paid plans UI, native iOS, offline are post-launch.**
 
 ---
 
-## 1. Foundation & Architecture — ~85%
+## A. Foundation & Architecture — ~85%
 
-- [x] Next.js 14 + Supabase + RLS schema (FULL_SCHEMA_ALL regenerated through 054)
+- [x] Next.js 14 + Supabase + RLS schema (FULL_SCHEMA_ALL regenerated through 056)
 - [x] Auth (email/Google/Apple), lazy registration — zero onboarding walls
-- [x] Settings hub, user modes (allround/student/professional), NL/EN i18n
-- [ ] Apply migrations 051–054 in Supabase dashboard *(manual, pending)*
-- [ ] SMTP/custom email, OAuth callback verification on prod domain
-- [ ] iOS: **native app later via Capacitor** (post-launch); Safari device test still pending
+- [x] Settings hub, user modes (allround/student/professional), EN day-1 i18n (locales addable via `public/locales/*.json`)
+- [ ] Apply migrations **051–056** in Supabase SQL Editor — MANUAL
+- [ ] SMTP/custom email, OAuth callback verification on prod domain — MANUAL
+- [ ] iOS Safari device test — MANUAL (native iOS app via Capacitor is POST)
 
-## 2. Study Sets & FSRS — ~90%
+## B. Study Sets & FSRS — ~90%
 
-- [x] Supabase source of truth, public/private toggle (default private), per-user FSRS rows, share links
+- [x] Supabase source of truth, public/private toggle, per-user FSRS rows, share links
 - [x] Single ts-fsrs engine (`lib/fsrs.ts` delegates to `fsrs-adapter.ts`)
-- [x] Generated DB types updated (`study_set_progress`, users economy columns)
-- [ ] Run migration 052 + test checklist (`docs/STUDY_SET_FSRS_SUPABASE.md`)
-- [ ] Optional post-beta: drop dead `decks`/`cards`/`spaced_repetition_items` (audit: `docs/LEGACY_TABLES.md`)
+- [x] Generated DB types updated
+- [x] **Mode grid kept** (user decision — no chapter-hub page; "Facts & Summary" becomes a mode/card fed by chapter JSON)
+- [ ] Run migration 052 test checklist (`docs/STUDY_SET_FSRS_SUPABASE.md`)
+- [ ] Optional post-beta: drop dead `decks`/`cards`/`spaced_repetition_items` (`docs/LEGACY_TABLES.md`)
 
-## 3. Gamification & Leaderboard — ~65%
+## C. Gamification & Leaderboard — ~70%
 
 - [x] Hearts/energy/coins/XP/streak columns + lazy regen engine (`lib/gamification.ts`, migration 051)
-- [x] `/api/achievements`, `/api/achievements/new`, `/api/homework/streaks`, `lib/api-auth.ts`, `lib/auth-token.ts`
-- [x] Real `useGamification` hook (was Phase-0 stub); components use `authFetch`
-- [x] `public_leaderboard` reads economy columns (migration 053); `longest_streak_days` tracked
-- [x] `usage_events` table (migration 054) + `lib/usage.ts` quota helper (unlimited during launch)
-- [ ] Server-side validation for XP/heart/streak mutations (currently client-direct writes)
-- [ ] Achievement *grant logic* — endpoints serve data; nothing awards achievements yet
-- [ ] Header status pills (🔥 streak / ⚡ energy / ❤️ hearts / 🪙 coins) — currently only inside Games picker
-- [ ] `users.plan` column + unlimited-hearts/energy branches for Plus/Pro
+- [x] `/api/achievements`, `/api/achievements/new`, `/api/homework/streaks`, `lib/api-auth.ts`
+- [x] Real `useGamification` hook; components use `authFetch`
+- [x] `public_leaderboard` economy columns (053); `usage_events` (054); `users.plan` billing columns (055)
+- [x] Paid-plan bypass: unlimited hearts/energy, Pro 2× coins (`plan-client.ts`)
+- [x] Economy cross-device: all state in `users` row → works on any device after login
+- [x] Arcade economy wired: 20⚡ per run start, coins+XP on game over (`ArcadeGameView`)
+- [ ] Header status pills (🔥⚡❤️🪙) outside Games picker
+- [ ] Achievement *grant logic* — endpoints serve data; nothing awards yet
+- [ ] Server-side validation for XP/hearts mutations (currently client-direct)
+- [ ] Live lobbies: `lobbies`/`lobby_players`/`lobby_events` tables + Supabase Realtime
 
-## 4. Content & Chapter Hub — ~15% ⚠️ biggest gap
+## D. Content & Catalog — ~15% ⚠️ biggest gap
 
 - [x] Content pages infra (`/[page]`, content JSON, admin CMS routes)
-- [ ] ISBN/title book catalog search *(core promise — the Knowt/MyTutor killer)*
-- [ ] Chapter JSON pipeline (facts, concepts, MCQs per chapter)
-- [ ] 3-click Chapter Hub (Facts & Summary / Study List / Practice Test / Play Game tabs)
-- [ ] Audio playback for summaries — **POST-LAUNCH** (pre-gen MP3s in Supabase Storage)
-- [ ] Continue-Learning cards on home (last 3 opened books/chapters)
-- [ ] Quick filter pills (VO/HBO/Non-Fiction) + Level/Year dropdowns on search home
+- [x] Upload path decided: local JSON files → `scripts/upload_chapter_content.mjs` (service-role upsert) → Supabase `chapter_content` table — script not yet written
+- [ ] `chapter_content` schema + table: `{book, chapter, summary{bullet_facts,key_takeaways,audio_url}, concepts[], mcqs[], true_false[]}` — awaiting user approval
+- [ ] Book catalog: `books`/`chapters` tables + book page (chapter list + **level dropdown** vmbo/havo/vwo etc., shown only when book supports multiple levels)
+- [ ] Unified search bar (books, chapters, subjects, sets, paragraphs) — no education-system pills; international-first
+- [ ] Subject taxonomy — generic/international (no NL-only structure)
+- [ ] Continue-learning cards on home ("Continue: [set title]" → study set page)
+- [ ] "Facts & Summary" card/mode on study-set page fed by chapter JSON
 
-## 5. Games — ~10% ⚠️ biggest build
+## E. Games — ~25% (was biggest gap, now moving)
 
-- [x] GameShell + learning-platform modes (flashcards/learning/writing/MCQ/test/games picker)
-- [ ] 9 arcade games — none started: Exam Runner, Term Sniper, Brain Pong 1v1, Fact Blast, Beat Recall, Study Kart, Brain Crush, Knowledge Kitchen, Live Classroom & Friend Host
-- [ ] Bullet-Time gate mechanic (20% slow-mo + blur, ~3s, in-world answers)
-- [ ] Shared chapter-JSON game loader
-- [ ] Per-game high scores
-- [ ] Live classroom/friend PIN/QR lobbies
+- [x] Integration layer: `/games` hub, `/games/[id]` player, generic `GameFrame` postMessage bridge, `lib/arcade-games.ts` registry, `ArcadeGameView` economy wrapper
+- [x] **Study Runner live** (user-built Three.js endless runner): `public/games/study-runner.html`; sources in `game-prototypes/study-runner/`; playable from `/games` AND any study set → Games tab → Arcade section; power-ups: magnet/2×/sneakers/**jetpack**/rocket; synthesized SFX
+- [x] Study-set Games picker Arcade section (`StandaloneLearningPlatform.tsx`); `studySetId` forwarded for future question gates
+- [ ] 8 more arcade games (user provides standalone HTML → registry entry): Term Sniper, Brain Crush, Fact Blast, Beat Recall, Knowledge Kitchen, Brain Pong, Study Kart, Live Classroom/Lobbies
+- [ ] Bullet-Time gate mechanic (20% slow-mo + blur, ~3s, in-world answers) — not yet in any prototype
+- [ ] Study-question integration: game emits `question` event → answers from set's terms → hearts/XP
+- [ ] Per-game high scores in Supabase (study games still localStorage-only)
+- [ ] `/games` link in main nav
 
-## 6. Library & Discovery — ~50%
+## F. Library & Discovery — ~50%
 
-- [x] `/study-sets` (my sets), `/study-sets/explore` (public library), `/search` (own + public)
-- [x] Public/private RLS enforced on all queries
-- [ ] Library page tabs: Saved Books / My Custom Sets / Offline Downloads
-- [ ] Offline downloads + PWA chapter caching
+- [x] `/study-sets`, `/study-sets/explore`, `/search` (own + public); RLS enforced
+- [ ] Library tabs: Saved Books / My Custom Sets / Offline Downloads — POST (offline skipped for now)
 - [ ] `+ Create from Photo/PDF/Text` primary action on Library
 
-## 7. UX & Navigation — ~60%
+## G. UX & Navigation — ~60%
 
-- [x] Mode-aware nav (top + mobile dock parity), Settings hub complete
-- [x] Launch banner "Tijdelijk gratis" / "Free for now" (dismissible)
-- [ ] Restructure to fixed 4-button nav: Search / Library / Games & Live / Profile
-- [ ] Profile page: XP level bar, plan badge, theme switcher, PWA install button
-- [ ] Plans UI (hidden until post-2027 launch — by design; `lib/plans.ts` retained)
+- [x] Mode-aware nav (top + mobile dock), Settings hub, launch banner, zero onboarding
+- [x] Mode grid on study-set page kept (user decision)
+- [ ] Fixed 4-button nav: Search / Library / Games & Live / Profile
+- [ ] Profile page: XP bar, plan badge, theme switcher, PWA install
+- [ ] Plans UI — POST (hidden until 2027 by design)
 
-## 8. Monetization — ~55%
+## H. Monetization — ~55%
 
-- [x] `lib/plans.ts` tiers, `lib/usage.ts` quota hooks, `usage_events` (054), `docs/PRICING_AND_LAUNCH.md`
-- [x] `users.plan`/`plan_status`/`stripe_customer_id`/`stripe_subscription_id` columns (migration 055)
-- [x] Stripe REST client (`lib/billing/stripe.ts`) — checkout, portal, webhook signature verify (no SDK dep)
-- [x] API routes: `/api/billing/checkout`, `/portal`, `/status`, `/webhook` (plan flips on subscription events)
-- [x] Plan-aware limits: `lib/billing/plan.ts` `PLAN_LIMITS` + `lib/usage.ts` enforcement when launch flag off
-- [x] Paid-plan economy bypass: unlimited hearts/energy, Pro 2x coins (`plan-client.ts` → `lib/gamification.ts`)
-- [x] Env template entries in `.env.example`
-- [ ] Set Stripe env vars + create Price IDs + register webhook endpoint (manual dashboard)
-- [ ] Stripe Adaptive Pricing + charm price points ($4.99/£4.99/$6.99 CAD/$7.99 AUD) — dashboard config
-- [ ] Plans/checkout UI (hidden until post-2027 launch — by design; API is ready)
+- [x] Tiers (`lib/plans.ts`), `PLAN_LIMITS`, Stripe REST client + webhook (`lib/billing/`), API routes checkout/portal/status/webhook, plan-aware limits, paid economy bypass
+- [ ] Stripe env vars + 4 Price IDs + webhook registration — MANUAL
+- [ ] Adaptive Pricing + charm prices — dashboard config
+- [ ] Plans/checkout UI — POST (May 2027)
 
-## 9. Artisan AI — ~70%
+## I. Artisan AI — ~70%
 
-- [x] Upload → `artisan-inbox` bucket → `artisan_queue` row → local daemon downloads to workspace → `purgeFromStorage` deletes the cloud copy (frees Supabase space automatically, with retries)
-- [x] Deliver route creates `study_sets`+`flashcards` via admin session (canonical schema)
-- [x] Honest "manual processing" beta badge (NL+EN) on `/artisan`
-- [x] `/api/artisan/webhook` — secret-auth automation endpoint (`ping`/`status`/`purge`), deliberately NOT rate limited; `purge` deletes storage objects + marks rows `purged` (migration 056)
-- [x] OpenAI-compatible provider **removed** — no LLM API keys by design; `lib/ai/provider.ts` is unconfigured-stub only
-- [ ] Set `ARTISAN_WEBHOOK_SECRET` env var (enables the automation endpoint)
-- [ ] Optional: wire daemon to call webhook `purge` for belt-and-suspenders cleanup
+- [x] Upload → `artisan-inbox` → `artisan_queue` → daemon downloads → `purgeFromStorage` frees cloud copy; deliver route creates study set
+- [x] `/api/artisan/webhook` (Bearer `ARTISAN_WEBHOOK_SECRET`, no rate limit): ping/status/purge; migration 056 adds `purged` status
+- [x] No LLM provider — unconfigured stub only (by design)
+- [ ] Set `ARTISAN_WEBHOOK_SECRET` — MANUAL
+- [ ] Optional: daemon calls webhook `purge` for cleanup
 
-## 10. Infrastructure & Security — ~75%
+## J. Compliance — EU-ready PRE-LAUNCH (all user-approved requirements)
 
-- [x] Rate limiting wired (`rateLimitOrNull` on analytics/track, errors, llm, admin/auth; Upstash, dev-safe fallback)
-- [x] `.limit(50)` pagination on heavy `select('*')` (search, daily-quiz, groups)
-- [x] `bronnen` bucket locked to service-role writes (migration 040)
-- [x] Path-traversal guards on `/api/llm/[page]` + `/[page]/ai`; no secrets in repo
-- [ ] Set `UPSTASH_REDIS_REST_URL`/`TOKEN` env vars (limits inactive without them)
-- [ ] Move `public/binas/` 413MB → Supabase Storage (`scripts/upload_binas_to_storage.mjs` ready, `NEXT_PUBLIC_BINAS_BASE_URL` supported)
-- [ ] ~40 remaining unpaginated queries (low priority)
+- [ ] GDPR account deletion — wipe button + full cascade delete
+- [ ] "Export my data" (GDPR Art. 20) — JSON export of sets/progress/settings
+- [ ] Parental-consent checkbox at signup (under-16 allowed; "I am 18+ / I have parental consent")
+- [ ] Report button on all content + admin takedown page (full admin control over all content)
+- [ ] Professional contact page for rights holders / copyright notices
+- [ ] Signup minimal: email+password only — NO country/school/location fields
+- [x] Zero cookies policy — auth already localStorage-based; analytics must stay cookieless → no banner needed
+- [ ] Verify no non-essential cookies/tracking anywhere pre-launch
+
+## K. Infrastructure & Security — ~75%
+
+- [x] Rate limiting wired (Upstash; safe fallback), pagination on heavy queries, `bronnen` bucket service-role-only, path-traversal guards
+- [ ] `UPSTASH_REDIS_*` env vars — MANUAL (limits inactive without them)
+- [ ] `public/binas/` 413MB → Supabase Storage (`scripts/upload_binas_to_storage.mjs` ready + `NEXT_PUBLIC_BINAS_BASE_URL`)
+- [ ] ~40 unpaginated queries remaining (low priority)
 
 ---
+
+## POST-LAUNCH (explicitly deferred)
+
+- [ ] TTS audio — pre-gen MP3s (OpenAI TTS ~$0.015/chapter) → Supabase Storage → instant playback; `piper-tts-web` rejected (client-side WASM); R2 needs card → Supabase Storage free tier first
+- [ ] Cookieless monitoring/analytics (button clicks, page views, timing — no cookies, no banner; `analytics_events` table exists)
+- [ ] Paid plans UI + Stripe go-live (May 2027)
+- [ ] Native iOS app via Capacitor (PWA rejected as unprofessional)
+- [ ] Offline mode (native app will handle properly)
+- [ ] Additional languages — EN day-1; NL/ES/FR/ZH/IT/PT/DE equal-status later via `public/locales/*.json`
 
 ## Verdict
 
-**Engineering foundation: ~65% production-ready.** Plumbing (auth, DB, RLS,
-progress, economy) is solid pending dashboard migrations. **Product: ~25%** —
-the content catalog and 9-game roster in `docs/UX_BLUEPRINT.md` are essentially
-unstarted and represent the bulk of remaining work.
+**Engineering foundation: ~70% production-ready.** Plumbing (auth, DB, RLS,
+progress, economy, billing hooks, game bridge) is solid pending dashboard
+migrations + env vars. **Product: ~30%** — Study Runner proves the game pipeline;
+8 games + content catalog + compliance features are the remaining bulk.
 
 ## Pending manual dashboard actions
 
-1. SQL Editor: migrations **051, 052, 053, 054** (or `FULL_SCHEMA_ALL.sql`)
-2. Optional: `node scripts/upload_binas_to_storage.mjs` → set `NEXT_PUBLIC_BINAS_BASE_URL`, then remove `public/binas/` from repo
-3. Vercel env: `UPSTASH_REDIS_*`, `AI_PROVIDER`/`AI_BASE_URL`/`AI_API_KEY`/`AI_MODEL`, `NEXT_PUBLIC_BINAS_BASE_URL`
-4. SMTP setup + OAuth callback URL verification
-5. Real-device iOS Safari check
+1. SQL Editor: migrations **051–056** (or `FULL_SCHEMA_ALL.sql`)
+2. Stripe: 4 Prices + `STRIPE_*` envs + webhook → `/api/billing/webhook` + Adaptive Pricing
+3. `UPSTASH_REDIS_*`, `ARTISAN_WEBHOOK_SECRET`, `NEXT_PUBLIC_BINAS_BASE_URL` + run binas upload, `NEXT_PUBLIC_APP_URL`
+4. `node scripts/upload_binas_to_storage.mjs` then remove `public/binas/` from repo
+5. SMTP setup + OAuth callback verification
+6. Real-device iOS Safari check
 
-## Planning docs (no code yet — awaiting approval)
+## Planning docs
 
-- `docs/UX_BLUEPRINT.md` — header pills, 4-button nav, chapter hub, game roster, bullet-time mechanic
-- `docs/PRICING_AND_LAUNCH.md` — tiers, center-stage rationale, Stripe/ACM rules, revenue milestones
-- `docs/COMPETITOR_WINS.md` — MyTutor/Toetsklaar/Knowt/StudyFetch/StudyGo positioning
+- `docs/NEXT_PHASE_PLAN.md` — structured remaining-work plan + all Q&A decisions
+- `docs/GAMES_SPEC.md` — 9-game mechanics/features spec + `GameBridge` contract
+- `docs/UX_BLUEPRINT.md` · `docs/PRICING_AND_LAUNCH.md` · `docs/COMPETITOR_WINS.md`
+- `docs/STUDY_SET_FSRS_SUPABASE.md` · `docs/LEGACY_TABLES.md` · `docs/DB_RECONCILIATION.md`
