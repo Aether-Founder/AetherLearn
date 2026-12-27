@@ -85,14 +85,17 @@ Legend: `[x]` done · `[~]` partial · `[ ]` todo
 - [ ] Stripe Adaptive Pricing + charm price points ($4.99/£4.99/$6.99 CAD/$7.99 AUD) — dashboard config
 - [ ] Plans/checkout UI (hidden until post-2027 launch — by design; API is ready)
 
-## 9. Artisan AI — ~30%
+## 9. Artisan AI — ~70%
 
-- [x] Upload → queue pipeline works; honest "manual processing" beta badge (NL+EN)
-- [x] OpenAI-compatible provider adapter (`AI_PROVIDER=openai-compatible`, env-configured, fails clean)
-- [ ] Wire provider into the actual generation path / provision API keys
-- [ ] Decision: real LLM vs. keep local `artisan-daemon` manual pipeline
+- [x] Upload → `artisan-inbox` bucket → `artisan_queue` row → local daemon downloads to workspace → `purgeFromStorage` deletes the cloud copy (frees Supabase space automatically, with retries)
+- [x] Deliver route creates `study_sets`+`flashcards` via admin session (canonical schema)
+- [x] Honest "manual processing" beta badge (NL+EN) on `/artisan`
+- [x] `/api/artisan/webhook` — secret-auth automation endpoint (`ping`/`status`/`purge`), deliberately NOT rate limited; `purge` deletes storage objects + marks rows `purged` (migration 056)
+- [x] OpenAI-compatible provider **removed** — no LLM API keys by design; `lib/ai/provider.ts` is unconfigured-stub only
+- [ ] Set `ARTISAN_WEBHOOK_SECRET` env var (enables the automation endpoint)
+- [ ] Optional: wire daemon to call webhook `purge` for belt-and-suspenders cleanup
 
-## 10. Infrastructure & Security — ~70%
+## 10. Infrastructure & Security — ~75%
 
 - [x] Rate limiting wired (`rateLimitOrNull` on analytics/track, errors, llm, admin/auth; Upstash, dev-safe fallback)
 - [x] `.limit(50)` pagination on heavy `select('*')` (search, daily-quiz, groups)

@@ -22,6 +22,7 @@ const EXTRA_MIGRATIONS = [
   '053_leaderboard_economy_columns.sql',
   '054_usage_events.sql',
   '055_user_plan_billing.sql',
+  '056_artisan_queue_purged_status.sql',
 ];
 
 // ── SQL statement splitter ──────────────────────────────────────────────────

@@ -12343,6 +12343,43 @@ EXCEPTION WHEN OTHERS THEN
 END
 $guard$;
 
+-- ================================================================
+-- SOURCE: supabase/migrations/056_artisan_queue_purged_status.sql
+-- ================================================================
+DO $guard$
+DECLARE
+  v_step INT := 787;
+  v_snip TEXT := '-- Migration 056: Allow ''purged'' status on artisan_queue -- -- The artisan webhook (/api/artisan/webhook action=''purge'') marks queue rows -- ''purged'' after thei';
+BEGIN
+  EXECUTE $AETHER$-- Migration 056: Allow 'purged' status on artisan_queue
+--
+-- The artisan webhook (/api/artisan/webhook action='purge') marks queue rows
+-- 'purged' after their storage object is deleted, so the daemon never
+-- re-downloads freed files. The original CHECK (migration 003) only allowed
+-- pending/downloaded/processing/completed/failed.
+
+ALTER TABLE public.artisan_queue
+  DROP CONSTRAINT IF EXISTS artisan_queue_status_check$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
+DO $guard$
+DECLARE
+  v_step INT := 788;
+  v_snip TEXT := 'ALTER TABLE public.artisan_queue ADD CONSTRAINT artisan_queue_status_check CHECK (status IN (''pending'', ''downloaded'', ''processing'', ''completed'', ''failed'', ''purg';
+BEGIN
+  EXECUTE $AETHER$ALTER TABLE public.artisan_queue
+  ADD CONSTRAINT artisan_queue_status_check
+  CHECK (status IN ('pending', 'downloaded', 'processing', 'completed', 'failed', 'purged'))$AETHER$;
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO _catchup_errors(step, snippet, err)
+  VALUES (v_step, v_snip, SQLERRM);
+END
+$guard$;
+
 
 
 -- ============================================================================
