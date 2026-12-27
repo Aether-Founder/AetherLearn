@@ -7,7 +7,7 @@ import { useUser } from '@/hooks/useAuth';
 import { useTranslation } from '@/lib/useTranslation';
 import { cn } from '@/lib/utils';
 
-const HIDDEN_PREFIXES = ['/login', '/register', '/reset-password', '/logout', '/admin'];
+const HIDDEN_PREFIXES = ['/login', '/register', '/reset-password', '/logout', '/admin', '/landing'];
 
 export function GuestBanner() {
   const { user, loading } = useUser();
