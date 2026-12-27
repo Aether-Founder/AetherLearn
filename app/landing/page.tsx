@@ -305,7 +305,7 @@ export default function LandingPage() {
               </defs>
               <rect width="100" height="100" fill="url(#badgeGlowGrad)" />
             </svg>
-            <div className="invisible relative inline-flex items-center gap-2 rounded-full bg-secondary/50 px-4 py-2 text-sm text-muted-foreground">
+            <div className="relative inline-flex items-center gap-2 rounded-full bg-secondary/50 px-4 py-2 text-sm text-muted-foreground">
               <Gift className="h-4 w-4" strokeWidth={1.75} />
               <span>{t('landing_badge')}</span>
             </div>
