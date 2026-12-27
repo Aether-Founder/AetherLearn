@@ -157,3 +157,144 @@ interface GameBridge {
 
 - App → game: chapter JSON + settings (energy cost already deducted by shell)
 - Game → app: answer events (drive hearts/XP) + final score (drive coins via `endGameSession`)
+
+---
+
+# Category B — Meta-Progression Multiplayer Games (study → earn → upgrade → win)
+
+*(User idea, expanded 2026-12-27. These games contain **zero study questions
+inside gameplay** — they are pure fun. Studying is the meta-progression engine:
+it earns the coins that make your team better than the opponent's.)*
+
+## The core loop (applies to every game in this category)
+
+```
+STUDY (flashcards/tests/arcade) → earn Study Coins → spend on team/players/upgrades
+→ play multiplayer match → WIN → earn XP + bonus coins + rank → study more → repeat
+```
+
+Why this design is powerful:
+
+- **Games stay pure fun.** No quiz overlays slowing down a football match or a
+  card battle — production quality can be high because mechanics are simple.
+- **Studying is the only real power source.** You cannot buy wins with money
+  (pay-to-win protection): coins come from study, so the *product's core
+  activity literally builds your gaming progression*.
+- **Social competition drives retention.** "My squad is better because I
+  studied more" is a status flex — students recruit friends, form leagues,
+  and the platform gains a competitive scene around it.
+- **Collection mechanics** (Ultimate Team / Hearthstone) are proven addiction
+  loops: packs, pulls, upgrades, transfer market.
+
+### Economy rules for this category
+
+- **Coins:** study activities grant the bulk (same `endGameSession`/study
+  rewards). Matches grant a *small* win bonus (~10–30 coins) + XP — never the
+  main source, so grinding matches can't replace studying.
+- **Coin sinks:** player packs, upgrades, cosmetics, entry fees for ranked
+  cups. Sinks must exceed sources or inflation kills the loop.
+- **Anti-pay-to-win:** paid plans sell *cosmetics, extra pack slots, queue
+  skips* — never raw power. Earned coins buy all competitive power.
+- **Anti-cheat:** match results validated server-side (API route), ratings/ELO
+  stored in Supabase, suspicious stat patterns flagged.
+- **Seasons:** monthly leagues with promotion/relegation keep lobbies active.
+
+---
+
+## B1. Study FC *(FIFA / eFootball-style football)*
+
+- **Gameplay:** 5-a-side or 7-a-side arcade football — simple controls
+  (move/pass/shoot), fast matches (~3 min). Multiplayer only.
+- **Team building (Ultimate Team model):** squad of player cards with ratings
+  (PAC/SHO/DRI-style stats), positions, chemistry bonuses. Buy player packs
+  with coins, level up players with duplicate cards, set formation/tactics.
+- **Modes:** 1v1 duel, 2v2, 5v5 private friend lobby, 7v7 public match,
+  weekly cup tournament.
+- **Progression:** coins → packs → better players → win more → rank up
+  divisions (Bronze→Champion) → season rewards.
+- **Why it retains:** football is the world's biggest sport; Ultimate Team
+  economics are proven; "I grinded biology flashcards to afford Mbappé-card"
+  is a story students tell.
+
+## B2. Card Clash *(Hearthstone / collectible card battler)*
+
+- **Gameplay:** turn-based 1v1 card battles — energy/mana, minions, spells.
+- **The killer tie-in:** cards are generated **from the player's own study
+  sets** — terms/concepts become unit cards with stats scaled to mastery.
+  Studied material literally becomes your deck. (Light study link: deck
+  *building* uses your sets; matches themselves have no questions.)
+- **Progression:** match wins → card packs → new cards from your studied
+  subjects → deck upgrades → ranked ladder.
+- **Why it retains:** collection + deck theorycrafting + ranked ladder;
+  the "my biology deck is meta" flex.
+
+## B3. Territory Wars *(Risk / strategy-lite)*
+
+- **Gameplay:** turn-based or real-time-lite territory control on a world
+  map — attack/defend nodes with unit cards bought via coins.
+- **Progression:** coins → units/upgrades/generals → win battles → capture
+  regions → guild/club wars weekly.
+- **Why it retains:** long-form strategy + alliance politics; study coins
+  fund war campaigns — cramming session = war chest.
+
+## B4. Arena Squad *(top-down team shooter, Shell Shockers-style but teams)*
+
+- **Gameplay:** 4v4 arena shooter — pure aim/positioning, no questions.
+- **Progression:** coins → weapons, character classes, gear, ability unlocks.
+  Win matches → rank → unlock cosmetics.
+- **Why it retains:** skill-based competition; study sessions = loadout
+  upgrades before queueing.
+
+## B5. Velocity League *(Study Kart multiplayer)*
+
+- **Gameplay:** the kart racer from Category A, but multiplayer-focused —
+  cups, time trials vs ghosts, 4-player races.
+- **Progression:** coins → karts, engines, tires, cosmetics; ranked cups.
+- **Note:** shares engine with single-player Study Kart — build once.
+
+## B6. Tower Dominion *(co-op/async tower defense)*
+
+- **Gameplay:** wave-defense maps; solo or 2-player co-op; async leaderboard
+  races (same seed, compare scores).
+- **Progression:** coins → tower types, upgrades, heroes; win waves → stars →
+  unlock harder maps.
+- **Why it retains:** low-session-length fun + async competition needs no
+  realtime infra.
+
+## B7. Puzzle Royale *(async puzzle battles)*
+
+- **Gameplay:** columns/blocks/tetris-style puzzles; you play your board,
+  opponent plays theirs — highest score/cleared lines wins the "battle".
+- **Progression:** coins → board skins, power-ups (undo, peek), battle pass.
+- **Why it retains:** zero realtime needed (async = free infra), viral
+  "I beat you" share cards.
+
+## B8. Guild Championship *(meta-layer tying it together)*
+
+- Not a game itself — a **club/guild system** across all Category B games:
+  create/join a study club, pooled coin vault, weekly inter-guild tournaments
+  across whichever games members play, shared leaderboard.
+- **Why it matters:** social accountability — "my guild needs my study coins"
+  is the strongest retention hook of all. Maps to existing `/groups` feature.
+
+---
+
+## Priority recommendation
+
+1. **Study FC** first — biggest audience pull, proven Ultimate Team loop,
+   and football needs no study-content pipeline (pure skill + collection).
+2. **Card Clash** second — unique because decks derive from study sets,
+   creating the deepest product tie-in without in-game questions.
+3. **Guild Championship** as the meta-layer once 2+ Category B games exist.
+4. Arena Squad / Velocity League / Tower Dominion / Puzzle Royale after —
+   each reuses patterns from Category A games.
+
+## Tech notes for Category B
+
+- Realtime: Supabase Realtime channels per match/lobby (free tier ~200
+  concurrent connections per project — enough for beta; upgrade path:
+  dedicated game server or PartyKit when needed).
+- Authoritative economy: all coin/pack/upgrade mutations via API routes with
+  server validation (ties into the pending "server-side validation" todo).
+- Matchmaking: ELO stored in `users`/new `player_stats` table; bots fill
+  empty queues so lobbies never wait.
