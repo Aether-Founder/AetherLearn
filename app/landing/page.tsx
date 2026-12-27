@@ -159,33 +159,26 @@ export default function LandingPage() {
           will-change: opacity, transform, filter;
         }
 
+        /* Glow = radial gradient with dense stops (smooth, no banding)
+           + blur. Elliptical gradient follows the pill shape. */
         .badge-glow {
-          --badge-fill: color-mix(in oklab, var(--secondary) 50%, var(--background));
-          filter:
-            drop-shadow(0 0 6px color-mix(in oklab, var(--badge-fill) 80%, transparent))
-            drop-shadow(0 0 18px color-mix(in oklab, var(--badge-fill) 55%, transparent))
-            drop-shadow(0 0 40px color-mix(in oklab, var(--badge-fill) 32%, transparent))
-            drop-shadow(0 0 80px color-mix(in oklab, var(--badge-fill) 16%, transparent));
-          animation:
-            heroEnter 1s cubic-bezier(0.16, 1, 0.3, 1) both,
-            badgeGlowIn 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+          background: radial-gradient(
+            closest-side,
+            color-mix(in oklab, var(--secondary) 90%, transparent) 0%,
+            color-mix(in oklab, var(--secondary) 60%, transparent) 22%,
+            color-mix(in oklab, var(--secondary) 34%, transparent) 42%,
+            color-mix(in oklab, var(--secondary) 16%, transparent) 62%,
+            color-mix(in oklab, var(--secondary) 6%, transparent) 78%,
+            transparent 92%
+          );
+          filter: blur(26px);
+          opacity: 1;
+          animation: badgeGlowIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
         }
 
         @keyframes badgeGlowIn {
-          from {
-            filter:
-              drop-shadow(0 0 6px transparent)
-              drop-shadow(0 0 18px transparent)
-              drop-shadow(0 0 40px transparent)
-              drop-shadow(0 0 80px transparent);
-          }
-          to {
-            filter:
-              drop-shadow(0 0 6px color-mix(in oklab, var(--badge-fill) 80%, transparent))
-              drop-shadow(0 0 18px color-mix(in oklab, var(--badge-fill) 55%, transparent))
-              drop-shadow(0 0 40px color-mix(in oklab, var(--badge-fill) 32%, transparent))
-              drop-shadow(0 0 80px color-mix(in oklab, var(--badge-fill) 16%, transparent));
-          }
+          from { opacity: 0; }
+          to { opacity: 1; }
         }
 
         .reveal {
@@ -243,6 +236,10 @@ export default function LandingPage() {
             opacity: 1;
             transform: none;
             filter: none;
+          }
+
+          .badge-glow {
+            filter: blur(26px);
           }
         }
 
@@ -306,9 +303,12 @@ export default function LandingPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden px-4 py-32 md:py-48 pt-32 scroll-smooth">
         <div className="mx-auto max-w-4xl text-center">
-          <div className="badge-glow mb-6 inline-flex items-center gap-2 rounded-full bg-secondary/50 px-4 py-2 text-sm text-muted-foreground" style={{ animationDelay: '0.15s' }}>
-            <Gift className="h-4 w-4" strokeWidth={1.75} />
-            <span>{t('landing_badge')}</span>
+          <div className="hero-enter relative mb-6 inline-flex" style={{ animationDelay: '0.15s' }}>
+            <div aria-hidden className="badge-glow absolute -inset-8 rounded-full" />
+            <div className="relative inline-flex items-center gap-2 rounded-full bg-secondary/50 px-4 py-2 text-sm text-muted-foreground">
+              <Gift className="h-4 w-4" strokeWidth={1.75} />
+              <span>{t('landing_badge')}</span>
+            </div>
           </div>
           <h1 className="hero-enter font-display text-5xl font-semibold leading-tight md:text-7xl" style={{ animationDelay: '0.3s' }}>
             {t('landing_hero_title_1')}
