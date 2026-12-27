@@ -1,0 +1,127 @@
+# Next Phase Plan — Open Items & Decisions (PLANNING, nothing built yet)
+
+> Living doc. Organized by element. `[?]` = question answered inline.
+> Cross-ref: `STATUS_BOARD.md` (live checklist), `UX_BLUEPRINT.md`, `PRICING_AND_LAUNCH.md`.
+
+---
+
+## A. Remaining infrastructure & security
+
+- [ ] **iOS Safari test** — manual, on a real device. Suspect area: service worker / homepage tree (partial fix shipped in `b0f9f8d`, unverified).
+- [ ] **Drop dead tables post-beta** — `decks`, `cards`, `spaced_repetition_items` documented in `docs/LEGACY_TABLES.md`; drop only after beta data verified.
+- [ ] Manual env/dashboard: migrations 051–056, Upstash vars, Stripe vars+webhook, `ARTISAN_WEBHOOK_SECRET`, SMTP, OAuth callback, `NEXT_PUBLIC_BINAS_BASE_URL` + binas upload.
+
+## B. Gamification — what's actually persisted (status answer)
+
+**Already in Supabase `users` columns (migration 051+053), written by `lib/gamification.ts`:**
+`hearts`, `energy`, `last_energy_updated_at`, `study_coins`, `xp`, `streak_days`, `longest_streak_days`, `last_study_date`, `gamification_enabled`.
+
+- ✅ Cross-device works: state lives server-side; logging in elsewhere shows the same hearts/energy/coins/XP/streak.
+- ✅ Leaderboard reads the real columns (migration 053).
+- ✅ Study-answer XP/hearts wired via `recordAnswer` → `onStudyAnswer`.
+- ✅ Paid-plan bypass (unlimited hearts/energy, Pro 2× coins) via `plan-client.ts`.
+- [ ] **Header status pills** (🔥⚡❤️🪙 top bar) — not built; economy exists only inside the Games picker HUD.
+- [ ] **Achievement grant logic** — `/api/achievements` serves data but nothing awards achievements yet.
+- [ ] **Server-side validation** for XP/heart mutations (currently client-direct writes — fine for launch, cheatable).
+
+## C. Unified search — one bar for everything
+
+Goal restated: **one search bar that searches anything** — a subject, a book title, a specific chapter, a paragraph, or a study-set name.
+
+- [ ] Extend `/search` (currently queries `study_sets` own+public, `workspace_items`, `tasks`, `calendar_events`) to also cover: content pages (`/[page]` catalog), books catalog (once it exists), and flashcard content (term/answer text within accessible sets).
+- [ ] Search result types need distinct icons/links per entity (set vs. book-chapter vs. note vs. task).
+- [ ] Ranking: title matches > description > content hits; keep `.limit()` pagination.
+
+## D. Content format — "chapter JSON pipeline" explained + proposed schema
+
+**What I meant:** today content lives as static `content/*.json` files rendered by `/[page]` routes — page-shaped, not study-shaped. A "pipeline" would turn book/chapter source material into structured JSON that powers summaries, flashcards, MCQs, and games uniformly.
+
+**Proposed canonical formats (draft — needs your approval before any pipeline is built):**
+
+```jsonc
+// study_set v2 (what StudySetEditorView / create form should emit)
+{
+  "id": "uuid", "title": "...", "description": "...",
+  "subject": "biology", "level": "hbo", "country": null,
+  "is_public": false, "language": "en",
+  "cards": [{ "id": "...", "front": "term", "back": "definition", "hint": "...", "image_url": null }]
+}
+```
+
+```jsonc
+// chapter_content — one per book chapter (powers hub tabs + games)
+{
+  "book": { "title": "...", "isbn": "...", "authors": ["..."], "subject": "...", "level": "..." },
+  "chapter": { "number": 4, "title": "...", "page_range": [120, 138] },
+  "summary": { "audio_url": null, "bullet_facts": ["...", "..."], "key_takeaways": ["..."] },
+  "concepts": [{ "term": "...", "definition": "...", "example": "..." }],
+  "mcqs": [{ "question": "...", "options": ["A","B","C","D"], "answer": 2, "explanation": "..." }],
+  "true_false": [{ "statement": "...", "answer": true, "explanation": "..." }]
+}
+```
+
+One JSON → flashcards tab, practice test tab, game loader, and (later) audio. This is the "professional format" — single source, no duplication.
+
+## E. Chapter Hub — keep or drop? (my recommendation: **keep, but reframe**)
+
+It's essentially what `/study-sets/[id]` already is (mode grid → practice). Recommendation:
+
+- **Keep the 4-tab IA** (Facts / Study List / Practice Test / Play Game) but implement it as the standard study-set page for *book chapters* — same component, chapter JSON as data source.
+- Don't build a separate "hub" page — avoid duplicate surfaces (StudyFetch's clutter mistake).
+- Facts tab needs the `chapter_content` schema above; audio needs §G.
+
+## F. Continue Learning cards — easy, mostly exists
+
+- `RecentBooksWidget` already on homepage (books by `last_opened_at`).
+- [ ] Extend to study sets: "Continue Learning" row = last 3 opened **study sets** (title + thumbnail + resume button → `/study-sets/[id]` or last mode). Data source: `user_book_engagement`-style table or `study_set_progress.updated_at` — cheapest correct signal is a `last_opened_at` on `study_set_progress` (already updated on sync).
+
+## G. Audio for summaries — voice quality options
+
+Browser `speechSynthesis` = robotic, device-dependent — don't use.
+
+| Option | Quality | Cost | Effort |
+|---|---|---|---|
+| **ElevenLabs API** | Best (lifelike NL/EN) | ~$0.30/1k chars | API call → store MP3 in Supabase Storage |
+| **OpenAI TTS** | Very good | ~$15/1M chars | Same pattern, cheaper |
+| **Google Cloud TTS / Polly** | Good (WaveNet/Neural) | cheap | More setup |
+| **Pre-generate at import** | Same as above | one-time per chapter | Best UX: audio_url in chapter JSON, zero latency |
+
+Recommendation: **pre-generate audio when chapter JSON is created** (pipeline step), store in Supabase Storage, `audio_url` field in schema. On-demand TTS only as fallback.
+
+## H. Games — standalone HTML vs React? (answer: **React in-repo**)
+
+- You build the games → provide them to me.
+- **Best path: you write game logic in plain HTML/JS/CSS (single file per game is fine), I port the mechanics into React components inside the app** — that gives us learning-set integration, energy/hearts hooks, i18n, and the design system for free.
+- Standalone HTML *can* be iframe-embedded, but then coins/XP/hearts/streak can't reach the game without postMessage plumbing — doable but fragile. React port is cleaner.
+- Suggested contract per game: expose `window.gameAPI = { start(terms, mcqs), onAnswer(correct), end(score) }` semantics — I'll wire it to `lib/gamification.ts` either way.
+
+## I. Live classrooms & lobbies — feasibility (answer: **works, free tier OK to start**)
+
+- Supabase **Realtime** (already used by artisan-daemon) supports presence + broadcast — enough for PIN-lobby quizzes at classroom scale (~30 students). Free tier exists.
+- Architecture: lobby row in Supabase (`lobbies` table: PIN, host_id, chapter JSON ref, state) + Realtime channels per lobby for question/answer sync.
+- Upgrade path if scale demands: PartyKit/Ably — but don't pay before you need it.
+- [ ] New tables: `lobbies`, `lobby_players`, `lobby_events` (migration needed).
+
+## L. Offline downloads — important, phased
+
+- Already partial: `OfflineStorage` + `useOfflineStudy` for study sets; remote-set cache exists.
+- [ ] Extend to: chapter summaries + audio files + MCQs (the `chapter_content` JSON) cached in IndexedDB; "Offline Downloads" tab in Library (§UX blueprint).
+- [ ] Service-worker strategy for content pages (careful: Safari quirks — ties to §A iOS test).
+
+## J. International-first filters & i18n (answer: agreed, fix the design)
+
+- **Drop the VO/HAVO/VWO-centric pills.** Replace with country-agnostic filters: `[All] [School] [University] [Professional/Non-fiction]` + optional `Level`/`Year`/`Country` fields that are *generic* (ISO country codes, grade bands) — never NL-specific labels.
+- **English is the launch language**, Dutch stays as second locale.
+- i18n is already structured for this: `public/locales/{en,nl}.json` + `useTranslation()` — adding a language = drop a new JSON file + register it. Keep all new strings keyed, no hardcoded text.
+- Content metadata (`level`, `country`, `subject`) should use neutral taxonomies so India/Spain/Brazil/China users aren't second-class.
+
+## K. Questions you didn't ask but should decide
+
+1. **Account deletion/GDPR** — required for EU launch; need a delete-account flow wiping users + related rows. Not built.
+2. **Content licensing** — book summaries/ISBN catalog: whose content, under what license? Biggest legal risk in the whole plan.
+3. **Age gate / COPPA** — students include minors; need age confirmation + parental consent handling for under-16s (EU GDPR-K).
+4. **Data export** — users should be able to download their data (GDPR Art. 20).
+5. **Uptime/monitoring** — Sentry env vars exist but unconfigured; error_logs table exists.
+6. **Backup/DR** — Supabase managed backups on paid plan; free tier = daily backups only.
+7. **Abuse controls** — public sets mean spam/public-content abuse; need report flow + admin takedown.
+8. **Cookie/consent** — functional cookies only (no banner needed) — confirm legal review.
