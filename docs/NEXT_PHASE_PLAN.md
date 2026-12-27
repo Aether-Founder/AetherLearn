@@ -90,6 +90,9 @@ Recommendation: **pre-generate audio when chapter JSON is created** (pipeline st
 
 ## H. Games — standalone HTML vs React? (answer: **React in-repo**)
 
+> Full mechanics/features spec: `docs/GAMES_SPEC.md` — 9 games detailed +
+> build order + `GameBridge` integration contract.
+
 - You build the games → provide them to me.
 - **Best path: you write game logic in plain HTML/JS/CSS (single file per game is fine), I port the mechanics into React components inside the app** — that gives us learning-set integration, energy/hearts hooks, i18n, and the design system for free.
 - Standalone HTML *can* be iframe-embedded, but then coins/XP/hearts/streak can't reach the game without postMessage plumbing — doable but fragile. React port is cleaner.
@@ -102,7 +105,40 @@ Recommendation: **pre-generate audio when chapter JSON is created** (pipeline st
 - Upgrade path if scale demands: PartyKit/Ably — but don't pay before you need it.
 - [ ] New tables: `lobbies`, `lobby_players`, `lobby_events` (migration needed).
 
-## L. Offline downloads — important, phased
+## L. Offline downloads — DEPRIORITIZED (user decision)
+
+- Skipped for now — not the current focus. PWA offline was never great anyway;
+  native iOS app (later, via Capacitor) will handle offline properly.
+- Keep existing `OfflineStorage`/`useOfflineStudy` as-is; no new work.
+
+## L2. iOS strategy — native app later
+
+- PWA is not professional enough + weak offline → plan a **native iOS app**
+  post-launch, most likely **Capacitor** wrapping the Next.js app (reuses all
+  code, gets App Store presence + proper offline). Deferred, not cancelled.
+
+## L3. (original offline section archived below)
+
+<!--
+- Already partial: `OfflineStorage` + `useOfflineStudy` for study sets; remote-set cache exists.
+- [ ] Extend to: chapter summaries + audio files + MCQs (the `chapter_content` JSON) cached in IndexedDB; "Offline Downloads" tab in Library (§UX blueprint).
+- [ ] Service-worker strategy for content pages (careful: Safari quirks — ties to §A iOS test).
+-->
+
+## L4. TTS — decision pending (see chat)
+
+- Requirement: instant playback on click, no generation on user's device.
+- Candidates: pre-generated files (Supabase Storage / Cloudflare R2 free tier)
+  vs server-side TTS API streamed on demand. `piper-tts-web` runs WASM on the
+  user's machine = model download + CPU cost — rejected for UX reasons.
+
+## J2. International filters — REVISED design (user decision)
+
+- Search bar stays universal; NO level pills on search.
+- Level selection (VMBO/HAVO/VWO etc.) lives **on the book/chapter page** as a
+  dropdown, shown only when the book actually supports multiple levels.
+- Level/Year/Country metadata stays generic (ISO codes, neutral bands) so all
+  countries are equal citizens.
 
 - Already partial: `OfflineStorage` + `useOfflineStudy` for study sets; remote-set cache exists.
 - [ ] Extend to: chapter summaries + audio files + MCQs (the `chapter_content` JSON) cached in IndexedDB; "Offline Downloads" tab in Library (§UX blueprint).
