@@ -294,7 +294,7 @@ export default function LandingPage() {
               src="/images/badge-glow.svg"
               alt=""
               aria-hidden="true"
-              className="badge-glow absolute -inset-16 h-[calc(100%+8rem)] w-[calc(100%+8rem)] object-fill"
+              className="badge-glow absolute -top-20 -bottom-20 -left-4 -right-40 h-[calc(100%+10rem)] w-[calc(100%+11rem)] object-fill"
             />
             <div className="relative inline-flex items-center gap-2 rounded-full bg-secondary/50 px-4 py-2 text-sm text-muted-foreground">
               <Gift className="h-4 w-4" strokeWidth={1.75} />
