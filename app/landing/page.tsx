@@ -298,9 +298,9 @@ export default function LandingPage() {
             >
               <defs>
                 <radialGradient id="badgeGlowGrad" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="var(--secondary)" stopOpacity="0.45" />
-                  <stop offset="55%" stopColor="var(--secondary)" stopOpacity="0.1" />
-                  <stop offset="100%" stopColor="var(--secondary)" stopOpacity="0" />
+                  <stop offset="0%" style={{ stopColor: 'var(--secondary)', stopOpacity: 0.45 }} />
+                  <stop offset="55%" style={{ stopColor: 'var(--secondary)', stopOpacity: 0.1 }} />
+                  <stop offset="100%" style={{ stopColor: 'var(--secondary)', stopOpacity: 0 }} />
                 </radialGradient>
               </defs>
               <rect width="100" height="100" fill="url(#badgeGlowGrad)" />
