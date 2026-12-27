@@ -347,8 +347,7 @@ export default function LandingPage() {
           className="mx-auto max-w-4xl text-center will-change-transform"
           style={{ transformOrigin: 'center top' }}
         >
-          <div className="reveal inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-4 py-2 text-sm text-muted-foreground mb-6" style={{ transitionDelay: '0.1s' }}>
-            <img src="/icons/aetherlearn/icon-96x96.png" alt="AetherLearn" className="h-4 w-4" />
+          <div className="reveal inline-flex items-center rounded-full border border-border bg-secondary/50 px-4 py-2 text-sm text-muted-foreground mb-6" style={{ transitionDelay: '0.1s' }}>
             <span>{t('landing_badge')}</span>
           </div>
           <h1 className="reveal font-display text-5xl font-semibold leading-tight md:text-7xl" style={{ transitionDelay: '0.2s' }}>
