@@ -240,7 +240,7 @@ export default function LandingPage() {
               <Link href="/login" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                 {t('home_login')}
               </Link>
-              <Button asChild size="sm">
+              <Button asChild size="sm" className="border border-border bg-secondary/50 text-muted-foreground hover:bg-secondary/70 hover:text-foreground">
                 <Link href="/register">
                   {t('landing_nav_signup')}
                 </Link>
@@ -263,7 +263,7 @@ export default function LandingPage() {
               <Link href="/login" className="text-sm text-muted-foreground hover:text-foreground">
                 {t('home_login')}
               </Link>
-              <Button asChild size="sm" className="w-full">
+              <Button asChild size="sm" className="w-full border border-border bg-secondary/50 text-muted-foreground hover:bg-secondary/70 hover:text-foreground">
                 <Link href="/register">
                   {t('landing_nav_signup')}
                 </Link>
