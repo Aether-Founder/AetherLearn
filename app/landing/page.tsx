@@ -279,7 +279,7 @@ export default function LandingPage() {
           <div className="hero-enter relative mb-6 inline-flex" style={{ animationDelay: '0.15s' }}>
             <div
               aria-hidden
-              className="absolute -inset-1 rounded-full bg-gradient-to-b from-secondary to-transparent blur-md"
+              className="absolute -inset-3 rounded-full bg-gradient-to-b from-secondary via-secondary/60 to-transparent blur-2xl"
             />
             <div className="relative inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-4 py-2 text-sm text-muted-foreground">
               <Gift className="h-4 w-4" strokeWidth={1.75} />
