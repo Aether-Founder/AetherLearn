@@ -425,3 +425,67 @@ wallet. Later: expand lobbies to 3–5 players where noted.)*
 - `upgrade_catalog` — what each upgrade costs (coins) per game
 - `lobbies`/`lobby_players` (already specced for Category A lobbies —
   reuse for B2 1v1 rooms)
+
+---
+
+## Unified Coin Economy (one wallet, every game + the app itself)
+
+*(User decision, 2026-12-27: coins are universal — earn in any game, spend
+anywhere. AI-powered features are explicitly OUT of scope for now: no API
+keys, no per-use cost exposure.)*
+
+### How it already works
+
+- `users.study_coins` is ONE balance — Study Runner, study modes, future
+  B2 multiplayer games all credit/debit the same wallet.
+- `endGameSession(score)` already awards coins per run; study answers award
+  XP. All sinks go through `updateUser({ study_coins })`.
+
+### Earn sources (all feed the same wallet)
+
+- Study answers (correct → XP; coins via session/game rewards)
+- Category A arcade games (score-scaled 10–60 coins/run)
+- Category B/B2 multiplayer wins (small win bonus, never the main source)
+- Daily streaks, achievements, leaderboard milestones (future grants)
+- Events/seasons (future)
+
+### Spend sinks (everything coins can buy)
+
+**App customization (new sink category):**
+- Color themes / palettes beyond the standard set
+- Font choices for study content
+- Profile cosmetics: avatar borders, titles, profile themes
+- Study-set card themes (flashcard fronts/backs styling)
+- App icon / accent-color packs (mobile)
+
+**Gameplay:**
+- Heart refills (+1 = 100 coins, full = 400) — exists today
+- Category B/B2 upgrades: players, cars, weapons, characters, stats —
+  the entire "mod menu" catalogs
+- Card packs, loot boxes, cosmetic bundles
+- Ranked cup entry fees, tournament buy-ins (optional)
+- Lobby slots / friend-lobby hosting perks
+
+**Convenience (later, carefully priced):**
+- Extra energy refills (alternative to waiting for regen)
+- Second-chance continues in games
+- Profile showcases / pinned favorites
+
+### Design rules
+
+- **Coins are earned, never sold** — real money never buys coins directly
+  (avoids pay-to-win + keeps the study→earn loop sacred). Paid plans sell
+  *convenience & exclusives* (unlimited energy/hearts, exclusive cosmetics,
+  AI features IF ever added with a real provider).
+- **Sink > source** long-term: total earn rate should be slightly below
+  total desirable spend so wallets stay meaningful but not trivial.
+- **New sink = new `coin_cost` config**, never hardcoded — one
+  `lib/coins.ts` price list keeps balance tunable without code changes.
+- Every purchase shows price before confirm; every earn shows +N feedback.
+
+### What this means for build order
+
+1. `lib/coins.ts` — unified price/spend helper (extend `lib/gamification.ts`)
+2. Themes/skins shop UI — first non-game sink, cheap to build, high
+   visible value (ties into existing theme system in Settings)
+3. B2 `upgrade_catalog` tables — game sinks once multiplayer exists
