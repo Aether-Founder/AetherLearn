@@ -13,6 +13,7 @@ import { ArrowRight, Gift, Menu, X } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from '@/lib/useTranslation';
 import { DemoMockup } from '@/components/landing/DemoMockups';
+import { FeatureBento } from '@/components/landing/FeatureBento';
 
 export default function LandingPage() {
   const { t, translationsReady } = useTranslation();
@@ -328,6 +329,16 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Feature Bento Grid */}
+      <section className="border-t border-border px-4 py-20 md:py-28">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="font-display text-3xl font-semibold text-center md:text-4xl mb-12">
+            {t('landing_features_title')}
+          </h2>
+          <FeatureBento />
+        </div>
+      </section>
+
       {/* Interactive Demo Section */}
       <section id="demo" className="border-t border-border px-4 py-20 md:py-32">
         <div className="mx-auto max-w-6xl">
@@ -385,30 +396,6 @@ export default function LandingPage() {
                 <DemoMockup id={activeDemo} />
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features Section - Minimal Bullet Points with Scroll Reveal */}
-      <section className="border-t border-border bg-secondary/20 px-4 py-20 md:py-32">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="font-display text-3xl font-semibold text-center md:text-4xl mb-16">
-            {t('landing_features_title')}
-          </h2>
-          
-          <div className="space-y-6 max-w-2xl mx-auto">
-            {[1, 2, 4, 5, 7].map((featureNum, index) => (
-              <div
-                key={featureNum}
-                className="reveal flex gap-4"
-                style={{ transitionDelay: `${index * 70}ms` }}
-              >
-                <div className="w-2 h-2 rounded-full bg-primary mt-2 flex-shrink-0" />
-                <p className="text-muted-foreground">
-                  {t(`landing_feature_${featureNum}`)}
-                </p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
