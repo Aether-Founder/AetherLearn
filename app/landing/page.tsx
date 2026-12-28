@@ -375,7 +375,7 @@ export default function LandingPage() {
                   onClick={() => handleDemoChange(option.id)}
                   className={`demo-button relative z-10 shrink-0 whitespace-nowrap text-left px-4 py-3 rounded-lg transition-all lg:shrink ${
                     activeDemo === option.id
-                      ? 'text-black font-medium'
+                      ? 'bg-white text-zinc-900 font-medium shadow-sm'
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
