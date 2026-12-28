@@ -1,6 +1,7 @@
 'use client';
 
 import { GuestNav } from '@/components/GuestNav';
+import { SiteFooter } from '@/components/SiteFooter';
 
 /**
  * Minimal public shell for guests — guest navbar (logo + login + sign up)
@@ -8,9 +9,10 @@ import { GuestNav } from '@/components/GuestNav';
  */
 export function PublicPageShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="flex min-h-screen flex-col bg-background">
       <GuestNav />
-      <main className="mx-auto w-full max-w-4xl px-4 pt-24 pb-24 sm:px-6">{children}</main>
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 pt-24 pb-24 sm:px-6">{children}</main>
+      <SiteFooter />
     </div>
   );
 }
