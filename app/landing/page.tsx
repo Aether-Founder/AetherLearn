@@ -249,10 +249,12 @@ export default function LandingPage() {
             </div>
             
             <div className="hidden md:flex items-center gap-8">
-              <Link href="/login" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                {t('home_login')}
-              </Link>
-              <Button asChild size="sm" variant="ghost">
+              <Button asChild size="sm" className="rounded-full bg-secondary/50 text-foreground hover:bg-secondary/70">
+                <Link href="/login">
+                  {t('home_login')}
+                </Link>
+              </Button>
+              <Button asChild size="sm" className="rounded-full bg-secondary/50 text-foreground hover:bg-secondary/70">
                 <Link href="/register">
                   {t('landing_nav_signup')}
                 </Link>
@@ -272,10 +274,12 @@ export default function LandingPage() {
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-border bg-background p-4">
             <div className="flex flex-col gap-4">
-              <Link href="/login" className="text-sm text-muted-foreground hover:text-foreground">
-                {t('home_login')}
-              </Link>
-              <Button asChild size="sm" className="w-full border border-border bg-secondary/50 text-muted-foreground hover:bg-secondary/70 hover:text-foreground">
+              <Button asChild size="sm" className="w-full rounded-full bg-secondary/50 text-foreground hover:bg-secondary/70">
+                <Link href="/login">
+                  {t('home_login')}
+                </Link>
+              </Button>
+              <Button asChild size="sm" className="w-full rounded-full bg-secondary/50 text-foreground hover:bg-secondary/70">
                 <Link href="/register">
                   {t('landing_nav_signup')}
                 </Link>
