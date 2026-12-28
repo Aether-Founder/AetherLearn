@@ -256,7 +256,7 @@ export default function LandingPage() {
               >
                 {t('home_login')}
               </Link>
-              <Button asChild size="sm" className="bg-primary-foreground text-primary border border-border hover:bg-primary-foreground/90">
+              <Button asChild size="sm" className="bg-white text-primary border border-border hover:bg-white">
                 <Link href="/register">
                   {t('landing_nav_signup')}
                 </Link>
@@ -282,7 +282,7 @@ export default function LandingPage() {
               >
                 {t('home_login')}
               </Link>
-              <Button asChild size="sm" className="w-full bg-primary-foreground text-primary border border-border hover:bg-primary-foreground/90">
+              <Button asChild size="sm" className="w-full bg-white text-primary border border-border hover:bg-white">
                 <Link href="/register">
                   {t('landing_nav_signup')}
                 </Link>
@@ -320,7 +320,7 @@ export default function LandingPage() {
             <Button
               asChild
               size="lg"
-              className="bg-primary-foreground text-primary border border-border text-base hover:bg-primary-foreground/90"
+              className="bg-white text-primary border border-border text-base hover:bg-white"
             >
               <Link href="/register">
                 {t('register_submit')}
@@ -443,7 +443,7 @@ export default function LandingPage() {
           <Button
             asChild
             size="lg"
-            className="mt-8 bg-primary-foreground text-primary border border-border text-base hover:bg-primary-foreground/90"
+            className="mt-8 bg-white text-primary border border-border text-base hover:bg-white"
           >
             <Link href="/register">
               {t('register_submit')}
