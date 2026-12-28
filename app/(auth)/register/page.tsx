@@ -92,7 +92,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 pb-12 pt-20">
+    <div className="flex flex-1 items-center justify-center bg-background px-4 pb-12 pt-20">
       <GuestNav />
       <div className="w-full max-w-md">
         <>
@@ -210,7 +210,7 @@ export default function RegisterPage() {
             <input type="checkbox" required checked={formData.consent}
               onChange={(event) => setFormData((previous) => ({ ...previous, consent: event.target.checked }))}
               className="mt-1" />
-            <span>I am 18 or older, or I have permission from a parent or guardian.</span>
+            <span>{t('register_consent')}</span>
           </label>
           <button
             type="submit"

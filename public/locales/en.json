@@ -1106,6 +1106,7 @@
   "register_password": "Password *",
   "register_password_helper": "At least 6 characters",
   "register_submit": "Create account",
+  "register_consent": "I am 18 or older, or I have permission from a parent or guardian.",
   "register_submitting": "Creating account...",
   "register_subtitle": "Start studying smarter",
   "register_title": "Create an account",

@@ -48,7 +48,7 @@ function LoginPageContent() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 pb-12 pt-20">
+    <div className="flex flex-1 items-center justify-center bg-background px-4 pb-12 pt-20">
       <GuestNav />
       <div className="w-full max-w-md">
         <div className="text-center">
@@ -175,7 +175,7 @@ export default function LoginPage() {
   const { t } = useTranslation();
   return (
     <Suspense
-      fallback={<div className="min-h-screen bg-background" aria-label={t('login_loading')} />}
+      fallback={<div className="flex-1 bg-background" aria-label={t('login_loading')} />}
     >
       <LoginPageContent />
     </Suspense>

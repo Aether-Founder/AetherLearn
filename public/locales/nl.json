@@ -1109,6 +1109,7 @@
   "register_password": "Wachtwoord *",
   "register_password_helper": "Minimaal 6 tekens",
   "register_submit": "Account aanmaken",
+  "register_consent": "Ik ben 18 jaar of ouder, of ik heb toestemming van een ouder of verzorger.",
   "register_submitting": "Account aanmaken...",
   "register_subtitle": "Begin met slimmer studeren",
   "register_title": "Maak een account",

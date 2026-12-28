@@ -39,7 +39,7 @@ export default function ResetPasswordPage() {
 
   if (success) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background px-4 pb-12 pt-20">
+      <div className="flex flex-1 items-center justify-center bg-background px-4 pb-12 pt-20">
       <GuestNav />
         <div className="w-full max-w-md">
           <div className="text-center">
@@ -83,7 +83,7 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 pb-12 pt-20">
+    <div className="flex flex-1 items-center justify-center bg-background px-4 pb-12 pt-20">
       <GuestNav />
       <div className="w-full max-w-md">
         <div className="text-center">

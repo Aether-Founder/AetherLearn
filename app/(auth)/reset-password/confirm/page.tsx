@@ -61,7 +61,7 @@ export default function ResetPasswordConfirmPage() {
 
   if (success) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background px-4 pb-12 pt-20">
+      <div className="flex flex-1 items-center justify-center bg-background px-4 pb-12 pt-20">
       <GuestNav />
         <div className="w-full max-w-md text-center">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/20">
@@ -85,7 +85,7 @@ export default function ResetPasswordConfirmPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 pb-12 pt-20">
+    <div className="flex flex-1 items-center justify-center bg-background px-4 pb-12 pt-20">
       <GuestNav />
       <div className="w-full max-w-md">
         <div className="text-center">
