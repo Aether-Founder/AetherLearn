@@ -249,12 +249,12 @@ export default function LandingPage() {
             </div>
             
             <div className="hidden md:flex items-center gap-8">
-              <Button asChild size="sm" className="rounded-full bg-secondary/50 text-foreground hover:bg-secondary/70">
+              <Button asChild size="sm" className="rounded-full bg-secondary/50 text-muted-foreground transition-colors hover:text-white">
                 <Link href="/login">
                   {t('home_login')}
                 </Link>
               </Button>
-              <Button asChild size="sm" className="rounded-full bg-secondary/50 text-foreground hover:bg-secondary/70">
+              <Button asChild size="sm" className="rounded-full bg-secondary/50 text-muted-foreground transition-colors hover:text-white">
                 <Link href="/register">
                   {t('landing_nav_signup')}
                 </Link>
@@ -274,12 +274,12 @@ export default function LandingPage() {
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-border bg-background p-4">
             <div className="flex flex-col gap-4">
-              <Button asChild size="sm" className="w-full rounded-full bg-secondary/50 text-foreground hover:bg-secondary/70">
+              <Button asChild size="sm" className="w-full rounded-full bg-secondary/50 text-muted-foreground transition-colors hover:text-white">
                 <Link href="/login">
                   {t('home_login')}
                 </Link>
               </Button>
-              <Button asChild size="sm" className="w-full rounded-full bg-secondary/50 text-foreground hover:bg-secondary/70">
+              <Button asChild size="sm" className="w-full rounded-full bg-secondary/50 text-muted-foreground transition-colors hover:text-white">
                 <Link href="/register">
                   {t('landing_nav_signup')}
                 </Link>
@@ -317,7 +317,7 @@ export default function LandingPage() {
             <Button
               asChild
               size="lg"
-              className="rounded-full bg-secondary/50 text-foreground hover:bg-secondary/70 text-base hover:scale-102 active:scale-100 transition-transform duration-150"
+              className="rounded-full bg-secondary/50 text-muted-foreground text-base transition-colors hover:text-white"
             >
               <Link href="/register">
                 {t('register_submit')}
@@ -430,7 +430,7 @@ export default function LandingPage() {
           <Button
             asChild
             size="lg"
-            className="mt-8 rounded-full bg-secondary/50 text-foreground hover:bg-secondary/70 text-base hover:scale-102 active:scale-100 transition-transform duration-150"
+            className="mt-8 rounded-full bg-secondary/50 text-muted-foreground text-base transition-colors hover:text-white"
           >
             <Link href="/register">
               {t('register_submit')}
