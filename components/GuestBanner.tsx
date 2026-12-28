@@ -7,7 +7,22 @@ import { useUser } from '@/hooks/useAuth';
 import { useTranslation } from '@/lib/useTranslation';
 import { cn } from '@/lib/utils';
 
-const HIDDEN_PREFIXES = ['/login', '/register', '/reset-password', '/logout', '/admin', '/landing'];
+const HIDDEN_PREFIXES = [
+  '/login',
+  '/register',
+  '/reset-password',
+  '/logout',
+  '/admin',
+  '/landing',
+  // PublicPageShell routes already show login/signup in GuestNav
+  '/privacy',
+  '/terms',
+  '/rights-contact',
+  '/en/privacy',
+  '/en/terms',
+  '/nl/privacy',
+  '/nl/terms',
+];
 
 export function GuestBanner() {
   const { user, loading } = useUser();
