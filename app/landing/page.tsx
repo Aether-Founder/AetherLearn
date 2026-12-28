@@ -250,7 +250,7 @@ export default function LandingPage() {
             </div>
             
             <div className="hidden md:flex items-center gap-8">
-              <Button asChild size="sm" className="bg-primary-foreground text-primary border border-border hover:bg-primary-foreground/90">
+              <Button asChild size="sm" variant="ghost">
                 <Link href="/login">
                   {t('home_login')}
                 </Link>
@@ -275,7 +275,7 @@ export default function LandingPage() {
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-border bg-background p-4">
             <div className="flex flex-col gap-4">
-              <Button asChild size="sm" className="w-full bg-primary-foreground text-primary border border-border hover:bg-primary-foreground/90">
+              <Button asChild size="sm" variant="ghost" className="w-full">
                 <Link href="/login">
                   {t('home_login')}
                 </Link>
@@ -318,7 +318,7 @@ export default function LandingPage() {
             <Button
               asChild
               size="lg"
-              className="rounded-full bg-secondary/50 text-muted-foreground text-base transition-colors hover:text-white"
+              className="bg-primary-foreground text-primary border border-border text-base hover:bg-primary-foreground/90"
             >
               <Link href="/register">
                 {t('register_submit')}
@@ -441,7 +441,7 @@ export default function LandingPage() {
           <Button
             asChild
             size="lg"
-            className="mt-8 rounded-full bg-secondary/50 text-muted-foreground text-base transition-colors hover:text-white"
+            className="mt-8 bg-primary-foreground text-primary border border-border text-base hover:bg-primary-foreground/90"
           >
             <Link href="/register">
               {t('register_submit')}
