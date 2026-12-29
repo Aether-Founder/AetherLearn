@@ -35,20 +35,7 @@
 - **Tech note:** canvas-based, no 3D needed. Good first game to build —
   simplest real-time loop of the roster.
 
-## 3. Brain Pong 1v1 *(Pong + quiz)*
-
-- **Description:** Real-time Pong for two players over a shareable link
-  (WhatsApp-friendly URL).
-- **Core loop:** Ball moves toward you → a quick 2-option prompt appears;
-  answering correctly lets you hit the ball as a **double-speed fireball**.
-  First to 7 points wins.
-- **Study integration:** Prompts alternate between players, drawn from both
-  players' selected chapter sets (or shared chapter in lobby mode).
-- **Multiplayer:** needs lobby infra (§I in NEXT_PHASE_PLAN) — Supabase Realtime
-  presence + broadcast; free tier sufficient for 1v1/rooms.
-- **Economy:** winner bonus coins, XP per correct answer.
-
-## 4. Fact Blast *(Block Blast / 1010!-style grid)*
+## 3. Fact Blast *(Block Blast / 1010!-style grid)*
 
 - **Description:** 8×8 grid puzzle. Place falling blocks to clear lines.
 - **Core loop:** Every ~3 blocks placed triggers a **rapid-fire question**
@@ -58,19 +45,7 @@
 - **Economy:** coins per cleared line + question streaks; no energy cost mid-game
   (energy charged at start only).
 
-## 5. Beat Recall *(Piano Tiles / rhythm)*
-
-- **Description:** Tiles scroll toward a hit line in rhythm.
-- **Core loop:** Tap tiles on the beat. Every 8th tile enters a **slowdown
-  window** revealing an A/B/C/D answer tile — hit the correct one to keep the
-  combo; miss = combo reset + small score penalty.
-- **Study integration:** Answer tiles cycle through chapter `mcqs[]` options;
-  non-answer tiles are pure rhythm.
-- **Economy:** coins per 50-combo milestone, XP per correct answer tile.
-- **Audio:** needs a backing track — generate a simple loop procedurally
-  (WebAudio) or ship one CC0 track.
-
-## 6. Study Kart *(Mario Kart-style racer)*
+## 4. Study Kart *(Mario Kart-style racer)*
 
 - **Description:** Top-down/behind-view kart racer on themed tracks
   (e.g., "Cell Biology Grand Prix").
@@ -84,7 +59,7 @@
 - **Tech note:** hardest of the solo games (physics + AI racers). Build last
   among solo titles, or scope to time-trial only first.
 
-## 7. Brain Crush *(Candy Crush-style match-3)*
+## 5. Brain Crush *(Candy Crush-style match-3)*
 
 - **Description:** Match-3 board with study-themed pieces (mitochondria,
   formulas, vocabulary tiles).
@@ -97,7 +72,7 @@
 - **Tech note:** pure logic puzzle — easiest multiplayer-free game after
   Term Sniper; good second build.
 
-## 8. Knowledge Kitchen *(Pizza-Ready-style infinite tycoon)*
+## 6. Knowledge Kitchen *(Pizza-Ready-style infinite tycoon)*
 
 - **Description:** Idle/incremental restaurant builder funded entirely by
   Study Coins.
@@ -112,7 +87,7 @@
 - **Tech note:** no real-time pressure; state syncs via Supabase per user
   (save = JSON blob). Can be built as pure UI + timers.
 
-## 9. Live Classroom & Friend Host *(Kahoot / Blooket-style)*
+## 7. Live Classroom & Friend Host *(Kahoot / Blooket-style)*
 
 - **Description:** Host a 6-digit PIN/QR lobby from any chapter — zero prep.
 - **Core loop:** Host picks chapter → lobby opens → players join via PIN/link
@@ -137,11 +112,15 @@
 2. **Brain Crush** — pure logic, no timers/physics
 3. **Fact Blast** — grid puzzle + question overlay
 4. **Study Runner** — lane runner, bullet-time is the signature mechanic
-5. **Beat Recall** — needs audio timing care
-6. **Knowledge Kitchen** — idle game, separate vibe, high retention value
-7. **Brain Pong 1v1** — needs lobby infra first
-8. **Study Kart** — hardest solo (physics/AI)
-9. **Live Classroom** — needs lobby infra + host UI
+5. **Knowledge Kitchen** — idle game, separate vibe, high retention value
+6. **Study Kart** — hardest solo (physics/AI)
+7. **Live Classroom** — needs lobby infra + host UI
+
+> **Removed:** Beat Recall (Piano Tiles rhythm game) — scrapped; no game may
+> require or contain music/audio.
+>
+> **Post-launch:** Brain Pong 1v1 — multiplayer-first, needs lobby infra;
+> moved out of the pre-launch roster (see Category B2 multiplayer games).
 
 ## Integration contract (what Devin needs from each game)
 

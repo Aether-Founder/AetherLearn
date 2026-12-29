@@ -62,7 +62,9 @@ TTS, monitoring, paid plans UI, native iOS, offline are post-launch.**
 - [x] Integration layer: `/games` hub, `/games/[id]` player, generic `GameFrame` postMessage bridge, `lib/arcade-games.ts` registry, `ArcadeGameView` economy wrapper
 - [x] **Study Runner live** (user-built Three.js endless runner): `public/games/study-runner.html`; sources in `game-prototypes/study-runner/`; playable from `/games` AND any study set → Games tab → Arcade section; power-ups: magnet/2×/sneakers/**jetpack**/rocket; synthesized SFX
 - [x] Study-set Games picker Arcade section (`StandaloneLearningPlatform.tsx`); `studySetId` forwarded for future question gates
-- [ ] 8 more arcade games (user provides standalone HTML → registry entry): Term Sniper, Brain Crush, Fact Blast, Beat Recall, Knowledge Kitchen, Brain Pong, Study Kart, Live Classroom/Lobbies
+- [ ] 7 more arcade games (user provides standalone HTML → registry entry): Term Sniper, Brain Crush, Fact Blast, Knowledge Kitchen, Study Kart, Live Classroom/Lobbies
+  - ~~Beat Recall~~ **removed** — scrapped; no game may require or contain music/audio
+  - Brain Pong 1v1 **moved to post-launch** — multiplayer-first, needs lobby infra (see GAMES_SPEC Category B2)
 - [ ] **Category B — meta-progression multiplayer games** (no in-game study; studying earns coins → upgrades → win): Study FC, Card Clash, Territory Wars, Arena Squad, Velocity League, Tower Dominion, Puzzle Royale, Guild Championship — spec in `docs/GAMES_SPEC.md` §Category B; priority: Study FC first
 - [ ] Bullet-Time gate mechanic (20% slow-mo + blur, ~3s, in-world answers) — not yet in any prototype
 - [ ] Study-question integration: game emits `question` event → answers from set's terms → hearts/XP

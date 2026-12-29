@@ -60,9 +60,10 @@ book→chapter IA (content pages exist under `/[page]`).
   `lib/gamification.ts`); badges deferred to v2
 
 Game roster (all fed by one shared chapter JSON):
-Exam Runner, Term Sniper, Brain Pong 1v1, Fact Blast, Beat Recall,
+Exam Runner, Term Sniper, Fact Blast,
 Study Kart, Brain Crush, Knowledge Kitchen, Live Classroom & Friend Host
-(PIN/QR lobby).
+(PIN/QR lobby). Beat Recall removed (no music in games); Brain Pong 1v1
+post-launch (multiplayer, needs lobby infra).
 
 **Bullet-Time Gate Mechanic** (shared across action games): approaching a
 gate/enemy triggers 20% slow-motion + background blur for ~3s while a

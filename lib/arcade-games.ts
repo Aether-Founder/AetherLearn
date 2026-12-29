@@ -42,9 +42,7 @@ export const ARCADE_GAMES: ArcadeGameDefinition[] = [
     ['term-sniper', 'Term Sniper'],
     ['brain-crush', 'Brain Crush'],
     ['fact-blast', 'Fact Blast'],
-    ['beat-recall', 'Beat Recall'],
     ['knowledge-kitchen', 'Knowledge Kitchen'],
-    ['brain-pong', 'Brain Pong'],
     ['study-kart', 'Study Kart'],
     ['live-classroom', 'Live Classroom'],
   ].map(([id, title]): ArcadeGameDefinition => ({
