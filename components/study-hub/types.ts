@@ -2,28 +2,6 @@
 // StandaloneLearningPlatform monolith — see components/learning-platform/
 // StandaloneLearningPlatform.tsx for the original).
 
-export type SchoolLevel = 'HAVO' | 'VWO';
-export type SchoolYear = 4 | 5 | 6;
-export type SchoolProfile = 'CM' | 'EM' | 'NG' | 'NT';
-
-export interface UserAccountProfile {
-  username: string;
-  schoolLevel: SchoolLevel;
-  year: SchoolYear;
-  schoolProfile: SchoolProfile;
-  selectedSubjects: string[];
-  isOnboarded: boolean;
-}
-
-export interface SourceLearningSet {
-  id: string;
-  pageName: string;
-  pageTitle: string;
-  title: string;
-  description?: string;
-  terms: Array<{ id: string; term: string; definition: string; image?: string }>;
-}
-
 export interface LocalCard {
   id: string;
   term: string;

@@ -2,22 +2,10 @@ import type {
   LocalCard,
   LocalFolder,
   LocalStudySet,
-  UserAccountProfile,
 } from './types';
-import { PROFILE_RECOMMENDED_SUBJECTS } from './subjects';
 
-const USER_PROFILE_KEY = 'aether-user-profile-v1';
 const SETS_KEY = 'standalone-learning-platform-v1';
 const FOLDERS_KEY = 'aether-folders-v2';
-
-export const DEFAULT_PROFILE: UserAccountProfile = {
-  username: '',
-  schoolLevel: 'VWO',
-  year: 5,
-  schoolProfile: 'NT',
-  selectedSubjects: PROFILE_RECOMMENDED_SUBJECTS.NT,
-  isOnboarded: false,
-};
 
 export function createId(prefix: string) {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -59,33 +47,6 @@ export function toLocalSet(
         correct: 0,
       })),
   };
-}
-
-export function loadUserProfile(): UserAccountProfile {
-  if (typeof window === 'undefined') return DEFAULT_PROFILE;
-  try {
-    const raw = localStorage.getItem(USER_PROFILE_KEY);
-    if (!raw) return DEFAULT_PROFILE;
-    const p = JSON.parse(raw);
-    return {
-      username: p.username || '',
-      schoolLevel: p.schoolLevel || 'VWO',
-      year: p.year || 5,
-      schoolProfile: p.schoolProfile || 'NT',
-      selectedSubjects:
-        Array.isArray(p.selectedSubjects) && p.selectedSubjects.length > 0
-          ? p.selectedSubjects
-          : PROFILE_RECOMMENDED_SUBJECTS.NT,
-      isOnboarded: Boolean(p.isOnboarded),
-    };
-  } catch {
-    return DEFAULT_PROFILE;
-  }
-}
-
-export function saveUserProfile(profile: UserAccountProfile) {
-  if (typeof window !== 'undefined')
-    localStorage.setItem(USER_PROFILE_KEY, JSON.stringify(profile));
 }
 
 export function loadSets(): LocalStudySet[] {
