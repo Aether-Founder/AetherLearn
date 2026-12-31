@@ -1,9 +1,14 @@
-// Study-set import parsing: Anki text export (.txt) and Quizlet CSV export.
+// Study-set import parsing: Anki text export (.txt), Quizlet CSV export,
+// CSV/TSV files, pasted lists, and Anki .apkg packages (SQLite inside zip).
 // Shared by the study-set editor import dialog.
+
+import JSZip from 'jszip';
 
 export interface ImportedCard {
   term: string;
   definition: string;
+  /** Anki tags (\x1e-separated in source), kept as a single string. */
+  tags?: string;
 }
 
 export interface ImportParseOptions {
@@ -113,4 +118,50 @@ export function parseCardsFromText(text: string, options?: ImportParseOptions): 
   }
 
   return cards;
+}
+
+/**
+ * Parse an Anki .apkg package (zip containing collection.anki21 SQLite DB).
+ * Reads the `notes` table: flds is \x1f-separated (front, back, extra...),
+ * tags are \x1e-separated. Basic+ reversed cards share the same note fields.
+ */
+export async function parseAnkiApkg(file: File): Promise<ImportedCard[]> {
+  const initSqlJs = (await import('sql.js')).default;
+  const SQL = await initSqlJs({
+    locateFile: () => '/vendor/sql-wasm.wasm',
+  });
+
+  const zip = await JSZip.loadAsync(file);
+  const dbFile = zip.file('collection.anki21');
+  if (!dbFile) throw new Error('No collection.anki21 found in package');
+  const bytes = await dbFile.async('uint8array');
+
+  const db = new SQL.Database(bytes);
+  try {
+    const result = db.exec(
+      "SELECT flds, tags FROM notes WHERE flds != '' ORDER BY id"
+    );
+    if (!result.length) return [];
+    const cards: ImportedCard[] = [];
+    for (const row of result[0].values) {
+      const flds = String(row[0] ?? '');
+      const tags = String(row[1] ?? '');
+      const fields = flds.split('\x1f').map((f) => f.trim());
+      const term = fields[0] || '';
+      const definition = fields[1] || '';
+      if (!term && !definition) continue;
+      cards.push({ term: term || definition, definition: definition || term, tags: tags || undefined });
+    }
+    return cards;
+  } finally {
+    db.close();
+  }
+}
+
+/** Detect file type by name and route to the right parser. */
+export async function parseImportFile(file: File): Promise<ImportedCard[]> {
+  const name = file.name.toLowerCase();
+  if (name.endsWith('.apkg')) return parseAnkiApkg(file);
+  const text = await file.text();
+  return parseCardsFromText(text);
 }

@@ -54,6 +54,9 @@ for (const route of appRoutes) {
   if (route.startsWith('/api/public-content/')) {
     outputFileTracingIncludes[route].push('./public/content/**/*.json');
   }
+  if (route === '/production-audit') {
+    outputFileTracingIncludes[route].push('./docs/production-audit/**/*.md');
+  }
 }
 
 const nextConfig = {

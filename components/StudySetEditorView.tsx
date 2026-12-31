@@ -25,7 +25,7 @@ import {
   X,
 } from 'lucide-react';
 import { useTranslation } from '@/lib/useTranslation';
-import { parseCardsFromText } from '@/lib/study-import';
+import { parseCardsFromText, parseImportFile } from '@/lib/study-import';
 import { upsertLocalLearningSet } from '@/lib/learning-sets';
 
 const supabase = browserClient as any;
@@ -695,16 +695,34 @@ export function StudySetEditorView({
             <label className="flex w-full cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-border bg-card px-3 py-2 text-xs font-medium hover:bg-secondary transition-colors">
               <input
                 type="file"
-                accept=".txt,.csv,text/plain,text/csv"
+                accept=".txt,.csv,.tsv,.apkg,text/plain,text/csv"
                 className="hidden"
                 onChange={async (e) => {
                   const file = e.target.files?.[0];
-                  if (!file) return;
-                  setImportText(await file.text());
                   e.target.value = '';
+                  if (!file) return;
+                  if (file.name.toLowerCase().endsWith('.apkg')) {
+                    try {
+                      const parsed = await parseImportFile(file);
+                      if (parsed.length > 0) {
+                        setCards((prev) => [
+                          ...prev.filter((c) => c.term.trim() || c.definition.trim()),
+                          ...parsed.map((c) => ({
+                            id: crypto.randomUUID(),
+                            term: c.term,
+                            definition: c.definition,
+                          })),
+                        ]);
+                      }
+                    } catch {
+                      alert(t('shell_import_apkg_error', 'Could not read this .apkg file.'));
+                    }
+                    return;
+                  }
+                  setImportText(await file.text());
                 }}
               />
-              {t('shell_import_file', 'Upload .txt / .csv')}
+              {t('shell_import_file', 'Upload .txt / .csv / .apkg')}
             </label>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">

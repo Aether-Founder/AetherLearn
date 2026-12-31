@@ -1,0 +1,23 @@
+# Privacy, compliance and accessibility
+
+**Score 4/10.** Implemented controls need legal and operational verification. This is a risk review for counsel, not a legal determination.
+
+## Data protection
+
+- Map account data, study content, uploaded sources, device storage, logs, billing, AI processing and lobby data to purpose, retention, lawful basis, recipients and deletion. [Privacy page](../../app/privacy/page.tsx#L1) and [compliance implementation](../COMPLIANCE_IMPLEMENTATION.md) must match observed traffic and actual processor contracts.
+- [Registration:47](../../app/%28auth%29/register/page.tsx#L47) requires an acknowledgement and [auth helper:35](../../lib/supabase/auth.ts#L35) sends metadata. A checkbox alone does not verify a guardian's authorization. The Dutch authority states that consent-based processing for children under 16 requires parental permission in the relevant context and reasonable verification. Article 8 applies to consent-based information society services offered directly to children. Other legal bases require their own assessment. [Dutch authority](https://autoriteitpersoonsgegevens.nl/themas/basis-avg/avg-algemeen/grondslag-toestemming) · [European Commission](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/legal-grounds-processing-data/are-there-any-specific-safeguards-data-about-children_en).
+- Define age-appropriate notices, a verified guardian process where required, withdrawal, school-controller arrangements and age-specific defaults. The [FTC COPPA guidance](https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions) covers child-directed services and operators with actual knowledge of collecting data from children under 13. Assess applicability before US expansion. Avoid collecting unnecessary birth dates.
+- [Export:4](../../app/api/account/export/route.ts#L4) authenticates and returns JSON. [Deletion:5](../../app/api/account/delete/route.ts#L5) requires confirmation and reauthentication, then removes storage before invoking the database function. [Migration 058:94](../../supabase/migrations/058_privacy_and_reports.sql#L94) deletes user rows and auth identity. Test partial storage failure, retry, all ownership columns, cascades, backup retention and subscription cancellation. A deleted identity does not itself cancel billing.
+- Execute processor agreements and transfer assessments for hosting, database, email, AI and billing. Review AI vendor retention and training terms. Assess DPO and DPIA obligations with counsel, especially for systematic monitoring of minors.
+- Audit cookies and local storage in a fresh browser, before and after consent. Separate essential authentication from optional analytics. [Status board:112](../STATUS_BOARD.md#L112) says analytics and Sentry initialization are disabled, which needs deployment verification.
+- Maintain a breach register and on-call procedure. The Commission explains that qualifying breaches must be reported without undue delay and, where feasible, within 72 hours of awareness. High-risk breaches may also require notifying people. [Commission obligations](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/obligations_en).
+
+## Content and commerce
+
+- Review [terms](../../app/terms/page.tsx#L1), [rights contact](../../app/rights-contact/page.tsx#L1) and [reporting migration](../../supabase/migrations/058_privacy_and_reports.sql#L19). Verify monitored contact, takedown appeals, ownership/license terms and response deadlines. Check rights to publish catalog summaries and source documents before distribution.
+- Inventory fonts, icons, game assets and third-party code with license notices. Preserve attribution and audit provenance of book material and PDFs. Exclude content without appropriate rights.
+- Before paid launch, validate VAT handling by market, pricing disclosures, cancellation and applicable withdrawal rights with counsel. Digital-content exceptions depend on the product and consent flow. Test Stripe checkout, refund, tax, invoice and webhook reconciliation. [Billing routes](02-api-inventory.md) are infrastructure only.
+
+## Accessibility
+
+Target [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/). Test keyboard-only registration, card flip and rating, quiz feedback, dialogs, game alternatives and deletion. Check visible focus, contrast, zoom/reflow, labels, error announcements and reduced motion. Run automated checks plus screen-reader tests with NVDA and VoiceOver. Record issues and retest with disabled learners. The [accessibility page](../../app/accessibility/page.tsx#L1) is not evidence of conformance.

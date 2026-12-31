@@ -1,5 +1,10 @@
 # AetherLearn — Master Status Board (live-updating changelog)
 
+## Production audit viewer
+
+- Added `/production-audit` for the Markdown reports in `docs/production-audit`. The page includes visual summaries, comparison filters and expandable reports.
+- Production access requires the existing admin session. Verify the route and report file tracing in the deployed environment.
+
 > **Rule:** every code change updates this file in the same commit.
 > Percentages are honest engineering estimates, not commitments.
 > Last updated: 2026-12-27 (Study Runner live + jetpack + study-set games integration)

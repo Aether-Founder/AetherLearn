@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic';
 function AccountConsentGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   // The local project roadmap contains no learner account data.
-  if (pathname === '/project-roadmap') return <>{children}</>;
+  if (pathname === '/project-roadmap' || pathname === '/production-audit') return <>{children}</>;
   return <ConsentGate>{children}</ConsentGate>;
 }
 
