@@ -1,10 +1,5 @@
-import {
-  loadSets,
-  saveSets,
-  createId,
-  type LocalStudySet,
-  type LocalCard,
-} from '@/components/learning-platform/StandaloneLearningPlatform';
+import { loadSets, saveSets, createId } from '@/components/study-hub/storage';
+import type { LocalStudySet, LocalCard } from '@/components/study-hub/types';
 import type { LearningSet } from '@/lib/learning-sets';
 
 export const PLATFORM_SOURCE_PREFIX = 'ss-';
@@ -15,7 +10,7 @@ export function platformSourceFor(setId: string): string {
 
 /**
  * Mirror a study set (flashcards-backed) into the learning platform's
- * local set store so StandaloneLearningPlatform can run all study modes
+ * local set store so the study hub can run all study modes
  * on it. Preserves per-card attempts/correct/starred/lastStudied across
  * syncs. Returns the platform-local set id.
  */

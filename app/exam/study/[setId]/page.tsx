@@ -5,13 +5,9 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
-import {
-  StandaloneLearningPlatform,
-  loadSets,
-  saveSets,
-  createId,
-  type LocalStudySet,
-} from '@/components/learning-platform/StandaloneLearningPlatform';
+import { StudyHubDetailPage } from '@/components/study-hub/SetDetailPage';
+import { loadSets, saveSets, createId } from '@/components/study-hub/storage';
+import type { LocalStudySet } from '@/components/study-hub/types';
 import type { ExamWeekStudySet } from '@/lib/examweek-study-sets';
 
 export default function ExamWeekStudySetPage() {
@@ -19,7 +15,7 @@ export default function ExamWeekStudySetPage() {
   const setId = decodeURIComponent(String(params.setId));
 
   const [remoteSet, setRemoteSet] = useState<ExamWeekStudySet | null>(null);
-  const [localSetId, setLocalSetId] = useState<string | null>(null);
+  const [localSet, setLocalSet] = useState<LocalStudySet | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [missing, setMissing] = useState(false);
 
@@ -41,7 +37,7 @@ export default function ExamWeekStudySetPage() {
         const source = `tw2-${data.id}`;
         const existing = loadSets().find((s) => s.source === source);
         if (existing) {
-          setLocalSetId(existing.id);
+          setLocalSet(existing);
         } else {
           const now = new Date().toISOString();
           const set: LocalStudySet = {
@@ -60,7 +56,7 @@ export default function ExamWeekStudySetPage() {
             })),
           };
           saveSets([set, ...loadSets()]);
-          setLocalSetId(set.id);
+          setLocalSet(set);
         }
         setLoaded(true);
       })
@@ -92,16 +88,15 @@ export default function ExamWeekStudySetPage() {
         </Link>
       </div>
 
-      {!loaded || !localSetId ? (
+      {!loaded || !localSet ? (
         <div className="py-20 text-center text-sm text-muted-foreground">
           {missing ? 'Niet gevonden.' : 'Leerset laden...'}
         </div>
       ) : (
-        <StandaloneLearningPlatform
-          key={localSetId}
-          sourceSets={[]}
-          autoSelectSetId={localSetId}
-          hideNavbar={true}
+        <StudyHubDetailPage
+          key={localSet.id}
+          set={localSet}
+          backHref={null}
         />
       )}
     </AppShell>

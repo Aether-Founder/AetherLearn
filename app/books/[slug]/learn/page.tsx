@@ -26,12 +26,8 @@ import { getBookBySlug, getBookField } from '@/lib/books/catalog';
 import { Book as BookData } from '@/lib/books/types';
 import { stripDuplicateChapterTitle } from '@/lib/books/content';
 import { MarkdownRenderer } from '@/components/MarkdownRenderer';
-import {
-  StandaloneLearningPlatform,
-  loadSets,
-  saveSets,
-  createId,
-} from '@/components/learning-platform/StandaloneLearningPlatform';
+import { loadSets, saveSets, createId } from '@/components/study-hub/storage';
+import { StudyHubDetailPage, studyTabForMode } from '@/components/study-hub/SetDetailPage';
 
 const LEARN_MODES = [
   { id: 'flashcards', icon: Layers, labelKey: 'lp_mode_flashcards', hintKey: 'lp_mode_flashcards_hint', color: 'bg-violet-500/10 text-violet-500' },
@@ -508,6 +504,9 @@ export default function BookLearnPage() {
 
   // Active learning session — immersive mode content only, arrow-only back button
   if (view === 'session') {
+    const sessionSet = autoSelectSource
+      ? loadSets().find((s) => s.id === autoSelectSource) ?? null
+      : null;
     return (
       <AppShell>
         <div className="mx-auto max-w-5xl px-4 pt-5 sm:px-6">
@@ -524,13 +523,18 @@ export default function BookLearnPage() {
             <ArrowLeft className="h-4 w-4" />
           </button>
         </div>
-        <StandaloneLearningPlatform
-          sourceSets={[]}
-          autoSelectSetId={autoSelectSource}
-          initialMode={selectedMode as 'flashcards' | 'learning' | 'multiple-choice' | 'writing' | 'test'}
-          hideNavbar={true}
-          focusMode={true}
-        />
+        {sessionSet ? (
+          <StudyHubDetailPage
+            key={sessionSet.id}
+            set={sessionSet}
+            initialTab={studyTabForMode(selectedMode)}
+            backHref={null}
+          />
+        ) : (
+          <div className="py-20 text-center text-sm text-muted-foreground">
+            {t('set_loading', 'Loading…')}
+          </div>
+        )}
       </AppShell>
     );
   }

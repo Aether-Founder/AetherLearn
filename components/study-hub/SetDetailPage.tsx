@@ -1,9 +1,10 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, ChevronLeft, ChevronRight, RotateCcw, Star } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import { useLearningPlatformStore } from '@/store/useLearningPlatformStore';
+import { EnhancedFlashcardMode } from '@/components/learning-platform/modes/EnhancedFlashcardMode';
 import { LearnMode } from '@/components/learning-platform/modes/LearnMode';
 import { McqOnlyMode } from '@/components/learning-platform/modes/McqOnlyMode';
 import { WritingOnlyMode } from '@/components/learning-platform/modes/WritingOnlyMode';
@@ -14,6 +15,27 @@ import type { LocalStudySet } from './types';
 
 export type StudyTab = 'flashcards' | 'learning' | 'writing' | 'mcq' | 'test';
 
+/** Map a mode query-param / external mode id onto a study tab. */
+export function studyTabForMode(mode: string | null | undefined): StudyTab {
+  switch (mode) {
+    case 'learning':
+    case 'learn':
+      return 'learning';
+    case 'writing':
+    case 'write':
+    case 'writing-only':
+      return 'writing';
+    case 'multiple-choice':
+    case 'mcq':
+    case 'multiple-choice-only':
+      return 'mcq';
+    case 'test':
+      return 'test';
+    default:
+      return 'flashcards';
+  }
+}
+
 const TABS: { id: StudyTab; key: string }[] = [
   { id: 'flashcards', key: 'lp_mode_flashcards' },
   { id: 'learning', key: 'lp_mode_learn' },
@@ -22,84 +44,30 @@ const TABS: { id: StudyTab; key: string }[] = [
   { id: 'test', key: 'lp_mode_test' },
 ];
 
-// ─── Flashcard runner ────────────────────────────────────────────────────────
-
-function FlashcardRunner({ cards }: { cards: LocalStudySet['cards'] }) {
-  const { t } = useTranslation();
-  const [index, setIndex] = useState(0);
-  const [flipped, setFlipped] = useState(false);
-  const card = cards[index];
-
-  const go = useCallback(
-    (dir: 1 | -1) => {
-      setFlipped(false);
-      setIndex((i) => Math.min(cards.length - 1, Math.max(0, i + dir)));
-    },
-    [cards.length]
-  );
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight' || e.key === ' ') go(1);
-      if (e.key === 'ArrowLeft') go(-1);
-      if (e.key === 'Enter' || e.key === ' ') setFlipped((f) => !f);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [go]);
-
-  if (!card) return null;
-
-  return (
-    <div className="flex flex-col items-center gap-6">
-      <div className="text-xs text-muted-foreground">
-        {index + 1} / {cards.length}
-      </div>
-      <button
-        type="button"
-        onClick={() => setFlipped((f) => !f)}
-        className="relative h-72 w-full max-w-lg [perspective:1200px]"
-        aria-label={flipped ? card.definition : card.term}
-      >
-        <div
-          className="relative h-full w-full transition-transform duration-500 [transform-style:preserve-3d]"
-          style={{ transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
-        >
-          <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-border bg-card p-8 text-center shadow-sm [backface-visibility:hidden]">
-            <p className="font-display text-2xl font-semibold">{card.term}</p>
-            {card.starred && <Star className="mt-3 h-4 w-4 fill-amber-400 text-amber-400" />}
-          </div>
-          <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-primary/30 bg-primary/5 p-8 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
-            <p className="text-lg">{card.definition}</p>
-          </div>
-        </div>
-      </button>
-      <div className="flex items-center gap-3">
-        <Button variant="outline" size="sm" onClick={() => go(-1)} disabled={index === 0}>
-          <ChevronLeft className="h-4 w-4" />
-        </Button>
-        <Button variant="outline" size="sm" onClick={() => setFlipped((f) => !f)}>
-          <RotateCcw className="h-4 w-4" />
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => go(1)}
-          disabled={index === cards.length - 1}
-        >
-          <ChevronRight className="h-4 w-4" />
-        </Button>
-      </div>
-      <p className="text-xs text-muted-foreground">{t('fc_tap_hint', 'Click card or press Space to flip · ← → to navigate')}</p>
-    </div>
-  );
-}
+const MODE_IDS: Record<StudyTab, string> = {
+  flashcards: 'flashcard',
+  learning: 'learn',
+  writing: 'writing-only',
+  mcq: 'multiple-choice-only',
+  test: 'test',
+};
 
 // ─── Detail page ─────────────────────────────────────────────────────────────
 
-export function StudyHubDetailPage({ set }: { set: LocalStudySet }) {
+export function StudyHubDetailPage({
+  set,
+  initialTab,
+  backHref = '/study-hub',
+  backLabel,
+}: {
+  set: LocalStudySet;
+  initialTab?: StudyTab;
+  /** Pass null to hide the back link (when the host page renders its own). */
+  backHref?: string | null;
+  backLabel?: string;
+}) {
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState<StudyTab>('flashcards');
+  const [activeTab, setActiveTab] = useState<StudyTab>(initialTab ?? 'flashcards');
   const [storeReady, setStoreReady] = useState(false);
   const { init, studySet, setActiveMode, refreshPlayableTerms } = useLearningPlatformStore();
 
@@ -158,30 +126,34 @@ export function StudyHubDetailPage({ set }: { set: LocalStudySet }) {
     });
   }, [storeReady, studySet]);
 
-  const startMode = (tab: StudyTab) => {
-    setActiveTab(tab);
-    if (tab === 'flashcards') {
-      setActiveMode(null);
-      return;
-    }
-    const modeMap: Record<Exclude<StudyTab, 'flashcards'>, string> = {
-      learning: 'learn',
-      writing: 'writing',
-      mcq: 'mcq',
-      test: 'test',
-    };
-    setActiveMode(modeMap[tab] as never);
-  };
+  const activateTab = useCallback(
+    (tab: StudyTab) => {
+      setActiveTab(tab);
+      setActiveMode(MODE_IDS[tab] as never);
+    },
+    [setActiveMode]
+  );
+
+  // Activate the requested mode once the store is ready
+  useEffect(() => {
+    if (!storeReady || !initialTab) return;
+    activateTab(initialTab);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [storeReady]);
+
+  const startMode = activateTab;
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-8">
-      <a
-        href="/study-hub"
-        className="mb-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        {t('set_back', 'All sets')}
-      </a>
+      {backHref && (
+        <Link
+          href={backHref}
+          className="mb-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          {backLabel ?? t('set_back', 'All sets')}
+        </Link>
+      )}
 
       <div className="mb-6">
         <h1 className="font-display text-3xl font-semibold">{set.title}</h1>
@@ -210,14 +182,19 @@ export function StudyHubDetailPage({ set }: { set: LocalStudySet }) {
         ))}
       </div>
 
-      {activeTab === 'flashcards' && <FlashcardRunner cards={set.cards} />}
-      {activeTab !== 'flashcards' && !storeReady && (
-        <div className="py-16 text-center text-sm text-muted-foreground">{t('common_loading', 'Loading…')}</div>
+      {!storeReady ? (
+        <div className="py-16 text-center text-sm text-muted-foreground">
+          {t('common_loading', 'Loading…')}
+        </div>
+      ) : (
+        <>
+          {activeTab === 'flashcards' && <EnhancedFlashcardMode />}
+          {activeTab === 'learning' && <LearnMode />}
+          {activeTab === 'writing' && <WritingOnlyMode />}
+          {activeTab === 'mcq' && <McqOnlyMode />}
+          {activeTab === 'test' && <TestMode />}
+        </>
       )}
-      {activeTab !== 'flashcards' && storeReady && activeTab === 'learning' && <LearnMode />}
-      {activeTab !== 'flashcards' && storeReady && activeTab === 'writing' && <WritingOnlyMode />}
-      {activeTab !== 'flashcards' && storeReady && activeTab === 'mcq' && <McqOnlyMode />}
-      {activeTab !== 'flashcards' && storeReady && activeTab === 'test' && <TestMode />}
     </div>
   );
 }

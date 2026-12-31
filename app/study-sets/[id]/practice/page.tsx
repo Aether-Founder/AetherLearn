@@ -5,26 +5,21 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
-import {
-  StandaloneLearningPlatform,
-} from '@/components/learning-platform/StandaloneLearningPlatform';
-import { getLearningSetById, type LearningSet } from '@/lib/learning-sets';
+import { StudyHubDetailPage, studyTabForMode, type StudyTab } from '@/components/study-hub/SetDetailPage';
+import { loadSets } from '@/components/study-hub/storage';
+import type { LocalStudySet } from '@/components/study-hub/types';
+import { getLearningSetById } from '@/lib/learning-sets';
 import { syncStudySetToPlatform } from '@/lib/study-set-platform-sync';
 import { useTranslation } from '@/lib/useTranslation';
 import { supabase } from '@/lib/supabase/client';
-
-const GAME_MODES = ['match', 'blast', 'blocks', 'sprint', 'type-rush'];
-const VALID_MODES = ['flashcards', 'learning', 'writing', 'multiple-choice', 'test', 'games', ...GAME_MODES];
 
 export default function StudySetPracticePage() {
   const { t } = useTranslation();
   const params = useParams<{ id?: string | string[] }>();
   const id = Array.isArray(params?.id) ? params?.id[0] ?? '' : params?.id ?? '';
 
-  const [remoteSet, setRemoteSet] = useState<LearningSet | null>(null);
-  const [localSetId, setLocalSetId] = useState<string | null>(null);
-  const [initialMode, setInitialMode] = useState<string | null>(null);
-  const [initialGame, setInitialGame] = useState<string | null>(null);
+  const [localSet, setLocalSet] = useState<LocalStudySet | null>(null);
+  const [initialTab, setInitialTab] = useState<StudyTab>('flashcards');
   const [loaded, setLoaded] = useState(false);
   const [missing, setMissing] = useState(false);
 
@@ -37,14 +32,7 @@ export default function StudySetPracticePage() {
     }
 
     const modeParam = new URLSearchParams(window.location.search).get('mode');
-    if (modeParam === 'games') {
-      setInitialMode('games');
-    } else if (modeParam && GAME_MODES.includes(modeParam)) {
-      setInitialMode('games');
-      setInitialGame(modeParam);
-    } else {
-      setInitialMode(modeParam && VALID_MODES.includes(modeParam) ? modeParam : null);
-    }
+    setInitialTab(studyTabForMode(modeParam));
 
     getLearningSetById(id)
       .then((result) => {
@@ -54,7 +42,6 @@ export default function StudySetPracticePage() {
           setLoaded(true);
           return;
         }
-        setRemoteSet(result);
         // Record recent practice without replacing the user's saved progress.
         if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
           void supabase.auth.getUser().then(async ({ data }) => {
@@ -65,10 +52,11 @@ export default function StudySetPracticePage() {
           }).catch(() => {});
         }
         const platformId = syncStudySetToPlatform(result);
-        if (!platformId) {
+        const local = platformId ? loadSets().find((s) => s.id === platformId) ?? null : null;
+        if (!local) {
           setMissing(true);
         } else {
-          setLocalSetId(platformId);
+          setLocalSet(local);
         }
         setLoaded(true);
       })
@@ -96,18 +84,16 @@ export default function StudySetPracticePage() {
         </Link>
       </div>
 
-      {!loaded || !localSetId ? (
+      {!loaded || !localSet ? (
         <div className="py-20 text-center text-sm text-muted-foreground">
           {missing ? t('set_not_found') : t('set_loading')}
         </div>
       ) : (
-        <StandaloneLearningPlatform
-          key={localSetId}
-          sourceSets={[]}
-          autoSelectSetId={localSetId}
-          initialMode={initialMode}
-          initialGame={initialGame}
-          hideNavbar={true}
+        <StudyHubDetailPage
+          key={localSet.id}
+          set={localSet}
+          initialTab={initialTab}
+          backHref={null}
         />
       )}
     </AppShell>

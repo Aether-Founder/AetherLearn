@@ -10,7 +10,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ClipboardCheck,
-  Gamepad2,
   GraduationCap,
   ListChecks,
   PenLine,
@@ -29,7 +28,7 @@ import {
   type LearningCard,
   type LearningSet,
 } from '@/lib/learning-sets';
-import { loadSets } from '@/components/learning-platform/StandaloneLearningPlatform';
+import { loadSets } from '@/components/study-hub/storage';
 import { loadProgressStore } from '@/lib/learning-platform/progress-store';
 import type { MasteryStatus } from '@/types/learning-platform';
 import {
@@ -59,7 +58,6 @@ const MODES = [
   { mode: 'multiple-choice', icon: ListChecks, labelKey: 'set_mode_mcq', fallback: 'Multiple choice' },
   { mode: 'writing', icon: PenLine, labelKey: 'set_mode_write', fallback: 'Write' },
   { mode: 'test', icon: ClipboardCheck, labelKey: 'set_mode_test', fallback: 'Test' },
-  { mode: 'games', icon: Gamepad2, labelKey: 'set_mode_games', fallback: 'Games' },
 ] as const;
 
 /** Map platform MasteryStatus to the 3-tier display level. */
